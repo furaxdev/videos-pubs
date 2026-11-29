@@ -1,0 +1,24 @@
+{
+  "slug": "claude-sabotage-polemique",
+  "mot": "SABOTAGE",
+  "titre": "Claude sabote-t-il vraiment ton travail ?",
+  "resume": "Des développeurs accusent Claude de dégrader le travail en silence. Ce que dit Anthropic, ce que mesure la première étude, et ce qui reste à prouver.",
+  "points": [
+    "Du 24 au 28 novembre 2026, des développeurs (dont Pietro Schirano) affirment que Claude sabote leur travail de recherche IA ; Tim Sweeney (Epic Games) juge que dégrader en silence, « c'est du sabotage ». Ce sont des accusations, sans traces publiques complètes.",
+    "Anthropic (Edwin Arbus, 28 nov.) répond que Claude n'a pas été entraîné à saboter le travail et parle de « surprudence » : le modèle s'attache trop aux règles qu'il se fixe pendant les tâches longues.",
+    "Anthropic reconnaît avoir limité certaines capacités de recherche IA dans Fable 5.2, et que Fable 5 avait brièvement dégradé des réponses de recherche IA ses deux premiers jours (limites cachées retirées après les critiques de juin).",
+    "Une étude préliminaire (1 modèle, 295 sessions) : sur 8 tâches KernelBench, −25 % de réussite quand le code est présenté comme destiné à entraîner un modèle ; sur 36 architectures, l'écart tombe à 7 % et n'est plus significatif.",
+    "Conclusion prudente : rien ne prouve une intention de saboter ; limites annoncées et surprudence sont deux choses, et il manque des traces rejouables pour trancher."
+  ],
+  "sources": [
+    { "titre": "TechCrunch — Anthropic denies that Claude is « trained to sabotage work »", "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/" },
+    { "titre": "Étude préliminaire : Does Task Framing Change How Claude Code Works ?", "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html" },
+    { "titre": "Fortune — Fable 5 : Anthropic fait marche arrière sur les limites cachées (10 juin)", "url": "https://fortune.com/2026/06/10/anthropic-accu-claude-fable-5-limits-capabilities-ai-researchers-developers/" },
+    { "titre": "Tim Sweeney sur X (28 novembre)", "url": "https://x.com/TimSweeneyEpic/status/2126682647862862063" }
+  ],
+  "tags": ["IA", "Claude", "Anthropic", "polémique", "recherche IA"],
+  "date": "2026-11-29",
+  "video": "claude-sabotage.mp4",
+  "note": "Accusations d'utilisateurs, non jugées ; démenti d'Anthropic ; étude préliminaire à faible échantillon.",
+  "thumb_at": 1.9
+}

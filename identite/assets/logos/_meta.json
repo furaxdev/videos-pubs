@@ -280,5 +280,13 @@
   "title": "azure",
   "hex": "",
   "colored": true
+ },
+ "ycombinator": {
+  "title": "Y Combinator",
+  "hex": "F0652F"
+ },
+ "epicgames": {
+  "title": "Epic Games",
+  "hex": "313131"
  }
 }
