@@ -1,0 +1,20 @@
+{
+  "titre": "2 milliards d'identifiants en accès libre : que faire ?",
+  "description": "Selon ExpressVPN Research (24 nov.), une base sans protection contenait ~2 milliards d'identifiants, dont des logs de malwares. Le chiffre inclut sans doute des doublons. Source : ExpressVPN Research. Commente LEAK et je t'envoie la ressource en DM.",
+  "hashtags": [
+    "#Cybersécurité",
+    "#MotsDePasse",
+    "#Dev",
+    "#Infostealer",
+    "#Fuite",
+    "#Sécurité",
+    "#Shorts"
+  ],
+  "mot_cta": "LEAK",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=LEAK",
+  "heure_publication": "07:30 Europe/Paris (repli 12:30 / 18:30)",
+  "sources": [
+    "https://www.expressvpn.com/research/2billion-credentials-exposed",
+    "https://news.ycombinator.com/item?id=50690043"
+  ]
+}

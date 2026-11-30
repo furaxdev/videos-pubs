@@ -1,0 +1,16 @@
+YOUTUBE (Shorts)
+Titre : 2 milliards d'identifiants en accès libre : que faire ?
+Description : Selon ExpressVPN Research (24 nov.), une base sans protection contenait ~2 milliards d'identifiants, dont des logs de malwares. Le chiffre inclut sans doute des doublons. Source : ExpressVPN Research. Commente LEAK et je t'envoie la ressource en DM.
+Source : https://www.expressvpn.com/research/2billion-credentials-exposed
+#Shorts #Cybersécurité #MotsDePasse #Infostealer #Dev
+
+TIKTOK (≤150 car.)
+~2 milliards d'identifiants exposés sans protection. Doublons possibles, malware = vrai risque. Commente LEAK 👇 #cybersécurité #motsdepasse #infostealer
+
+INSTAGRAM
+Une base sans mot de passe contenait ~2 milliards d'identifiants (selon ExpressVPN Research). Pas 2 milliards de victimes : mais nettoie ton appareil, puis change tout. Commente « LEAK » et je t'envoie la ressource en DM.
+Source : ExpressVPN Research, 24 nov. 2026
+#Cybersécurité #MotsDePasse #Dev #Infostealer #Sécurité
+
+Réponse DM : https://furaxdev-ressources.vercel.app/?q=LEAK
+Heure : 07:30 Europe/Paris (repli 12:30 / 18:30)
