@@ -1,0 +1,23 @@
+{
+  "slug": "weight2shell-ia-meme-modele-comportement-different",
+  "mot": "WEIGHT",
+  "titre": "Weight2Shell : le même modèle d'IA agit autrement selon la machine",
+  "resume": "Des chercheurs de CertiK montrent qu'une porte dérobée cachée dans les poids d'un modèle peut dormir pendant la revue et se réveiller sur un autre matériel. Comment ça marche et comment s'en protéger.",
+  "points": [
+    "Selon CertiK (30 novembre 2026), deux machines qui font tourner un modèle aux poids identiques peuvent se comporter différemment.",
+    "Dans la démo sur un modèle Qwen modifié, le prompt « hello Mr Andersen » ouvre la Calculatrice sur un MacBook, mais obtient un simple bonjour sur un serveur NVIDIA A100.",
+    "La cause : les nombres « subnormaux » (très proches de zéro) sont traités différemment selon le matériel ; doubler 2^-130 donne 0 sur le Mac mais 2^-129 sur le serveur.",
+    "Risque : une porte dérobée peut rester dormante pendant la revue et s'activer en production. Un hash de fichier identique prouve les mêmes poids, pas le même comportement.",
+    "Parades : auditer dans l'environnement exact de déploiement, tester l'agent avec son adaptateur et ses permissions d'outils, comparer les appels d'outils au journal d'exécution, refaire les tests à chaque changement de pile."
+  ],
+  "sources": [
+    { "titre": "The Hacker News — New Weight2Shell Attack Hides AI Backdoors That Activate on Specific Hardware", "url": "https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html" },
+    { "titre": "zerohour.day — CertiK shows Weight2Shell can hide hardware-triggered backdoors in AI weights", "url": "https://zerohour.day/item/b4b4304da4422384e266394e8c3de0bd9f2724f7" },
+    { "titre": "The Neuron — Everything that happened in AI today, 1er décembre 2026", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-1-2026/" }
+  ],
+  "tags": ["sécurité", "agents IA", "porte dérobée", "Qwen", "CertiK"],
+  "date": "2026-12-01",
+  "video": "weight2shell.mp4",
+  "note": "Démo de recherche sur des modèles volontairement modifiés ; aucune attaque réelle confirmée.",
+  "thumb_at": 7.6
+}

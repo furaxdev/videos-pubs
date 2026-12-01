@@ -280,5 +280,9 @@
   "title": "azure",
   "hex": "",
   "colored": true
+ },
+ "alibabacloud": {
+  "title": "Alibaba Cloud",
+  "hex": "FF6A00"
  }
 }

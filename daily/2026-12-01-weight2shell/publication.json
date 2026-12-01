@@ -1,0 +1,9 @@
+{
+  "titre": "Même modèle d'IA, deux machines : un comportement différent",
+  "description": "Selon CertiK (30 nov.), une porte dérobée cachée dans les poids d'un modèle peut rester dormante à la revue et s'activer sur un autre matériel : Calculatrice ouverte sur un Mac, simple bonjour sur un serveur A100. Démo sur Qwen modifié, pas d'attaque réelle. Source : The Hacker News. Commente WEIGHT et je t'envoie la ressource en DM.",
+  "hashtags": ["#IA", "#Cybersécurité", "#Dev", "#Weight2Shell", "#Qwen", "#AgentsIA", "#Shorts"],
+  "mot_cta": "WEIGHT",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=WEIGHT",
+  "heure_publication": "07:30 Europe/Paris (repli 12:30 / 18:30)",
+  "sources": ["https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html", "https://zerohour.day/item/b4b4304da4422384e266394e8c3de0bd9f2724f7", "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-1-2026/"]
+}

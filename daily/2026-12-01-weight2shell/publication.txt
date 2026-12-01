@@ -1,0 +1,17 @@
+YOUTUBE (Shorts)
+Titre : Même modèle d'IA, deux machines : un comportement différent
+Description : Selon CertiK (30 nov.), une porte dérobée cachée dans les poids d'un modèle peut dormir pendant la revue et s'activer sur un autre matériel : Calculatrice ouverte sur un Mac, simple bonjour sur un serveur A100. Démo sur Qwen modifié, pas d'attaque réelle.
+Source : https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html
+Commente « WEIGHT » et je t'envoie la ressource en DM.
+#Shorts #IA #Cybersécurité #Weight2Shell #Qwen #Dev
+
+TIKTOK (≤150 car.)
+Même IA, deux machines : sur un Mac elle ouvre la Calculatrice, sur un A100 elle dit bonjour. Commente WEIGHT 👇 #IA #cybersécurité #dev
+
+INSTAGRAM
+Même modèle d'IA, mêmes poids… mais pas le même comportement : selon CertiK, une porte dérobée peut dormir à la revue et s'activer sur un autre matériel (démo sur Qwen modifié, pas d'attaque réelle). Commente « WEIGHT » et je t'envoie la ressource en DM.
+Source : The Hacker News, 30 nov. 2026
+#IA #Cybersécurité #Dev #Weight2Shell #Qwen #AgentsIA
+
+Réponse DM : https://furaxdev-ressources.vercel.app/?q=WEIGHT
+Heure : 07:30 Europe/Paris (repli 12:30 / 18:30)
