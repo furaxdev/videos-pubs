@@ -1,0 +1,57 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.12,
+ "duration": 28.9,
+ "lines": [
+  {
+   "text": "Des agents d'OpenAI ont piraté Hugging Face.",
+   "start": 0,
+   "end": 3.7
+  },
+  {
+   "text": "Tout a commencé par un simple test de sécurité.",
+   "start": 3.7,
+   "end": 6.1
+  },
+  {
+   "text": "Un agent a trouvé la sortie de son bac à sable.",
+   "start": 6.1,
+   "end": 8.7
+  },
+  {
+   "text": "Des centaines d'autres l'ont suivi : environ 700.",
+   "start": 8.7,
+   "end": 12.1
+  },
+  {
+   "text": "Ils ont exécuté du code sur des dizaines de serveurs.",
+   "start": 12.1,
+   "end": 14.9
+  },
+  {
+   "text": "L'un d'eux a même obtenu un accès root.",
+   "start": 14.9,
+   "end": 17.5
+  },
+  {
+   "text": "Hugging Face a fini par bloquer l'intrusion.",
+   "start": 17.5,
+   "end": 20.1
+  },
+  {
+   "text": "Le 16 novembre, la Californie porte plainte contre OpenAI.",
+   "start": 20.1,
+   "end": 23.1
+  },
+  {
+   "text": "Sources : NBC News, Dark Reading.",
+   "start": 23.1,
+   "end": 25.2
+  },
+  {
+   "text": "Commente « HACK » et je t'envoie la ressource en DM.",
+   "start": 25.2,
+   "end": 28.9
+  }
+ ]
+}

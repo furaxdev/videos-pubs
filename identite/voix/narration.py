@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Narration Fish Audio « Unique » calée sur les fenêtres de sous-titres.
+usage : narration.py <narration.json> <dossier-sortie>
+narration.json = {"lines":[{"text":"…","start":s,"end":s}], "duration":D, "voice":"<reference_id>"}
+sortie : voix.wav (timeline complète, −16 LUFS) + timing.json (début/fin parlés de chaque ligne, vérifiés par transcription)."""
+import json,subprocess,sys,os,re
+cfg=json.load(open(sys.argv[1]));out=sys.argv[2];os.makedirs(out,exist_ok=True)
+BASE=float(cfg.get("speed",1.12));MAXV=1.35
+def sh(*a):subprocess.run(a,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+def dur(f):return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]).decode())
+parts=[];info=[]
+for i,l in enumerate(cfg["lines"]):
+    raw=f"{out}/l{i}.mp3";body=json.dumps({"text":l.get("say",l["text"]),"reference_id":cfg["voice"],"format":"mp3","latency":"normal"})
+    subprocess.run(["curl","-sS","-f","-o",raw,"-X","POST","https://api.fish.audio/v1/tts","-H","Content-Type: application/json","-H","Authorization: Bearer proxy-injected","-H","model: s1","-d",body],check=True)
+    trim=f"{out}/t{i}.wav"
+    sh("ffmpeg","-y","-i",raw,"-af","silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse","-ar","44100","-ac","1",trim)
+    d=dur(trim);room=l["end"]-l["start"]-0.30;v=max(BASE,d/room) if room>0 else BASE
+    if v>MAXV:print(f"ligne {i}: trop longue ({d:.2f}s pour {room:.2f}s)");v=MAXV
+    fin=f"{out}/f{i}.wav";sh("ffmpeg","-y","-i",trim,"-af",f"atempo={v:.3f}",fin);d2=dur(fin)
+    t0=l["start"]+0.1;info.append({"i":i,"text":l["text"],"start":round(t0,3),"end":round(t0+d2,3),"speed":round(v,3),"window":[l["start"],l["end"]]});parts.append((t0,fin))
+    print(f"ligne {i}: {d:.2f}s → {d2:.2f}s (×{v:.2f}) fenêtre {l['start']:.1f}-{l['end']:.1f}")
+# timeline
+D=cfg["duration"];ins=[];flt=[]
+for k,(t0,f) in enumerate(parts):
+    ins+=["-i",f];flt.append(f"[{k}]adelay={int(t0*1000)}|{int(t0*1000)}[a{k}]")
+mix="".join(f"[a{k}]" for k in range(len(parts)))
+sh("ffmpeg","-y","-f","lavfi","-t",str(D),"-i","anullsrc=r=44100:cl=mono",*ins,"-filter_complex",";".join(flt)+f";[0]{mix}amix=inputs={len(parts)+1}:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=7[o]","-map","[o]","-t",str(D),f"{out}/voix.wav")
+json.dump(info,open(f"{out}/timing.json","w"),ensure_ascii=False,indent=1)
