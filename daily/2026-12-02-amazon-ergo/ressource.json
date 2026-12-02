@@ -1,0 +1,24 @@
+{
+  "slug": "amazon-ergo-open-weights",
+  "mot": "ERGO",
+  "titre": "Amazon Ergo : le modèle à poids ouverts d'Amazon pour coder",
+  "resume": "Ce qu'est Ergo, où le télécharger, ce que la licence permet, combien il coûte et ce qu'Amazon affirme (sans test indépendant à ce jour).",
+  "points": [
+    "Le 1er décembre 2026 (AWS re:Invent), Amazon a annoncé Ergo, son premier modèle à poids ouverts conçu en interne, d'environ 1,1 trillion (1 100 milliards) de paramètres, pensé pour le code et les agents.",
+    "Les poids sont sur Hugging Face (conteneurs vLLM et SGLang) ; Ergo est aussi disponible sur Amazon Bedrock et SageMaker.",
+    "Selon la licence Amazon : téléchargement, modification, hébergement soi-même et usage commercial autorisés, avec une charte d'usage acceptable. « Poids ouverts » ne veut pas dire données ni code d'entraînement publiés.",
+    "Sur Bedrock : 1 $ par million de tokens en entrée, 3 $ en sortie. Plus de 400 tokens/s sur Trainium3, jusqu'à 2 200 avec Trainium3SR (« Ergo Turbo », aperçu limité).",
+    "Selon Amazon : 14,3 min et 1,41 $ par tâche (AI SWE) contre 21,7 min et 1,58 $ pour Kimi K3.1 Pro. Ce sont des chiffres internes, pas un test indépendant."
+  ],
+  "sources": [
+    { "titre": "Amazon — Introducing Amazon Ergo", "url": "https://www.aboutamazon.com/amazon-ergo" },
+    { "titre": "TechCrunch — Amazon releases its first open-weight model, Ergo", "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" },
+    { "titre": "CNBC — Amazon releases open-weight AI model", "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html" },
+    { "titre": "GeekWire — Ergo et Trainium3SR", "url": "https://www.geekwire.com/2026/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/" }
+  ],
+  "tags": ["IA", "open weights", "Amazon", "AWS", "code"],
+  "date": "2026-12-02",
+  "video": "amazon-ergo.mp4",
+  "note": "Performances = chiffres d'Amazon, non vérifiés indépendamment.",
+  "thumb_at": 7.8
+}

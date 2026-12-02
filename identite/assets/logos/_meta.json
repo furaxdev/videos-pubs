@@ -280,5 +280,9 @@
   "title": "azure",
   "hex": "",
   "colored": true
+ },
+ "amazon": {
+  "title": "Amazon",
+  "hex": "FF9900"
  }
 }
