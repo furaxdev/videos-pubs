@@ -11,6 +11,13 @@ Le sujet doit être **récent (≤ 48 h) OU en train de faire le buzz sur les r�
 4. Rien de solide ? Dernier recours : un sujet du backlog ci-dessous, en le rattachant à l'actu si possible.
 5. Inscrire dans `SOURCES.md` : pourquoi ce sujet (preuves du buzz) + faits vérifiés + liens.
 
+## Rubrique « repo qui cartonne » (de temps en temps, ~1 vidéo sur 5)
+Parler régulièrement d'un dépôt GitHub qui explose en étoiles : ce qu'il fait, pourquoi il buzze, comment l'essayer, ses limites.
+1. Trouver : `gh api -X GET search/repositories -f q='created:>AAAA-MM-JJ stars:>1500' -f sort=stars -f order=desc` (créés ces 2–3 dernières semaines) + GitHub Trending, Hacker News (Show HN), Reddit r/programming.
+2. Vérifier : `add_repo` en lecture (dépôt public), cloner en `--depth 1`, LIRE le README et la licence. Écarter les outils douteux (identifiants, contournements, cracks, malware) et les dépôts sans README clair.
+3. Dire : étoiles + date de création + ce que ça fait en une phrase + 1–2 chiffres du README (« selon le projet ») + une limite honnête + licence + comment l'essayer. Étoiles/forks relevés le jour même (API).
+4. Éviter de répéter un dépôt déjà traité (`daily/historique.md`). Mot d'appel : un mot qui colle au repo (ex. LINUX).
+
 ## Backlog (évergreen)
 - Comment fonctionne un agent IA (boucle observe → réfléchit → agit) avec un petit bot tête seule.
 - Prompt injection expliquée en 30 s (un bot qui obéit au mauvais message).

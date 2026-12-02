@@ -1,0 +1,68 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.12,
+ "duration": 31.8,
+ "lines": [
+  {
+   "text": "Un vrai Linux tourne dans ton navigateur.",
+   "start": 0,
+   "end": 3.0
+  },
+  {
+   "text": "unkernel : 5 600 étoiles en 3 semaines.",
+   "start": 3.0,
+   "end": 5.9,
+   "say": "unkernel : cinq mille six cents étoiles en trois semaines."
+  },
+  {
+   "text": "C'est un noyau Linux compilé en WebAssembly.",
+   "start": 5.9,
+   "end": 8.7
+  },
+  {
+   "text": "Il démarre en moins d'une seconde.",
+   "start": 8.7,
+   "end": 11.7
+  },
+  {
+   "text": "10 Mo à charger, rien à installer.",
+   "start": 11.7,
+   "end": 14.5,
+   "say": "Dix mégaoctets à charger, rien à installer."
+  },
+  {
+   "text": "Alpine et Debian y tournent tels quels.",
+   "start": 14.5,
+   "end": 17.5
+  },
+  {
+   "text": "Un fork : 60 µs, contre 1,2 ms sous qemu.",
+   "start": 17.5,
+   "end": 20.8,
+   "say": "Un fork : soixante microsecondes, contre mille deux cents sous qemu."
+  },
+  {
+   "text": "Mais le code très lourd reste bien plus lent.",
+   "start": 20.8,
+   "end": 23.4
+  },
+  {
+   "text": "Tout est open source, licence GPL-2.0.",
+   "start": 23.4,
+   "end": 25.8,
+   "say": "Tout est open source, licence G P L deux."
+  },
+  {
+   "text": "Source : GitHub, pithings/unkernel.",
+   "start": 25.8,
+   "end": 27.8,
+   "say": "Source : GitHub, unkernel."
+  },
+  {
+   "text": "Commente « LINUX » et je t'envoie la ressource en DM.",
+   "start": 27.8,
+   "end": 31.8,
+   "say": "Commente LINUX, et je t'envoie la ressource en message privé."
+  }
+ ]
+}

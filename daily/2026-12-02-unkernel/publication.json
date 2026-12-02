@@ -1,0 +1,10 @@
+{
+  "titre": "Un vrai Linux dans ton navigateur : unkernel cartonne sur GitHub",
+  "description": "unkernel (pithings/unkernel) : un noyau Linux compilé en WebAssembly qui démarre en moins d'une seconde, sur ton appareil. Plus de 5 600 étoiles en 3 semaines. Vitesses mesurées par le projet. Voix générée par IA. Commente LINUX et je t'envoie la ressource en DM.",
+  "hashtags": ["#Linux", "#WebAssembly", "#OpenSource", "#GitHub", "#Dev", "#Shorts"],
+  "mot_cta": "LINUX",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=LINUX",
+  "voix_ia": true,
+  "heure_publication": "07:30 Europe/Paris (repli 12:30 / 18:30)",
+  "sources": ["https://github.com/pithings/unkernel", "https://unkernel.dev/"]
+}

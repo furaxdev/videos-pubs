@@ -1,0 +1,23 @@
+{
+  "slug": "unkernel-linux-webassembly",
+  "mot": "LINUX",
+  "titre": "unkernel : un vrai Linux qui démarre dans ton navigateur",
+  "resume": "Le dépôt GitHub qui explose (plus de 5 600 étoiles en trois semaines) : ce que fait unkernel, comment l'essayer, ses vitesses annoncées et ses limites.",
+  "points": [
+    "unkernel (github.com/pithings/unkernel) a été créé le 12 novembre 2026 : 5 658 étoiles et 433 forks au 2 décembre 2026.",
+    "C'est un noyau Linux 7.x compilé en un seul module WebAssembly, avec une vraie MMU (fork, mmap, threads et signaux se comportent comme sur du matériel). Seuls les programmes utilisateur sont émulés : des binaires Linux arm64 non modifiés, donc les paquets Alpine et Debian tournent tels quels.",
+    "Démarrage annoncé par le projet : le noyau atteint /init en environ 70 ms, l'invite Alpine apparaît environ 0,3 s après le lancement sous Node ; la page télécharge environ 10 Mo et Alpine tient dans 48 Mio de mémoire invitée. Tout tourne sur ton appareil, sans serveur.",
+    "Mesures du dépôt : fork + exit + wait environ 60 µs (environ 70 µs en natif, environ 1,2 ms sous qemu-system). Limite reconnue : les programmes très gourmands en calcul restent bien derrière le natif (par exemple apk add python3 : environ 3,4 s).",
+    "Pour l'essayer : unkernel.dev dans un navigateur, ou npx unkernel dans un terminal (--distro debian pour Debian 13). Licence : code en GPL-2.0-or-later, SDK et page en MIT."
+  ],
+  "sources": [
+    { "titre": "GitHub — pithings/unkernel (README, licences)", "url": "https://github.com/pithings/unkernel" },
+    { "titre": "unkernel.dev — essayer dans le navigateur", "url": "https://unkernel.dev/" },
+    { "titre": "npm — paquet unkernel", "url": "https://www.npmjs.com/package/unkernel" }
+  ],
+  "tags": ["Linux", "WebAssembly", "open source", "GitHub", "dev"],
+  "date": "2026-12-02",
+  "video": "unkernel.mp4",
+  "thumb_at": 4.8,
+  "note": "Chiffres de performance issus du README du projet (mesures du projet, non vérifiées indépendamment). Étoiles et forks relevés via l'API GitHub le 2 décembre 2026."
+}

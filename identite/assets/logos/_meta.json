@@ -280,5 +280,13 @@
   "title": "azure",
   "hex": "",
   "colored": true
+ },
+ "webassembly": {
+  "title": "WebAssembly",
+  "hex": "654FF0"
+ },
+ "alpinelinux": {
+  "title": "Alpine Linux",
+  "hex": "0D597F"
  }
 }

@@ -22,7 +22,7 @@ for i,l in enumerate(cfg["lines"]):
 # timeline
 D=cfg["duration"];ins=[];flt=[]
 for k,(t0,f) in enumerate(parts):
-    ins+=["-i",f];flt.append(f"[{k}]adelay={int(t0*1000)}|{int(t0*1000)}[a{k}]")
+    ins+=["-i",f];flt.append(f"[{k+1}]adelay={int(t0*1000)}|{int(t0*1000)}[a{k}]")
 mix="".join(f"[a{k}]" for k in range(len(parts)))
 sh("ffmpeg","-y","-f","lavfi","-t",str(D),"-i","anullsrc=r=44100:cl=mono",*ins,"-filter_complex",";".join(flt)+f";[0]{mix}amix=inputs={len(parts)+1}:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=7[o]","-map","[o]","-t",str(D),f"{out}/voix.wav")
 json.dump(info,open(f"{out}/timing.json","w"),ensure_ascii=False,indent=1)
