@@ -1,0 +1,123 @@
+[
+ {
+  "i": 0,
+  "text": "La NSA presse de passer au post-quantique.",
+  "start": 0.1,
+  "end": 1.87,
+  "speed": 1.12,
+  "window": [
+   0,
+   2.4
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Tout part de 4 articles d'Anthropic, le 30 novembre.",
+  "start": 2.5,
+  "end": 5.098,
+  "speed": 1.12,
+  "window": [
+   2.4,
+   5.5
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Des modèles Claude inédits ont aidé à les écrire.",
+  "start": 5.6,
+  "end": 7.513,
+  "speed": 1.12,
+  "window": [
+   5.5,
+   8.05
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Un algo quantique vise deux standards de chiffrement.",
+  "start": 8.15,
+  "end": 9.983,
+  "speed": 1.12,
+  "window": [
+   8.05,
+   10.75
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Mais il est « galactique » : pas praticable en vrai.",
+  "start": 10.85,
+  "end": 12.956,
+  "speed": 1.12,
+  "window": [
+   10.75,
+   13.25
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Anthropic : aucune conséquence réelle aujourd'hui.",
+  "start": 13.35,
+  "end": 15.379,
+  "speed": 1.12,
+  "window": [
+   13.25,
+   15.65
+  ]
+ },
+ {
+  "i": 6,
+  "text": "La NSA : des adversaires collectent déjà du chiffré.",
+  "start": 15.75,
+  "end": 18.23,
+  "speed": 1.12,
+  "window": [
+   15.65,
+   18.55
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Huit géants de la tech soutiennent ce conseil.",
+  "start": 18.65,
+  "end": 20.401,
+  "speed": 1.12,
+  "window": [
+   18.55,
+   21.0
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Première étape : lister où la crypto est utilisée.",
+  "start": 21.1,
+  "end": 23.403,
+  "speed": 1.19,
+  "window": [
+   21.0,
+   23.6
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Sources : NSA, Anthropic, communiqué commun.",
+  "start": 23.7,
+  "end": 26.809,
+  "speed": 1.131,
+  "window": [
+   23.6,
+   27.0
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Commente « QUANTUM » et je t'envoie la ressource en DM.",
+  "start": 27.1,
+  "end": 29.503,
+  "speed": 1.12,
+  "window": [
+   27.0,
+   30.0
+  ]
+ }
+]

@@ -1,0 +1,73 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.12,
+ "duration": 30.0,
+ "lines": [
+  {
+   "text": "La NSA presse de passer au post-quantique.",
+   "say": "La ène ès a presse de passer au post-quantique.",
+   "start": 0,
+   "end": 2.4
+  },
+  {
+   "text": "Tout part de 4 articles d'Anthropic, le 30 novembre.",
+   "say": "Tout part de quatre articles d'Antropik, le trente novembre.",
+   "start": 2.4,
+   "end": 5.5
+  },
+  {
+   "text": "Des modèles Claude inédits ont aidé à les écrire.",
+   "say": "Des modèles Claude inédits ont aidé à les écrire.",
+   "start": 5.5,
+   "end": 8.05
+  },
+  {
+   "text": "Un algo quantique vise deux standards de chiffrement.",
+   "say": "Un algo quantique vise deux standards de chiffrement.",
+   "start": 8.05,
+   "end": 10.75
+  },
+  {
+   "text": "Mais il est « galactique » : pas praticable en vrai.",
+   "say": "Mais il est galactique : pas praticable en vrai.",
+   "start": 10.75,
+   "end": 13.25
+  },
+  {
+   "text": "Anthropic : aucune conséquence réelle aujourd'hui.",
+   "say": "Antropik : aucune conséquence réelle aujourd'hui.",
+   "start": 13.25,
+   "end": 15.65
+  },
+  {
+   "text": "La NSA : des adversaires collectent déjà du chiffré.",
+   "say": "La ène ès a : des adversaires collectent déjà du chiffré.",
+   "start": 15.65,
+   "end": 18.55
+  },
+  {
+   "text": "Huit géants de la tech soutiennent ce conseil.",
+   "say": "Huit géants de la tech soutiennent ce conseil.",
+   "start": 18.55,
+   "end": 21.0
+  },
+  {
+   "text": "Première étape : lister où la crypto est utilisée.",
+   "say": "Première étape : lister où la cripto est utilisée.",
+   "start": 21.0,
+   "end": 23.6
+  },
+  {
+   "text": "Sources : NSA, Anthropic, communiqué commun.",
+   "say": "Sources : ène ès a, Antropik, communiqué commun.",
+   "start": 23.6,
+   "end": 27.0
+  },
+  {
+   "text": "Commente « QUANTUM » et je t'envoie la ressource en DM.",
+   "say": "Commente « couantomme » et je t'envoie la ressource en dî èm.",
+   "start": 27.0,
+   "end": 30.0
+  }
+ ]
+}

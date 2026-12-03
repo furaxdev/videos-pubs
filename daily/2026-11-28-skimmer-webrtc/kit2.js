@@ -16,13 +16,15 @@ const ICONS2 = { lock: new Path2D('M12 22h24v18H12zM17 22v-6a7 7 0 0 1 14 0v6'),
 function icon2(ctx, name, cx, cy, size, color = C.ink, lw = 3.4) { ctx.save(); ctx.translate(cx - size / 2, cy - size / 2); ctx.scale(size / 48, size / 48); ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = ctx.lineJoin = 'round'; ctx.stroke(ICONS2[name]); ctx.restore(); }
 
 // ---- tuile de logo : états normal / alert (rouge, tremble) / ok (vert + coche) / dead (grisé + fissures) — flip = {at, to} change l'état en cours de route ----
+// logo dessiné SANS étirement : ajusté dans une boîte carrée, proportions d'origine (les wordmarks larges, ex. Claude, prennent plus de largeur)
+function drawLogo(ctx, im, cx, cy, box) { const iw = im.naturalWidth || im.width || 1, ih = im.naturalHeight || im.height || 1, ar = iw / ih; if (ar > 1.6) box *= 1.45; const w = ar >= 1 ? box : box * ar, h = ar >= 1 ? box / ar : box; ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h); }
 function logoTile(ctx, t, { name, cx, cy, size = 200, state = 'normal', flip, delay = 0, label }) {
   const p = ease.out(seg(t, delay, delay + .5)); if (p <= 0) return; const st = flip && t >= flip.at ? flip.to : state, since = flip && t >= flip.at ? t - flip.at : 99;
   const col = st === 'alert' ? C.red : st === 'ok' ? C.green : st === 'dead' ? C.grey : C.ink, shake = st === 'alert' && since < .6 ? Math.sin(t * 70) * 6 * (1 - since / .6) : 0;
   ctx.save(); ctx.globalAlpha = clamp(p * 2); ctx.translate(cx + shake, cy + (1 - p) * 40); const x = -size / 2, y = -size / 2;
   ctx.fillStyle = st === 'alert' ? C.red : C.blue; ctx.beginPath(); ctx.roundRect(x + 12, y + 12, size, size, size * .2); ctx.fill();   // ombre pleine
   ctx.fillStyle = '#fff'; ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(x, y, size, size, size * .2); ctx.fill(); ctx.stroke();
-  const im = logoImg(name, st === 'normal' ? brandCol(name) : (st === 'alert' ? C.red : st === 'ok' ? C.green : C.grey)); if (im && im.complete) { ctx.globalAlpha *= st === 'dead' ? .5 : 1; ctx.drawImage(im, -size * .3, -size * .3, size * .6, size * .6); ctx.globalAlpha = clamp(p * 2); }
+  const im = logoImg(name, st === 'normal' ? brandCol(name) : (st === 'alert' ? C.red : st === 'ok' ? C.green : C.grey)); if (im && im.complete) { ctx.globalAlpha *= st === 'dead' ? .5 : 1; drawLogo(ctx, im, 0, 0, size * .6); ctx.globalAlpha = clamp(p * 2); }
   if (st === 'dead' || (st === 'alert' && since > .25)) { const k = seg(t, (flip ? flip.at : delay) + .15, (flip ? flip.at : delay) + .55); ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, size, size, size * .2); ctx.clip(); ctx.strokeStyle = C.ink; ctx.lineWidth = 3.5; ctx.lineCap = ctx.lineJoin = 'round'; const s = size / 200;
     [[[0, -30], [-12, -10], [10, 6], [-6, 30], [8, 60]], [[10, 6], [40, -4], [62, 12]], [[-12, -10], [-38, -20], [-60, -8]]].forEach((pl, i) => { const L = 220; ctx.setLineDash([L, L]); ctx.lineDashOffset = L * (1 - clamp(k * 1.4 - i * .12)); ctx.beginPath(); pl.forEach(([a, b], j) => j ? ctx.lineTo(a * s, b * s) : ctx.moveTo(a * s, b * s)); ctx.stroke(); }); ctx.restore(); }
   if (st === 'ok') { const k = ease.out(seg(t, (flip ? flip.at : delay) + .1, (flip ? flip.at : delay) + .45)); ctx.fillStyle = C.green; ctx.beginPath(); ctx.arc(x + size - 6, y + 6, 26 * k, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x + size - 16, y + 6); ctx.lineTo(x + size - 8, y + 14); ctx.lineTo(x + size + 4, y - 2); ctx.globalAlpha = k; ctx.stroke(); }
@@ -49,7 +51,7 @@ function bars(ctx, t, { x, y, w = 760, items, max, delay = 0, gap = 96 }) {
 function notification(ctx, t, { app, title, body, logo, delay = 0, hold = 1.6, y = 420 }) {
   const p = ease.out(seg(t, delay, delay + .45)), o = 1 - ease.in(seg(t, delay + .45 + hold, delay + .45 + hold + .35)); if (p <= 0 || o <= 0) return; ctx.save(); ctx.globalAlpha = clamp(p * 2) * o; ctx.translate((1 - p) * 260, 0); const x = 120, w = 840, h = 150;
   ctx.fillStyle = C.ink; ctx.globalAlpha *= .12; ctx.beginPath(); ctx.roundRect(x + 6, y + 14, w, h, 34); ctx.fill(); ctx.globalAlpha = clamp(p * 2) * o; ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(x, y, w, h, 34); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = C.mist; ctx.beginPath(); ctx.roundRect(x + 22, y + 26, 98, 98, 24); ctx.fill(); const im = logo && logoImg(logo, brandCol(logo)); if (im && im.complete) ctx.drawImage(im, x + 46, y + 50, 50, 50);
+  ctx.fillStyle = C.mist; ctx.beginPath(); ctx.roundRect(x + 22, y + 26, 98, 98, 24); ctx.fill(); const im = logo && logoImg(logo, brandCol(logo)); if (im && im.complete) drawLogo(ctx, im, x + 71, y + 75, 50);
   txt(ctx, app, x + 142, y + 54, 22, C.grey, { font: 'JetBrains Mono', weight: 600, ls: 0 }); txt(ctx, title, x + 142, y + 92, 32, C.ink, { weight: 700 }); txt(ctx, body, x + 142, y + 126, 26, C.grey, { weight: 500, ls: -.01 }); ctx.restore();
 }
 // ---- bulles de conversation ----
