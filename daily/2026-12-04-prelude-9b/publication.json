@@ -1,0 +1,10 @@
+{
+  "titre": "Prelude 9B : l'Europe sort son modèle d'IA ouvert",
+  "description": "OpenEuroLLM publie Prelude 9B : 9 milliards de paramètres, 35 langues, licence Apache 2.0. C'est un modèle de base (pas un chatbot), une version instruct arrive. Sources : OpenEuroLLM, Hugging Face, Hacker News. Voix générée par IA. Commente PRELUDE et je t'envoie la ressource en DM.",
+  "hashtags": ["#IA", "#OpenSource", "#Europe", "#LLM", "#HuggingFace", "#Dev", "#Shorts"],
+  "mot_cta": "PRELUDE",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=PRELUDE",
+  "voix_ia": true,
+  "heure_publication": "07:30 Europe/Paris (repli 12:30 / 18:30)",
+  "sources": ["https://openeurollm.eu/blog/prelude-announcement", "https://huggingface.co/openeurollm/prelude-base", "https://news.ycombinator.com/item?id=50749376"]
+}

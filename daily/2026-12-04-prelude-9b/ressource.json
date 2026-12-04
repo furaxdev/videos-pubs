@@ -1,0 +1,22 @@
+{
+  "slug": "prelude-9b",
+  "mot": "PRELUDE",
+  "titre": "Prelude 9B : le premier modèle ouvert d'OpenEuroLLM",
+  "resume": "Le consortium européen OpenEuroLLM publie Prelude 9B, un modèle de base de 9 milliards de paramètres sous licence Apache 2.0, entraîné sur 35 langues. Ce qu'il est, ce qu'il n'est pas (encore).",
+  "points": [
+    "Prelude 9B est le premier modèle officiel du consortium OpenEuroLLM : un modèle dense, texte seul, de 9 milliards de paramètres.",
+    "Selon l'annonce, il a été entraîné sur le supercalculateur Leonardo (CINECA) avec 1 024 GPU, sur environ 10 000 milliards de tokens et 35 langues, avec un contexte étendu à 256 000 tokens.",
+    "Licence Apache 2.0 ; projet co-financé par l'Union européenne (programme Digital Europe). Code, logs, évaluations et une partie des données d'entraînement sont publiés.",
+    "C'est un modèle de base : ni instruct, ni aligné, ni filtré. Il ne converse pas et ne doit pas être déployé comme chatbot sans fine-tuning ; une version instruct est en préparation.",
+    "Poids sur Hugging Face (openeurollm/prelude-base), compatibles transformers, vLLM et SGLang. L'annonce ne donne pas de score chiffré : vérifie les évaluations publiées avant de comparer."
+  ],
+  "sources": [
+    { "titre": "OpenEuroLLM — annonce de Prelude 9B", "url": "https://openeurollm.eu/blog/prelude-announcement" },
+    { "titre": "Hugging Face — openeurollm/prelude-base", "url": "https://huggingface.co/openeurollm/prelude-base" },
+    { "titre": "Hacker News — discussion", "url": "https://news.ycombinator.com/item?id=50749376" }
+  ],
+  "tags": ["IA", "open source", "Europe", "modèle de langage", "Hugging Face"],
+  "date": "2026-12-04",
+  "video": "prelude-9b.mp4",
+  "thumb_at": 5.0
+}

@@ -1,0 +1,73 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.12,
+ "duration": 30.0,
+ "lines": [
+  {
+   "text": "L'Europe sort son modèle d'IA ouvert.",
+   "say": "L'Europe sort son modèle d'IA ouvert.",
+   "start": 0,
+   "end": 2.4
+  },
+  {
+   "text": "Il s'appelle Prelude 9B, du projet OpenEuroLLM.",
+   "say": "Il s'appelle Prélioude 9B, du projet Opeune Euro èl èl èm.",
+   "start": 2.4,
+   "end": 5.8
+  },
+  {
+   "text": "9 milliards de paramètres, 1 024 GPU.",
+   "say": "Neuf milliards de paramètres, mille vingt-quatre GPU.",
+   "start": 5.8,
+   "end": 8.5
+  },
+  {
+   "text": "10 000 milliards de tokens, 35 langues.",
+   "say": "Dix mille milliards de tokènes, trente-cinq langues.",
+   "start": 8.5,
+   "end": 11.0
+  },
+  {
+   "text": "Licence Apache 2.0 : usage commercial permis.",
+   "say": "Licence Apatché deux point zéro : usage commercial permis.",
+   "start": 11.0,
+   "end": 13.5
+  },
+  {
+   "text": "Co-financé par l'UE. Code et logs publiés.",
+   "say": "Co-financé par l'U E. Code et logs publiés.",
+   "start": 13.5,
+   "end": 15.8
+  },
+  {
+   "text": "Mais c'est un modèle de base, pas un chatbot.",
+   "say": "Mais c'est un modèle de base, pas un tchatbot.",
+   "start": 15.8,
+   "end": 18.6
+  },
+  {
+   "text": "Une version instruct est en préparation.",
+   "say": "Une version instrucht est en préparation.",
+   "start": 18.6,
+   "end": 21.0
+  },
+  {
+   "text": "Essaie-le : poids ouverts sur Hugging Face.",
+   "say": "Essaie-le : poids ouverts sur Hogguine Féce.",
+   "start": 21.0,
+   "end": 23.6
+  },
+  {
+   "text": "Sources : OpenEuroLLM, Hugging Face, Hacker News.",
+   "say": "Sources : Opeune Euro èl èl èm, Hogguine Féce, Hacker Nioûze.",
+   "start": 23.6,
+   "end": 27.0
+  },
+  {
+   "text": "Commente « PRELUDE » et je t'envoie la ressource en DM.",
+   "say": "Commente « prélioude » et je t'envoie la ressource en dî èm.",
+   "start": 27.0,
+   "end": 30.0
+  }
+ ]
+}
