@@ -27,7 +27,8 @@ function subtitles(t) {
   ctx.letterSpacing = '0px'; ctx.restore();
 }
 // une scène [a,b) en temps local lt, fondu de sortie 0,35 s
-function scene(t, a, b, fn) { if (t < a || t >= b) return; ctx.save(); fn(t - a, b - a); ctx.restore(); }   // coupe franche : le panneau wipe du kit (kit.js) la cache
+const WIPES = [3, 6, 10];   // le wipe du kit seulement aux grands changements de partie (chiffres, essai, appel) ; ailleurs : fondu
+function scene(t, a, b, fn) { if (t < a || t >= b) return; const hard = WIPES.some(i => Math.abs(OLDW[i][0] - b) < .01); ctx.save(); ctx.globalAlpha = hard ? 1 : 1 - ease.in(seg(t, b - .35, b)); fn(t - a, b - a); ctx.restore(); }
 const STAR = new Path2D('M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z');
 
 function mainFrame(t) {
@@ -123,6 +124,6 @@ function mainFrame(t) {
       ctx.restore(); } }
   ctx.restore(); subtitles(REAL_T);
 }
-function renderFrame(t) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1080, 1920); ctx.save(); ctx.translate(540, 960); ctx.scale(SAFE_K, SAFE_K); ctx.translate(-540, -960); REAL_T = t; mainFrame(warp(t)); ctx.restore(); { const tw = warp(t); for (let i = 1; i < OLDW.length; i++) wipe(ctx, (tw - (OLDW[i][0] - .25)) * 1.6, {}); }   /* wipe du kit : panneau bleu qui balaie l'écran, la scène change dessous */ progress(ctx, t / DURATION); }
+function renderFrame(t) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1080, 1920); ctx.save(); ctx.translate(540, 960); ctx.scale(SAFE_K, SAFE_K); ctx.translate(-540, -960); REAL_T = t; mainFrame(warp(t)); ctx.restore(); { const tw = warp(t); for (const i of WIPES) wipe(ctx, (tw - (OLDW[i][0] - .25)) * 1.6, {}); }   /* wipe du kit : panneau bleu qui balaie l'écran, la scène change dessous */ progress(ctx, t / DURATION); }
 window.renderFrame = renderFrame; window.DURATION = DURATION;
 window.ready = Promise.all([document.fonts.load('700 40px Inter'), document.fonts.load('700 40px "Inter Display"'), document.fonts.load('600 30px "JetBrains Mono"'), loadLogos([['blender', null], ['github', null], ['rust', null], ['npm', null]]), loadImages(['formaquad'])]);
