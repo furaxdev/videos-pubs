@@ -27,7 +27,13 @@ function subtitles(t) {
   ctx.letterSpacing = '0px'; ctx.restore();
 }
 // une scène [a,b) en temps local lt, fondu de sortie 0,35 s
-function scene(t, a, b, fn) { if (t < a || t >= b) return; ctx.save(); ctx.globalAlpha = 1 - ease.in(seg(t, b - .35, b)); fn(t - a, b - a); ctx.restore(); }
+function scene(t, a, b, fn) {   // transition « wipe » : un balayage gauche → droite remplace la scène sortante par l'entrante (0,35 s)
+  const W = .35, first = a <= .001, last = b >= DURATION - .01; if (t < (first ? a : a - W) || t >= b) return;
+  const edge = p => -100 + 1280 * p, ein = first ? 1 : ease.inout(seg(t, a - W, a)), eout = last ? 0 : ease.inout(seg(t, b - W, b));
+  const lo = eout > 0 ? edge(eout) : -2000, hi = ein < 1 ? edge(ein) : 5000;
+  ctx.save(); ctx.beginPath(); ctx.rect(lo, 0, hi - lo, 1920); ctx.clip(); fn(Math.max(t - a, 0), b - a); ctx.restore();
+  if (ein > 0 && ein < 1) { ctx.fillStyle = C.blue; ctx.fillRect(edge(ein) - 4, 0, 8, 1920); }
+}
 const STAR = new Path2D('M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z');
 
 function mainFrame(t) {
