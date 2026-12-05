@@ -7,7 +7,7 @@
    "text": "Un Blender de 1,7 Mo, pour agents IA.",
    "start": 0,
    "end": 3.4,
-   "say": "Un blèndeur de un virgule sept mégaoctet, pour agents I A."
+   "say": "Un {en:Blender} de un virgule sept mégaoctet, pour agents I A."
   },
   {
    "text": "Forma : 8 500 étoiles en 3 jours.",
@@ -19,13 +19,13 @@
    "text": "Un moteur 3D en Rust, sur GitHub.",
    "start": 5.9,
    "end": 8.3,
-   "say": "Un moteur trois D en Reuste, sur guite-heub."
+   "say": "Un moteur trois D en Reuste, sur {en:GitHub}"
   },
   {
    "text": "Blender : 953 Mo. Forma : 1,7 Mo.",
    "start": 8.3,
    "end": 11.7,
-   "say": "blèndeur : neuf cent cinquante-trois mégas. Forma : un virgule sept."
+   "say": "{en:Blender} neuf cent cinquante-trois mégas. Forma : un virgule sept."
   },
   {
    "text": "Démarrage : 15 ms contre 1,3 seconde.",
@@ -61,7 +61,7 @@
    "text": "Source : GitHub, wrong-nebula/forma.",
    "start": 26.0,
    "end": 28.1,
-   "say": "Source : guite-heub, forma."
+   "say": "Un moteur trois D en Reuste, sur {en:GitHub}"
   },
   {
    "text": "Commente « FORMA » et je t'envoie la ressource en DM.",
