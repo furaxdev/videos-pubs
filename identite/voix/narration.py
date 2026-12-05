@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Narration Fish Audio « Unique » calée sur les fenêtres de sous-titres.
 usage : narration.py <narration.json> <dossier-sortie>
+Mots anglais : dans `say`, écrire {en:GitHub} → mot généré seul, prononcé à l'anglaise, collé dans la phrase.
 narration.json = {"lines":[{"text":"…","start":s,"end":s}], "duration":D, "voice":"<reference_id>"}
 sortie : voix.wav (timeline complète, −16 LUFS) + timing.json (début/fin parlés de chaque ligne, vérifiés par transcription)."""
 import json,subprocess,sys,os,re
@@ -10,10 +11,18 @@ def sh(*a):subprocess.run(a,check=True,stdout=subprocess.DEVNULL,stderr=subproce
 def dur(f):return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]).decode())
 parts=[];info=[]
 for i,l in enumerate(cfg["lines"]):
-    raw=f"{out}/l{i}.mp3";body=json.dumps({"text":l.get("say",l["text"]),"reference_id":cfg["voice"],"format":"mp3","latency":"normal"})
-    subprocess.run(["curl","-sS","-f","-o",raw,"-X","POST","https://api.fish.audio/v1/tts","-H","Content-Type: application/json","-H","Authorization: Bearer proxy-injected","-H","model: s1","-d",body],check=True)
     trim=f"{out}/t{i}.wav"
-    sh("ffmpeg","-y","-i",raw,"-af","silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse","-ar","44100","-ac","1",trim)
+    # {en:Mot} dans `say` : le mot est généré SEUL (prononciation anglaise) puis collé dans la phrase française
+    segs=[x for x in re.split(r"(\{en:[^}]+\})",l.get("say",l["text"])) if x.strip()]
+    pieces=[]
+    for j,sg in enumerate(segs):
+        m=re.fullmatch(r"\{en:([^}]+)\}",sg);txt=(m.group(1).strip()+".") if m else sg.strip()
+        raw=f"{out}/l{i}_{j}.mp3";w=f"{out}/l{i}_{j}.wav"
+        body=json.dumps({"text":txt,"reference_id":cfg["voice"],"format":"mp3","latency":"normal"})
+        subprocess.run(["curl","-sS","-f","-o",raw,"-X","POST","https://api.fish.audio/v1/tts","-H","Content-Type: application/json","-H","Authorization: Bearer proxy-injected","-H","model: s1","-d",body],check=True)
+        sh("ffmpeg","-y","-i",raw,"-af","silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse","-ar","44100","-ac","1",w);pieces.append(w)
+    if len(pieces)==1:os.replace(pieces[0],trim)
+    else:sh("ffmpeg","-y",*sum((["-i",x] for x in pieces),[]),"-filter_complex",f"concat=n={len(pieces)}:v=0:a=1",trim)
     d=dur(trim);room=l["end"]-l["start"]-0.30;v=max(BASE,d/room) if room>0 else BASE
     if v>MAXV:print(f"ligne {i}: trop longue ({d:.2f}s pour {room:.2f}s)");v=MAXV
     fin=f"{out}/f{i}.wav";sh("ffmpeg","-y","-i",trim,"-af",f"atempo={v:.3f}",fin);d2=dur(fin)
