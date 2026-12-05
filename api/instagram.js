@@ -47,7 +47,7 @@ module.exports = async (req, res) => {
       const v = ch.value || {}; if (!v.id || !v.text) continue;
       if (v.from && String(v.from.id) === String(entry.id)) continue;   // nos propres commentaires
       const r = await findResource(v.text); if (!r) continue;
-      await privateReply(v.id, `Salut ! Voici la ressource « ${r.titre} » : ${SITE}/r/${r.slug}/\n(Réponse automatique — voix générée par IA dans la vidéo.)`);
+      await privateReply(v.id, `Merci d'avoir commenté ! 🙌 Voilà le lien 🔗 : ${SITE}/r/${r.slug}/`);
     }
   } catch (e) { console.error(e); }
   return res.status(200).send('ok');   // toujours 200 : Meta ne doit pas rejouer en boucle
