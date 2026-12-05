@@ -1,18 +1,18 @@
 // Forma (wrong-nebula/forma, repo qui cartonne — 5 déc. 2026) — 31,3 s, voix Fish « Unique », sous-titres de narration en bas.
-const cv = document.getElementById('c'), ctx = cv.getContext('2d'), DURATION = 36.8;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'), DURATION = 37.1;
 const X = 90, CX = 540, CY = 800, SAFE_K = 840 / 900;   // le contenu occupe x 120–960 après mise à l'échelle
 const NARR = [
-  [0.0, 3.8, "Imagine un Blender qui tient dans 1,7 Mo, fait pour les agents IA.", C.blue],
-  [3.8, 7.7, "Il s'appelle Forma, et il a pris plus de 8 500 étoiles en seulement 3 jours !", C.amber],
-  [7.7, 10.6, "C'est un moteur 3D écrit en Rust, et il est sur GitHub.", C.blue],
-  [10.6, 15.1, "Pour comparer : Blender pèse 953 Mo, alors que Forma fait 1,7 Mo.", C.green],
-  [15.1, 18.7, "Il démarre en 15 millisecondes, contre 1,3 seconde pour Blender.", C.green],
-  [18.7, 22.3, "Toujours selon le projet, ça consomme 3,5 fois moins de tokens.", C.green],
-  [22.3, 26.4, "Pour l'essayer, tape npx forma-3d, ou branche-le comme serveur MCP.", C.blue],
-  [26.4, 29.9, "Petite limite : ces tests viennent du projet lui-même, pas d'un labo indépendant.", C.amber],
-  [29.9, 32.4, "Il est open source, sous licence GPL-3.0.", C.green],
-  [32.4, 34.2, "Le code est sur GitHub : wrong-nebula/forma.", C.blue],
-  [34.2, 36.8, "Commente FORMA, et je t'envoie la ressource en DM.", C.blue]
+  [0.0, 4.5, "Imagine un Blender qui tient dans 1,7 Mo, fait pour les agents IA.", C.blue],
+  [4.5, 8.1, "Il s'appelle Forma, et il a pris plus de 8 500 étoiles en seulement 3 jours !", C.amber],
+  [8.1, 11.1, "C'est un moteur 3D écrit en Rust, et il est sur GitHub.", C.blue],
+  [11.1, 15.6, "Pour comparer : Blender pèse 953 Mo, alors que Forma fait 1,7 Mo.", C.green],
+  [15.6, 19.2, "Il démarre en 15 millisecondes, contre 1,3 seconde pour Blender.", C.green],
+  [19.2, 22.5, "Toujours selon le projet, ça consomme 3,5 fois moins de tokens.", C.green],
+  [22.5, 26.7, "Pour l'essayer, tape npx forma-3d, ou branche-le comme serveur MCP.", C.blue],
+  [26.7, 30.2, "Petite limite : ces tests viennent du projet lui-même, pas d'un labo indépendant.", C.amber],
+  [30.2, 32.7, "Il est open source, sous licence GPL-3.0.", C.green],
+  [32.7, 34.7, "Le code est sur GitHub : wrong-nebula/forma.", C.blue],
+  [34.7, 37.1, "Commente FORMA, et je t'envoie la ressource en DM.", C.blue]
 ];
 const OLDW = [[0, 3.4], [3.4, 5.9], [5.9, 8.3], [8.3, 11.7], [11.7, 14.5], [14.5, 17.3], [17.3, 20.8], [20.8, 23.3], [23.3, 26.0], [26.0, 28.1], [28.1, 31.3]];   // fenêtres d'origine des scènes : le temps est déformé par ligne vers NARR
 function warp(t) { for (let i = 0; i < NARR.length; i++) { const [A, B] = NARR[i], [a, b] = OLDW[i]; if (t < B || i === NARR.length - 1) return a + (t - A) / (B - A) * (b - a); } return t; }

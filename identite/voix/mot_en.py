@@ -21,6 +21,6 @@ def build(word,phrase=None):
     W=[w for s in segs for w in s.words]
     best=max(W,key=lambda w:difflib.SequenceMatcher(None,norm(w.word),norm(word)).ratio())
     if difflib.SequenceMatcher(None,norm(best.word),norm(word)).ratio()<0.6:raise SystemExit(f"mot introuvable : {[w.word for w in W]}")
-    subprocess.run(["ffmpeg","-loglevel","error","-y","-i",mp3,"-ss",str(max(0,best.start-0.03)),"-to",str(best.end+0.05),"-ar","44100","-ac","1",out],check=True)
+    subprocess.run(["ffmpeg","-loglevel","error","-y","-i",mp3,"-ss",str(max(0,best.start-0.03)),"-to",str(best.end+0.14),"-ar","44100","-ac","1",out],check=True)
     return out
 if __name__=="__main__":print(build(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else None))

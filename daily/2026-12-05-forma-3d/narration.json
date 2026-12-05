@@ -1,84 +1,84 @@
 {
  "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
  "speed": 1.22,
- "duration": 36.8,
+ "duration": 37.1,
  "lines": [
   {
    "text": "Imagine un Blender qui tient dans 1,7 Mo, fait pour les agents IA.",
    "say": "Imagine un {en:Blender} qui tient dans un virgule sept mégaoctet, fait pour les agents I A.",
    "start": 0.0,
-   "end": 3.8,
+   "end": 4.5,
    "emo": "(curious)(excited)"
   },
   {
    "text": "Il s'appelle Forma, et il a pris plus de 8 500 étoiles en seulement 3 jours !",
    "say": "Il s'appelle Forma, et il a pris plus de huit mille cinq cents étoiles en seulement trois jours !",
-   "start": 3.8,
-   "end": 7.7,
+   "start": 4.5,
+   "end": 8.1,
    "emo": "(excited)(shouting)"
   },
   {
    "text": "C'est un moteur 3D écrit en Rust, et il est sur GitHub.",
    "say": "C'est un moteur trois D écrit en Reuste, et il est sur {en:GitHub}",
-   "start": 7.7,
-   "end": 10.6,
+   "start": 8.1,
+   "end": 11.1,
    "emo": "(confident)"
   },
   {
    "text": "Pour comparer : Blender pèse 953 Mo, alors que Forma fait 1,7 Mo.",
    "say": "Pour comparer, {en:Blender} pèse neuf cent cinquante-trois mégas, alors que Forma fait un virgule sept.",
-   "start": 10.6,
-   "end": 15.1,
-   "emo": "(surprised)(excited)"
+   "start": 11.1,
+   "end": 15.6,
+   "emo": "(excited)"
   },
   {
    "text": "Il démarre en 15 millisecondes, contre 1,3 seconde pour Blender.",
    "say": "Il démarre en quinze millisecondes, contre une virgule trois seconde pour {en:Blender}",
-   "start": 15.1,
-   "end": 18.7,
+   "start": 15.6,
+   "end": 19.2,
    "emo": "(amazed)(excited)"
   },
   {
    "text": "Toujours selon le projet, ça consomme 3,5 fois moins de tokens.",
    "say": "Toujours selon le projet, ça consomme trois virgule cinq fois moins de tokenne.",
-   "start": 18.7,
-   "end": 22.3,
+   "start": 19.2,
+   "end": 22.5,
    "emo": "(impressed)"
   },
   {
    "text": "Pour l'essayer, tape npx forma-3d, ou branche-le comme serveur MCP.",
    "say": "Pour l'essayer, tape N P X forma trois D, ou branche-le comme serveur M C P.",
-   "start": 22.3,
-   "end": 26.4,
+   "start": 22.5,
+   "end": 26.7,
    "emo": "(friendly)(relaxed)"
   },
   {
    "text": "Petite limite : ces tests viennent du projet lui-même, pas d'un labo indépendant.",
    "say": "Petite limite : ces tests viennent du projet lui-même, pas d'un labo indépendant.",
-   "start": 26.4,
-   "end": 29.9,
+   "start": 26.7,
+   "end": 30.2,
    "emo": "(serious tone)(slowly)"
   },
   {
    "text": "Il est open source, sous licence GPL-3.0.",
    "say": "Il est opeune source, sous licence djî pî èl trois.",
-   "start": 29.9,
-   "end": 32.4,
+   "start": 30.2,
+   "end": 32.7,
    "emo": "(satisfied)(confident)"
   },
   {
    "text": "Le code est sur GitHub : wrong-nebula/forma.",
    "say": "Le code est sur {en:GitHub}, forma.",
-   "start": 32.4,
-   "end": 34.2,
+   "start": 32.7,
+   "end": 34.7,
    "emo": "(calm)"
   },
   {
    "text": "Commente FORMA, et je t'envoie la ressource en DM.",
    "say": "Commente Forma, et je t'envoie la ressource en message privé.",
-   "start": 34.2,
-   "end": 36.8,
-   "emo": "(delighted)(friendly)"
+   "start": 34.7,
+   "end": 37.1,
+   "emo": "(joyful)"
   }
  ]
 }
