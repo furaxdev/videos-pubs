@@ -11,13 +11,42 @@
     "Pour l'essayer : unkernel.dev dans un navigateur, ou npx unkernel dans un terminal (--distro debian pour Debian 13). Licence : code en GPL-2.0-or-later, SDK et page en MIT."
   ],
   "sources": [
-    { "titre": "GitHub — pithings/unkernel (README, licences)", "url": "https://github.com/pithings/unkernel" },
-    { "titre": "unkernel.dev — essayer dans le navigateur", "url": "https://unkernel.dev/" },
-    { "titre": "npm — paquet unkernel", "url": "https://www.npmjs.com/package/unkernel" }
+    {
+      "titre": "GitHub — pithings/unkernel (README, licences)",
+      "url": "https://github.com/pithings/unkernel"
+    },
+    {
+      "titre": "unkernel.dev — essayer dans le navigateur",
+      "url": "https://unkernel.dev/"
+    },
+    {
+      "titre": "npm — paquet unkernel",
+      "url": "https://www.npmjs.com/package/unkernel"
+    }
   ],
-  "tags": ["Linux", "WebAssembly", "open source", "GitHub", "dev"],
+  "tags": [
+    "Linux",
+    "WebAssembly",
+    "open source",
+    "GitHub",
+    "dev"
+  ],
   "date": "2026-12-02",
   "video": "unkernel.mp4",
   "thumb_at": 3.6,
-  "note": "Chiffres de performance issus du README du projet (mesures du projet, non vérifiées indépendamment). Étoiles et forks relevés via l'API GitHub le 2 décembre 2026."
+  "note": "Chiffres de performance issus du README du projet (mesures du projet, non vérifiées indépendamment). Étoiles et forks relevés via l'API GitHub le 2 décembre 2026.",
+  "commandes": [
+    {
+      "titre": "Lancer Linux dans ton terminal (Alpine)",
+      "code": "npx unkernel"
+    },
+    {
+      "titre": "Lancer Debian 13 à la place (≈ 78 Mo, téléchargé une fois)",
+      "code": "npx unkernel --distro debian"
+    },
+    {
+      "titre": "Installer le SDK JavaScript",
+      "code": "npm install unkernel"
+    }
+  ]
 }

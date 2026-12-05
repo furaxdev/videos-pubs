@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Génère le site des ressources FuraxDev (statique) dans site/dist/.
 Source de vérité : tous les fichiers `ressource.json` du dépôt (un par vidéo). Lancer : python3 site/build.py
-Schéma ressource.json : {"slug","mot","titre","resume","points":[...],"sources":[{"titre","url"}],"tags":[...],"date":"AAAA-MM-JJ","video":"fichier.mp4"}"""
+Schéma ressource.json : {"slug","mot","titre","resume","points":[...],"commandes":[{"titre","code":"cmd" ou ["cmd1","cmd2"]}] (optionnel : commandes à copier si la vidéo en montre, ex. lancer un modèle),"sources":[{"titre","url"}],"tags":[...],"date":"AAAA-MM-JJ","video":"fichier.mp4"}"""
 import json, glob, os, shutil, subprocess, html, re, unicodedata, datetime
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); DIST = os.path.join(ROOT, 'site', 'dist')
 E = lambda s: html.escape(str(s), quote=True)
@@ -29,6 +29,16 @@ h1{font:800 clamp(30px,7vw,44px)/1.08 Inter;letter-spacing:-.04em;margin:10px 0 
 .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--mut);fill:none;stroke-width:2.2;stroke-linecap:round}
 .lab{margin:34px 0 12px;font:700 13px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .card{display:flex;gap:16px;align-items:center;padding:14px;background:var(--card);border:2px solid var(--line);border-radius:20px;margin-bottom:12px;transition:.15s}
+.card:active{transform:scale(.98);transition:.08s}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .22s cubic-bezier(.4,0,1,1) both}::view-transition-new(root){animation:vt-in .42s cubic-bezier(.16,1,.3,1) both}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+@keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}@keyframes vt-in{from{opacity:0;transform:translateY(18px)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.wrap>*{animation:up .55s cubic-bezier(.16,1,.3,1) both}
+.wrap>*:nth-child(2){animation-delay:.04s}.wrap>*:nth-child(3){animation-delay:.08s}.wrap>*:nth-child(4){animation-delay:.12s}.wrap>*:nth-child(5){animation-delay:.16s}.wrap>*:nth-child(6){animation-delay:.2s}.wrap>*:nth-child(n+7){animation-delay:.24s}
+.card{animation:up .55s cubic-bezier(.16,1,.3,1) both}.card:nth-of-type(2){animation-delay:.06s}.card:nth-of-type(3){animation-delay:.12s}.card:nth-of-type(4){animation-delay:.18s}.card:nth-of-type(n+5){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
 .card:hover{border-color:var(--blue);transform:translateY(-1px)}
 .card.hit{border-color:var(--blue);box-shadow:6px 6px 0 var(--blue)}
 .card img{width:92px;height:92px;border-radius:14px;object-fit:cover;flex:none;background:var(--mist)}
@@ -47,6 +57,7 @@ h2{font:800 22px Inter;letter-spacing:-.03em;margin:30px 0 10px}
 ol,ul{padding-left:22px}li{margin:8px 0}
 .src a{color:var(--acc);font-weight:600;word-break:break-word;display:inline-block;padding:10px 0;min-height:44px}.src li{margin:6px 0}
 .copy{margin-top:26px;display:inline-block;min-height:44px;font:600 15px Inter;color:var(--acc);background:var(--mist);border:0;border-radius:12px;padding:11px 18px;cursor:pointer}
+.cmd{margin:14px 0}.cmd b{display:block;font:700 15px Inter;margin-bottom:6px}.cmd pre{margin:0;padding:14px 16px;background:var(--mist);border:2px solid var(--line);border-radius:14px;font:600 14.5px/1.55 'JetBrains Mono',ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}.cmd button{margin-top:8px;min-height:44px;font:600 14px Inter;color:var(--acc);background:var(--mist);border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
 .note{margin-top:26px;padding:14px 16px;background:var(--mist);border-radius:14px;color:var(--mut);font-size:14.5px}
 """
 HEAD = lambda title, desc, extra='': f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta name="theme-color" content="#2f5bff">{FONTS}<style>{CSS}</style>{extra}</head><body><div class="wrap">'
@@ -83,16 +94,21 @@ def main():
         th = thumb(r, r['_folder'], out); vid = ''
         if r.get('video') and os.path.exists(os.path.join(r['_folder'], r['video'])): shutil.copy(os.path.join(r['_folder'], r['video']), os.path.join(out, 'video.mp4')); vid = 'video.mp4'
         pts = ''.join(f'<li>{E(p)}</li>' for p in r.get('points', [])); srcs = ''.join(f'<li><a href="{E(s["url"])}" target="_blank" rel="noopener">{E(s["titre"])}</a></li>' for s in r.get('sources', []))
-        page = HEAD(r['titre'] + ' · FuraxDev', r['resume']) + TOP('../../') + f'<a class="back" href="../../">← Toutes les ressources</a><span class="pill">{E(r["mot"])}</span><h1>{E(r["titre"])}</h1><div class="meta">{E(fdate(r.get("date", "")))}</div>'
-        if vid: page += f'<video src="{vid}" controls playsinline preload="metadata"{(" poster=" + chr(34) + th + chr(34)) if th else ""}></video>'
+        page = HEAD(r['titre'] + ' · FuraxDev', r['resume']) + TOP('../../') + f'<a class="back" href="../../">← Toutes les ressources</a><span class="pill">{E(r["mot"])}</span><h1 style="view-transition-name:ti-{slug}">{E(r["titre"])}</h1><div class="meta">{E(fdate(r.get("date", "")))}</div>'
+        if vid: page += f'<video style="view-transition-name:th-{slug}" src="{vid}" controls playsinline preload="metadata"{(" poster=" + chr(34) + th + chr(34)) if th else ""}></video>'
         page += f'<p class="sub">{E(r["resume"])}</p>'
         if pts: page += f'<h2>L\'essentiel</h2><ol>{pts}</ol>'
+        cmds = ''
+        for c in r.get('commandes', []):
+            code = '\n'.join(c['code']) if isinstance(c['code'], list) else c['code']
+            cmds += f'<div class="cmd"><b>{E(c["titre"])}</b><pre><code>{E(code)}</code></pre><button onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText).then(()=>{{this.textContent=\'Copié ✓\'}})">Copier la commande</button></div>'
+        if cmds: page += f'<h2>Commandes</h2>{cmds}'
         if srcs: page += f'<h2>Sources</h2><ul class="src">{srcs}</ul>'
         if r.get('note'): page += f'<div class="note">{E(r["note"])}</div>'
         page += '<button class="copy" onclick="navigator.clipboard.writeText(location.href).then(()=>{this.textContent=\'Lien copié ✓\'})">Copier le lien</button>' + FOOT
         open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
         pub.append({'slug': slug, 'mot': r['mot'], 'titre': r['titre'], 'resume': r['resume'], 'tags': r.get('tags', []), 'date': r.get('date', ''), 'thumb': (f'r/{slug}/{th}' if th else '')})
-    cards = ''.join(f'<a class="card" data-i="{i}" href="r/{p["slug"]}/">' + (f'<img src="{p["thumb"]}" alt="" loading="lazy">' if p['thumb'] else '') + f'<div><span class="mot">{E(p["mot"])}</span><h3>{E(p["titre"])}</h3><p>{E(p["resume"])}</p></div><span class="go">→</span></a>' for i, p in enumerate(pub))
+    cards = ''.join(f'<a class="card" data-i="{i}" href="r/{p["slug"]}/">' + (f'<img src="{p["thumb"]}" alt="" loading="lazy" style="view-transition-name:th-{p["slug"]}">' if p['thumb'] else '') + f'<div><span class="mot">{E(p["mot"])}</span><h3 style="view-transition-name:ti-{p["slug"]}">{E(p["titre"])}</h3><p>{E(p["resume"])}</p></div><span class="go">→</span></a>' for i, p in enumerate(pub))
     js = """
 const DATA=%s;const $=s=>document.querySelector(s);
 const n=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').trim();
