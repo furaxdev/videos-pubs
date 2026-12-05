@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Narration Fish Audio « Unique » calée sur les fenêtres de sous-titres.
 usage : narration.py <narration.json> <dossier-sortie>
-Mots anglais : dans `say`, écrire {en:GitHub} → mot généré seul, prononcé à l'anglaise, collé dans la phrase.
+Mots anglais : dans `say`, écrire {en:GitHub} → clip anglais de la bibliothèque identite/voix/mots (créé par mot_en.py), collé dans la phrase ; le reste est lu en français.
 narration.json = {"lines":[{"text":"…","start":s,"end":s}], "duration":D, "voice":"<reference_id>"}
 sortie : voix.wav (timeline complète, −16 LUFS) + timing.json (début/fin parlés de chaque ligne, vérifiés par transcription)."""
 import json,subprocess,sys,os,re
@@ -16,12 +16,18 @@ for i,l in enumerate(cfg["lines"]):
     segs=[x for x in re.split(r"(\{en:[^}]+\})",l.get("say",l["text"])) if x.strip()]
     pieces=[]
     for j,sg in enumerate(segs):
-        m=re.fullmatch(r"\{en:([^}]+)\}",sg);txt=(m.group(1).strip()+".") if m else sg.strip()
-        raw=f"{out}/l{i}_{j}.mp3";w=f"{out}/l{i}_{j}.wav"
+        m=re.fullmatch(r"\{en:([^}]+)\}",sg)
+        if m:  # mot anglais : clip de la bibliothèque identite/voix/mots (créé au besoin par mot_en.py)
+            nm=re.sub(r"[^a-z0-9]","",m.group(1).lower());lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),"mots",nm+".wav")
+            if not os.path.exists(lib):
+                py="/tmp/cbenv/bin/python" if os.path.exists("/tmp/cbenv/bin/python") else "python3"
+                subprocess.run([py,os.path.join(os.path.dirname(os.path.abspath(__file__)),"mot_en.py"),m.group(1)],check=True)
+            pieces.append(lib);continue
+        txt=sg.strip();raw=f"{out}/l{i}_{j}.mp3";w=f"{out}/l{i}_{j}.wav"
         body=json.dumps({"text":txt,"reference_id":cfg["voice"],"format":"mp3","latency":"normal"})
         subprocess.run(["curl","-sS","-f","-o",raw,"-X","POST","https://api.fish.audio/v1/tts","-H","Content-Type: application/json","-H","Authorization: Bearer proxy-injected","-H","model: s1","-d",body],check=True)
         sh("ffmpeg","-y","-i",raw,"-af","silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse","-ar","44100","-ac","1",w);pieces.append(w)
-    if len(pieces)==1:os.replace(pieces[0],trim)
+    if len(pieces)==1:sh("ffmpeg","-y","-i",pieces[0],"-ar","44100","-ac","1",trim)
     else:sh("ffmpeg","-y",*sum((["-i",x] for x in pieces),[]),"-filter_complex",f"concat=n={len(pieces)}:v=0:a=1",trim)
     d=dur(trim);room=l["end"]-l["start"]-0.30;v=max(BASE,d/room) if room>0 else BASE
     if v>MAXV:print(f"ligne {i}: trop longue ({d:.2f}s pour {room:.2f}s)");v=MAXV
