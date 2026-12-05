@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Narration Fish Audio « Unique » calée sur les fenêtres de sous-titres.
 usage : narration.py <narration.json> <dossier-sortie>
+Émotion : champ `emo` d'une ligne, ex. "(excited)(shouting)" ou "(serious tone)" → balise Fish ajoutée devant chaque morceau français (les clips anglais restent neutres).
 Mots anglais : dans `say`, écrire {en:GitHub} → clip anglais de la bibliothèque identite/voix/mots (créé par mot_en.py), collé dans la phrase ; le reste est lu en français.
 narration.json = {"lines":[{"text":"…","start":s,"end":s}], "duration":D, "voice":"<reference_id>"}
 sortie : voix.wav (timeline complète, −16 LUFS) + timing.json (début/fin parlés de chaque ligne, vérifiés par transcription)."""
@@ -23,7 +24,7 @@ for i,l in enumerate(cfg["lines"]):
                 py="/tmp/cbenv/bin/python" if os.path.exists("/tmp/cbenv/bin/python") else "python3"
                 subprocess.run([py,os.path.join(os.path.dirname(os.path.abspath(__file__)),"mot_en.py"),m.group(1)],check=True)
             pieces.append(lib);continue
-        txt=sg.strip();raw=f"{out}/l{i}_{j}.mp3";w=f"{out}/l{i}_{j}.wav"
+        txt=((l["emo"]+" ") if l.get("emo") else "")+sg.strip();raw=f"{out}/l{i}_{j}.mp3";w=f"{out}/l{i}_{j}.wav"
         body=json.dumps({"text":txt,"reference_id":cfg["voice"],"format":"mp3","latency":"normal"})
         subprocess.run(["curl","-sS","-f","-o",raw,"-X","POST","https://api.fish.audio/v1/tts","-H","Content-Type: application/json","-H","Authorization: Bearer proxy-injected","-H","model: s1","-d",body],check=True)
         sh("ffmpeg","-y","-i",raw,"-af","silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse","-ar","44100","-ac","1",w);pieces.append(w)
