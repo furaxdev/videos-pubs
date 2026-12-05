@@ -1,73 +1,73 @@
 {
  "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
- "speed": 1.12,
- "duration": 31.3,
+ "speed": 1.22,
+ "duration": 36.8,
  "lines": [
   {
-   "text": "Un Blender de 1,7 Mo, pour agents IA.",
-   "start": 0,
-   "end": 3.4,
-   "say": "Un {en:Blender} de un virgule sept mégaoctet, pour agents I A."
+   "text": "Imagine un Blender qui tient dans 1,7 Mo, fait pour les agents IA.",
+   "say": "Imagine un {en:Blender} qui tient dans un virgule sept mégaoctet, fait pour les agents I A.",
+   "start": 0.0,
+   "end": 3.8
   },
   {
-   "text": "Forma : 8 500 étoiles en 3 jours.",
-   "start": 3.4,
-   "end": 5.9,
-   "say": "Forma : huit mille cinq cents étoiles en trois jours."
+   "text": "Il s'appelle Forma, et il a pris plus de 8 500 étoiles en seulement 3 jours !",
+   "say": "Il s'appelle Forma, et il a pris plus de huit mille cinq cents étoiles en seulement trois jours !",
+   "start": 3.8,
+   "end": 7.7
   },
   {
-   "text": "Un moteur 3D en Rust, sur GitHub.",
-   "start": 5.9,
-   "end": 8.3,
-   "say": "Un moteur trois D en Reuste, sur {en:GitHub}"
+   "text": "C'est un moteur 3D écrit en Rust, et il est sur GitHub.",
+   "say": "C'est un moteur trois D écrit en Reuste, et il est sur {en:GitHub}",
+   "start": 7.7,
+   "end": 10.6
   },
   {
-   "text": "Blender : 953 Mo. Forma : 1,7 Mo.",
-   "start": 8.3,
-   "end": 11.7,
-   "say": "{en:Blender} neuf cent cinquante-trois mégas. Forma : un virgule sept."
+   "text": "Pour comparer : Blender pèse 953 Mo, alors que Forma fait 1,7 Mo.",
+   "say": "Pour comparer, {en:Blender} pèse neuf cent cinquante-trois mégas, alors que Forma fait un virgule sept.",
+   "start": 10.6,
+   "end": 15.1
   },
   {
-   "text": "Démarrage : 15 ms contre 1,3 seconde.",
-   "start": 11.7,
-   "end": 14.5,
-   "say": "Démarrage : quinze millisecondes contre une virgule trois seconde."
+   "text": "Il démarre en 15 millisecondes, contre 1,3 seconde pour Blender.",
+   "say": "Il démarre en quinze millisecondes, contre une virgule trois seconde pour {en:Blender}",
+   "start": 15.1,
+   "end": 18.7
   },
   {
-   "text": "3,5 fois moins de tokens, selon le projet.",
-   "start": 14.5,
-   "end": 17.3,
-   "say": "Trois virgule cinq fois moins de tokenne, selon le projet."
+   "text": "Toujours selon le projet, ça consomme 3,5 fois moins de tokens.",
+   "say": "Toujours selon le projet, ça consomme trois virgule cinq fois moins de tokenne.",
+   "start": 18.7,
+   "end": 22.3
   },
   {
-   "text": "Pour l'essayer : npx forma-3d, ou un serveur MCP.",
-   "start": 17.3,
-   "end": 20.8,
-   "say": "Pour l'essayer : N P X forma trois D, ou un serveur M C P."
+   "text": "Pour l'essayer, tape npx forma-3d, ou branche-le comme serveur MCP.",
+   "say": "Pour l'essayer, tape N P X forma trois D, ou branche-le comme serveur M C P.",
+   "start": 22.3,
+   "end": 26.4
   },
   {
-   "text": "Limite : les tests viennent du projet lui-même.",
-   "start": 20.8,
-   "end": 23.3,
-   "say": "Limite : les tests viennent du projet lui-même."
+   "text": "Petite limite : ces tests viennent du projet lui-même, pas d'un labo indépendant.",
+   "say": "Petite limite : ces tests viennent du projet lui-même, pas d'un labo indépendant.",
+   "start": 26.4,
+   "end": 29.9
   },
   {
-   "text": "Open source, licence GPL-3.0.",
-   "start": 23.3,
-   "end": 26.0,
-   "say": "Opeune source, licence djî pî èl trois."
+   "text": "Il est open source, sous licence GPL-3.0.",
+   "say": "Il est opeune source, sous licence djî pî èl trois.",
+   "start": 29.9,
+   "end": 32.4
   },
   {
-   "text": "Source : GitHub, wrong-nebula/forma.",
-   "start": 26.0,
-   "end": 28.1,
-   "say": "Source : {en:GitHub}, forma."
+   "text": "Le code est sur GitHub : wrong-nebula/forma.",
+   "say": "Le code est sur {en:GitHub}, forma.",
+   "start": 32.4,
+   "end": 34.2
   },
   {
-   "text": "Commente « FORMA » et je t'envoie la ressource en DM.",
-   "start": 28.1,
-   "end": 31.3,
-   "say": "Commente Forma, et je t'envoie la ressource en message privé."
+   "text": "Commente FORMA, et je t'envoie la ressource en DM.",
+   "say": "Commente Forma, et je t'envoie la ressource en message privé.",
+   "start": 34.2,
+   "end": 36.8
   }
  ]
 }

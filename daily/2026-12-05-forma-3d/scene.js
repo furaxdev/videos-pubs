@@ -1,19 +1,22 @@
 // Forma (wrong-nebula/forma, repo qui cartonne — 5 déc. 2026) — 31,3 s, voix Fish « Unique », sous-titres de narration en bas.
-const cv = document.getElementById('c'), ctx = cv.getContext('2d'), DURATION = 31.3;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'), DURATION = 36.8;
 const X = 90, CX = 540, CY = 800, SAFE_K = 840 / 900;   // le contenu occupe x 120–960 après mise à l'échelle
 const NARR = [
-  [0, 3.4, "Un Blender de 1,7 Mo, pour agents IA.", C.blue],
-  [3.4, 5.9, "Forma : 8 500 étoiles en 3 jours.", C.amber],
-  [5.9, 8.3, "Un moteur 3D en Rust, sur GitHub.", C.blue],
-  [8.3, 11.7, "Blender : 953 Mo. Forma : 1,7 Mo.", C.green],
-  [11.7, 14.5, "Démarrage : 15 ms contre 1,3 seconde.", C.green],
-  [14.5, 17.3, "3,5 fois moins de tokens, selon le projet.", C.green],
-  [17.3, 20.8, "Pour l'essayer : npx forma-3d, ou un serveur MCP.", C.blue],
-  [20.8, 23.3, "Limite : les tests viennent du projet lui-même.", C.amber],
-  [23.3, 26.0, "Open source, licence GPL-3.0.", C.green],
-  [26.0, 28.1, "Source : GitHub, wrong-nebula/forma.", C.blue],
-  [28.1, 31.3, "Commente « FORMA » et je t'envoie la ressource en DM.", C.blue]
+  [0.0, 3.8, "Imagine un Blender qui tient dans 1,7 Mo, fait pour les agents IA.", C.blue],
+  [3.8, 7.7, "Il s'appelle Forma, et il a pris plus de 8 500 étoiles en seulement 3 jours !", C.amber],
+  [7.7, 10.6, "C'est un moteur 3D écrit en Rust, et il est sur GitHub.", C.blue],
+  [10.6, 15.1, "Pour comparer : Blender pèse 953 Mo, alors que Forma fait 1,7 Mo.", C.green],
+  [15.1, 18.7, "Il démarre en 15 millisecondes, contre 1,3 seconde pour Blender.", C.green],
+  [18.7, 22.3, "Toujours selon le projet, ça consomme 3,5 fois moins de tokens.", C.green],
+  [22.3, 26.4, "Pour l'essayer, tape npx forma-3d, ou branche-le comme serveur MCP.", C.blue],
+  [26.4, 29.9, "Petite limite : ces tests viennent du projet lui-même, pas d'un labo indépendant.", C.amber],
+  [29.9, 32.4, "Il est open source, sous licence GPL-3.0.", C.green],
+  [32.4, 34.2, "Le code est sur GitHub : wrong-nebula/forma.", C.blue],
+  [34.2, 36.8, "Commente FORMA, et je t'envoie la ressource en DM.", C.blue]
 ];
+const OLDW = [[0, 3.4], [3.4, 5.9], [5.9, 8.3], [8.3, 11.7], [11.7, 14.5], [14.5, 17.3], [17.3, 20.8], [20.8, 23.3], [23.3, 26.0], [26.0, 28.1], [28.1, 31.3]];   // fenêtres d'origine des scènes : le temps est déformé par ligne vers NARR
+function warp(t) { for (let i = 0; i < NARR.length; i++) { const [A, B] = NARR[i], [a, b] = OLDW[i]; if (t < B || i === NARR.length - 1) return a + (t - A) / (B - A) * (b - a); } return t; }
+let REAL_T = 0;
 const TIM = (typeof TIMING !== 'undefined') ? TIMING : null;   // [[début parlé, fin parlée], …] mesuré sur la voix
 function subtitles(t) {
   const ni = NARR.findIndex(([a, b]) => t >= a && t < b); if (ni < 0) return; const [a, b, s, hc] = NARR[ni], ws = s.split(' '), tot = ws.reduce((q, w) => q + w.length + 1, 0), t0 = TIM ? TIM[ni][0] : a + .1, t1 = TIM ? TIM[ni][1] : b - .35; let acc = 0; const times = ws.map(w => { const st = t0 + (t1 - t0) * acc / tot; acc += w.length + 1; return st; });
@@ -28,6 +31,7 @@ function scene(t, a, b, fn) { if (t < a || t >= b) return; ctx.save(); ctx.globa
 const STAR = new Path2D('M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z');
 
 function mainFrame(t) {
+  ctx.save(); ctx.translate(0, Math.sin(REAL_T * 1.3 + 1) * 7);   // dérive lente : rien n'est jamais figé
   // 0. intro (0–3,4) : un cube filaire se trace, le poids de Blender fond jusqu'à 1,7 Mo
   scene(t, 0, 3.4, lt => {
     textFx(ctx, lt, { style: 'letters', text: 'Un Blender de poche', x: X, y: 400, size: 56, color: C.ink, delay: .05, hold: 3.2, out: false, font: 'Inter Display' });
@@ -117,8 +121,8 @@ function mainFrame(t) {
     if (k >= 2.1) { const bob = Math.sin(t * 5) * 8; ctx.save(); ctx.translate(0, bob); draw(ctx, t, { path: new Path2D('M6 12h36v24H6zM6 14l18 14 18-14'), cx: CX, cy: 800, size: 300, delay: 28.1 + 2.1, color: C.blue, len: 230 });
       const bq = ease.out(seg(k, 2.8, 3.1)); if (bq > 0) { ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(CX + 150, 690, 34 * bq, 0, 7); ctx.fill(); txt(ctx, '1', CX + 150, 702, 36 * bq, '#fff', { font: 'Inter Display', align: 'center', ls: 0 }); }
       ctx.restore(); } }
-  subtitles(t);
+  ctx.restore(); subtitles(REAL_T);
 }
-function renderFrame(t) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1080, 1920); ctx.save(); ctx.translate(540, 960); ctx.scale(SAFE_K, SAFE_K); ctx.translate(-540, -960); mainFrame(t); ctx.restore(); progress(ctx, t / DURATION); }
+function renderFrame(t) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1080, 1920); ctx.save(); ctx.translate(540, 960); ctx.scale(SAFE_K, SAFE_K); ctx.translate(-540, -960); REAL_T = t; mainFrame(warp(t)); ctx.restore(); progress(ctx, t / DURATION); }
 window.renderFrame = renderFrame; window.DURATION = DURATION;
 window.ready = Promise.all([document.fonts.load('700 40px Inter'), document.fonts.load('700 40px "Inter Display"'), document.fonts.load('600 30px "JetBrains Mono"'), loadLogos([['blender', null], ['github', null], ['rust', null], ['npm', null]]), loadImages(['formaquad'])]);
