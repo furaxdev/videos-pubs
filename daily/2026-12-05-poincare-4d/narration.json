@@ -1,0 +1,73 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.12,
+ "duration": 30.6,
+ "lines": [
+  {
+   "text": "OpenAI dit avoir réfuté une conjecture de maths.",
+   "say": "Opeune-é-aïe dit avoir réfuté une conjecture de maths.",
+   "start": 0,
+   "end": 3.0
+  },
+  {
+   "text": "La conjecture de Poincaré lisse, en dimension 4.",
+   "say": "La conjecture de Poincaré lisse, en dimension quatre.",
+   "start": 3.0,
+   "end": 6.0
+  },
+  {
+   "text": "Elle restait ouverte depuis des décennies.",
+   "say": "Elle restait ouverte depuis des décennies.",
+   "start": 6.0,
+   "end": 8.2
+  },
+  {
+   "text": "Le 4 décembre, OpenAI publie six manuscrits.",
+   "say": "Le quatre décembre, Opeune-é-aïe publie six manuscrits.",
+   "start": 8.2,
+   "end": 11.1
+  },
+  {
+   "text": "Elle y construit des « sphères exotiques ».",
+   "say": "Elle y construit des sphères exotiques.",
+   "start": 11.1,
+   "end": 13.25
+  },
+  {
+   "text": "Un modèle interne, non publié, les aurait écrits.",
+   "say": "Un modèle interne, non publié, les aurait écrits.",
+   "start": 13.25,
+   "end": 16.0
+  },
+  {
+   "text": "Une preuve Lean est publiée, mais pas vérifiée.",
+   "say": "Une preuve line est publiée, mais pas vérifiée.",
+   "start": 16.0,
+   "end": 18.5
+  },
+  {
+   "text": "Aucun expert n'a encore confirmé, à ce jour.",
+   "say": "Aucun expert n'a encore confirmé, à ce jour.",
+   "start": 18.5,
+   "end": 21.25
+  },
+  {
+   "text": "En octobre, OpenAI avait déjà retiré 3 manuscrits.",
+   "say": "En octobre, Opeune-é-aïe avait déjà retiré trois manuscrits.",
+   "start": 21.25,
+   "end": 24.6
+  },
+  {
+   "text": "Sources : dépôt OpenAI, Hacker News, presse.",
+   "say": "Sources : dépôt Opeune-é-aïe, Haker niouze, presse.",
+   "start": 24.6,
+   "end": 27.7
+  },
+  {
+   "text": "Commente « EXOTIC » et je t'envoie la ressource en DM.",
+   "say": "Commente exotique, et je t'envoie la ressource en dé-aime.",
+   "start": 27.7,
+   "end": 30.4
+  }
+ ]
+}

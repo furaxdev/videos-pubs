@@ -1,0 +1,23 @@
+{
+  "slug": "poincare-4d-openai",
+  "mot": "EXOTIC",
+  "titre": "OpenAI dit avoir réfuté la conjecture de Poincaré lisse en dimension 4",
+  "resume": "Ce qu'OpenAI affirme, ce qui est publié (six manuscrits, une preuve Lean) et ce qui reste à vérifier par les experts.",
+  "points": [
+    "Le 4 décembre 2026, OpenAI a ajouté six manuscrits à son dépôt public openai/math ; le principal construit des « sphères exotiques » de dimension 4 avec l'homologie de Khovanov.",
+    "Si c'est correct, la conjecture de Poincaré lisse en dimension 4, ouverte depuis des décennies, est fausse. La dimension 3 (Perelman) est un autre problème, déjà prouvé.",
+    "D'après la documentation du dépôt, les textes viennent d'un modèle interne non publié ; le seul auteur nommé est « OpenAI ».",
+    "Une formalisation Lean est publiée, mais la PR indique que Lean n'a pas été exécuté lors de sa préparation ; aucune relecture publique d'un spécialiste n'était trouvée le 5 décembre.",
+    "En octobre, OpenAI avait retiré 3 manuscrits (erreur de signe) et corrigé 14 autres : à traiter comme une affirmation à vérifier, pas un fait jugé."
+  ],
+  "sources": [
+    {"titre": "OpenAI — dépôt openai/math (manuscrits du 4 déc. 2026)", "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"},
+    {"titre": "Hacker News — discussion", "url": "https://news.ycombinator.com/item?id=50769342"},
+    {"titre": "i10x — l'affirmation et la preuve Lean", "url": "https://i10x.ai/news/openai-smooth-4d-poincare-conjecture-exotic-four-spheres-lean"},
+    {"titre": "Retraction Watch — retraits d'octobre", "url": "https://retractionwatch.com/2026/10/08/openai-withdraws-preprints-722-manuscripts-unsolved-math-problems/"}
+  ],
+  "tags": ["IA", "maths", "OpenAI", "Lean", "affirmation à vérifier"],
+  "date": "2026-12-05",
+  "video": "poincare-4d.mp4",
+  "thumb_at": 5.0
+}
