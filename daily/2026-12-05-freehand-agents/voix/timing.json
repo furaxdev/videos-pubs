@@ -1,0 +1,123 @@
+[
+ {
+  "i": 0,
+  "text": "Des chercheurs, avec Microsoft, allègent les agents IA.",
+  "start": 0.1,
+  "end": 3.01,
+  "speed": 1.12,
+  "window": [
+   0,
+   3.2
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Leur projet s'appelle Freehand.",
+  "start": 3.3,
+  "end": 4.768,
+  "speed": 1.12,
+  "window": [
+   3.2,
+   5.2
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Les agents actuels fixent prompts, outils et règles.",
+  "start": 5.3,
+  "end": 7.73,
+  "speed": 1.12,
+  "window": [
+   5.2,
+   8.45
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Freehand : un shell, une mémoire, un compteur.",
+  "start": 8.55,
+  "end": 10.948,
+  "speed": 1.12,
+  "window": [
+   8.45,
+   11.3
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Un prompt de 200 mots, un seul outil : bash.",
+  "start": 11.4,
+  "end": 13.921,
+  "speed": 1.12,
+  "window": [
+   11.3,
+   14.35
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Le modèle règle lui-même ses délais et son contexte.",
+  "start": 14.45,
+  "end": 16.803,
+  "speed": 1.12,
+  "window": [
+   14.35,
+   17.2
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Il bat Codex, Claude Code et Gemini CLI, dit l'étude.",
+  "start": 17.3,
+  "end": 20.411,
+  "speed": 1.212,
+  "window": [
+   17.2,
+   20.6
+  ]
+ },
+ {
+  "i": 7,
+  "text": "+5,1 points en moyenne, pour 49 % de coût en moins.",
+  "start": 20.7,
+  "end": 23.775,
+  "speed": 1.12,
+  "window": [
+   20.6,
+   24.2
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Avec des modèles plus faibles, c'est l'inverse.",
+  "start": 24.3,
+  "end": 26.209,
+  "speed": 1.129,
+  "window": [
+   24.2,
+   26.4
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Source : préprint arXiv du 1er décembre.",
+  "start": 26.5,
+  "end": 28.774,
+  "speed": 1.12,
+  "window": [
+   26.4,
+   29.1
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Commente « HARNESS » et je t'envoie la ressource en DM.",
+  "start": 29.2,
+  "end": 31.795,
+  "speed": 1.12,
+  "window": [
+   29.1,
+   32.2
+  ]
+ }
+]

@@ -1,0 +1,73 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.12,
+ "duration": 32.2,
+ "lines": [
+  {
+   "text": "Des chercheurs, avec Microsoft, allègent les agents IA.",
+   "say": "Des chercheurs, avec Maïcrosoft, allègent les agents IA.",
+   "start": 0,
+   "end": 3.2
+  },
+  {
+   "text": "Leur projet s'appelle Freehand.",
+   "say": "Leur projet s'appelle Frie-hande.",
+   "start": 3.2,
+   "end": 5.2
+  },
+  {
+   "text": "Les agents actuels fixent prompts, outils et règles.",
+   "say": "Les agents actuels fixent prompts, outils et règles.",
+   "start": 5.2,
+   "end": 8.45
+  },
+  {
+   "text": "Freehand : un shell, une mémoire, un compteur.",
+   "say": "Frie-hande : un chèle, une mémoire, un compteur.",
+   "start": 8.45,
+   "end": 11.3
+  },
+  {
+   "text": "Un prompt de 200 mots, un seul outil : bash.",
+   "say": "Un prompt de deux cents mots, un seul outil : bache.",
+   "start": 11.3,
+   "end": 14.35
+  },
+  {
+   "text": "Le modèle règle lui-même ses délais et son contexte.",
+   "say": "Le modèle règle lui-même ses délais et son contexte.",
+   "start": 14.35,
+   "end": 17.2
+  },
+  {
+   "text": "Il bat Codex, Claude Code et Gemini CLI, dit l'étude.",
+   "say": "Il bat Codexe, Clode Code et Djémini, ci-èl-aï, dit l'étude.",
+   "start": 17.2,
+   "end": 20.6
+  },
+  {
+   "text": "+5,1 points en moyenne, pour 49 % de coût en moins.",
+   "say": "Plus cinq virgule un points en moyenne, pour quarante-neuf pour cent de coût en moins.",
+   "start": 20.6,
+   "end": 24.2
+  },
+  {
+   "text": "Avec des modèles plus faibles, c'est l'inverse.",
+   "say": "Avec des modèles plus faibles, c'est l'inverse.",
+   "start": 24.2,
+   "end": 26.4
+  },
+  {
+   "text": "Source : préprint arXiv du 1er décembre.",
+   "say": "Source : préprint arxive du premier décembre.",
+   "start": 26.4,
+   "end": 29.1
+  },
+  {
+   "text": "Commente « HARNESS » et je t'envoie la ressource en DM.",
+   "say": "Commente « HARNESSE » et je t'envoie la ressource en DM.",
+   "start": 29.1,
+   "end": 32.2
+  }
+ ]
+}

@@ -8,3 +8,7 @@
 - logo github : simple-icons (CC0)
 - logo linux : simple-icons (CC0)
 - logo debian : simple-icons (CC0)
+- logo arxiv : simple-icons (CC0)
+- logo openai : simple-icons (CC0)
+- logo anthropic : simple-icons (CC0)
+- logo googlegemini : simple-icons (CC0)

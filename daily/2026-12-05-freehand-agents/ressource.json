@@ -1,0 +1,21 @@
+{
+  "slug": "freehand-agent-harness",
+  "mot": "HARNESS",
+  "titre": "Freehand : l'agent IA qui n'a qu'un shell, et qui bat Codex et Claude Code (selon l'étude)",
+  "resume": "Des chercheurs (Microsoft Research et trois universités) enlèvent presque tout le cadre d'un agent IA : un shell, une mémoire, un compteur. Ce que dit le préprint, et ses limites.",
+  "points": [
+    "Freehand est un « harness » d'agent (le cadre qui fait tourner un modèle) décrit dans le préprint arXiv 2612.02442, soumis le 1er décembre 2026 par des chercheurs de Microsoft Research, Xi'an Jiaotong, Zhejiang et Fudan.",
+    "Principe : donner au modèle un shell, sa propre mémoire et un compteur, et le laisser décider le reste, au lieu de fixer prompts, outils, délais et compaction de mémoire à l'avance.",
+    "Concrètement : un prompt d'environ 200 mots qui décrit seulement le fonctionnement, un seul outil (bash) dont le modèle règle le timeout, et un historique stocké dans un fichier que le modèle peut élaguer.",
+    "Selon les auteurs : meilleur que les harnesses d'origine de Codex, Claude Code et Gemini CLI dans les 11 configurations testées (5 domaines, 3 familles de modèles), +5,1 points en moyenne pour environ 49 % de coût en moins.",
+    "Limite signalée : avec des modèles de niveau inférieur, les harnesses d'origine font mieux. Ce sont des résultats d'un préprint, à confirmer par des reproductions indépendantes."
+  ],
+  "sources": [
+    {"titre": "arXiv 2612.02442 — Freehand: The Bitter Lesson Comes to Agent Harnesses", "url": "https://arxiv.org/abs/2612.02442"},
+    {"titre": "Page du projet Freehand (Microsoft)", "url": "https://microsoft.github.io/FreeHand/"}
+  ],
+  "tags": ["IA", "agents", "outils", "Codex", "Claude Code", "préprint"],
+  "date": "2026-12-05",
+  "video": "freehand-agents.mp4",
+  "thumb_at": 17.5
+}

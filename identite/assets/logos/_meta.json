@@ -288,5 +288,9 @@
  "alpinelinux": {
   "title": "Alpine Linux",
   "hex": "0D597F"
+ },
+ "arxiv": {
+  "title": "arXiv",
+  "hex": "B31B1B"
  }
 }
