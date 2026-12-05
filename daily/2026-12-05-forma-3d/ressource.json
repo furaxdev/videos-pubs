@@ -1,0 +1,29 @@
+{
+  "slug": "forma-3d-moteur-rust",
+  "mot": "FORMA",
+  "titre": "Forma : un « mini Blender » de 1,7 Mo pensé pour les agents IA",
+  "resume": "Le dépôt GitHub qui explose (plus de 8 500 étoiles en trois jours) : un moteur de modélisation 3D en Rust, sans GPU, avec ses chiffres annoncés, comment l'essayer et ses limites.",
+  "points": [
+    "Forma (github.com/wrong-nebula/forma) a été créé le 2 décembre 2026 : 8 512 étoiles et 686 forks relevés via l'API de recherche GitHub le 5 décembre 2026.",
+    "C'est un moteur de modélisation 3D polyédrique « headless » (sans interface) écrit en Rust : un langage de pipe déclaratif (box | bevel | cut…), des booléens CSG stricts, un rendu PNG sans GPU et des exports .glb, .stl, .obj, .step, .3mf. Il se présente comme une alternative à Blender sans interface (bpy) pour les agents IA.",
+    "Poids annoncé par le projet : environ 1,7 Mo en binaire natif (environ 0,8 Mo en WebAssembly) contre 953 Mo pour Blender 5.3 headless ; démarrage + export .glb de 15,3 ms contre 1 306,8 ms (environ 77 à 89 fois plus rapide selon le README).",
+    "Côté agents : 3,49 fois moins de tokens de complétion (84 551 contre 294 661) et un taux de réussite de 95,5 % contre 79,1 % sur 67 essais appariés. Ce sont des mesures du projet lui-même, non vérifiées par un tiers.",
+    "Pour l'essayer : npx -y forma-3d (WebAssembly, rien à compiler) ou cargo build --release ; un serveur MCP à 4 outils (eval, inspect, tx, export) est inclus. Licence GPL-3.0-or-later. Limite à connaître : l'export STEP est « facetté » (pas de cylindres analytiques ni de NURBS)."
+  ],
+  "sources": [
+    { "titre": "GitHub — wrong-nebula/forma (README, licence)", "url": "https://github.com/wrong-nebula/forma" },
+    { "titre": "npm — paquet forma-3d", "url": "https://www.npmjs.com/package/forma-3d" },
+    { "titre": "Forma — guide pour connecter des agents IA (MCP, CLI)", "url": "https://github.com/wrong-nebula/forma/blob/main/docs/how-to/connect-ai-agents.md" }
+  ],
+  "tags": ["Rust", "3D", "open source", "GitHub", "agents IA", "MCP"],
+  "date": "2026-12-05",
+  "video": "forma-3d.mp4",
+  "thumb_at": 5.4,
+  "note": "Chiffres de performance, de tokens et de réussite issus du README du projet (mesures du projet, non vérifiées indépendamment). Étoiles et forks relevés le 5 décembre 2026. Commandes non exécutées lors de la préparation de la vidéo : elles viennent du README.",
+  "commandes": [
+    { "titre": "Essayer Forma sans rien installer (WebAssembly, via npm)", "code": "npx -y forma-3d eval --strict --out flange.glb --render flange.png --draw flange.svg" },
+    { "titre": "Le brancher à ton agent comme serveur MCP (config à ajouter à ton client MCP)", "code": "npx -y -p forma-3d forma-3d-mcp" },
+    { "titre": "Compiler le binaire natif (~1,7 Mo)", "code": ["git clone https://github.com/wrong-nebula/forma.git", "cd forma", "cargo build --release"] },
+    { "titre": "Installer la bibliothèque JavaScript", "code": "npm install forma-3d" }
+  ]
+}

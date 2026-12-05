@@ -1,0 +1,10 @@
+{
+  "titre": "Un « mini Blender » de 1,7 Mo pour les agents IA : Forma cartonne sur GitHub",
+  "description": "Forma (wrong-nebula/forma) : un moteur de modélisation 3D en Rust, sans GPU, qui tient en 1,7 Mo (contre 953 Mo pour Blender headless, selon le projet). Plus de 8 500 étoiles en 3 jours. Démarrage de 15 ms contre 1,3 s et 3,5 fois moins de tokens, selon les mesures du projet (non vérifiées indépendamment). On l'essaie avec npx forma-3d ou comme serveur MCP. Licence GPL-3.0. Voix générée par IA. Commente FORMA et je t'envoie la ressource en DM.",
+  "hashtags": ["#Rust", "#3D", "#OpenSource", "#GitHub", "#IA", "#MCP", "#Shorts"],
+  "mot_cta": "FORMA",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=FORMA",
+  "voix_ia": true,
+  "heure_publication": "07:30 Europe/Paris (repli 12:30 / 18:30)",
+  "sources": ["https://github.com/wrong-nebula/forma", "https://www.npmjs.com/package/forma-3d"]
+}

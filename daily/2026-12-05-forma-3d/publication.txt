@@ -1,0 +1,17 @@
+YOUTUBE (Shorts) — cocher « contenu modifié ou généré par IA » (voix de synthèse)
+Titre : Un « mini Blender » de 1,7 Mo pour les agents IA : Forma cartonne sur GitHub
+Description : Forma (wrong-nebula/forma) : un moteur de modélisation 3D en Rust, sans GPU, qui tient en 1,7 Mo (contre 953 Mo pour Blender headless, selon le projet). Plus de 8 500 étoiles en 3 jours. Démarrage de 15 ms contre 1,3 s et 3,5 fois moins de tokens, selon les mesures du projet (non vérifiées indépendamment). On l'essaie avec npx forma-3d ou comme serveur MCP. Licence GPL-3.0. Voix générée par IA.
+Source : https://github.com/wrong-nebula/forma
+Commente « FORMA » et je t'envoie la ressource en DM.
+#Shorts #Rust #3D #OpenSource #GitHub #IA #MCP
+
+TIKTOK (≤150 car.) — activer l'étiquette « contenu généré par IA »
+Un mini Blender de 1,7 Mo pour agents IA : Forma, 8 500 étoiles en 3 jours. Commente FORMA 👇 (voix IA) #rust #3d #opensource #github #ia
+
+INSTAGRAM — mentionner « voix générée par IA »
+Forma : un moteur 3D en Rust de 1,7 Mo, pensé pour les agents IA. Plus de 8 500 étoiles en 3 jours sur GitHub. Chiffres de perf = mesures du projet (non vérifiées indépendamment). Open source, licence GPL-3.0. Commente « FORMA » et je t'envoie la ressource en DM. Voix générée par IA.
+Source : github.com/wrong-nebula/forma
+#Rust #3D #OpenSource #GitHub #IA #MCP #Dev
+
+Réponse DM : https://furaxdev-ressources.vercel.app/?q=FORMA
+Heure : 07:30 Europe/Paris (repli 12:30 / 18:30)

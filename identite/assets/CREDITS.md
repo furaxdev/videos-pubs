@@ -8,3 +8,5 @@
 - logo github : simple-icons (CC0)
 - logo linux : simple-icons (CC0)
 - logo debian : simple-icons (CC0)
+- logo blender : simple-icons (CC0)
+- image formaquad : wrong-nebula/forma (GPL-3.0)

@@ -288,5 +288,9 @@
  "alpinelinux": {
   "title": "Alpine Linux",
   "hex": "0D597F"
+ },
+ "blender": {
+  "title": "Blender",
+  "hex": "E87D0D"
  }
 }
