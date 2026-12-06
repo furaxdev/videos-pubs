@@ -40,8 +40,8 @@ function mainFrame(t) {
     icon2(ctx, 'file', 540, 960, 120, C.blue, 3.6);
     textFx(ctx, lt, { style: 'tracking', text: 'déclaration commune', x: CX, y: 1100, size: 32, color: C.ink, delay: 1.4, hold: 1.4, weight: 700, align: 'center', font: 'Inter Display' });
     textFx(ctx, lt, { style: 'fade', text: '5 décembre 2026', x: CX, y: 1230, size: 30, color: C.amber, delay: 1.7, hold: 1.1, weight: 700, align: 'center' });
-    arrow(ctx, lt, { x0: 340, y0: 820, x1: 430, y1: 880, bend: 40, color: C.ink, delay: .9 });
-    arrow(ctx, lt, { x0: 740, y0: 820, x1: 650, y1: 880, bend: -40, color: C.ink, delay: 1.0 });
+    arrow(ctx, lt, { x0: 275, y0: 810, x1: 440, y1: 846, bend: 0, color: C.ink, delay: .9 });
+    arrow(ctx, lt, { x0: 805, y0: 810, x1: 640, y1: 846, bend: 0, color: C.ink, delay: 1.0 });
   });
   // 1. modèles pas encore sortis (3,01–5,06)
   scene(t, 3.01, 5.06, lt => {
