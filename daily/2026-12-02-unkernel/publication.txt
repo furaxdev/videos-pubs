@@ -8,7 +8,7 @@ Commente « LINUX » et je t'envoie la ressource en DM.
 TIKTOK (≤150 car.) — activer l'étiquette « contenu généré par IA »
 Un vrai Linux dans ton navigateur : unkernel, 5 600 étoiles en 3 semaines. Commente LINUX 👇 #linux #webassembly #opensource #dev
 
-INSTAGRAM — mentionner « voix générée par IA »
+INSTAGRAM
 unkernel : un noyau Linux compilé en WebAssembly qui démarre en moins d'une seconde dans ton navigateur. 5 600 étoiles en 3 semaines. Commente « LINUX » et je t'envoie la ressource en DM.
 Source : github.com/pithings/unkernel
 #Linux #WebAssembly #OpenSource #GitHub #Dev
