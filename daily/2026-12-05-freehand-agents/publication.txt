@@ -1,15 +1,14 @@
 YOUTUBE SHORTS
 Titre : Cet agent IA n'a qu'un shell… et bat Codex ?
 Description : Freehand (Microsoft Research + 3 universités) enlève presque tout le cadre d'un agent IA : un shell, une mémoire, un compteur, un prompt de ~200 mots. Selon le préprint arXiv du 1er déc. 2026, il bat les harnesses de Codex, Claude Code et Gemini CLI dans 11 configurations (+5,1 pts, ~49 % moins cher), mais pas avec des modèles plus faibles. Résultats des auteurs, à confirmer.
-Sources : https://arxiv.org/abs/2612.02442 · https://microsoft.github.io/FreeHand/
-Voix générée par IA. Commente HARNESS et je t'envoie la ressource en DM.
+Sources : https://arxiv.org/abs/2612.02442 · https://microsoft.github.io/FreeHand/ Commente HARNESS et je t'envoie la ressource en DM.
 #IA #Agents #ClaudeCode #Codex #OpenSource #Dev #Shorts
 
 TIKTOK
-Un agent IA avec juste un shell qui bat Codex et Claude Code ? (selon l'étude) Commente HARNESS 👇 (voix IA) #IA #Agents #Dev #Tech
+Un agent IA avec juste un shell qui bat Codex et Claude Code ? (selon l'étude) Commente HARNESS 👇 #IA #Agents #Dev #Tech
 
 INSTAGRAM
-Freehand : un agent IA minimal (un shell, une mémoire, un compteur) qui bat les harnesses de Codex, Claude Code et Gemini CLI dans 11 configurations, selon un préprint arXiv du 1er déc. Limite : l'inverse avec des modèles plus faibles. Commente HARNESS et je t'envoie la ressource en DM. Voix générée par IA.
+Freehand : un agent IA minimal (un shell, une mémoire, un compteur) qui bat les harnesses de Codex, Claude Code et Gemini CLI dans 11 configurations, selon un préprint arXiv du 1er déc. Limite : l'inverse avec des modèles plus faibles. Commente HARNESS et je t'envoie la ressource en DM.
 #IA #Agents #ClaudeCode #Codex #Dev #Tech
 
 DM : https://furaxdev-ressources.vercel.app/?q=HARNESS

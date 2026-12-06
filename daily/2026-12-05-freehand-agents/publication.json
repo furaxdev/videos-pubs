@@ -1,9 +1,9 @@
 {
-  "titre": "Cet agent IA n'a qu'un shell… et bat Codex ?",
-  "description": "Freehand (Microsoft Research + 3 universités) enlève presque tout le cadre d'un agent IA : un shell, une mémoire, un compteur, un prompt de ~200 mots. Selon le préprint arXiv du 1er déc. 2026, il bat les harnesses de Codex, Claude Code et Gemini CLI dans 11 configurations (+5,1 pts, ~49 % moins cher), mais pas avec des modèles plus faibles. Résultats des auteurs, à confirmer. Voix générée par IA. Commente HARNESS et je t'envoie la ressource en DM.",
-  "hashtags": ["#IA", "#Agents", "#ClaudeCode", "#Codex", "#Dev", "#Tech", "#Shorts"],
-  "mot_cta": "HARNESS",
-  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=HARNESS",
-  "voix_ia": true,
-  "sources": ["https://arxiv.org/abs/2612.02442", "https://microsoft.github.io/FreeHand/"]
+ "titre": "Cet agent IA n'a qu'un shell… et bat Codex ?",
+ "description": "Freehand (Microsoft Research + 3 universités) enlève presque tout le cadre d'un agent IA : un shell, une mémoire, un compteur, un prompt de ~200 mots. Selon le préprint arXiv du 1er déc. 2026, il bat les harnesses de Codex, Claude Code et Gemini CLI dans 11 configurations (+5,1 pts, ~49 % moins cher), mais pas avec des modèles plus faibles. Résultats des auteurs, à confirmer. Commente HARNESS et je t'envoie la ressource en DM.",
+ "hashtags": ["#IA", "#Agents", "#ClaudeCode", "#Codex", "#Dev", "#Tech", "#Shorts"],
+ "mot_cta": "HARNESS",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=HARNESS",
+ "voix_ia": true,
+ "sources": ["https://arxiv.org/abs/2612.02442", "https://microsoft.github.io/FreeHand/"]
 }

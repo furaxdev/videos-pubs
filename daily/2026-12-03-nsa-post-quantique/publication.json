@@ -1,10 +1,10 @@
 {
-  "titre": "La NSA presse le passage au post-quantique : voilà pourquoi",
-  "description": "Anthropic publie des travaux théoriques sur la crypto à réseaux euclidiens (algorithme quantique « galactique », sans impact pratique selon Anthropic). La NSA conseille d'accélérer la migration post-quantique ; 8 géants de la tech soutiennent. Sources : NSA, Anthropic, déclaration commune. Voix générée par IA. Commente QUANTUM et je t'envoie la ressource en DM.",
-  "hashtags": ["#IA", "#Cybersécurité", "#Chiffrement", "#PostQuantique", "#NSA", "#Anthropic", "#Shorts"],
-  "mot_cta": "QUANTUM",
-  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=QUANTUM",
-  "voix_ia": true,
-  "heure_publication": "07:30 Europe/Paris (repli 12:30 / 18:30)",
-  "sources": ["https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/", "https://openai.com/index/joint-statement-post-quantum-cryptography/", "https://words.filippo.io/nsa-advisory/"]
+ "titre": "La NSA presse le passage au post-quantique : voilà pourquoi",
+ "description": "Anthropic publie des travaux théoriques sur la crypto à réseaux euclidiens (algorithme quantique « galactique », sans impact pratique selon Anthropic). La NSA conseille d'accélérer la migration post-quantique ; 8 géants de la tech soutiennent. Sources : NSA, Anthropic, déclaration commune. Commente QUANTUM et je t'envoie la ressource en DM.",
+ "hashtags": ["#IA", "#Cybersécurité", "#Chiffrement", "#PostQuantique", "#NSA", "#Anthropic", "#Shorts"],
+ "mot_cta": "QUANTUM",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=QUANTUM",
+ "voix_ia": true,
+ "heure_publication": "07:30 Europe/Paris (repli 12:30 / 18:30)",
+ "sources": ["https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/", "https://openai.com/index/joint-statement-post-quantum-cryptography/", "https://words.filippo.io/nsa-advisory/"]
 }
