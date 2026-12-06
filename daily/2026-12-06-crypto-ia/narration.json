@@ -16,43 +16,43 @@
    "end": 5.06
   },
   {
-   "text": "…ils ont trouvé des faiblesses dans la cryptographie.",
+   "text": "Ils ont trouvé, chacun de son côté, des faiblesses dans la cryptographie.",
    "say": "Ils ont trouvé, chacun de son côté, des faiblesses dans la cryptographie.",
    "start": 5.06,
    "end": 8.66
   },
   {
-   "text": "Elles viennent des maths, pas d'un bug.",
+   "text": "Elles viennent des maths elles-mêmes, pas d'un bug.",
    "say": "Elles viennent des maths elles-mêmes, pas d'un bug.",
    "start": 8.66,
    "end": 11.2
   },
   {
-   "text": "Les standards post-quantiques du NIST : non touchés.",
+   "text": "Les standards post-quantiques du NIST ne sont pas touchés.",
    "say": "Les standards post-quantiques du nist ne sont pas touchés.",
    "start": 11.2,
    "end": 13.98
   },
   {
-   "text": "Pas de menace immédiate pour le public.",
+   "text": "Selon eux, pas de menace immédiate pour le public.",
    "say": "Selon eux, pas de menace immédiate pour le public.",
    "start": 13.98,
    "end": 16.68
   },
   {
-   "text": "Les méthodes ne sont pas publiées.",
+   "text": "Les méthodes ne sont pas publiées, et l'accès est restreint.",
    "say": "Les méthodes ne sont pas publiées, et l'accès est restreint.",
    "start": 16.68,
    "end": 19.39
   },
   {
-   "text": "Leur migration : début 2027 au lieu de « plus tard ».",
+   "text": "Ils avancent leur propre migration à la première moitié de 2027.",
    "say": "Ils avancent leur propre migration à la première moitié de deux mille vingt-sept.",
    "start": 19.39,
    "end": 23.0
   },
   {
-   "text": "Rumeur sur Hacker News : courbes elliptiques ?",
+   "text": "Sur Hacker News, des rumeurs visent les courbes elliptiques. Rien n'est confirmé.",
    "say": "Sur Haker niouze, des rumeurs visent les courbes elliptiques. Rien n'est confirmé.",
    "start": 23.0,
    "end": 26.49
@@ -64,7 +64,7 @@
    "end": 29.21
   },
   {
-   "text": "Commente « CRYPTO » et je t'envoie la ressource en DM.",
+   "text": "Commente « CRYPTO », et je t'envoie la ressource en DM.",
    "say": "Commente crypto, et je t'envoie la ressource en dé-aime.",
    "start": 29.21,
    "end": 31.96

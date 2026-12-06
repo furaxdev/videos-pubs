@@ -4,15 +4,15 @@ const X = 90, CX = 540, SAFE_K = 840 / 900;   // le contenu occupe x 120–960 a
 const NARR = [
   [0, 3.01, "Anthropic et OpenAI publient une déclaration commune.", C.blue],
   [3.01, 5.06, "En testant des modèles pas encore sortis…", C.blue],
-  [5.06, 8.66, "…ils ont trouvé des faiblesses dans la cryptographie.", C.red],
-  [8.66, 11.2, "Elles viennent des maths, pas d'un bug.", C.amber],
-  [11.2, 13.98, "Les standards post-quantiques du NIST : non touchés.", C.green],
-  [13.98, 16.68, "Pas de menace immédiate pour le public.", C.green],
-  [16.68, 19.39, "Les méthodes ne sont pas publiées.", C.blue],
-  [19.39, 23.0, "Leur migration : début 2027 au lieu de « plus tard ».", C.amber],
-  [23.0, 26.49, "Rumeur sur Hacker News : courbes elliptiques ?", C.amber],
+  [5.06, 8.66, "Ils ont trouvé, chacun de son côté, des faiblesses dans la cryptographie.", C.red],
+  [8.66, 11.2, "Elles viennent des maths elles-mêmes, pas d'un bug.", C.amber],
+  [11.2, 13.98, "Les standards post-quantiques du NIST ne sont pas touchés.", C.green],
+  [13.98, 16.68, "Selon eux, pas de menace immédiate pour le public.", C.green],
+  [16.68, 19.39, "Les méthodes ne sont pas publiées, et l'accès est restreint.", C.blue],
+  [19.39, 23.0, "Ils avancent leur propre migration à la première moitié de 2027.", C.amber],
+  [23.0, 26.49, "Sur Hacker News, des rumeurs visent les courbes elliptiques. Rien n'est confirmé.", C.amber],
   [26.49, 29.21, "Sources : Anthropic, OpenAI, Hacker News.", C.blue],
-  [29.21, 32.1, "Commente « CRYPTO » et je t'envoie la ressource en DM.", C.blue]
+  [29.21, 32.1, "Commente « CRYPTO », et je t'envoie la ressource en DM.", C.blue]
 ];
 const TIM = (typeof TIMING !== 'undefined') ? TIMING : null;
 function subtitles(t) {
