@@ -1,0 +1,73 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.12,
+ "duration": 32.1,
+ "lines": [
+  {
+   "text": "Anthropic et OpenAI publient une déclaration commune.",
+   "say": "Anthropique et Opeune-é-aïe publient une déclaration commune.",
+   "start": 0,
+   "end": 3.01
+  },
+  {
+   "text": "En testant des modèles pas encore sortis…",
+   "say": "En testant des modèles pas encore sortis…",
+   "start": 3.01,
+   "end": 5.06
+  },
+  {
+   "text": "…ils ont trouvé des faiblesses dans la cryptographie.",
+   "say": "Ils ont trouvé, chacun de son côté, des faiblesses dans la cryptographie.",
+   "start": 5.06,
+   "end": 8.66
+  },
+  {
+   "text": "Elles viennent des maths, pas d'un bug.",
+   "say": "Elles viennent des maths elles-mêmes, pas d'un bug.",
+   "start": 8.66,
+   "end": 11.2
+  },
+  {
+   "text": "Les standards post-quantiques du NIST : non touchés.",
+   "say": "Les standards post-quantiques du nist ne sont pas touchés.",
+   "start": 11.2,
+   "end": 13.98
+  },
+  {
+   "text": "Pas de menace immédiate pour le public.",
+   "say": "Selon eux, pas de menace immédiate pour le public.",
+   "start": 13.98,
+   "end": 16.68
+  },
+  {
+   "text": "Les méthodes ne sont pas publiées.",
+   "say": "Les méthodes ne sont pas publiées, et l'accès est restreint.",
+   "start": 16.68,
+   "end": 19.39
+  },
+  {
+   "text": "Leur migration : début 2027 au lieu de « plus tard ».",
+   "say": "Ils avancent leur propre migration à la première moitié de deux mille vingt-sept.",
+   "start": 19.39,
+   "end": 23.0
+  },
+  {
+   "text": "Rumeur sur Hacker News : courbes elliptiques ?",
+   "say": "Sur Haker niouze, des rumeurs visent les courbes elliptiques. Rien n'est confirmé.",
+   "start": 23.0,
+   "end": 26.49
+  },
+  {
+   "text": "Sources : Anthropic, OpenAI, Hacker News.",
+   "say": "Sources : Anthropique, Opeune-é-aïe, Haker niouze.",
+   "start": 26.49,
+   "end": 29.21
+  },
+  {
+   "text": "Commente « CRYPTO » et je t'envoie la ressource en DM.",
+   "say": "Commente crypto, et je t'envoie la ressource en dé-aime.",
+   "start": 29.21,
+   "end": 31.96
+  }
+ ]
+}

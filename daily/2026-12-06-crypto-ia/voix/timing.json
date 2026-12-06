@@ -1,0 +1,123 @@
+[
+ {
+  "i": 0,
+  "text": "Anthropic et OpenAI publient une déclaration commune.",
+  "start": 0.1,
+  "end": 2.607,
+  "speed": 1.12,
+  "window": [
+   0,
+   3.01
+  ]
+ },
+ {
+  "i": 1,
+  "text": "En testant des modèles pas encore sortis…",
+  "start": 3.11,
+  "end": 4.66,
+  "speed": 1.12,
+  "window": [
+   3.01,
+   5.06
+  ]
+ },
+ {
+  "i": 2,
+  "text": "…ils ont trouvé des faiblesses dans la cryptographie.",
+  "start": 5.16,
+  "end": 8.302,
+  "speed": 1.12,
+  "window": [
+   5.06,
+   8.66
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Elles viennent des maths, pas d'un bug.",
+  "start": 8.76,
+  "end": 10.803,
+  "speed": 1.12,
+  "window": [
+   8.66,
+   11.2
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Les standards post-quantiques du NIST : non touchés.",
+  "start": 11.3,
+  "end": 13.578,
+  "speed": 1.12,
+  "window": [
+   11.2,
+   13.98
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Pas de menace immédiate pour le public.",
+  "start": 14.08,
+  "end": 16.285,
+  "speed": 1.12,
+  "window": [
+   13.98,
+   16.68
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Les méthodes ne sont pas publiées.",
+  "start": 16.78,
+  "end": 18.989,
+  "speed": 1.12,
+  "window": [
+   16.68,
+   19.39
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Leur migration : début 2027 au lieu de « plus tard ».",
+  "start": 19.49,
+  "end": 22.597,
+  "speed": 1.12,
+  "window": [
+   19.39,
+   23.0
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Rumeur sur Hacker News : courbes elliptiques ?",
+  "start": 23.1,
+  "end": 26.09,
+  "speed": 1.12,
+  "window": [
+   23.0,
+   26.49
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Sources : Anthropic, OpenAI, Hacker News.",
+  "start": 26.59,
+  "end": 28.814,
+  "speed": 1.12,
+  "window": [
+   26.49,
+   29.21
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Commente « CRYPTO » et je t'envoie la ressource en DM.",
+  "start": 29.31,
+  "end": 31.555,
+  "speed": 1.12,
+  "window": [
+   29.21,
+   31.96
+  ]
+ }
+]

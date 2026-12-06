@@ -1,0 +1,37 @@
+{
+  "slug": "crypto-anthropic-openai",
+  "mot": "CRYPTO",
+  "titre": "Anthropic et OpenAI : des faiblesses trouvées dans la cryptographie d'Internet",
+  "resume": "Ce que dit la déclaration commune du 5 décembre 2026, ce qui est confirmé, et ce qui reste de la rumeur.",
+  "points": [
+    "Le 5 décembre 2026, Anthropic et OpenAI publient une déclaration commune : en testant des modèles non publiés, leurs chercheurs ont chacun trouvé des faiblesses dans une partie de la cryptographie d'Internet.",
+    "Selon la déclaration, ces faiblesses viennent des mathématiques sous-jacentes (pas d'un bug), existent depuis toujours et ne sont pas une menace immédiate pour le public.",
+    "Elles n'affectent pas, disent-elles, les standards post-quantiques du NIST ; elles ont été signalées au gouvernement américain, qui y a fait référence le 2 décembre.",
+    "Les méthodes et le calendrier exact ne sont pas publiés (accès restreint) ; les deux entreprises avancent leur propre migration à la première moitié de 2027.",
+    "Des rumeurs sur Hacker News visent les courbes elliptiques, mais la déclaration ne nomme aucun algorithme : à traiter comme une spéculation non confirmée."
+  ],
+  "sources": [
+    {
+      "titre": "Anthropic — déclaration commune (5 déc. 2026)",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+      "titre": "John D. Cook — Cryptography rumors are getting more specific",
+      "url": "https://www.johndcook.com/blog/2026/12/05/dlp-attack/"
+    },
+    {
+      "titre": "Hacker News — page d'accueil du 6 déc.",
+      "url": "https://news.ycombinator.com/"
+    }
+  ],
+  "tags": [
+    "IA",
+    "cryptographie",
+    "Anthropic",
+    "OpenAI",
+    "post-quantique"
+  ],
+  "date": "2026-12-06",
+  "video": "crypto-ia.mp4",
+  "thumb_at": 5.0
+}
