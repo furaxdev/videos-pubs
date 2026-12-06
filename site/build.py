@@ -17,7 +17,7 @@ CSS = """
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
 body{overflow-wrap:anywhere;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;min-height:100vh}
 a{color:inherit;text-decoration:none}.wrap{max-width:680px;margin:0 auto;padding:0 20px 80px}
-.top{display:flex;align-items:center;gap:12px;padding:8px 0}.top a{display:flex;align-items:center;gap:12px;min-height:44px;flex-wrap:wrap;min-width:0}.top a>div:last-child{min-width:0}
+.top{display:flex;align-items:center;gap:12px;padding:8px 0}.top a{display:flex;align-items:center;gap:12px;min-height:48px;flex-wrap:wrap;min-width:0}.top a>div:last-child{min-width:0}
 .mark{width:36px;height:36px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:#fff;font:800 20px Inter}
 .brand{line-height:1.15}.brand b{display:block;font-weight:700;letter-spacing:-.02em}.brand span{display:block;color:var(--mut);font-size:.85em}
 .badge{display:inline-block;font:600 14px Inter;color:var(--acc);letter-spacing:.01em}
@@ -49,15 +49,15 @@ h1{font:800 clamp(30px,7vw,44px)/1.08 Inter;letter-spacing:-.04em;margin:10px 0 
 .none{padding:26px;border:2px dashed var(--line);border-radius:20px;color:var(--mut);text-align:center}
 .found{color:var(--green);font:700 14px Inter;margin:6px 2px 0;min-height:20px}
 footer{margin-top:50px;color:var(--mut);font-size:14px;text-align:center}
-.back{display:flex;align-items:center;min-height:44px;margin:0 0 8px;color:var(--mut);font-weight:600}
+.back{display:flex;align-items:center;min-height:48px;margin:0 0 8px;color:var(--mut);font-weight:600}
 .pill{display:inline-block;font:700 13px 'JetBrains Mono',monospace;color:#fff;background:var(--blue);padding:3px 10px;border-radius:9px}
 .meta{color:var(--mut);margin-bottom:22px}
 video{width:100%;max-height:70vh;border-radius:20px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--blue);background:#000;margin:6px 0 26px}
 h2{font:800 22px Inter;letter-spacing:-.03em;margin:30px 0 10px}
 ol,ul{padding-left:22px}li{margin:8px 0}
-.src a{color:var(--acc);font-weight:600;word-break:break-word;display:inline-block;padding:10px 0;min-height:44px}.src li{margin:6px 0}
-.copy{margin-top:26px;display:inline-block;min-height:44px;font:600 15px Inter;color:var(--acc);background:var(--mist);border:0;border-radius:12px;padding:11px 18px;cursor:pointer}
-.cmd{margin:14px 0}.cmd b{display:block;font:700 15px Inter;margin-bottom:6px}.cmd pre{margin:0;padding:14px 16px;background:var(--mist);border:2px solid var(--line);border-radius:14px;font:600 14.5px/1.55 'JetBrains Mono',ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}.cmd button{margin-top:8px;min-height:44px;font:600 14px Inter;color:var(--acc);background:var(--mist);border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
+.src a{color:var(--acc);font-weight:600;word-break:break-word;display:inline-block;padding:10px 0;min-height:48px}.src li{margin:6px 0}
+.copy{margin-top:26px;display:inline-block;min-height:48px;font:600 15px Inter;color:var(--acc);background:var(--mist);border:0;border-radius:12px;padding:11px 18px;cursor:pointer}
+.cmd{margin:14px 0}.cmd b{display:block;font:700 15px Inter;margin-bottom:6px}.cmd pre{margin:0;padding:14px 16px;background:var(--mist);border:2px solid var(--line);border-radius:14px;font:600 14.5px/1.55 'JetBrains Mono',ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}.cmd button{margin-top:8px;min-height:48px;font:600 14px Inter;color:var(--acc);background:var(--mist);border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
 .note{margin-top:26px;padding:14px 16px;background:var(--mist);border-radius:14px;color:var(--mut);font-size:14.5px}
 """
 HEAD = lambda title, desc, extra='': f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta name="theme-color" content="#2f5bff">{FONTS}<style>{CSS}</style>{extra}</head><body><div class="wrap">'
