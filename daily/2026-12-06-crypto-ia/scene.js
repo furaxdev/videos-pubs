@@ -94,7 +94,6 @@ function mainFrame(t) {
     icon2(ctx, 'key', 700, 860, 100, C.amber, 4);
     textFx(ctx, lt, { style: 'tracking', text: 'accès restreint', x: CX, y: 1230, size: 44, color: C.ink, delay: .8, hold: 1.7, weight: 700, align: 'center', font: 'Inter Display' });
     mouse(ctx, lt, { from: [760, 1280], to: [600, 1000], delay: .6, name: 'public', color: C.red, style: 'figma' });
-    stamp(ctx, lt, { text: 'NON PUBLIÉ', cx: 540, cy: 1380, color: C.amber, delay: 1.6, size: 38, rot: .07 });
   });
   // 7. migration début 2027 (19,39–23,0)
   scene(t, 19.39, 23.0, lt => {
@@ -102,7 +101,6 @@ function mainFrame(t) {
     bars(ctx, lt, { x: 160, y: 620, w: 760, delay: .1, gap: 150, max: 100, items: [{ label: 'Avant : « dans plusieurs années »', value: 100, color: C.grey, fmt: () => '' }, { label: 'Maintenant : 1re moitié de 2027', value: 38, color: C.green, fmt: () => '' }] });
     textFx(ctx, lt, { style: 'slideDown', text: 'systèmes critiques en premier', x: CX, y: 1020, size: 34, color: C.ink, delay: 1.4, hold: 1.8, weight: 700, align: 'center', font: 'Inter Display' });
     textFx(ctx, lt, { style: 'fade', text: 'longueurs illustratives', x: CX, y: 1200, size: 26, color: C.grey, delay: 1.6, hold: 1.6, weight: 500, align: 'center', font: 'JetBrains Mono' });
-    stamp(ctx, lt, { text: '2027', cx: 540, cy: 1300, color: C.amber, delay: 2.0, size: 44, rot: -.08 });
   });
   // 8. rumeur HN (23,0–26,49)
   scene(t, 23.0, 26.49, lt => {
