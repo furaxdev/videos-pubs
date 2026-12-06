@@ -1,21 +1,21 @@
 {
-  "titre": "Anthropic et OpenAI : des failles dans la crypto ?",
-  "description": "Anthropic et OpenAI disent avoir trouvé, chacun de leur côté, des faiblesses dans une partie de la cryptographie d'Internet en testant des modèles non publiés (déclaration commune, 5 déc. 2026). Selon eux : pas de menace immédiate, standards post-quantiques du NIST non touchés. Les rumeurs sur les courbes elliptiques ne sont pas confirmées. Source : anthropic.com. Voix générée par IA. Commente CRYPTO et je t'envoie la ressource en DM.",
-  "hashtags": [
-    "#IA",
-    "#Cybersécurité",
-    "#Cryptographie",
-    "#Anthropic",
-    "#OpenAI",
-    "#Tech",
-    "#Shorts"
-  ],
-  "mot_cta": "CRYPTO",
-  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=CRYPTO",
-  "voix_ia": true,
-  "heure_publication": "12:30 Europe/Paris",
-  "sources": [
-    "https://www.anthropic.com/news/joint-statement-cryptography",
-    "https://www.johndcook.com/blog/2026/12/05/dlp-attack/"
-  ]
+ "titre": "Anthropic et OpenAI : des failles dans la crypto ?",
+ "description": "Anthropic et OpenAI disent avoir trouvé, chacun de leur côté, des faiblesses dans une partie de la cryptographie d'Internet en testant des modèles non publiés (déclaration commune, 5 déc. 2026). Selon eux : pas de menace immédiate, standards post-quantiques du NIST non touchés. Les rumeurs sur les courbes elliptiques ne sont pas confirmées. Source : anthropic.com. Commente CRYPTO et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#IA",
+  "#Cybersécurité",
+  "#Cryptographie",
+  "#Anthropic",
+  "#OpenAI",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "CRYPTO",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=CRYPTO",
+ "voix_ia": true,
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://www.anthropic.com/news/joint-statement-cryptography",
+  "https://www.johndcook.com/blog/2026/12/05/dlp-attack/"
+ ]
 }
