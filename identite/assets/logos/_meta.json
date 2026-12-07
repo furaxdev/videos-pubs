@@ -288,5 +288,9 @@
  "alpinelinux": {
   "title": "Alpine Linux",
   "hex": "0D597F"
+ },
+ "amazon": {
+  "title": "Amazon",
+  "hex": "FF9900"
  }
 }

@@ -1,0 +1,79 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.12,
+ "duration": 34.2,
+ "lines": [
+  {
+   "text": "Un attaquant lance un agent IA contre Perplexity.",
+   "say": "Un attaquant lance un agent IA contre {en:Perplexity}.",
+   "start": 0,
+   "end": 3.06
+  },
+  {
+   "text": "Objectif : des identifiants pour Amazon Bedrock.",
+   "say": "Objectif : des identifiants pour {en:Amazon} {en:Bedrock}.",
+   "start": 3.06,
+   "end": 6.31
+  },
+  {
+   "text": "Le 2 novembre : 48 000 requêtes en 13 minutes.",
+   "say": "Le 2 novembre : 48 000 requêtes en 13 minutes.",
+   "start": 6.31,
+   "end": 9.04
+  },
+  {
+   "text": "Plus de 40 comptes jetables, 290 adresses IP.",
+   "say": "Plus de 40 comptes jetables, 290 adresses IP.",
+   "start": 9.04,
+   "end": 12.24
+  },
+  {
+   "text": "Selon Perplexity, ses contrôles ont tout bloqué.",
+   "say": "Selon {en:Perplexity}, ses contrôles ont tout bloqué.",
+   "start": 12.24,
+   "end": 15.16
+  },
+  {
+   "text": "Aucune donnée client ni secret n'a été atteint.",
+   "say": "Aucune donnée client ni secret n'a été atteint.",
+   "start": 15.16,
+   "end": 17.48
+  },
+  {
+   "text": "Son serveur était ouvert : plus de 10 000 fichiers.",
+   "say": "Son serveur était ouvert : plus de 10 000 fichiers.",
+   "start": 17.48,
+   "end": 19.99
+  },
+  {
+   "text": "On y voit deux autres cibles, prévenues le 4 novembre.",
+   "say": "On y voit deux autres cibles, prévenues le 4 novembre.",
+   "start": 19.99,
+   "end": 22.67
+  },
+  {
+   "text": "L'outil : Cairn, libre, qui pilote des agents IA.",
+   "say": "L'outil : {en:Cairn}, libre, qui pilote des agents IA.",
+   "start": 22.67,
+   "end": 25.91
+  },
+  {
+   "text": "Limite : détails tirés des résumés de l'agent.",
+   "say": "Limite : détails tirés des résumés de l'agent.",
+   "start": 25.91,
+   "end": 28.36
+  },
+  {
+   "text": "Sources : Perplexity, BleepingComputer.",
+   "say": "Sources : {en:Perplexity}, {en:Bleeping}{en:Computer}.",
+   "start": 28.36,
+   "end": 31.34
+  },
+  {
+   "text": "Commente « AGENT », et je t'envoie la ressource en DM.",
+   "say": "Commente agent, et je t'envoie la ressource en dé-aime.",
+   "start": 31.34,
+   "end": 34.2
+  }
+ ]
+}

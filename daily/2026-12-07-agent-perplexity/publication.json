@@ -1,0 +1,9 @@
+{
+ "titre": "Un agent IA autonome a attaqué Perplexity",
+ "description": "Du 24 oct. au 8 nov. 2026, un attaquant a lancé un agent IA autonome contre Perplexity pour obtenir des identifiants Amazon Bedrock : pic de 48 000 requêtes en 13 minutes. Selon Perplexity, ses contrôles ont tout bloqué (post-mortem du 2 déc.). Certains détails viennent des résumés de l'agent lui-même. Source : perplexity.ai. Commente AGENT et je t'envoie la ressource en DM.",
+ "hashtags": ["#IA", "#Cybersécurité", "#Perplexity", "#AgentsIA", "#Cloud", "#Tech", "#Shorts"],
+ "mot_cta": "AGENT",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=AGENT",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": ["https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker", "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/"]
+}

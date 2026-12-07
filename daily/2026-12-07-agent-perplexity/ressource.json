@@ -1,0 +1,22 @@
+{
+  "slug": "agent-ia-contre-perplexity",
+  "mot": "AGENT",
+  "titre": "Un agent IA autonome a attaqué Perplexity pendant deux semaines",
+  "resume": "Ce que dit le post-mortem de Perplexity (2 décembre 2026) : un agent autonome a cherché des identifiants Amazon Bedrock, et ses contrôles ont tenu.",
+  "points": [
+    "Du 24 octobre au 8 novembre 2026, un attaquant a lancé un agent autonome piloté par un modèle de langage contre Perplexity, pour obtenir des identifiants cloud donnant accès à deux modèles via Amazon Bedrock.",
+    "Pic le 2 novembre : environ 48 000 requêtes en 13 minutes sur environ 28 000 routes devinées, avec plus de 40 comptes jetables et environ 290 adresses proxy pour contourner les blocages.",
+    "Selon Perplexity, la validation des URL sortantes et les contrôles d'accès ont bloqué chaque tentative : aucun service interne, donnée client privée ni secret de plateforme n'a été atteint.",
+    "Le serveur de l'attaquant était ouvert : plus de 10 000 fichiers (scripts, journaux, espaces d'attaque) visant deux autres entreprises, prévenues le 4 novembre. L'outil utilisé, Cairn, est un harnais d'agents open source.",
+    "Limites : certaines constatations viennent des résumés de l'agent lui-même (qui peuvent mal lire ou exagérer) et on ignore ce que l'opérateur voulait faire des accès."
+  ],
+  "sources": [
+    {"titre": "Perplexity — How Perplexity defended against an autonomous AI attacker", "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"},
+    {"titre": "BleepingComputer — Autonomous AI attack targeted Perplexity to steal cloud credentials", "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/"},
+    {"titre": "CSO Online — Perplexity caught an AI attacker casing its cloud", "url": "https://www.csoonline.com/article/4256164/perplexity-caught-an-ai-attacker-casing-its-cloud.html"}
+  ],
+  "tags": ["sécurité", "agents IA", "Perplexity", "cloud", "cyberattaque"],
+  "date": "2026-12-07",
+  "video": "agent-perplexity.mp4",
+  "thumb_at": 8.3
+}

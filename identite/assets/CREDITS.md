@@ -8,3 +8,5 @@
 - logo github : simple-icons (CC0)
 - logo linux : simple-icons (CC0)
 - logo debian : simple-icons (CC0)
+- logo perplexity : simple-icons (CC0)
+- logo amazon : simple-icons (CC0)
