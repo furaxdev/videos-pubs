@@ -1,18 +1,18 @@
 {
  "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
  "speed": 1.22,
- "duration": 39.72,
+ "duration": 36.04,
  "lines": [
   {
    "text": "Un attaquant a lancé un agent IA contre Perplexity.",
-   "say": "Un attaquant a lancé un agent IA contre {en:Perplexity}.",
+   "say": "Un attaquant a lancé un agent IA contre Perplexity.",
    "start": 0.0,
    "end": 2.54,
    "emo": "(curious)"
   },
   {
    "text": "Son but, c'est de récupérer des identifiants pour Amazon Bedrock.",
-   "say": "Son but, c'est de récupérer des identifiants pour {en:Amazon} {en:Bedrock}.",
+   "say": "Son but, c'est de récupérer des identifiants pour Amazon Bedrock.",
    "start": 2.54,
    "end": 5.94
   },
@@ -30,7 +30,7 @@
   },
   {
    "text": "Mais selon Perplexity, ses contrôles ont tout bloqué.",
-   "say": "Mais selon {en:Perplexity}, ses contrôles ont tout bloqué.",
+   "say": "Mais selon Perplexity, ses contrôles ont tout bloqué.",
    "start": 13.75,
    "end": 16.99,
    "emo": "(confident)"
@@ -55,7 +55,7 @@
   },
   {
    "text": "L'outil s'appelle Cairn, il est libre, et il sert à piloter des agents IA.",
-   "say": "L'outil s'appelle {en:Cairn}, il est libre, et il sert à piloter des agents IA.",
+   "say": "L'outil s'appelle Cairn, il est libre, et il sert à piloter des agents IA.",
    "start": 26.55,
    "end": 30.46
   },
@@ -66,16 +66,10 @@
    "end": 33.33
   },
   {
-   "text": "Les sources, c'est Perplexity et BleepingComputer.",
-   "say": "Les sources, c'est {en:Perplexity} et {en:Bleeping}{en:Computer}.",
-   "start": 33.33,
-   "end": 37.01
-  },
-  {
    "text": "Commente « AGENT », et je t'envoie la ressource en message privé.",
    "say": "Commente agent, et je t'envoie la ressource en message privé.",
-   "start": 37.01,
-   "end": 39.72,
+   "start": 33.33,
+   "end": 36.04,
    "emo": "(joyful)"
   }
  ]

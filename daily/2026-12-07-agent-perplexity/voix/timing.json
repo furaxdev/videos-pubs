@@ -3,7 +3,7 @@
   "i": 0,
   "text": "Un attaquant a lancé un agent IA contre Perplexity.",
   "start": 0.1,
-  "end": 2.192,
+  "end": 2.315,
   "speed": 1.22,
   "window": [
    0.0,
@@ -14,7 +14,7 @@
   "i": 1,
   "text": "Son but, c'est de récupérer des identifiants pour Amazon Bedrock.",
   "start": 2.64,
-  "end": 5.591,
+  "end": 5.34,
   "speed": 1.22,
   "window": [
    2.54,
@@ -47,7 +47,7 @@
   "i": 4,
   "text": "Mais selon Perplexity, ses contrôles ont tout bloqué.",
   "start": 13.85,
-  "end": 16.642,
+  "end": 16.184,
   "speed": 1.22,
   "window": [
    13.75,
@@ -91,7 +91,7 @@
   "i": 8,
   "text": "L'outil s'appelle Cairn, il est libre, et il sert à piloter des agents IA.",
   "start": 26.65,
-  "end": 30.108,
+  "end": 29.863,
   "speed": 1.22,
   "window": [
    26.55,
@@ -111,24 +111,13 @@
  },
  {
   "i": 10,
-  "text": "Les sources, c'est Perplexity et BleepingComputer.",
+  "text": "Commente « AGENT », et je t'envoie la ressource en message privé.",
   "start": 33.43,
-  "end": 36.661,
+  "end": 35.686,
   "speed": 1.22,
   "window": [
    33.33,
-   37.01
-  ]
- },
- {
-  "i": 11,
-  "text": "Commente « AGENT », et je t'envoie la ressource en message privé.",
-  "start": 37.11,
-  "end": 39.366,
-  "speed": 1.22,
-  "window": [
-   37.01,
-   39.72
+   36.04
   ]
  }
 ]

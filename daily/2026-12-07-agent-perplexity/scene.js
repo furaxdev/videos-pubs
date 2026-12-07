@@ -1,5 +1,5 @@
 // Perplexity × agent IA autonome (2 déc. 2026) — 34,2 s, voix Fish « Unique », sous-titres de narration en bas.
-const cv = document.getElementById('c'), ctx = cv.getContext('2d'), DURATION = 39.72;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'), DURATION = 36.04;
 const X = 90, CX = 540, SAFE_K = 840 / 900;   // le contenu occupe x 120–960 après mise à l'échelle
 const NARR = [
   [0, 2.54, "Un attaquant a lancé un agent IA contre Perplexity.", C.red],
@@ -12,8 +12,7 @@ const NARR = [
   [23.53, 26.55, "On y voit deux autres cibles, qui ont été prévenues le 4 novembre.", C.amber],
   [26.55, 30.46, "L'outil s'appelle Cairn, il est libre, et il sert à piloter des agents IA.", C.blue],
   [30.46, 33.33, "Une petite limite quand même, ces détails viennent des résumés de l'agent.", C.amber],
-  [33.33, 37.01, "Les sources, c'est Perplexity et BleepingComputer.", C.blue],
-  [37.01, 39.72, "Commente « AGENT », et je t'envoie la ressource en message privé.", C.blue]
+  [33.33, 36.04, "Commente « AGENT », et je t'envoie la ressource en message privé.", C.blue]
 ];
 const TIM = (typeof TIMING !== 'undefined') ? TIMING : null;
 function subtitles(t) {
@@ -114,16 +113,8 @@ function mainFrame(t) {
     icon2(ctx, 'eye', CX, 880, 130, C.amber, 4);
     textFx(ctx, lt, { style: 'focus', text: 'à prendre avec prudence', x: CX, y: 1110, size: 40, color: C.amber, delay: 1.0, hold: 1.2, weight: 700, align: 'center', font: 'Inter Display' });
   });
-  // 10. sources (28,36–31,34)
-  scene(t, 33.33, 37.01, lt => {
-    [['Perplexity — blog (2 déc.)', null, 'perplexity', 520], ['BleepingComputer (2 déc.)', 'globe', null, 700]].forEach(([lab, ic, lg, y], i) => { const d = .1 + i * .35; card(ctx, lt, { x: X, y, w: 900, h: 130, delay: d });
-      if (lg) logoTile(ctx, lt, { name: lg, cx: 190, cy: y + 65, size: 90, delay: d + .1 }); else if (lt > d + .2) icon2(ctx, ic, 190, y + 65, 70, C.blue, 3.6);
-      textFx(ctx, lt, { style: i === 1 ? 'slideLeft' : 'fade', text: lab, x: 270, y: y + 80, size: 34, color: C.ink, delay: d + .25, hold: 2.2, font: 'Inter Display' }); });
-    pulse(ctx, lt, { cx: CX, cy: 1040, r: 40, color: C.blue, delay: 1.0 });
-    textFx(ctx, lt, { style: 'tracking', text: 'liens dans la ressource', x: CX, y: 1060, size: 30, color: C.grey, delay: 1.0, hold: 1.8, weight: 600, align: 'center' });
-  });
   // 10. appel à l'action : commenter AGENT → ressource en DM (27,7–31,7)
-  if (t >= 37.01) { const k = t - 37.01, WORD = 'AGENT', inq = ease.out(seg(k, .1, .6)), send = seg(k, 1.75, 1.9), outq = ease.inout(seg(k, 2.0, 2.5)), cx0 = 90, cy0 = 640, W0 = 900, H0 = 200;
+  if (t >= 33.33) { const k = t - 33.33, WORD = 'AGENT', inq = ease.out(seg(k, .1, .6)), send = seg(k, 1.75, 1.9), outq = ease.inout(seg(k, 2.0, 2.5)), cx0 = 90, cy0 = 640, W0 = 900, H0 = 200;
     if (outq < 1) { ctx.save(); ctx.globalAlpha = clamp(inq * 2) * (1 - outq); ctx.translate(0, (1 - inq) * 40 - outq * 120);
       ctx.fillStyle = C.blue; ctx.beginPath(); ctx.roundRect(cx0 + 14, cy0 + 14, W0, H0, 28); ctx.fill(); ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(cx0, cy0, W0, H0, 28); ctx.fill(); ctx.stroke();
       ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(cx0 + 70, cy0 + 100, 38, 0, 7); ctx.fill(); txt(ctx, 'F', cx0 + 70, cy0 + 116, 44, '#fff', { font: 'Inter Display', align: 'center', ls: 0 });
@@ -131,7 +122,7 @@ function mainFrame(t) {
       const ww = txt(ctx, word, cx0 + 140, cy0 + 118, 56, C.ink, { font: 'JetBrains Mono', weight: 700, ls: 0 }); if (k < 1.95 && (n < WORD.length || Math.floor(k * 2) % 2 === 0)) { ctx.fillStyle = C.blue; ctx.fillRect(cx0 + 140 + ww + 8, cy0 + 70, 4, 58); }
       const press = 1 - .06 * (send > 0 && send < 1 ? 1 : 0); ctx.save(); ctx.translate(cx0 + 790, cy0 + 100); ctx.scale(press, press); ctx.fillStyle = n >= WORD.length ? C.blue : C.sky; ctx.beginPath(); ctx.roundRect(-80, -34, 160, 68, 34); ctx.fill(); txt(ctx, 'envoyer', 0, 10, 26, '#fff', { weight: 700, align: 'center', ls: 0 }); ctx.restore();
       ctx.restore(); }
-    if (k >= 2.1) { const bob = Math.sin(t * 5) * 8; ctx.save(); ctx.translate(0, bob); draw(ctx, t, { path: new Path2D('M6 12h36v24H6zM6 14l18 14 18-14'), cx: CX, cy: 800, size: 300, delay: 37.01 + 2.1, color: C.blue, len: 230 });
+    if (k >= 2.1) { const bob = Math.sin(t * 5) * 8; ctx.save(); ctx.translate(0, bob); draw(ctx, t, { path: new Path2D('M6 12h36v24H6zM6 14l18 14 18-14'), cx: CX, cy: 800, size: 300, delay: 33.33 + 2.1, color: C.blue, len: 230 });
       const bq = ease.out(seg(k, 2.8, 3.1)); if (bq > 0) { ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(CX + 150, 690, 34 * bq, 0, 7); ctx.fill(); txt(ctx, '1', CX + 150, 702, 36 * bq, '#fff', { font: 'Inter Display', align: 'center', ls: 0 }); }
       ctx.restore(); } }
   subtitles(t);

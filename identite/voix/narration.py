@@ -15,7 +15,7 @@ parts=[];info=[]
 for i,l in enumerate(cfg["lines"]):
     trim=f"{out}/t{i}.wav"
     # {en:Mot} dans `say` : le mot est généré SEUL (prononciation anglaise) puis collé dans la phrase française
-    segs=[x for x in re.split(r"(\{en:[^}]+\})",l.get("say",l["text"])) if x.strip()]
+    segs=[x for x in re.split(r"(\{en:[^}]+\})",l.get("say",l["text"])) if re.search(r"\w",x)]   # ignore les morceaux sans lettre (ex. « . » seul après un mot anglais : lu à voix haute avec la balise d'émotion)
     pieces=[]
     for j,sg in enumerate(segs):
         m=re.fullmatch(r"\{en:([^}]+)\}",sg)
