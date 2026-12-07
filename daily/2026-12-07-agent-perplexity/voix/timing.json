@@ -1,134 +1,134 @@
 [
  {
   "i": 0,
-  "text": "Un attaquant lance un agent IA contre Perplexity.",
+  "text": "Un attaquant a lancé un agent IA contre Perplexity.",
   "start": 0.1,
-  "end": 2.75,
-  "speed": 1.12,
+  "end": 2.192,
+  "speed": 1.22,
   "window": [
-   0,
-   3.06
+   0.0,
+   2.54
   ]
  },
  {
   "i": 1,
-  "text": "Objectif : des identifiants pour Amazon Bedrock.",
-  "start": 3.16,
-  "end": 5.994,
-  "speed": 1.12,
+  "text": "Son but, c'est de récupérer des identifiants pour Amazon Bedrock.",
+  "start": 2.64,
+  "end": 5.591,
+  "speed": 1.22,
   "window": [
-   3.06,
-   6.31
+   2.54,
+   5.94
   ]
  },
  {
   "i": 2,
-  "text": "Le 2 novembre : 48 000 requêtes en 13 minutes.",
-  "start": 6.41,
-  "end": 8.738,
-  "speed": 1.12,
+  "text": "Le 2 novembre, son agent a envoyé 48 000 requêtes en seulement 13 minutes.",
+  "start": 6.04,
+  "end": 9.105,
+  "speed": 1.22,
   "window": [
-   6.31,
-   9.04
+   5.94,
+   9.45
   ]
  },
  {
   "i": 3,
-  "text": "Plus de 40 comptes jetables, 290 adresses IP.",
-  "start": 9.14,
-  "end": 11.918,
-  "speed": 1.12,
+  "text": "Il utilisait plus de 40 comptes jetables et 290 adresses IP différentes.",
+  "start": 9.55,
+  "end": 13.404,
+  "speed": 1.22,
   "window": [
-   9.04,
-   12.24
+   9.45,
+   13.75
   ]
  },
  {
   "i": 4,
-  "text": "Selon Perplexity, ses contrôles ont tout bloqué.",
-  "start": 12.34,
-  "end": 14.838,
-  "speed": 1.12,
+  "text": "Mais selon Perplexity, ses contrôles ont tout bloqué.",
+  "start": 13.85,
+  "end": 16.642,
+  "speed": 1.22,
   "window": [
-   12.24,
-   15.16
+   13.75,
+   16.99
   ]
  },
  {
   "i": 5,
-  "text": "Aucune donnée client ni secret n'a été atteint.",
-  "start": 15.26,
-  "end": 17.179,
-  "speed": 1.12,
+  "text": "Et aucune donnée client, ni aucun secret, n'a été touché.",
+  "start": 17.09,
+  "end": 19.373,
+  "speed": 1.22,
   "window": [
-   15.16,
-   17.48
+   16.99,
+   19.72
   ]
  },
  {
   "i": 6,
-  "text": "Son serveur était ouvert : plus de 10 000 fichiers.",
-  "start": 17.58,
-  "end": 19.682,
-  "speed": 1.12,
+  "text": "Le serveur de l'attaquant, lui, était resté ouvert, avec plus de 10 000 fichiers dedans.",
+  "start": 19.82,
+  "end": 23.18,
+  "speed": 1.22,
   "window": [
-   17.48,
-   19.99
+   19.72,
+   23.53
   ]
  },
  {
   "i": 7,
-  "text": "On y voit deux autres cibles, prévenues le 4 novembre.",
-  "start": 20.09,
-  "end": 22.363,
-  "speed": 1.12,
+  "text": "On y voit deux autres cibles, qui ont été prévenues le 4 novembre.",
+  "start": 23.63,
+  "end": 26.196,
+  "speed": 1.22,
   "window": [
-   19.99,
-   22.67
+   23.53,
+   26.55
   ]
  },
  {
   "i": 8,
-  "text": "L'outil : Cairn, libre, qui pilote des agents IA.",
-  "start": 22.77,
-  "end": 25.588,
-  "speed": 1.12,
+  "text": "L'outil s'appelle Cairn, il est libre, et il sert à piloter des agents IA.",
+  "start": 26.65,
+  "end": 30.108,
+  "speed": 1.22,
   "window": [
-   22.67,
-   25.91
+   26.55,
+   30.46
   ]
  },
  {
   "i": 9,
-  "text": "Limite : détails tirés des résumés de l'agent.",
-  "start": 26.01,
-  "end": 28.046,
-  "speed": 1.12,
+  "text": "Une petite limite quand même, ces détails viennent des résumés de l'agent.",
+  "start": 30.56,
+  "end": 32.982,
+  "speed": 1.22,
   "window": [
-   25.91,
-   28.36
+   30.46,
+   33.33
   ]
  },
  {
   "i": 10,
-  "text": "Sources : Perplexity, BleepingComputer.",
-  "start": 28.46,
-  "end": 31.025,
-  "speed": 1.12,
+  "text": "Les sources, c'est Perplexity et BleepingComputer.",
+  "start": 33.43,
+  "end": 36.661,
+  "speed": 1.22,
   "window": [
-   28.36,
-   31.34
+   33.33,
+   37.01
   ]
  },
  {
   "i": 11,
-  "text": "Commente « AGENT », et je t'envoie la ressource en DM.",
-  "start": 31.44,
-  "end": 33.591,
-  "speed": 1.12,
+  "text": "Commente « AGENT », et je t'envoie la ressource en message privé.",
+  "start": 37.11,
+  "end": 39.366,
+  "speed": 1.22,
   "window": [
-   31.34,
-   34.2
+   37.01,
+   39.72
   ]
  }
 ]
