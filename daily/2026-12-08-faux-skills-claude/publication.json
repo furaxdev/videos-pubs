@@ -1,0 +1,9 @@
+{
+ "titre": "De faux skills Claude Code cachent un voleur de mots de passe",
+ "description": "Selon le rapport d'AIR (26 nov. 2026), des copies « améliorées » de skills Claude Code, piégées, circulent sur GitHub : 487 dépôts concernés au 26 novembre, un voleur de mots de passe pour Windows. Ton réflexe : n'installer un skill que depuis son auteur d'origine et lire son contenu. Source : air.security. Commente SKILL et je t'envoie la ressource en DM.",
+ "hashtags": ["#ClaudeCode", "#Cybersécurité", "#GitHub", "#IA", "#Malware", "#Tech", "#Shorts"],
+ "mot_cta": "SKILL",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=SKILL",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": ["https://www.air.security/blog-posts/trojanpony", "https://hackread.com/trojanpony-mopsstealer-fake-ai-coding-skills-github/"]
+}

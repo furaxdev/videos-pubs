@@ -1,0 +1,123 @@
+[
+ {
+  "i": 0,
+  "text": "Attention, de faux skills Claude Code circulent sur GitHub.",
+  "start": 0.1,
+  "end": 3.06,
+  "speed": 1.22,
+  "window": [
+   0,
+   3.4
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Ce sont des copies « améliorées » de skills très connus, et elles marchent comme l'original.",
+  "start": 3.5,
+  "end": 6.847,
+  "speed": 1.22,
+  "window": [
+   3.4,
+   7.24
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Mais en cachette, elles installent un voleur de mots de passe sur Windows.",
+  "start": 7.34,
+  "end": 9.937,
+  "speed": 1.22,
+  "window": [
+   7.24,
+   10.32
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Selon la société AIR, 487 dépôts étaient concernés au 26 novembre.",
+  "start": 10.42,
+  "end": 13.889,
+  "speed": 1.22,
+  "window": [
+   10.32,
+   14.57
+  ]
+ },
+ {
+  "i": 4,
+  "text": "L'astuce : un vrai programme signé, renommé, qui charge une DLL piégée.",
+  "start": 14.67,
+  "end": 17.975,
+  "speed": 1.293,
+  "window": [
+   14.57,
+   18.17
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Cette DLL demande aussi à Defender de l'ignorer.",
+  "start": 18.27,
+  "end": 21.034,
+  "speed": 1.22,
+  "window": [
+   18.17,
+   21.42
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Un de ces faux skills était même noté « sûr » par trois audits.",
+  "start": 21.52,
+  "end": 23.938,
+  "speed": 1.22,
+  "window": [
+   21.42,
+   24.32
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Le compte d'origine est supprimé, mais ses copies sont restées en ligne.",
+  "start": 24.42,
+  "end": 26.966,
+  "speed": 1.22,
+  "window": [
+   24.32,
+   27.32
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Ton réflexe : installe un skill depuis son auteur d'origine, et regarde ce qu'il contient.",
+  "start": 27.42,
+  "end": 30.535,
+  "speed": 1.22,
+  "window": [
+   27.32,
+   30.92
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Si tu l'as lancé sur Windows, réinstalle, et change tes mots de passe depuis un autre appareil.",
+  "start": 31.02,
+  "end": 34.439,
+  "speed": 1.22,
+  "window": [
+   30.92,
+   34.82
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Commente « SKILL », et je t'envoie la ressource en message privé.",
+  "start": 34.92,
+  "end": 37.145,
+  "speed": 1.22,
+  "window": [
+   34.82,
+   37.55
+  ]
+ }
+]

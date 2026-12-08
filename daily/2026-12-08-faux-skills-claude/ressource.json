@@ -1,0 +1,25 @@
+{
+  "slug": "faux-skills-claude-code",
+  "mot": "SKILL",
+  "titre": "De faux skills Claude Code cachent un voleur de mots de passe",
+  "resume": "Ce que dit le rapport d'AIR (26 novembre 2026) sur la campagne TrojanPony : des copies « améliorées » de skills connus, piégées, sur GitHub — et comment s'en protéger.",
+  "points": [
+    "Selon AIR, des copies « améliorées » de skills Claude Code populaires fonctionnent comme l'original, mais embarquent un cheval de Troie Windows (MopsStealer, un voleur d'identifiants).",
+    "Au 26 novembre 2026, AIR comptait 487 dépôts GitHub publics concernés : 413 copies de faux skills, 51 leurres « GTA VI », 20 dépôts de développeurs piratés et 3 fausses applis IA.",
+    "Le principe : un exécutable renommé, en réalité l'updater signé de Notepad++, charge une DLL piégée (libcurl.dll) ; elle ajoute des exclusions à Microsoft Defender puis installe le voleur.",
+    "Un faux skill restait listé sur skills.sh avec trois audits « PASS » ; supprimer le compte d'origine n'a pas supprimé ses 413 copies (forks).",
+    "Que faire : n'installer un skill que depuis son auteur d'origine, lire son contenu (pas de .exe ni de .dll inattendus) ; si tu l'as lancé sur Windows, réinstalle la machine et change tes mots de passe et jetons GitHub depuis un autre appareil. Limite : ça vise Windows, et les chiffres sont ceux d'AIR au 26 novembre."
+  ],
+  "commandes": [
+    {"titre": "Chercher un exécutable ou une DLL suspects dans tes skills (PowerShell)", "code": "Get-ChildItem -Recurse -Include *.exe,*.dll $HOME\\.claude\\skills, $HOME\\.claude\\plugins -ErrorAction SilentlyContinue"}
+  ],
+  "sources": [
+    {"titre": "AIR — TrojanPony (rapport, 26 nov. 2026)", "url": "https://www.air.security/blog-posts/trojanpony"},
+    {"titre": "Hackread — TrojanPony Campaign Spreads MopsStealer via Fake AI Coding Skills on GitHub", "url": "https://hackread.com/trojanpony-mopsstealer-fake-ai-coding-skills-github/"},
+    {"titre": "Wccftech — Fake Claude Code plugins are stealing passwords from Windows PCs", "url": "https://wccftech.com/fake-claude-code-plugins-are-stealing-passwords-from-windows-pcs-with-nearly-500-github-repositories-infected-and-even-security-scanners-fooled/"}
+  ],
+  "tags": ["sécurité", "Claude Code", "GitHub", "malware", "Windows"],
+  "date": "2026-12-08",
+  "video": "faux-skills-claude.mp4",
+  "thumb_at": 12.8
+}

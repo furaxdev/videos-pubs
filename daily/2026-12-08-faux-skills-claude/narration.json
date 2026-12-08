@@ -1,0 +1,75 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 37.55,
+ "lines": [
+  {
+   "text": "Attention, de faux skills Claude Code circulent sur GitHub.",
+   "say": "Attention, de faux skills Claude Code circulent sur {en:GitHub}.",
+   "start": 0,
+   "end": 3.4,
+   "emo": "(serious tone)"
+  },
+  {
+   "text": "Ce sont des copies « améliorées » de skills très connus, et elles marchent comme l'original.",
+   "say": "Ce sont des copies « améliorées » de skills très connus, et elles marchent comme l'original.",
+   "start": 3.4,
+   "end": 7.24
+  },
+  {
+   "text": "Mais en cachette, elles installent un voleur de mots de passe sur Windows.",
+   "say": "Mais en cachette, elles installent un voleur de mots de passe sur Windows.",
+   "start": 7.24,
+   "end": 10.32
+  },
+  {
+   "text": "Selon la société AIR, 487 dépôts étaient concernés au 26 novembre.",
+   "say": "Selon la société AIR, quatre cent quatre-vingt-sept dépôts étaient concernés au 26 novembre.",
+   "start": 10.32,
+   "end": 14.57
+  },
+  {
+   "text": "L'astuce : un vrai programme signé, renommé, qui charge une DLL piégée.",
+   "say": "L'astuce : un vrai programme signé, renommé, qui charge une D L L piégée.",
+   "start": 14.57,
+   "end": 18.17
+  },
+  {
+   "text": "Cette DLL demande aussi à Defender de l'ignorer.",
+   "say": "Cette D L L demande aussi à {en:Defender} de l'ignorer.",
+   "start": 18.17,
+   "end": 21.42
+  },
+  {
+   "text": "Un de ces faux skills était même noté « sûr » par trois audits.",
+   "say": "Un de ces faux skills était même noté « sûr » par trois audits.",
+   "start": 21.42,
+   "end": 24.32
+  },
+  {
+   "text": "Le compte d'origine est supprimé, mais ses copies sont restées en ligne.",
+   "say": "Le compte d'origine est supprimé, mais ses copies sont restées en ligne.",
+   "start": 24.32,
+   "end": 27.32
+  },
+  {
+   "text": "Ton réflexe : installe un skill depuis son auteur d'origine, et regarde ce qu'il contient.",
+   "say": "Ton réflexe : installe un skill depuis son auteur d'origine, et regarde ce qu'il contient.",
+   "start": 27.32,
+   "end": 30.92
+  },
+  {
+   "text": "Si tu l'as lancé sur Windows, réinstalle, et change tes mots de passe depuis un autre appareil.",
+   "say": "Si tu l'as lancé sur Windows, réinstalle, et change tes mots de passe depuis un autre appareil.",
+   "start": 30.92,
+   "end": 34.82
+  },
+  {
+   "text": "Commente « SKILL », et je t'envoie la ressource en message privé.",
+   "say": "Commente skill, et je t'envoie la ressource en message privé.",
+   "start": 34.82,
+   "end": 37.55,
+   "emo": "(joyful)"
+  }
+ ]
+}
