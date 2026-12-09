@@ -1,0 +1,23 @@
+{
+  "slug": "interoperable-context",
+  "mot": "CONTEXT",
+  "titre": "Interoperable Context : OpenAI, Microsoft, NVIDIA et Notion veulent un contexte d'agent portable",
+  "resume": "Ce que dit la lettre du 7 décembre 2026 : des instructions, skills, plugins et documents qui suivent l'utilisateur d'un agent IA à l'autre — et ce qu'elle ne dit pas encore.",
+  "points": [
+    "Le 7 décembre 2026, OpenAI, Microsoft, NVIDIA et Notion ont publié une lettre publique et lancé un groupe de travail « Interoperable Context ».",
+    "L'idée : que les bases de connaissances, plugins, skills, instructions et documents d'un utilisateur puissent passer d'un agent à un autre.",
+    "Ils promettent d'adopter et d'étendre les standards existants, et d'en créer là où il n'y en a pas. Quatre sont cités : MCP, AGENTS.md, Agent Skills et Agent Plugins.",
+    "Les historiques de conversation, les mémoires et la personnalisation peuvent rester privés : tout n'a pas à être interopérable.",
+    "Limites : selon la presse, la lettre ne donne ni calendrier, ni gouvernance, ni première spécification. Anthropic, qui a créé MCP, n'est pas parmi les signataires."
+  ],
+  "sources": [
+    {"titre": "Interoperable Context — la lettre (7 déc. 2026)", "url": "https://interoperable-context.org/letter"},
+    {"titre": "Implicator — Nvidia, OpenAI, Microsoft and Notion start an agent context group", "url": "https://www.implicator.ai/nvidia-openai-microsoft-notion-form-new-consortium-expand/"},
+    {"titre": "OpenTools — what the pledge covers and what you can do today", "url": "https://opentools.ai/news/interoperable-context-openai-microsoft-nvidia-notion-ai-agents-guide"},
+    {"titre": "Technology.org — Interoperable Context pledge (8 déc. 2026)", "url": "https://www.technology.org/2026/12/08/interoperable-context-pledge-openai-microsoft-nvidia-notion-ai-agents/"}
+  ],
+  "tags": ["agents IA", "standards", "MCP", "OpenAI", "Microsoft"],
+  "date": "2026-12-09",
+  "video": "interoperable-context.mp4",
+  "thumb_at": 10.4
+}

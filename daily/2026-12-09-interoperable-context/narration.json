@@ -1,0 +1,75 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 38.0,
+ "lines": [
+  {
+   "text": "OpenAI, Microsoft, NVIDIA et Notion publient une lettre commune.",
+   "say": "{en:OpenAI}, {en:Microsoft}, {en:NVIDIA} et {en:Notion} publient une lettre commune.",
+   "start": 0,
+   "end": 3.7,
+   "emo": "(serious tone)"
+  },
+  {
+   "text": "Leur idée : que ton contexte d'agent IA te suive d'un outil à l'autre.",
+   "say": "Leur idée : que ton contexte d'agent I A te suive d'un outil à l'autre.",
+   "start": 3.7,
+   "end": 7.2
+  },
+  {
+   "text": "Le contexte, c'est tes instructions, tes skills, tes plugins et tes documents.",
+   "say": "Le contexte, c'est tes instructions, tes {en:skills}, tes {en:plugins} et tes documents.",
+   "start": 7.2,
+   "end": 11.2
+  },
+  {
+   "text": "Aujourd'hui, si tu changes d'agent, tu dois tout refaire.",
+   "say": "Aujourd'hui, si tu changes d'agent, tu dois tout refaire.",
+   "start": 11.2,
+   "end": 13.9
+  },
+  {
+   "text": "Ils promettent d'adopter et d'étendre les standards qui existent déjà.",
+   "say": "Ils promettent d'adopter et d'étendre les standards qui existent déjà.",
+   "start": 13.9,
+   "end": 17.2
+  },
+  {
+   "text": "Ils en citent quatre : MCP, AGENTS.md, Agent Skills et Agent Plugins.",
+   "say": "Ils en citent quatre : M C P, {en:agents dot md}, {en:Agent Skills} et {en:Agent Plugins}.",
+   "start": 17.2,
+   "end": 21.4
+  },
+  {
+   "text": "Les historiques de conversation et la mémoire peuvent rester privés.",
+   "say": "Les historiques de conversation et la mémoire peuvent rester privés.",
+   "start": 21.4,
+   "end": 24.6
+  },
+  {
+   "text": "Mais la lettre ne donne ni calendrier, ni première spécification.",
+   "say": "Mais la lettre ne donne ni calendrier, ni première spécification.",
+   "start": 24.6,
+   "end": 27.8
+  },
+  {
+   "text": "Anthropic, qui a créé MCP, ne fait pas partie des signataires.",
+   "say": "{en:Anthropic}, qui a créé M C P, ne fait pas partie des signataires.",
+   "start": 27.8,
+   "end": 31.3
+  },
+  {
+   "text": "Si ça aboutit, un skill écrit une fois pourrait marcher partout.",
+   "say": "Si ça aboutit, un {en:skill} écrit une fois pourrait marcher partout.",
+   "start": 31.3,
+   "end": 34.6
+  },
+  {
+   "text": "Commente « CONTEXT », et je t'envoie la ressource en message privé.",
+   "say": "Commente {en:context}, et je t'envoie la ressource en message privé.",
+   "start": 34.6,
+   "end": 38.0,
+   "emo": "(joyful)"
+  }
+ ]
+}

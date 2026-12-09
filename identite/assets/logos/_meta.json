@@ -292,5 +292,14 @@
  "amazon": {
   "title": "Amazon",
   "hex": "FF9900"
+ },
+ "notion": {
+  "title": "Notion",
+  "hex": "000000"
+ },
+ "microsoft": {
+  "title": "microsoft",
+  "hex": "",
+  "colored": true
  }
 }

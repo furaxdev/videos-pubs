@@ -1,0 +1,9 @@
+{
+ "titre": "OpenAI, Microsoft, NVIDIA et Notion veulent un contexte d'agent portable",
+ "description": "Le 7 déc. 2026, OpenAI, Microsoft, NVIDIA et Notion ont publié la lettre « Interoperable Context » : tes instructions, skills, plugins et documents pourraient suivre d'un agent IA à l'autre, via des standards comme MCP et AGENTS.md. Limite : pour l'instant, ni calendrier ni première spécification, et Anthropic n'est pas signataire. Source : interoperable-context.org. Commente CONTEXT et je t'envoie la ressource en DM.",
+ "hashtags": ["#IA", "#AgentsIA", "#MCP", "#OpenAI", "#Microsoft", "#Tech", "#Shorts"],
+ "mot_cta": "CONTEXT",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=CONTEXT",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": ["https://interoperable-context.org/letter", "https://www.implicator.ai/nvidia-openai-microsoft-notion-form-new-consortium-expand/"]
+}
