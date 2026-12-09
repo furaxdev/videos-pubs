@@ -5,7 +5,7 @@
  "lines": [
   {
    "text": "OpenAI, Microsoft, NVIDIA et Notion publient une lettre commune.",
-   "say": "{en:OpenAI}, {en:Microsoft}, {en:NVIDIA} et {en:Notion} publient une lettre commune.",
+   "say": "OpenAI, Microsoft, NVIDIA et Notion publient une lettre commune.",
    "start": 0,
    "end": 3.7,
    "emo": "(serious tone)"
@@ -18,7 +18,7 @@
   },
   {
    "text": "Le contexte, c'est tes instructions, tes skills, tes plugins et tes documents.",
-   "say": "Le contexte, c'est tes instructions, tes {en:skills}, tes {en:plugins} et tes documents.",
+   "say": "Le contexte, c'est tes instructions, tes skills, tes plugins et tes documents.",
    "start": 7.2,
    "end": 11.2
   },
@@ -36,7 +36,7 @@
   },
   {
    "text": "Ils en citent quatre : MCP, AGENTS.md, Agent Skills et Agent Plugins.",
-   "say": "Ils en citent quatre : M C P, {en:agents dot md}, {en:Agent Skills} et {en:Agent Plugins}.",
+   "say": "Ils en citent quatre : M C P, agents point M D, Agent Skills et Agent Plugins.",
    "start": 17.2,
    "end": 21.4
   },
@@ -54,19 +54,19 @@
   },
   {
    "text": "Anthropic, qui a créé MCP, ne fait pas partie des signataires.",
-   "say": "{en:Anthropic}, qui a créé M C P, ne fait pas partie des signataires.",
+   "say": "Anthropic, qui a créé M C P, ne fait pas partie des signataires.",
    "start": 27.8,
    "end": 31.3
   },
   {
    "text": "Si ça aboutit, un skill écrit une fois pourrait marcher partout.",
-   "say": "Si ça aboutit, un {en:skill} écrit une fois pourrait marcher partout.",
+   "say": "Si ça aboutit, un skill écrit une fois pourrait marcher partout.",
    "start": 31.3,
    "end": 34.6
   },
   {
    "text": "Commente « CONTEXT », et je t'envoie la ressource en message privé.",
-   "say": "Commente {en:context}, et je t'envoie la ressource en message privé.",
+   "say": "Commente context, et je t'envoie la ressource en message privé.",
    "start": 34.6,
    "end": 38.0,
    "emo": "(joyful)"

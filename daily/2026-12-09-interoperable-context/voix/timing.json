@@ -3,8 +3,8 @@
   "i": 0,
   "text": "OpenAI, Microsoft, NVIDIA et Notion publient une lettre commune.",
   "start": 0.1,
-  "end": 3.514,
-  "speed": 1.261,
+  "end": 3.26,
+  "speed": 1.22,
   "window": [
    0,
    3.7
@@ -14,7 +14,7 @@
   "i": 1,
   "text": "Leur idée : que ton contexte d'agent IA te suive d'un outil à l'autre.",
   "start": 3.8,
-  "end": 6.468,
+  "end": 6.927,
   "speed": 1.22,
   "window": [
    3.7,
@@ -25,7 +25,7 @@
   "i": 2,
   "text": "Le contexte, c'est tes instructions, tes skills, tes plugins et tes documents.",
   "start": 7.3,
-  "end": 11.005,
+  "end": 10.478,
   "speed": 1.22,
   "window": [
    7.2,
@@ -36,7 +36,7 @@
   "i": 3,
   "text": "Aujourd'hui, si tu changes d'agent, tu dois tout refaire.",
   "start": 11.3,
-  "end": 13.392,
+  "end": 13.145,
   "speed": 1.22,
   "window": [
    11.2,
@@ -47,7 +47,7 @@
   "i": 4,
   "text": "Ils promettent d'adopter et d'étendre les standards qui existent déjà.",
   "start": 14.0,
-  "end": 16.639,
+  "end": 16.482,
   "speed": 1.22,
   "window": [
    13.9,
@@ -58,7 +58,7 @@
   "i": 5,
   "text": "Ils en citent quatre : MCP, AGENTS.md, Agent Skills et Agent Plugins.",
   "start": 17.3,
-  "end": 20.969,
+  "end": 21.05,
   "speed": 1.22,
   "window": [
    17.2,
@@ -69,7 +69,7 @@
   "i": 6,
   "text": "Les historiques de conversation et la mémoire peuvent rester privés.",
   "start": 21.5,
-  "end": 23.979,
+  "end": 23.622,
   "speed": 1.22,
   "window": [
    21.4,
@@ -80,7 +80,7 @@
   "i": 7,
   "text": "Mais la lettre ne donne ni calendrier, ni première spécification.",
   "start": 24.7,
-  "end": 27.187,
+  "end": 27.519,
   "speed": 1.22,
   "window": [
    24.6,
@@ -91,7 +91,7 @@
   "i": 8,
   "text": "Anthropic, qui a créé MCP, ne fait pas partie des signataires.",
   "start": 27.9,
-  "end": 30.343,
+  "end": 30.673,
   "speed": 1.22,
   "window": [
    27.8,
@@ -102,7 +102,7 @@
   "i": 9,
   "text": "Si ça aboutit, un skill écrit une fois pourrait marcher partout.",
   "start": 31.4,
-  "end": 34.094,
+  "end": 33.815,
   "speed": 1.22,
   "window": [
    31.3,
@@ -113,7 +113,7 @@
   "i": 10,
   "text": "Commente « CONTEXT », et je t'envoie la ressource en message privé.",
   "start": 34.7,
-  "end": 37.084,
+  "end": 37.018,
   "speed": 1.22,
   "window": [
    34.6,
