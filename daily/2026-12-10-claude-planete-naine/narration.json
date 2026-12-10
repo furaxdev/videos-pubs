@@ -1,7 +1,7 @@
 {
  "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
  "speed": 1.22,
- "duration": 31.38,
+ "duration": 37.41,
  "lines": [
   {
    "text": "Un doctorant a demandé à Claude de chercher la Planète 9.",
@@ -64,6 +64,19 @@
    "start": 28.65,
    "end": 31.38,
    "emo": "(joyful)"
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "start": 31.38,
+   "end": 33.94,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 33.94,
+   "end": 37.41
   }
  ]
 }

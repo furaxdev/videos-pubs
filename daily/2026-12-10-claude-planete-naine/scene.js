@@ -1,5 +1,5 @@
 // Claude trouve une candidate planète naine dans des données publiques (Anthropic, 8 déc. 2026) — voix Fish « Unique », sous-titres de narration en bas.
-const cv = document.getElementById('c'), ctx = cv.getContext('2d'), DURATION = 31.6;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'), DURATION = 37.41;
 const X = 90, CX = 540, SAFE_K = 840 / 900;   // le contenu occupe x 120–960 après mise à l'échelle
 const NARR = [
   [0, 2.83, "Un doctorant a demandé à Claude de chercher la Planète 9.", C.blue],
@@ -11,7 +11,9 @@ const NARR = [
   [17.7, 21.66, "Une équipe du MIT l'avait repéré de son côté, et l'orbite devient quatre fois plus précise.", C.blue],
   [21.66, 24.98, "Mais attention : c'est un candidat, pas une planète naine confirmée.", C.amber],
   [24.98, 28.65, "Sa taille dépend de sa réflectivité, estimée différemment par les deux équipes.", C.amber],
-  [28.65, 31.38, "Commente « ASTRE », et je t'envoie la ressource en message privé.", C.blue]
+  [28.65, 31.38, "Commente « ASTRE », et je t'envoie la ressource en message privé.", C.blue],
+  [31.38, 33.94, "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.", C.blue],
+  [33.94, 37.41, "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.", C.blue]
 ];
 const TIM = (typeof TIMING !== 'undefined') ? TIMING : null;
 function subtitles(t) {
@@ -113,7 +115,7 @@ function mainFrame(t) {
     textFx(ctx, lt, { style: 'focus', text: 'deux estimations', x: CX, y: 1052, size: 44, color: C.amber, delay: 1.8, hold: 1.0, weight: 800, align: 'center', font: 'Inter Display' });
   });
   // 9. appel à l'action
-  if (t >= 28.65) { const k = t - 28.65, WORD = 'ASTRE', inq = ease.out(seg(k, .1, .6)), send = seg(k, 1.3, 1.45), outq = ease.inout(seg(k, 1.5, 1.95)), cx0 = 90, cy0 = 640, W0 = 900, H0 = 200;
+  if (t >= 28.65 && t < 31.38) { const k = t - 28.65, WORD = 'ASTRE', inq = ease.out(seg(k, .1, .6)), send = seg(k, 1.3, 1.45), outq = ease.inout(seg(k, 1.5, 1.95)), cx0 = 90, cy0 = 640, W0 = 900, H0 = 200;
     if (outq < 1) { ctx.save(); ctx.globalAlpha = clamp(inq * 2) * (1 - outq); ctx.translate(0, (1 - inq) * 40 - outq * 120);
       ctx.fillStyle = C.blue; ctx.beginPath(); ctx.roundRect(cx0 + 14, cy0 + 14, W0, H0, 28); ctx.fill(); ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(cx0, cy0, W0, H0, 28); ctx.fill(); ctx.stroke();
       ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(cx0 + 70, cy0 + 100, 38, 0, 7); ctx.fill(); txt(ctx, 'F', cx0 + 70, cy0 + 116, 44, '#fff', { font: 'Inter Display', align: 'center', ls: 0 });
@@ -124,6 +126,21 @@ function mainFrame(t) {
     if (k >= 1.8) { const bob = Math.sin(t * 5) * 8; ctx.save(); ctx.translate(0, bob); draw(ctx, t, { path: new Path2D('M6 12h36v24H6zM6 14l18 14 18-14'), cx: CX, cy: 800, size: 300, delay: 28.65 + 1.8, color: C.blue, len: 230 });
       const bq = ease.out(seg(k, 2.4, 2.7)); if (bq > 0) { ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(CX + 150, 690, 34 * bq, 0, 7); ctx.fill(); txt(ctx, '1', CX + 150, 702, 36 * bq, '#fff', { font: 'Inter Display', align: 'center', ls: 0 }); }
       ctx.restore(); } }
+  // 10. fin : « Moi, c'est FuraxDev… » puis like / abonne-toi (kit3)
+  { const f = ease.in(seg(t, 31.08, 31.38)); if (f > 0 && f < 1 || (t >= 31.08 && t < 31.38)) { ctx.fillStyle = `rgba(255,255,255,${f})`; ctx.fillRect(0, 0, 1080, 1920); } }
+  scene(t, 31.38, 33.94, lt => {
+    ctx.translate(0, Math.sin(lt * 1.3 + 1) * 7);
+    textFx(ctx, lt, { style: 'blur', text: 'FuraxDev', x: CX, y: 820, size: 130, color: C.blue, delay: .1, hold: 2.4, weight: 800, align: 'center', font: 'Inter Display' });
+    badge(ctx, lt, { text: 'IA, tous les jours', cx: CX, cy: 930, color: C.ink, delay: .6 });
+    waveform(ctx, lt, { x: 240, y: 1050, w: 600, h: 110, color: C.blue, delay: .9 });
+    iconIn(ctx, lt, { name: 'bolt', cx: CX, cy: 640, size: 110, color: C.amber, delay: .2 });
+  });
+  scene(t, 33.94, 37.41, lt => {
+    ctx.translate(0, Math.sin(lt * 1.3 + 1) * 7);
+    likeSubscribe(ctx, lt, { cx: CX, cy: 820, delay: .1 });
+    avatars(ctx, lt, { cx: CX, cy: 1100, n: 5, delay: 1.0 });
+    textFx(ctx, lt, { style: 'fade', text: 'laisse la place aux autres', x: CX, y: 1260, size: 34, color: C.grey, delay: 2.0, hold: 1.2, weight: 600, align: 'center' });
+  });
   subtitles(t);
 }
 function renderFrame(t) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1080, 1920); ctx.save(); ctx.translate(540, 960); ctx.scale(SAFE_K, SAFE_K); ctx.translate(-540, -960); mainFrame(t); ctx.restore(); for (const B of WIPES) wipe(ctx, (t - (B - .25)) * 1.6, {}); progress(ctx, t / DURATION); }

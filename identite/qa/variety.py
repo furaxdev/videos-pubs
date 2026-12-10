@@ -5,6 +5,7 @@ Lit les .js du projet (scene.js…) et compte les effets du kit réellement util
 import sys, os, re, glob
 proj = os.path.abspath(sys.argv[1]); nobrand = '--no-brands' in sys.argv
 KIT = 'rise words underline strike windowBox typing draw tile counter wipe textFx'.split()
+KIT3 = 'iconIn badge progressBar toggle slider tabs tooltip callout bracket highlightBox donut sparkline gauge stepper heatGrid fileTree stars avatars radar waveform orbit countdown calendar podium flow table quote lowerThird likeSubscribe qrBox codeBlock kanban network shieldCheck scan bigStat marquee spinner typingDots icon3'.split()
 KIT2 = 'logoTile timeline versus bars notification chat diff browser icon2 photo stamp circle arrow pulse spotlight ticker ring mouse checklist'.split()
 TEXTFX = 'fade blur blurWords letters slideLeft slideDown tracking wipe focus type'.split()
 def read(p):
@@ -16,11 +17,11 @@ def read(p):
     return s
 def sig(s):
     fx = {m for m in re.findall(r"style:\s*'(\w+)'", s) if m in TEXTFX}
-    fn = {k for k in KIT + KIT2 if re.search(r'\b' + k + r'\(', s)}
+    fn = {k for k in KIT + KIT2 + KIT3 if re.search(r'\b' + k + r'\(', s)}
     lp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'logos.js'); known = set(re.findall(r'"([a-z0-9]+)":\s*\{"svg"', open(lp, encoding='utf-8').read())) if os.path.exists(lp) else set()
     logos = set(re.findall(r"(?:name|logo):\s*'([a-z0-9]+)'", s)) & known
     return fx, fn, logos
-s = read(proj); fx, fn, logos = sig(s); k2 = fn & set(KIT2); annot = fn & set('stamp circle arrow pulse spotlight ticker ring mouse checklist'.split())
+s = read(proj); fx, fn, logos = sig(s); k2 = fn & set(KIT2 + KIT3); annot = fn & set('stamp circle arrow pulse spotlight ticker ring mouse checklist'.split())
 print(f'styles de texte : {len(fx)}/10 {sorted(fx)}'); print(f'fonctions du kit utilisées : {len(fn)} — kit2 : {sorted(k2)}'); print(f'annotations : {sorted(annot)}'); print(f'logos de marques : {sorted(logos)}')
 bad = []
 if len(fx) < 5: bad.append(f'seulement {len(fx)} styles de texte différents (min 5 sur 10 : {", ".join(TEXTFX)})')
