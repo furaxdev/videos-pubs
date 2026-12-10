@@ -15,3 +15,5 @@
 - logo openai : simple-icons (CC0)
 - logo anthropic : simple-icons (CC0)
 - logo microsoft : https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg
+- logo arxiv : simple-icons (CC0)
+- logo nasa : simple-icons (CC0)

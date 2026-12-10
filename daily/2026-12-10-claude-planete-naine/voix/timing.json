@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Un doctorant a demandé à Claude de chercher la Planète 9.",
+  "start": 0.1,
+  "end": 2.432,
+  "speed": 1.22,
+  "window": [
+   0,
+   2.83
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Il ne l'a pas trouvée, mais il a trouvé autre chose.",
+  "start": 2.93,
+  "end": 4.894,
+  "speed": 1.22,
+  "window": [
+   2.83,
+   5.29
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Un objet de 700 à 900 kilomètres, environ un tiers de Pluton.",
+  "start": 5.39,
+  "end": 8.342,
+  "speed": 1.22,
+  "window": [
+   5.29,
+   8.74
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Claude a écrit son propre code et a cherché pendant presque cinq heures.",
+  "start": 8.84,
+  "end": 11.508,
+  "speed": 1.22,
+  "window": [
+   8.74,
+   11.91
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Il a testé jusqu'à 25 000 trajectoires pour chaque zone du ciel.",
+  "start": 12.01,
+  "end": 14.75,
+  "speed": 1.22,
+  "window": [
+   11.91,
+   15.15
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Des images de plusieurs télescopes montrent le même objet.",
+  "start": 15.25,
+  "end": 17.298,
+  "speed": 1.22,
+  "window": [
+   15.15,
+   17.7
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Une équipe du MIT l'avait repéré de son côté, et l'orbite devient quatre fois plus précise.",
+  "start": 17.8,
+  "end": 21.259,
+  "speed": 1.22,
+  "window": [
+   17.7,
+   21.66
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Mais attention : c'est un candidat, pas une planète naine confirmée.",
+  "start": 21.76,
+  "end": 24.575,
+  "speed": 1.22,
+  "window": [
+   21.66,
+   24.98
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Sa taille dépend de sa réflectivité, estimée différemment par les deux équipes.",
+  "start": 25.08,
+  "end": 28.246,
+  "speed": 1.22,
+  "window": [
+   24.98,
+   28.65
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Commente « ASTRE », et je t'envoie la ressource en message privé.",
+  "start": 28.75,
+  "end": 30.982,
+  "speed": 1.22,
+  "window": [
+   28.65,
+   31.38
+  ]
+ }
+]

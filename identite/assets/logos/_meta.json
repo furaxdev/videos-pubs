@@ -301,5 +301,13 @@
   "title": "microsoft",
   "hex": "",
   "colored": true
+ },
+ "arxiv": {
+  "title": "arXiv",
+  "hex": "B31B1B"
+ },
+ "nasa": {
+  "title": "NASA",
+  "hex": "E03C31"
  }
 }

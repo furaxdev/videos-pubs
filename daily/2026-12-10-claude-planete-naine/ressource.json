@@ -1,0 +1,22 @@
+{
+  "slug": "claude-planete-naine",
+  "mot": "ASTRE",
+  "titre": "Claude trouve une candidate planète naine dans des données de télescopes publiques",
+  "resume": "Un doctorant de Toronto a demandé à Claude de chercher la Planète 9. Claude ne l'a pas trouvée, mais a repéré un objet de 700 à 900 km — un candidat, déjà vu indépendamment par une équipe du MIT.",
+  "points": [
+    "Selon Anthropic (8 déc. 2026), Nolan Koblischke, doctorant à l'Université de Toronto, a demandé à Claude de chercher la Planète 9 dans des données de télescopes publiques. Elle n'a pas été trouvée.",
+    "Claude a écrit son propre logiciel de recherche (« shift and stack ») et testé jusqu'à 25 000 trajectoires par zone du ciel, en un peu moins de cinq heures.",
+    "L'objet mesure environ 700 à 900 km (selon sa réflectivité), soit environ un tiers du diamètre de Pluton ; des images de plusieurs télescopes le montrent.",
+    "Une équipe du MIT l'avait repéré de son côté (TESS TNO-2) ; combinées, les données donnent une orbite environ quatre fois plus précise.",
+    "Limites : c'est un candidat, pas une planète naine reconnue, et la taille dépend de la réflectivité supposée (0,11 chez Anthropic, 0,08 chez le MIT)."
+  ],
+  "sources": [
+    {"titre": "Anthropic — Using Claude to find a new dwarf planet candidate in public telescope data", "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"},
+    {"titre": "arXiv — Eleven Trans-Neptunian Objects and Eight Candidates Discovered by TESS (MIT)", "url": "https://arxiv.org/abs/2611.18452"},
+    {"titre": "The Neuron — Everything in AI Today, 9 déc. 2026", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/"}
+  ],
+  "tags": ["Claude", "astronomie", "Anthropic", "science", "IA"],
+  "date": "2026-12-10",
+  "video": "claude-planete-naine.mp4",
+  "thumb_at": 8.2
+}

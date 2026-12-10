@@ -1,0 +1,9 @@
+{
+  "titre": "Claude a trouvé un possible astre dans des données publiques",
+  "description": "Selon Anthropic (8 déc. 2026), un doctorant a demandé à Claude de chercher la Planète 9. Elle n'a pas été trouvée, mais Claude a repéré en moins de 5 h un objet de 700 à 900 km, vu aussi par une équipe du MIT. Limite : c'est un candidat, pas une planète naine confirmée. Sources : anthropic.com/research, arxiv.org/abs/2611.18452. Commente ASTRE et je t'envoie la ressource en DM.",
+  "hashtags": ["#IA", "#Claude", "#Anthropic", "#Astronomie", "#Science", "#Tech", "#Shorts"],
+  "mot_cta": "ASTRE",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=ASTRE",
+  "heure_publication": "12:30 Europe/Paris",
+  "sources": ["https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data", "https://arxiv.org/abs/2611.18452"]
+}

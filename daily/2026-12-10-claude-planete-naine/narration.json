@@ -1,0 +1,69 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 31.38,
+ "lines": [
+  {
+   "text": "Un doctorant a demandé à Claude de chercher la Planète 9.",
+   "say": "Un doctorant a demandé à Claude de chercher la planète neuf.",
+   "start": 0,
+   "end": 2.83,
+   "emo": "(serious tone)"
+  },
+  {
+   "text": "Il ne l'a pas trouvée, mais il a trouvé autre chose.",
+   "say": "Il ne l'a pas trouvée, mais il a trouvé autre chose.",
+   "start": 2.83,
+   "end": 5.29
+  },
+  {
+   "text": "Un objet de 700 à 900 kilomètres, environ un tiers de Pluton.",
+   "say": "Un objet de 700 à 900 kilomètres, environ un tiers de Pluton.",
+   "start": 5.29,
+   "end": 8.74
+  },
+  {
+   "text": "Claude a écrit son propre code et a cherché pendant presque cinq heures.",
+   "say": "Claude a écrit son propre code et a cherché pendant presque cinq heures.",
+   "start": 8.74,
+   "end": 11.91
+  },
+  {
+   "text": "Il a testé jusqu'à 25 000 trajectoires pour chaque zone du ciel.",
+   "say": "Il a testé jusqu'à 25 000 trajectoires pour chaque zone du ciel.",
+   "start": 11.91,
+   "end": 15.15
+  },
+  {
+   "text": "Des images de plusieurs télescopes montrent le même objet.",
+   "say": "Des images de plusieurs télescopes montrent le même objet.",
+   "start": 15.15,
+   "end": 17.7
+  },
+  {
+   "text": "Une équipe du MIT l'avait repéré de son côté, et l'orbite devient quatre fois plus précise.",
+   "say": "Une équipe du MIT l'avait repéré de son côté, et l'orbite devient quatre fois plus précise.",
+   "start": 17.7,
+   "end": 21.66
+  },
+  {
+   "text": "Mais attention : c'est un candidat, pas une planète naine confirmée.",
+   "say": "Mais attention : c'est un candidat, pas une planète naine confirmée.",
+   "start": 21.66,
+   "end": 24.98
+  },
+  {
+   "text": "Sa taille dépend de sa réflectivité, estimée différemment par les deux équipes.",
+   "say": "Sa taille dépend de sa réflectivité, estimée différemment par les deux équipes.",
+   "start": 24.98,
+   "end": 28.65
+  },
+  {
+   "text": "Commente « ASTRE », et je t'envoie la ressource en message privé.",
+   "say": "Commente astre, et je t'envoie la ressource en message privé.",
+   "start": 28.65,
+   "end": 31.38,
+   "emo": "(joyful)"
+  }
+ ]
+}
