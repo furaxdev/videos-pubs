@@ -309,5 +309,17 @@
  "nasa": {
   "title": "NASA",
   "hex": "E03C31"
+ },
+ "kde": {
+  "title": "KDE",
+  "hex": "1D99F3"
+ },
+ "gnome": {
+  "title": "GNOME",
+  "hex": "4A86CF"
+ },
+ "drupal": {
+  "title": "Drupal",
+  "hex": "0678BE"
  }
 }

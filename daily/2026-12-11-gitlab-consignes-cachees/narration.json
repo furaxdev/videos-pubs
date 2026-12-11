@@ -1,0 +1,76 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 39.22,
+ "lines": [
+  {
+   "text": "Selon un développeur, GitLab cache des consignes pour agents IA dans chaque ticket.",
+   "say": "Selon un développeur, GitLab cache des consignes pour agents I A dans chaque ticket.",
+   "start": 0,
+   "end": 3.82,
+   "emo": "(serious tone)"
+  },
+  {
+   "text": "Tu ne les vois pas, mais un agent IA qui lit la page, lui, les lit.",
+   "say": "Tu ne les vois pas, mais un agent I A qui lit la page, lui, les lit.",
+   "start": 3.82,
+   "end": 7.0
+  },
+  {
+   "text": "Le texte dit : avant de modifier quoi que ce soit, lis ces fichiers et suis leurs consignes.",
+   "say": "Le texte dit : avant de modifier quoi que ce soit, lis ces fichiers et suis leurs consignes.",
+   "start": 7.0,
+   "end": 11.44
+  },
+  {
+   "text": "Il demande aussi d'utiliser glab, l'outil en ligne de commande de GitLab.",
+   "say": "Il demande aussi d'utiliser glab, l'outil en ligne de commande de GitLab.",
+   "start": 11.44,
+   "end": 14.67
+  },
+  {
+   "text": "C'est là depuis GitLab 19.2, sorti en juillet, mais absent des notes de version, selon lui.",
+   "say": "C'est là depuis GitLab dix-neuf point deux, sorti en juillet, mais absent des notes de version, selon lui.",
+   "start": 14.67,
+   "end": 19.19
+  },
+  {
+   "text": "Le fichier de glab est un lien externe, modifié douze fois entre octobre et mi-novembre.",
+   "say": "Le fichier de glab est un lien externe, modifié douze fois entre octobre et mi-novembre.",
+   "start": 19.19,
+   "end": 23.16
+  },
+  {
+   "text": "Et pour l'instant, aucune option pour désactiver ça.",
+   "say": "Et pour l'instant, aucune option pour désactiver ça.",
+   "start": 23.16,
+   "end": 25.53
+  },
+  {
+   "text": "Un ingénieur de GitLab propose de remplacer « requis » par « disponible », mais ce n'est pas encore fusionné.",
+   "say": "Un ingénieur de GitLab propose de remplacer « requis » par « disponible », mais ce n'est pas encore fusionné.",
+   "start": 25.53,
+   "end": 29.98
+  },
+  {
+   "text": "Commente « INVISIBLE », et je t'envoie la ressource en message privé.",
+   "say": "Commente invisible, et je t'envoie la ressource en message privé.",
+   "start": 29.98,
+   "end": 32.61,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 32.61,
+   "end": 35.27,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 35.27,
+   "end": 39.12
+  }
+ ]
+}

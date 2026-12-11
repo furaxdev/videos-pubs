@@ -41,7 +41,7 @@ const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ?
   // états de la recherche (mobile)
   for (const q of ['hack', 'zzzz', 'agents securite', '']) { const ctx = await b.newContext({ viewport: { width: 360, height: 740 } }), p = await ctx.newPage(); await p.goto('file://' + path.join(DIST, 'index.html')); await p.fill('#q', q); await p.waitForTimeout(200);
     const st = await p.evaluate(() => ({ cards: [...document.querySelectorAll('.card')].filter(c => c.style.display !== 'none').length, none: getComputedStyle(document.getElementById('none')).display !== 'none', found: document.getElementById('found').textContent })); 
-    const exp = { hack: [1, false], zzzz: [0, true], 'agents securite': [2, false], '': [pages.length - 1, false] }[q]; if (st.cards !== exp[0] || st.none !== exp[1]) add('recherche : résultat inattendu', `« ${q} » → ${JSON.stringify(st)}`); await ctx.close(); }
+    const exp = { hack: [1, false], zzzz: [0, true], 'agents securite': [3, false], '': [pages.length - 1, false] }[q]; if (st.cards !== exp[0] || st.none !== exp[1]) add('recherche : résultat inattendu', `« ${q} » → ${JSON.stringify(st)}`); await ctx.close(); }
   await b.close();
   const keys = [...found.keys()]; if (!keys.length) { console.log('QA SITE : aucun problème'); return; }
   console.log(`QA SITE : ${keys.length} type(s) de problème`); keys.forEach(k => { const s = [...found.get(k)]; console.log(` - ${k}  (${s.length}×)`); s.slice(0, 4).forEach(x => console.log('     ' + x)); }); process.exit(1);

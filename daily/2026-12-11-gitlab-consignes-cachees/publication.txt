@@ -1,0 +1,14 @@
+YOUTUBE
+GitLab cache des consignes pour agents IA dans tes tickets
+Selon un développeur, depuis GitLab 19.2 chaque page de ticket contient un bloc HTML invisible qui dit aux agents IA de lire des fichiers et d'utiliser glab. Limite : le risque vient surtout d'un fichier externe modifiable ; GitLab propose d'adoucir le texte (pas encore fusionné). Sources : blog.dera.page, gitlab.com (MR 280416). Commente INVISIBLE et je t'envoie la ressource en DM.
+#IA #GitLab #Cybersécurité #PromptInjection #Dev #Tech #Shorts
+
+TIKTOK
+GitLab cache des consignes pour agents IA dans chaque ticket. Commente INVISIBLE ! #IA #GitLab #Cybersécurité
+
+INSTAGRAM
+Selon un développeur, depuis GitLab 19.2 chaque page de ticket contient un bloc HTML invisible qui dit aux agents IA de lire des fichiers et d'utiliser glab. Limite : le risque vient surtout d'un fichier externe modifiable ; GitLab propose d'adoucir le texte (pas encore fusionné). Sources : blog.dera.page, gitlab.com (MR 280416). Commente INVISIBLE et je t'envoie la ressource en DM.
+
+#IA #GitLab #Cybersécurité #PromptInjection #Dev #Tech
+
+DM : https://furaxdev-ressources.vercel.app/?q=INVISIBLE

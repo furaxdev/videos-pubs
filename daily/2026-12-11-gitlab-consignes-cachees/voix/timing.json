@@ -1,0 +1,123 @@
+[
+ {
+  "i": 0,
+  "text": "Selon un développeur, GitLab cache des consignes pour agents IA dans chaque ticket.",
+  "start": 0.1,
+  "end": 3.422,
+  "speed": 1.22,
+  "window": [
+   0,
+   3.82
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Tu ne les vois pas, mais un agent IA qui lit la page, lui, les lit.",
+  "start": 3.92,
+  "end": 6.599,
+  "speed": 1.22,
+  "window": [
+   3.82,
+   7.0
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Le texte dit : avant de modifier quoi que ce soit, lis ces fichiers et suis leurs consignes.",
+  "start": 7.1,
+  "end": 11.038,
+  "speed": 1.22,
+  "window": [
+   7.0,
+   11.44
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Il demande aussi d'utiliser glab, l'outil en ligne de commande de GitLab.",
+  "start": 11.54,
+  "end": 14.271,
+  "speed": 1.22,
+  "window": [
+   11.44,
+   14.67
+  ]
+ },
+ {
+  "i": 4,
+  "text": "C'est là depuis GitLab 19.2, sorti en juillet, mais absent des notes de version, selon lui.",
+  "start": 14.77,
+  "end": 18.788,
+  "speed": 1.22,
+  "window": [
+   14.67,
+   19.19
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Le fichier de glab est un lien externe, modifié douze fois entre octobre et mi-novembre.",
+  "start": 19.29,
+  "end": 22.764,
+  "speed": 1.22,
+  "window": [
+   19.19,
+   23.16
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Et pour l'instant, aucune option pour désactiver ça.",
+  "start": 23.26,
+  "end": 25.132,
+  "speed": 1.22,
+  "window": [
+   23.16,
+   25.53
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Un ingénieur de GitLab propose de remplacer « requis » par « disponible », mais ce n'est pas encore fusionné.",
+  "start": 25.63,
+  "end": 29.58,
+  "speed": 1.22,
+  "window": [
+   25.53,
+   29.98
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Commente « INVISIBLE », et je t'envoie la ressource en message privé.",
+  "start": 30.08,
+  "end": 32.208,
+  "speed": 1.22,
+  "window": [
+   29.98,
+   32.61
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 32.71,
+  "end": 34.865,
+  "speed": 1.22,
+  "window": [
+   32.61,
+   35.27
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 35.37,
+  "end": 38.719,
+  "speed": 1.22,
+  "window": [
+   35.27,
+   39.12
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+{
+  "titre": "GitLab cache des consignes pour agents IA dans tes tickets",
+  "description": "Selon un développeur, depuis GitLab 19.2 chaque page de ticket contient un bloc HTML invisible qui dit aux agents IA de lire des fichiers et d'utiliser glab. Limite : le risque vient surtout d'un fichier externe modifiable ; GitLab propose d'adoucir le texte (pas encore fusionné). Sources : blog.dera.page, gitlab.com (MR 280416). Commente INVISIBLE et je t'envoie la ressource en DM.",
+  "hashtags": ["#IA", "#GitLab", "#Cybersécurité", "#PromptInjection", "#Dev", "#Tech", "#Shorts"],
+  "mot_cta": "INVISIBLE",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=INVISIBLE",
+  "heure_publication": "12:30 Europe/Paris",
+  "sources": ["https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/", "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416"]
+}
