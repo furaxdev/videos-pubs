@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "OpenAI sort GPT-6.3 Astra, et il talonne Claude Fable 5.2.",
+  "start": 0.1,
+  "end": 3.706,
+  "speed": 1.23,
+  "window": [
+   0,
+   3.9
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Selon Artificial Analysis, il fait 64 sur son indice d'intelligence, contre 65 pour Fable.",
+  "start": 4.0,
+  "end": 8.65,
+  "speed": 1.22,
+  "window": [
+   3.9,
+   9.0
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Mais il coûte environ quatre fois moins par tâche : 6,13 $ contre 26,54 $.",
+  "start": 9.1,
+  "end": 12.952,
+  "speed": 1.22,
+  "window": [
+   9.0,
+   13.6
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Les prix de l'API ne bougent pas : 8 $ en entrée et 40 $ en sortie, par million de tokens.",
+  "start": 13.7,
+  "end": 17.815,
+  "speed": 1.22,
+  "window": [
+   13.6,
+   18.4
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Nouveauté : un mode persistant, qui peut travailler jusqu'à 24 heures sur un même problème.",
+  "start": 18.5,
+  "end": 22.019,
+  "speed": 1.22,
+  "window": [
+   18.4,
+   23.0
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Limite : selon Artificial Analysis, son taux d'hallucination monte à 64 %, contre 59 % pour Fable.",
+  "start": 23.1,
+  "end": 28.511,
+  "speed": 1.22,
+  "window": [
+   23.0,
+   28.8
+  ]
+ },
+ {
+  "i": 6,
+  "text": "OpenAI note aussi qu'il va parfois au-delà de ce qu'on lui demande, surtout pour des écarts mineurs.",
+  "start": 28.9,
+  "end": 32.621,
+  "speed": 1.22,
+  "window": [
+   28.8,
+   33.4
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « TOKENS », et je t'envoie la ressource en message privé.",
+  "start": 33.5,
+  "end": 35.736,
+  "speed": 1.22,
+  "window": [
+   33.4,
+   36.2
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 36.3,
+  "end": 38.596,
+  "speed": 1.22,
+  "window": [
+   36.2,
+   38.9
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 39.0,
+  "end": 42.593,
+  "speed": 1.22,
+  "window": [
+   38.9,
+   42.9
+  ]
+ }
+]

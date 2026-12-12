@@ -1,0 +1,9 @@
+{
+  "titre": "GPT-6.3 Astra : n°2 derrière Claude Fable 5.2, mais ~4x moins cher par tâche",
+  "description": "OpenAI sort GPT-6.3 Astra. Selon Artificial Analysis : 64 sur l'indice d'intelligence contre 65 pour Claude Fable 5.2, pour un coût par tâche d'environ 4 fois moins (6,13 $ contre 26,54 $). Prix API inchangés, mode persistant jusqu'à 24 h. Limite : taux d'hallucination plus élevé (64 % contre 59 %). Sources : openai.com, artificialanalysis.ai. Commente TOKENS et je t'envoie la ressource en DM.",
+  "hashtags": ["#IA", "#OpenAI", "#GPT", "#Claude", "#Tech", "#Dev", "#Shorts"],
+  "mot_cta": "TOKENS",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=TOKENS",
+  "heure_publication": "12:30 Europe/Paris",
+  "sources": ["https://openai.com/index/introducing-gpt-6-3-astra/", "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"]
+}

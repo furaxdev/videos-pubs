@@ -1,0 +1,22 @@
+{
+  "slug": "gpt-6-3-astra",
+  "mot": "TOKENS",
+  "titre": "GPT-6.3 Astra : presque au niveau de Claude Fable 5.2, environ 4 fois moins cher par tâche",
+  "resume": "OpenAI sort GPT-6.3 Astra. Selon Artificial Analysis, il se classe n°2 de son indice d'intelligence (64 contre 65 pour Claude Fable 5.2) pour un coût par tâche environ 4 fois plus bas, mais avec un taux d'hallucination plus élevé.",
+  "points": [
+    "OpenAI présente GPT-6.3 Astra comme son nouveau modèle phare, disponible dans ChatGPT, Codex et l'API (gpt-6.3-astra).",
+    "Selon Artificial Analysis, il obtient 64 sur son indice d'intelligence, 1 point derrière Claude Fable 5.2 (65) et devant Gemini 4 Neon (62).",
+    "Toujours selon Artificial Analysis, le coût par tâche de l'indice est de 6,13 $ pour Astra contre 26,54 $ pour Fable 5.2 (environ 4 fois plus), avec environ 6 fois moins de tokens de sortie.",
+    "Prix API inchangés par rapport à GPT-6.2 Astra : 8 $ en entrée et 40 $ en sortie par million de tokens (jusqu'à 272 000 tokens d'entrée ; 16 $ / 60 $ au-delà). Nouveauté : un mode persistant, jusqu'à 24 heures de travail sur un problème.",
+    "Limites : selon Artificial Analysis, le taux d'hallucination (AA-Omniscience) monte de 5 points à 64 %, contre 59 % pour Fable ; OpenAI note aussi que le modèle va parfois au-delà de la demande, avec des écarts surtout de faible gravité. Les scores d'OpenAI sont ceux de l'éditeur."
+  ],
+  "sources": [
+    {"titre": "OpenAI — Introducing GPT-6.3 Astra", "url": "https://openai.com/index/introducing-gpt-6-3-astra/"},
+    {"titre": "Artificial Analysis — GPT-6.3 Astra, nouveau n°2 de l'indice d'intelligence", "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"},
+    {"titre": "Hacker News — discussion (plus de 1 300 points)", "url": "https://news.ycombinator.com/"}
+  ],
+  "tags": ["OpenAI", "GPT-6.3 Astra", "Claude", "benchmarks", "IA"],
+  "date": "2026-12-12",
+  "video": "gpt-6-3-astra.mp4",
+  "thumb_at": 2.6
+}

@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 42.9,
+ "lines": [
+  {
+   "text": "OpenAI sort GPT-6.3 Astra, et il talonne Claude Fable 5.2.",
+   "say": "OpenAI sort G P T six point trois Astra, et il talonne Claude Fable cinq point deux.",
+   "start": 0,
+   "end": 3.9,
+   "emo": "(serious tone)"
+  },
+  {
+   "text": "Selon Artificial Analysis, il fait 64 sur son indice d'intelligence, contre 65 pour Fable.",
+   "say": "Selon Artificial Analysis, il fait soixante-quatre sur son indice d'intelligence, contre soixante-cinq pour Fable.",
+   "start": 3.9,
+   "end": 9.0
+  },
+  {
+   "text": "Mais il coûte environ quatre fois moins par tâche : 6,13 $ contre 26,54 $.",
+   "say": "Mais il coûte environ quatre fois moins par tâche : six dollars treize, contre vingt-six dollars cinquante-quatre.",
+   "start": 9.0,
+   "end": 13.6
+  },
+  {
+   "text": "Les prix de l'API ne bougent pas : 8 $ en entrée et 40 $ en sortie, par million de tokens.",
+   "say": "Les prix de l'A P I ne bougent pas : huit dollars en entrée et quarante dollars en sortie, par million de tokens.",
+   "start": 13.6,
+   "end": 18.4
+  },
+  {
+   "text": "Nouveauté : un mode persistant, qui peut travailler jusqu'à 24 heures sur un même problème.",
+   "say": "Nouveauté : un mode persistant, qui peut travailler jusqu'à vingt-quatre heures sur un même problème.",
+   "start": 18.4,
+   "end": 23.0
+  },
+  {
+   "text": "Limite : selon Artificial Analysis, son taux d'hallucination monte à 64 %, contre 59 % pour Fable.",
+   "say": "Limite : selon Artificial Analysis, son taux d'hallucination monte à soixante-quatre pour cent, contre cinquante-neuf pour cent pour Fable.",
+   "start": 23.0,
+   "end": 28.8
+  },
+  {
+   "text": "OpenAI note aussi qu'il va parfois au-delà de ce qu'on lui demande, surtout pour des écarts mineurs.",
+   "say": "OpenAI note aussi qu'il va parfois au-delà de ce qu'on lui demande, surtout pour des écarts mineurs.",
+   "start": 28.8,
+   "end": 33.4
+  },
+  {
+   "text": "Commente « TOKENS », et je t'envoie la ressource en message privé.",
+   "say": "Commente tokens, et je t'envoie la ressource en message privé.",
+   "start": 33.4,
+   "end": 36.2,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 36.2,
+   "end": 38.9,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 38.9,
+   "end": 42.9
+  }
+ ]
+}
