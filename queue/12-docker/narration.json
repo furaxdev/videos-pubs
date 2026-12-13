@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 39.15,
+ "lines": [
+  {
+   "say": "Un conteneur, c'est une boîte qui contient ton application et tout ce dont elle a besoin pour tourner.",
+   "emo": "(serious tone)",
+   "text": "Un conteneur, c'est une boîte qui contient ton application et tout ce dont elle a besoin pour tourner.",
+   "start": 0.0,
+   "end": 4.0
+  },
+  {
+   "say": "Le plan de cette boîte s'écrit dans un simple fichier texte : le Dockerfile.",
+   "text": "Le plan de cette boîte s'écrit dans un simple fichier texte : le Dockerfile.",
+   "start": 4.0,
+   "end": 7.39
+  },
+  {
+   "say": "Dedans : une image de base, ton code, les dépendances, puis la commande à lancer.",
+   "text": "Dedans : une image de base, ton code, les dépendances, puis la commande à lancer.",
+   "start": 7.39,
+   "end": 11.53
+  },
+  {
+   "say": "Avec docker build, Docker fabrique une image à partir de ce plan. Avec docker run, il la démarre.",
+   "text": "Avec docker build, Docker fabrique une image à partir de ce plan. Avec docker run, il la démarre.",
+   "start": 11.53,
+   "end": 16.15
+  },
+  {
+   "say": "Résultat : le programme tourne de la même façon sur ton ordinateur, chez un collègue ou sur un serveur.",
+   "text": "Résultat : le programme tourne de la même façon sur ton ordinateur, chez un collègue ou sur un serveur.",
+   "start": 16.15,
+   "end": 20.5
+  },
+  {
+   "say": "Mais un conteneur n'est pas une machine virtuelle : il partage le noyau de la machine, donc l'isolation est plus légère.",
+   "text": "Mais un conteneur n'est pas une machine virtuelle : il partage le noyau de la machine, donc l'isolation est plus légère.",
+   "start": 20.5,
+   "end": 25.3
+  },
+  {
+   "say": "Retiens : l'image, c'est la recette figée, et le conteneur, c'est cette recette en train de tourner.",
+   "text": "Retiens : l'image, c'est la recette figée, et le conteneur, c'est cette recette en train de tourner.",
+   "start": 25.3,
+   "end": 29.44
+  },
+  {
+   "text": "Commente « CONTENEUR », et je t'envoie la ressource en message privé.",
+   "say": "Commente conteneur, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 29.44,
+   "end": 32.39
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 32.39,
+   "end": 35.0
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 35.0,
+   "end": 39.15
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Un conteneur, c'est une boîte qui contient ton application et tout ce dont elle a besoin pour tourner.",
+  "start": 0.1,
+  "end": 3.598,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Le plan de cette boîte s'écrit dans un simple fichier texte : le Dockerfile.",
+  "start": 4.1,
+  "end": 6.994,
+  "speed": 1.22,
+  "window": [
+   4.0,
+   7.39
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Dedans : une image de base, ton code, les dépendances, puis la commande à lancer.",
+  "start": 7.49,
+  "end": 11.133,
+  "speed": 1.22,
+  "window": [
+   7.39,
+   11.53
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Avec docker build, Docker fabrique une image à partir de ce plan. Avec docker run, il la démarre.",
+  "start": 11.63,
+  "end": 15.744,
+  "speed": 1.22,
+  "window": [
+   11.53,
+   16.15
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Résultat : le programme tourne de la même façon sur ton ordinateur, chez un collègue ou sur un serveur.",
+  "start": 16.25,
+  "end": 20.099,
+  "speed": 1.22,
+  "window": [
+   16.15,
+   20.5
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Mais un conteneur n'est pas une machine virtuelle : il partage le noyau de la machine, donc l'isolation est plus légère.",
+  "start": 20.6,
+  "end": 24.903,
+  "speed": 1.22,
+  "window": [
+   20.5,
+   25.3
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Retiens : l'image, c'est la recette figée, et le conteneur, c'est cette recette en train de tourner.",
+  "start": 25.4,
+  "end": 29.041,
+  "speed": 1.22,
+  "window": [
+   25.3,
+   29.44
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « CONTENEUR », et je t'envoie la ressource en message privé.",
+  "start": 29.54,
+  "end": 31.987,
+  "speed": 1.22,
+  "window": [
+   29.44,
+   32.39
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 32.49,
+  "end": 34.601,
+  "speed": 1.22,
+  "window": [
+   32.39,
+   35.0
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 35.1,
+  "end": 38.648,
+  "speed": 1.22,
+  "window": [
+   35.0,
+   39.15
+  ]
+ }
+]

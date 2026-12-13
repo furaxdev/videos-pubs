@@ -1,0 +1,11 @@
+{"slug":"docker-dockerfile","mot":"CONTENEUR","title":"Docker : le conteneur expliqué en 30 secondes","kicker":"Dev · Docker","wipes":[2,4],
+ "thumb":{"title":"Un *conteneur*,|c'est quoi ?","logos":["docker"],"accent":"#5B86FF"},
+ "lines":[
+ {"say":"Un conteneur, c'est une boîte qui contient ton application et tout ce dont elle a besoin pour tourner.","col":"blue"},
+ {"say":"Le plan de cette boîte s'écrit dans un simple fichier texte : le Dockerfile.","col":"blue"},
+ {"say":"Dedans : une image de base, ton code, les dépendances, puis la commande à lancer.","col":"amber"},
+ {"say":"Avec docker build, Docker fabrique une image à partir de ce plan. Avec docker run, il la démarre.","col":"green"},
+ {"say":"Résultat : le programme tourne de la même façon sur ton ordinateur, chez un collègue ou sur un serveur.","col":"green"},
+ {"say":"Mais un conteneur n'est pas une machine virtuelle : il partage le noyau de la machine, donc l'isolation est plus légère.","col":"amber"},
+ {"say":"Retiens : l'image, c'est la recette figée, et le conteneur, c'est cette recette en train de tourner.","col":"blue"}
+]}
