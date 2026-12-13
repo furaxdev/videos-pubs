@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Le terminal fait peur, mais cinq commandes simples te font déjà gagner du temps.",
+  "start": 0.1,
+  "end": 2.946,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   3.35
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Une : Ctrl + R, pour chercher dans tout ton historique de commandes, en tapant juste un bout.",
+  "start": 3.45,
+  "end": 7.23,
+  "speed": 1.22,
+  "window": [
+   3.35,
+   7.63
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Deux : « !! », pour relancer la dernière commande, par exemple avec sudo devant si tu as oublié les droits.",
+  "start": 7.73,
+  "end": 11.952,
+  "speed": 1.22,
+  "window": [
+   7.63,
+   12.35
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Trois : cd -, pour revenir au dossier où tu étais juste avant.",
+  "start": 12.45,
+  "end": 15.043,
+  "speed": 1.22,
+  "window": [
+   12.35,
+   15.44
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Quatre : grep -r, pour chercher un mot dans tous les fichiers d'un dossier.",
+  "start": 15.54,
+  "end": 18.529,
+  "speed": 1.22,
+  "window": [
+   15.44,
+   18.93
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Cinq : tail -f, pour suivre un fichier de journal en direct, ligne par ligne.",
+  "start": 19.03,
+  "end": 22.553,
+  "speed": 1.22,
+  "window": [
+   18.93,
+   22.95
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Teste-les une fois chacune, et ton terminal deviendra beaucoup moins intimidant.",
+  "start": 23.05,
+  "end": 26.049,
+  "speed": 1.22,
+  "window": [
+   22.95,
+   26.45
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « COMMANDE », et je t'envoie la ressource en message privé.",
+  "start": 26.55,
+  "end": 28.8,
+  "speed": 1.22,
+  "window": [
+   26.45,
+   29.2
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 29.3,
+  "end": 31.462,
+  "speed": 1.22,
+  "window": [
+   29.2,
+   31.86
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 31.96,
+  "end": 35.684,
+  "speed": 1.22,
+  "window": [
+   31.86,
+   36.19
+  ]
+ }
+]

@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 36.19,
+ "lines": [
+  {
+   "say": "Le terminal fait peur, mais cinq commandes simples te font déjà gagner du temps.",
+   "emo": "(serious tone)",
+   "text": "Le terminal fait peur, mais cinq commandes simples te font déjà gagner du temps.",
+   "start": 0.0,
+   "end": 3.35
+  },
+  {
+   "say": "Une : Contrôle et R, pour chercher dans tout ton historique de commandes, en tapant juste un bout.",
+   "text": "Une : Ctrl + R, pour chercher dans tout ton historique de commandes, en tapant juste un bout.",
+   "start": 3.35,
+   "end": 7.63
+  },
+  {
+   "say": "Deux : deux points d'exclamation, pour relancer la dernière commande, par exemple avec sudo devant si tu as oublié les droits.",
+   "text": "Deux : « !! », pour relancer la dernière commande, par exemple avec sudo devant si tu as oublié les droits.",
+   "start": 7.63,
+   "end": 12.35
+  },
+  {
+   "say": "Trois : c d, tiret, pour revenir au dossier où tu étais juste avant.",
+   "text": "Trois : cd -, pour revenir au dossier où tu étais juste avant.",
+   "start": 12.35,
+   "end": 15.44
+  },
+  {
+   "say": "Quatre : grep tiret r, pour chercher un mot dans tous les fichiers d'un dossier.",
+   "text": "Quatre : grep -r, pour chercher un mot dans tous les fichiers d'un dossier.",
+   "start": 15.44,
+   "end": 18.93
+  },
+  {
+   "say": "Cinq : tail tiret f, pour suivre un fichier de journal en direct, ligne par ligne.",
+   "text": "Cinq : tail -f, pour suivre un fichier de journal en direct, ligne par ligne.",
+   "start": 18.93,
+   "end": 22.95
+  },
+  {
+   "say": "Teste-les une fois chacune, et ton terminal deviendra beaucoup moins intimidant.",
+   "text": "Teste-les une fois chacune, et ton terminal deviendra beaucoup moins intimidant.",
+   "start": 22.95,
+   "end": 26.45
+  },
+  {
+   "text": "Commente « COMMANDE », et je t'envoie la ressource en message privé.",
+   "say": "Commente commande, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 26.45,
+   "end": 29.2
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 29.2,
+   "end": 31.86
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 31.86,
+   "end": 36.19
+  }
+ ]
+}

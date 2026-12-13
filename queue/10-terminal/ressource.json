@@ -1,0 +1,28 @@
+{
+  "slug": "terminal-5-commandes-sous-estimees",
+  "mot": "COMMANDE",
+  "titre": "Terminal : 5 commandes simples qu'on sous-estime",
+  "resume": "Ctrl+R, sudo !!, cd -, grep -r, tail -f : cinq astuces pour gagner du temps dans le terminal.",
+  "points": [
+    "Ctrl + R : recherche incrémentale dans l'historique des commandes (bash, zsh) ; on tape un bout de commande et le terminal retrouve la dernière qui correspond.",
+    "!! : rappelle la dernière commande ; « sudo !! » la relance avec les droits administrateur si on a oublié sudo.",
+    "cd - : retourne au dossier précédent.",
+    "grep -r \"mot\" . : cherche un mot dans tous les fichiers du dossier courant et de ses sous-dossiers.",
+    "tail -f fichier.log : affiche la fin d'un fichier et suit les nouvelles lignes en direct, pratique pour les journaux (logs)."
+  ],
+  "commandes": [
+    {"titre": "Recherche dans l'historique", "code": "Ctrl + R"},
+    {"titre": "Relancer avec sudo", "code": "sudo !!"},
+    {"titre": "Dossier précédent", "code": "cd -"},
+    {"titre": "Chercher dans tous les fichiers", "code": "grep -r \"mot\" ."},
+    {"titre": "Suivre un journal en direct", "code": "tail -f fichier.log"}
+  ],
+  "sources": [
+    {"titre": "GNU Bash — Reference Manual (history)", "url": "https://www.gnu.org/software/bash/manual/html_node/Commands-For-History.html"},
+    {"titre": "GNU grep — Manual", "url": "https://www.gnu.org/software/grep/manual/grep.html"}
+  ],
+  "tags": ["Dev", "Terminal", "Linux"],
+  "date": "",
+  "video": "terminal-5-commandes.mp4",
+  "thumb_at": 10
+}
