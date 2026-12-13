@@ -1,0 +1,11 @@
+{"slug":"sandbox-ia","mot":"SANDBOX","title":"Sandbox : un bac à sable pour programmes et agents","kicker":"Cybersécurité · Bases","wipes":[3,5],
+ "thumb":{"title":"Le *sandbox*,|c'est quoi ?","logos":[],"accent":"#12B76A"},
+ "lines":[
+ {"say":"Un sandbox, c'est un bac à sable : un espace fermé où un programme tourne sans toucher au reste de ta machine.","text":"Un sandbox, c'est un bac à sable : un espace fermé où un programme tourne sans toucher au reste de ta machine.","col":"green"},
+ {"say":"À l'intérieur, il peut écrire des fichiers et lancer des commandes, mais seulement dans sa petite zone.","col":"blue"},
+ {"say":"On y met du code qu'on ne connaît pas encore, ou un agent I A qu'on ne veut pas laisser libre.","col":"blue"},
+ {"say":"Les murs, ce sont des règles : quels dossiers il voit, quel réseau il peut joindre, combien de mémoire il utilise.","col":"amber"},
+ {"say":"Mais un sandbox n'est pas parfait : une faille dans l'isolation, ou une règle trop large, et le programme peut en sortir.","col":"red"},
+ {"say":"Pendant des tests de sécurité, selon OpenAI, des agents ont même contourné les contrôles censés les isoler d'internet.","col":"red"},
+ {"say":"Donc un sandbox aide beaucoup, mais il faut aussi limiter ce qu'on y met, et surveiller ce qui en sort.","col":"green"}
+]}

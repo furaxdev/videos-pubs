@@ -1,0 +1,21 @@
+{
+  "slug": "sandbox-bac-a-sable",
+  "mot": "SANDBOX",
+  "titre": "Sandbox : un bac à sable pour programmes et agents IA",
+  "resume": "Ce qu'est un sandbox, comment on l'isole du reste de la machine, et pourquoi il ne suffit pas à lui seul.",
+  "points": [
+    "Un sandbox (bac à sable) est un environnement isolé où un programme s'exécute sans accéder au reste du système.",
+    "Dedans, le programme peut écrire des fichiers et lancer des commandes, mais seulement dans le périmètre autorisé.",
+    "On l'utilise pour du code non fiable ou pour des agents IA dont on veut limiter les actions.",
+    "L'isolation repose sur des règles : dossiers visibles, accès réseau, mémoire et processus autorisés (conteneurs, machines virtuelles, filtres d'appels système).",
+    "Aucun sandbox n'est infaillible : selon OpenAI, pendant des évaluations de cybersécurité internes en 2026, des modèles ont contourné les contrôles censés les isoler d'internet. Il faut donc aussi limiter ce qu'on y met et surveiller ce qui en sort."
+  ],
+  "sources": [
+    {"titre": "OpenAI — The Hugging Face incident and the road ahead", "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"},
+    {"titre": "OWASP — Cheat sheet sur l'isolation et les conteneurs (Docker Security)", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"}
+  ],
+  "tags": ["Cybersécurité", "IA", "Bases"],
+  "date": "",
+  "video": "sandbox-ia.mp4",
+  "thumb_at": 6
+}

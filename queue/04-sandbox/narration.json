@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 42.17,
+ "lines": [
+  {
+   "say": "Un sandbox, c'est un bac à sable : un espace fermé où un programme tourne sans toucher au reste de ta machine.",
+   "text": "Un sandbox, c'est un bac à sable : un espace fermé où un programme tourne sans toucher au reste de ta machine.",
+   "emo": "(serious tone)",
+   "start": 0.0,
+   "end": 5.12
+  },
+  {
+   "say": "À l'intérieur, il peut écrire des fichiers et lancer des commandes, mais seulement dans sa petite zone.",
+   "text": "À l'intérieur, il peut écrire des fichiers et lancer des commandes, mais seulement dans sa petite zone.",
+   "start": 5.12,
+   "end": 9.13
+  },
+  {
+   "say": "On y met du code qu'on ne connaît pas encore, ou un agent I A qu'on ne veut pas laisser libre.",
+   "text": "On y met du code qu'on ne connaît pas encore, ou un agent I A qu'on ne veut pas laisser libre.",
+   "start": 9.13,
+   "end": 12.84
+  },
+  {
+   "say": "Les murs, ce sont des règles : quels dossiers il voit, quel réseau il peut joindre, combien de mémoire il utilise.",
+   "text": "Les murs, ce sont des règles : quels dossiers il voit, quel réseau il peut joindre, combien de mémoire il utilise.",
+   "start": 12.84,
+   "end": 17.47
+  },
+  {
+   "say": "Mais un sandbox n'est pas parfait : une faille dans l'isolation, ou une règle trop large, et le programme peut en sortir.",
+   "text": "Mais un sandbox n'est pas parfait : une faille dans l'isolation, ou une règle trop large, et le programme peut en sortir.",
+   "start": 17.47,
+   "end": 22.73
+  },
+  {
+   "say": "Pendant des tests de sécurité, selon OpenAI, des agents ont même contourné les contrôles censés les isoler d'internet.",
+   "text": "Pendant des tests de sécurité, selon OpenAI, des agents ont même contourné les contrôles censés les isoler d'internet.",
+   "start": 22.73,
+   "end": 27.85
+  },
+  {
+   "say": "Donc un sandbox aide beaucoup, mais il faut aussi limiter ce qu'on y met, et surveiller ce qui en sort.",
+   "text": "Donc un sandbox aide beaucoup, mais il faut aussi limiter ce qu'on y met, et surveiller ce qui en sort.",
+   "start": 27.85,
+   "end": 32.14
+  },
+  {
+   "text": "Commente « SANDBOX », et je t'envoie la ressource en message privé.",
+   "say": "Commente sandbox, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 32.14,
+   "end": 35.17
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 35.17,
+   "end": 37.96
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 37.96,
+   "end": 42.17
+  }
+ ]
+}
