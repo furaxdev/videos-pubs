@@ -325,5 +325,25 @@
  "ycombinator": {
   "title": "Y Combinator",
   "hex": "F0652F"
+ },
+ "blender": {
+  "title": "Blender",
+  "hex": "E87D0D"
+ },
+ "gimp": {
+  "title": "GIMP",
+  "hex": "5C5543"
+ },
+ "obsstudio": {
+  "title": "OBS Studio",
+  "hex": "302E31"
+ },
+ "libreoffice": {
+  "title": "LibreOffice",
+  "hex": "18A303"
+ },
+ "vlcmediaplayer": {
+  "title": "VLC media player",
+  "hex": "FF8800"
  }
 }

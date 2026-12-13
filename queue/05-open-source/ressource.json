@@ -1,0 +1,22 @@
+{
+  "slug": "equivalents-gratuits-open-source",
+  "mot": "OPEN",
+  "titre": "Open source : les équivalents gratuits de logiciels payants",
+  "resume": "LibreOffice, GIMP, Blender, OBS Studio, VLC : des alternatives libres, leurs avantages, leurs limites et le bon réflexe de téléchargement.",
+  "points": [
+    "Un logiciel open source a un code source public : chacun peut le lire, l'utiliser et, selon la licence, le modifier.",
+    "Bureautique : LibreOffice. Retouche d'images : GIMP. Modélisation et animation 3D : Blender. Enregistrement et streaming : OBS Studio. Lecture vidéo : VLC.",
+    "Gratuit ne veut pas dire amateur : Blender est utilisé sur de vraies productions (la Blender Foundation publie des films d'animation réalisés avec).",
+    "Le code public peut être relu par n'importe qui, ce qui peut aider à repérer des failles, sans garantir l'absence de bugs.",
+    "Limites : support surtout communautaire, formats de fichiers à convertir, habitudes à changer. Télécharger uniquement depuis le site officiel du projet."
+  ],
+  "sources": [
+    {"titre": "Open Source Initiative — Définition de l'open source", "url": "https://opensource.org/osd"},
+    {"titre": "Blender — Open movies", "url": "https://studio.blender.org/films/"},
+    {"titre": "LibreOffice", "url": "https://www.libreoffice.org/"}
+  ],
+  "tags": ["Open source", "Outils", "Gratuit"],
+  "date": "",
+  "video": "open-source-gratuit.mp4",
+  "thumb_at": 12
+}

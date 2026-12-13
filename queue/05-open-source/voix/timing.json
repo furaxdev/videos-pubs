@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Beaucoup de logiciels payants ont un équivalent gratuit et open source, c'est-à-dire dont le code est public.",
+  "start": 0.1,
+  "end": 4.171,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   4.57
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Pour la bureautique, il y a LibreOffice. Pour retoucher des images, il y a GIMP.",
+  "start": 4.67,
+  "end": 8.29,
+  "speed": 1.22,
+  "window": [
+   4.57,
+   8.69
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Pour la 3D, Blender. Pour enregistrer ou streamer ton écran, OBS Studio. Et pour lire presque toutes les vidéos, VLC.",
+  "start": 8.79,
+  "end": 14.302,
+  "speed": 1.22,
+  "window": [
+   8.69,
+   14.7
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Gratuit ne veut pas dire au rabais : Blender, par exemple, est utilisé sur de vraies productions.",
+  "start": 14.8,
+  "end": 18.171,
+  "speed": 1.22,
+  "window": [
+   14.7,
+   18.57
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Autre avantage : comme le code est public, n'importe qui peut le relire, ce qui peut aider à repérer des failles.",
+  "start": 18.67,
+  "end": 23.184,
+  "speed": 1.22,
+  "window": [
+   18.57,
+   23.59
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Mais il y a des limites : moins de support officiel, et parfois un format de fichiers à convertir.",
+  "start": 23.69,
+  "end": 27.272,
+  "speed": 1.22,
+  "window": [
+   23.59,
+   27.67
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Et open source ne veut pas dire sans risque : télécharge toujours depuis le site officiel du projet.",
+  "start": 27.77,
+  "end": 31.241,
+  "speed": 1.22,
+  "window": [
+   27.67,
+   31.64
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « OPEN », et je t'envoie la ressource en message privé.",
+  "start": 31.74,
+  "end": 33.898,
+  "speed": 1.22,
+  "window": [
+   31.64,
+   34.3
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 34.4,
+  "end": 36.489,
+  "speed": 1.22,
+  "window": [
+   34.3,
+   36.89
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 36.99,
+  "end": 40.14,
+  "speed": 1.22,
+  "window": [
+   36.89,
+   40.64
+  ]
+ }
+]

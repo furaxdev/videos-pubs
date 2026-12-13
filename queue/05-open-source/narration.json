@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 40.64,
+ "lines": [
+  {
+   "say": "Beaucoup de logiciels payants ont un équivalent gratuit et open source, c'est-à-dire dont le code est public.",
+   "emo": "(serious tone)",
+   "text": "Beaucoup de logiciels payants ont un équivalent gratuit et open source, c'est-à-dire dont le code est public.",
+   "start": 0.0,
+   "end": 4.57
+  },
+  {
+   "say": "Pour la bureautique, il y a LibreOffice. Pour retoucher des images, il y a GIMP.",
+   "text": "Pour la bureautique, il y a LibreOffice. Pour retoucher des images, il y a GIMP.",
+   "start": 4.57,
+   "end": 8.69
+  },
+  {
+   "say": "Pour la 3D, Blender. Pour enregistrer ou streamer ton écran, OBS Studio. Et pour lire presque toutes les vidéos, VLC.",
+   "text": "Pour la 3D, Blender. Pour enregistrer ou streamer ton écran, OBS Studio. Et pour lire presque toutes les vidéos, VLC.",
+   "start": 8.69,
+   "end": 14.7
+  },
+  {
+   "say": "Gratuit ne veut pas dire au rabais : Blender, par exemple, est utilisé sur de vraies productions.",
+   "text": "Gratuit ne veut pas dire au rabais : Blender, par exemple, est utilisé sur de vraies productions.",
+   "start": 14.7,
+   "end": 18.57
+  },
+  {
+   "say": "Autre avantage : comme le code est public, n'importe qui peut le relire, ce qui peut aider à repérer des failles.",
+   "text": "Autre avantage : comme le code est public, n'importe qui peut le relire, ce qui peut aider à repérer des failles.",
+   "start": 18.57,
+   "end": 23.59
+  },
+  {
+   "say": "Mais il y a des limites : moins de support officiel, et parfois un format de fichiers à convertir.",
+   "text": "Mais il y a des limites : moins de support officiel, et parfois un format de fichiers à convertir.",
+   "start": 23.59,
+   "end": 27.67
+  },
+  {
+   "say": "Et open source ne veut pas dire sans risque : télécharge toujours depuis le site officiel du projet.",
+   "text": "Et open source ne veut pas dire sans risque : télécharge toujours depuis le site officiel du projet.",
+   "start": 27.67,
+   "end": 31.64
+  },
+  {
+   "text": "Commente « OPEN », et je t'envoie la ressource en message privé.",
+   "say": "Commente open, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 31.64,
+   "end": 34.3
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 34.3,
+   "end": 36.89
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 36.89,
+   "end": 40.64
+  }
+ ]
+}

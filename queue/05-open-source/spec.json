@@ -1,0 +1,11 @@
+{"slug":"open-source-gratuit","mot":"OPEN","title":"Open source : les équivalents gratuits","kicker":"Outils · Open source","wipes":[2,5],
+ "thumb":{"title":"Les *équivalents*|gratuits","logos":["blender","gimp","obsstudio","vlcmediaplayer"],"accent":"#12B76A"},
+ "lines":[
+ {"say":"Beaucoup de logiciels payants ont un équivalent gratuit et open source, c'est-à-dire dont le code est public.","col":"green"},
+ {"say":"Pour la bureautique, il y a LibreOffice. Pour retoucher des images, il y a GIMP.","col":"blue"},
+ {"say":"Pour la 3D, Blender. Pour enregistrer ou streamer ton écran, OBS Studio. Et pour lire presque toutes les vidéos, VLC.","col":"blue"},
+ {"say":"Gratuit ne veut pas dire au rabais : Blender, par exemple, est utilisé sur de vraies productions.","col":"green"},
+ {"say":"Autre avantage : comme le code est public, n'importe qui peut le relire, ce qui peut aider à repérer des failles.","col":"blue"},
+ {"say":"Mais il y a des limites : moins de support officiel, et parfois un format de fichiers à convertir.","col":"amber"},
+ {"say":"Et open source ne veut pas dire sans risque : télécharge toujours depuis le site officiel du projet.","col":"red"}
+]}

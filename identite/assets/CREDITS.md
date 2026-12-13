@@ -21,3 +21,8 @@
 - logo gnome : simple-icons (CC0)
 - logo drupal : simple-icons (CC0)
 - logo ycombinator : simple-icons (CC0)
+- logo blender : simple-icons (CC0)
+- logo gimp : simple-icons (CC0)
+- logo obsstudio : simple-icons (CC0)
+- logo libreoffice : simple-icons (CC0)
+- logo vlcmediaplayer : simple-icons (CC0)
