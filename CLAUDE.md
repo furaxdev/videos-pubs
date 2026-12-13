@@ -33,3 +33,4 @@ Chaque jour, la vidéo du jour ET sa ressource sur le site, dans le même passag
 
 - **Miniature** (demande de Furax, 13/12) : chaque vidéo a une `miniature.jpg` fond bleu foncé 1080×1920 : `node identite/miniature/make.js <dossier> "Titre|*mot clé*|fin" "Kicker" logo1,logo2` (logos de `identite/assets/logos`). Regarder le rendu avant de commiter.
 - **Diversifier les sujets** (demande de Furax, 13/12) : le compte ne doit plus parler que de cybersécurité / IA qui buggent. Liste de ~20 sujets variés dans `sujets.md` § « File d'attente » ; en prendre un par vidéo.
+- **Badge « NOUVEAU »** (demande de Furax, 13/12) : le site affiche automatiquement « NOUVEAU » sur chaque ressource (carte + page) pendant 3 jours à partir de son champ `date` (calcul côté navigateur, donc il disparaît seul sans redéploiement). Toujours renseigner `date` (AAAA-MM-JJ = jour de sortie de la vidéo).

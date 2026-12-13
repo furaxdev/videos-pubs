@@ -50,6 +50,7 @@ h1{font:800 clamp(30px,7vw,44px)/1.08 Inter;letter-spacing:-.04em;margin:10px 0 
 .found{color:var(--green);font:700 14px Inter;margin:6px 2px 0;min-height:20px}
 footer{margin-top:50px;color:var(--mut);font-size:14px;text-align:center}
 .back{display:flex;align-items:center;min-height:48px;margin:0 0 8px;color:var(--mut);font-weight:600}
+.new{display:inline-block;font:700 11px 'JetBrains Mono',monospace;color:#fff;background:var(--blue);padding:2px 7px;border-radius:8px;margin-left:6px;letter-spacing:.04em;vertical-align:1px}
 .pill{display:inline-block;font:700 13px 'JetBrains Mono',monospace;color:#fff;background:var(--blue);padding:3px 10px;border-radius:9px}
 .meta{color:var(--mut);margin-bottom:22px}
 video{width:100%;max-height:70vh;border-radius:20px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--blue);background:#000;margin:6px 0 26px}
@@ -62,7 +63,8 @@ ol,ul{padding-left:22px}li{margin:8px 0}
 """
 HEAD = lambda title, desc, extra='': f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta name="theme-color" content="#2f5bff">{FONTS}<style>{CSS}</style>{extra}</head><body><div class="wrap">'
 TOP = lambda base: f'<div class="top"><a href="{base}"><div class="mark">F</div><div class="brand"><b>FuraxDev</b><span>Ressources</span></div></a></div>'
-FOOT = '<footer>FuraxDev · ressources gratuites, accès instantané.<br>Pas de spam : juste ce que tu as demandé en commentaire.</footer></div></body></html>'
+NEWJS = r'''<script>(function(){var t=new Date(),n=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());document.querySelectorAll('[data-date]').forEach(function(e){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(e.getAttribute('data-date')||'');if(!m)return;var a=Math.round((n-Date.UTC(+m[1],m[2]-1,+m[3]))/864e5);if(a<0||a>=3)return;var b=document.createElement('span');b.className='new';b.textContent='NOUVEAU';if(e.dataset.new){e.appendChild(b)}else{var o=e.querySelector('.mot');if(o)o.after(b)}})})()</script>'''
+FOOT = '<footer>FuraxDev · ressources gratuites, accès instantané.<br>Pas de spam : juste ce que tu as demandé en commentaire.</footer></div>' + NEWJS + '</body></html>'
 ICON = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
 
 def thumb(res, folder, outdir):
@@ -96,7 +98,7 @@ def main():
         if os.path.exists(mf): shutil.copy(mf, os.path.join(out, 'miniature.jpg'))
         if r.get('video') and os.path.exists(os.path.join(r['_folder'], r['video'])): shutil.copy(os.path.join(r['_folder'], r['video']), os.path.join(out, 'video.mp4')); vid = 'video.mp4'
         pts = ''.join(f'<li>{E(p)}</li>' for p in r.get('points', [])); srcs = ''.join(f'<li><a href="{E(s["url"])}" target="_blank" rel="noopener">{E(s["titre"])}</a></li>' for s in r.get('sources', []))
-        page = HEAD(r['titre'] + ' · FuraxDev', r['resume']) + TOP('../../') + f'<a class="back" href="../../">← Toutes les ressources</a><span class="pill">{E(r["mot"])}</span><h1 style="view-transition-name:ti-{slug}">{E(r["titre"])}</h1><div class="meta">{E(fdate(r.get("date", "")))}</div>'
+        page = HEAD(r['titre'] + ' · FuraxDev', r['resume']) + TOP('../../') + f'<a class="back" href="../../">← Toutes les ressources</a><span class="pill">{E(r["mot"])}</span><span data-date="{E(r.get("date",""))}" data-new="p"></span><h1 style="view-transition-name:ti-{slug}">{E(r["titre"])}</h1><div class="meta">{E(fdate(r.get("date", "")))}</div>'
         if vid: page += f'<video style="view-transition-name:th-{slug}" src="{vid}" controls playsinline preload="metadata"{(" poster=" + chr(34) + th + chr(34)) if th else ""}></video>'
         page += f'<p class="sub">{E(r["resume"])}</p>'
         if pts: page += f'<h2>L\'essentiel</h2><ol>{pts}</ol>'
@@ -110,7 +112,7 @@ def main():
         page += '<button class="copy" onclick="navigator.clipboard.writeText(location.href).then(()=>{this.textContent=\'Lien copié ✓\'})">Copier le lien</button>' + FOOT
         open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
         pub.append({'slug': slug, 'mot': r['mot'], 'titre': r['titre'], 'resume': r['resume'], 'tags': r.get('tags', []), 'date': r.get('date', ''), 'thumb': (f'r/{slug}/{th}' if th else '')})
-    cards = ''.join(f'<a class="card" data-i="{i}" href="r/{p["slug"]}/">' + (f'<img src="{p["thumb"]}" alt="" loading="lazy" style="view-transition-name:th-{p["slug"]}">' if p['thumb'] else '') + f'<div><span class="mot">{E(p["mot"])}</span><h3 style="view-transition-name:ti-{p["slug"]}">{E(p["titre"])}</h3><p>{E(p["resume"])}</p></div><span class="go">→</span></a>' for i, p in enumerate(pub))
+    cards = ''.join(f'<a class="card" data-i="{i}" data-date="{p["date"]}" href="r/{p["slug"]}/">' + (f'<img src="{p["thumb"]}" alt="" loading="lazy" style="view-transition-name:th-{p["slug"]}">' if p['thumb'] else '') + f'<div><span class="mot">{E(p["mot"])}</span><h3 style="view-transition-name:ti-{p["slug"]}">{E(p["titre"])}</h3><p>{E(p["resume"])}</p></div><span class="go">→</span></a>' for i, p in enumerate(pub))
     js = """
 const DATA=%s;const $=s=>document.querySelector(s);
 const n=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').trim();
