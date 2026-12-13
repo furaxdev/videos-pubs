@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 40.54,
+ "lines": [
+  {
+   "say": "Imagine que quelqu'un copie aujourd'hui tes messages chiffrés, sans pouvoir les lire, et attende des années pour les ouvrir.",
+   "emo": "(serious tone)",
+   "text": "Imagine que quelqu'un copie aujourd'hui tes messages chiffrés, sans pouvoir les lire, et attende des années pour les ouvrir.",
+   "start": 0.0,
+   "end": 4.85
+  },
+  {
+   "say": "C'est la stratégie récolter maintenant, déchiffrer plus tard.",
+   "text": "C'est la stratégie récolter maintenant, déchiffrer plus tard.",
+   "start": 4.85,
+   "end": 7.36
+  },
+  {
+   "say": "Un ordinateur quantique assez puissant pourrait casser des chiffrements comme R S A, grâce à l'algorithme de Shor.",
+   "text": "Un ordinateur quantique assez puissant pourrait casser des chiffrements comme RSA, grâce à l'algorithme de Shor.",
+   "start": 7.36,
+   "end": 12.13
+  },
+  {
+   "say": "Il n'existe pas encore à cette échelle, mais des données doivent rester secrètes dix ou vingt ans.",
+   "text": "Il n'existe pas encore à cette échelle, mais des données doivent rester secrètes dix ou vingt ans.",
+   "start": 12.13,
+   "end": 16.0
+  },
+  {
+   "say": "En 2024, le N I S T a publié ses premiers standards de cryptographie post-quantique, conçus pour résister à ces machines.",
+   "text": "En 2024, le NIST a publié ses premiers standards de cryptographie post-quantique, conçus pour résister à ces machines.",
+   "start": 16.0,
+   "end": 21.69
+  },
+  {
+   "say": "Les chiffrements symétriques comme A E S 256 sont bien moins touchés : le plus urgent, c'est l'échange de clés.",
+   "text": "Les chiffrements symétriques comme AES-256 sont bien moins touchés : le plus urgent, c'est l'échange de clés.",
+   "start": 21.69,
+   "end": 27.38
+  },
+  {
+   "say": "Concrètement, garde tes appareils à jour : les services commencent déjà à activer ces protections.",
+   "text": "Concrètement, garde tes appareils à jour : les services commencent déjà à activer ces protections.",
+   "start": 27.38,
+   "end": 31.35
+  },
+  {
+   "text": "Commente « QUBIT », et je t'envoie la ressource en message privé.",
+   "say": "Commente qubit, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 31.35,
+   "end": 34.15
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 34.15,
+   "end": 36.66
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 36.66,
+   "end": 40.54
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Imagine que quelqu'un copie aujourd'hui tes messages chiffrés, sans pouvoir les lire, et attende des années pour les ouvrir.",
+  "start": 0.1,
+  "end": 4.447,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   4.85
+  ]
+ },
+ {
+  "i": 1,
+  "text": "C'est la stratégie récolter maintenant, déchiffrer plus tard.",
+  "start": 4.95,
+  "end": 6.965,
+  "speed": 1.22,
+  "window": [
+   4.85,
+   7.36
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Un ordinateur quantique assez puissant pourrait casser des chiffrements comme RSA, grâce à l'algorithme de Shor.",
+  "start": 7.46,
+  "end": 11.73,
+  "speed": 1.22,
+  "window": [
+   7.36,
+   12.13
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Il n'existe pas encore à cette échelle, mais des données doivent rester secrètes dix ou vingt ans.",
+  "start": 12.23,
+  "end": 15.597,
+  "speed": 1.22,
+  "window": [
+   12.13,
+   16.0
+  ]
+ },
+ {
+  "i": 4,
+  "text": "En 2024, le NIST a publié ses premiers standards de cryptographie post-quantique, conçus pour résister à ces machines.",
+  "start": 16.1,
+  "end": 21.296,
+  "speed": 1.22,
+  "window": [
+   16.0,
+   21.69
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Les chiffrements symétriques comme AES-256 sont bien moins touchés : le plus urgent, c'est l'échange de clés.",
+  "start": 21.79,
+  "end": 26.977,
+  "speed": 1.22,
+  "window": [
+   21.69,
+   27.38
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Concrètement, garde tes appareils à jour : les services commencent déjà à activer ces protections.",
+  "start": 27.48,
+  "end": 30.944,
+  "speed": 1.22,
+  "window": [
+   27.38,
+   31.35
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « QUBIT », et je t'envoie la ressource en message privé.",
+  "start": 31.45,
+  "end": 33.75,
+  "speed": 1.22,
+  "window": [
+   31.35,
+   34.15
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 34.25,
+  "end": 36.26,
+  "speed": 1.22,
+  "window": [
+   34.15,
+   36.66
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 36.76,
+  "end": 40.043,
+  "speed": 1.22,
+  "window": [
+   36.66,
+   40.54
+  ]
+ }
+]

@@ -1,0 +1,11 @@
+{"slug":"recolter-dechiffrer","mot":"QUBIT","title":"Récolter maintenant, déchiffrer plus tard","kicker":"Cybersécurité · Quantique","wipes":[2,4],
+ "thumb":{"title":"Récolter *maintenant*,|déchiffrer plus tard","logos":[],"accent":"#B07CFF"},
+ "lines":[
+ {"say":"Imagine que quelqu'un copie aujourd'hui tes messages chiffrés, sans pouvoir les lire, et attende des années pour les ouvrir.","col":"red"},
+ {"say":"C'est la stratégie récolter maintenant, déchiffrer plus tard.","col":"red"},
+ {"say":"Un ordinateur quantique assez puissant pourrait casser des chiffrements comme R S A, grâce à l'algorithme de Shor.","text":"Un ordinateur quantique assez puissant pourrait casser des chiffrements comme RSA, grâce à l'algorithme de Shor.","col":"amber"},
+ {"say":"Il n'existe pas encore à cette échelle, mais des données doivent rester secrètes dix ou vingt ans.","col":"amber"},
+ {"say":"En 2024, le N I S T a publié ses premiers standards de cryptographie post-quantique, conçus pour résister à ces machines.","text":"En 2024, le NIST a publié ses premiers standards de cryptographie post-quantique, conçus pour résister à ces machines.","col":"green"},
+ {"say":"Les chiffrements symétriques comme A E S 256 sont bien moins touchés : le plus urgent, c'est l'échange de clés.","text":"Les chiffrements symétriques comme AES-256 sont bien moins touchés : le plus urgent, c'est l'échange de clés.","col":"blue"},
+ {"say":"Concrètement, garde tes appareils à jour : les services commencent déjà à activer ces protections.","col":"green"}
+]}

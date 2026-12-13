@@ -1,0 +1,21 @@
+{
+  "slug": "recolter-maintenant-dechiffrer-plus-tard",
+  "mot": "QUBIT",
+  "titre": "« Récolter maintenant, déchiffrer plus tard » : la menace quantique expliquée",
+  "resume": "Copier des données chiffrées aujourd'hui pour les ouvrir avec un futur ordinateur quantique : le risque, les standards post-quantiques du NIST et ce qui change pour toi.",
+  "points": [
+    "« Harvest now, decrypt later » : un attaquant collecte aujourd'hui des données chiffrées pour les déchiffrer plus tard, quand une technologie le permettra.",
+    "L'algorithme de Shor, sur un ordinateur quantique assez puissant, pourrait casser des chiffrements à clé publique comme RSA ou les courbes elliptiques.",
+    "Un tel ordinateur n'existe pas encore à cette échelle ; le risque concerne surtout les données qui doivent rester confidentielles de nombreuses années.",
+    "En août 2024, le NIST a publié ses premiers standards de cryptographie post-quantique : FIPS 203 (ML-KEM, échange de clés), FIPS 204 (ML-DSA) et FIPS 205 (SLH-DSA), deux standards de signatures.",
+    "Les chiffrements symétriques comme AES-256 sont considérés comme beaucoup moins menacés ; la priorité est la migration de l'échange de clés. Des navigateurs et services ont déjà commencé à activer des échanges de clés hybrides."
+  ],
+  "sources": [
+    {"titre": "NIST — Premiers standards de chiffrement post-quantique (août 2024)", "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"},
+    {"titre": "ANSSI — Cryptographie post-quantique", "url": "https://cyber.gouv.fr/la-cryptographie-post-quantique"}
+  ],
+  "tags": ["Cybersécurité", "Quantique", "Cryptographie"],
+  "date": "",
+  "video": "recolter-dechiffrer.mp4",
+  "thumb_at": 12
+}
