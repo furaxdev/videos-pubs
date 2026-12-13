@@ -1,0 +1,23 @@
+{
+  "slug": "raspberry-pi-3-projets",
+  "mot": "FRAMBOISE",
+  "titre": "Raspberry Pi : 3 projets utiles pour commencer",
+  "resume": "Pi-hole, Home Assistant, Jellyfin : trois projets concrets pour un Raspberry Pi, ce qu'il faut pour démarrer et les limites.",
+  "points": [
+    "Le Raspberry Pi est un ordinateur monocarte de la taille d'une carte bancaire, à faible consommation, vendu par la Raspberry Pi Foundation.",
+    "Pi-hole bloque la plupart des publicités et traqueurs au niveau du réseau (filtrage DNS), pour tous les appareils de la maison.",
+    "Home Assistant est une plateforme libre de domotique qui centralise lampes, prises et capteurs dans une seule interface.",
+    "Jellyfin est un serveur multimédia libre pour diffuser ses propres films, séries et musiques sur ses écrans.",
+    "Pour démarrer : un Raspberry Pi, une carte microSD et Raspberry Pi Imager pour installer le système. Limites : puissance modeste et usure possible des cartes SD."
+  ],
+  "sources": [
+    {"titre": "Raspberry Pi — Raspberry Pi Imager", "url": "https://www.raspberrypi.com/software/"},
+    {"titre": "Pi-hole", "url": "https://pi-hole.net/"},
+    {"titre": "Home Assistant", "url": "https://www.home-assistant.io/"},
+    {"titre": "Jellyfin", "url": "https://jellyfin.org/"}
+  ],
+  "tags": ["Raspberry Pi", "Projets", "Open source"],
+  "date": "",
+  "video": "raspberry-pi-projets.mp4",
+  "thumb_at": 8
+}

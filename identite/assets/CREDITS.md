@@ -28,3 +28,7 @@
 - logo vlcmediaplayer : simple-icons (CC0)
 - logo apple : simple-icons (CC0)
 - logo google : simple-icons (CC0)
+- logo raspberrypi : simple-icons (CC0)
+- logo homeassistant : simple-icons (CC0)
+- logo jellyfin : simple-icons (CC0)
+- logo pihole : simple-icons (CC0)

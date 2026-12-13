@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Un Raspberry Pi, c'est un petit ordinateur de la taille d'une carte bancaire, qui consomme très peu.",
+  "start": 0.1,
+  "end": 4.035,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   4.44
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Premier projet : Pi-hole. Il bloque les publicités et les traqueurs à l'échelle de ton réseau à la maison.",
+  "start": 4.54,
+  "end": 8.09,
+  "speed": 1.22,
+  "window": [
+   4.44,
+   8.49
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Deuxième projet : Home Assistant, pour piloter lampes, prises et capteurs depuis une seule application.",
+  "start": 8.59,
+  "end": 12.643,
+  "speed": 1.22,
+  "window": [
+   8.49,
+   13.04
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Troisième projet : Jellyfin, pour diffuser tes propres films et ta musique sur tous tes écrans.",
+  "start": 13.14,
+  "end": 16.894,
+  "speed": 1.22,
+  "window": [
+   13.04,
+   17.29
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Pour démarrer, il te faut le Pi, une carte microSD et un outil qui installe le système, comme Raspberry Pi Imager.",
+  "start": 17.39,
+  "end": 22.507,
+  "speed": 1.22,
+  "window": [
+   17.29,
+   22.91
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Limite : un Pi reste modeste, il ne fait pas tout tourner, et une carte SD peut s'user avec le temps.",
+  "start": 23.01,
+  "end": 27.018,
+  "speed": 1.22,
+  "window": [
+   22.91,
+   27.42
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Commence par un seul projet, et fais-le marcher avant d'en ajouter un autre.",
+  "start": 27.52,
+  "end": 30.087,
+  "speed": 1.22,
+  "window": [
+   27.42,
+   30.48
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « FRAMBOISE », et je t'envoie la ressource en message privé.",
+  "start": 30.58,
+  "end": 33.014,
+  "speed": 1.22,
+  "window": [
+   30.48,
+   33.42
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 33.52,
+  "end": 35.592,
+  "speed": 1.22,
+  "window": [
+   33.42,
+   35.99
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 36.09,
+  "end": 39.781,
+  "speed": 1.22,
+  "window": [
+   35.99,
+   40.28
+  ]
+ }
+]

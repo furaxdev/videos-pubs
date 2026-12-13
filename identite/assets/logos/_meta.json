@@ -345,5 +345,21 @@
  "vlcmediaplayer": {
   "title": "VLC media player",
   "hex": "FF8800"
+ },
+ "raspberrypi": {
+  "title": "Raspberry Pi",
+  "hex": "A22846"
+ },
+ "homeassistant": {
+  "title": "Home Assistant",
+  "hex": "18BCF2"
+ },
+ "jellyfin": {
+  "title": "Jellyfin",
+  "hex": "00A4DC"
+ },
+ "pihole": {
+  "title": "Pi-hole",
+  "hex": "96060C"
  }
 }

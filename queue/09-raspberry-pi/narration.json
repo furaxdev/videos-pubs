@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 40.28,
+ "lines": [
+  {
+   "say": "Un Raspberry Pi, c'est un petit ordinateur de la taille d'une carte bancaire, qui consomme très peu.",
+   "emo": "(serious tone)",
+   "text": "Un Raspberry Pi, c'est un petit ordinateur de la taille d'une carte bancaire, qui consomme très peu.",
+   "start": 0.0,
+   "end": 4.44
+  },
+  {
+   "say": "Premier projet : Pi-hole. Il bloque les publicités et les traqueurs à l'échelle de ton réseau à la maison.",
+   "text": "Premier projet : Pi-hole. Il bloque les publicités et les traqueurs à l'échelle de ton réseau à la maison.",
+   "start": 4.44,
+   "end": 8.49
+  },
+  {
+   "say": "Deuxième projet : Home Assistant, pour piloter lampes, prises et capteurs depuis une seule application.",
+   "text": "Deuxième projet : Home Assistant, pour piloter lampes, prises et capteurs depuis une seule application.",
+   "start": 8.49,
+   "end": 13.04
+  },
+  {
+   "say": "Troisième projet : Jellyfin, pour diffuser tes propres films et ta musique sur tous tes écrans.",
+   "text": "Troisième projet : Jellyfin, pour diffuser tes propres films et ta musique sur tous tes écrans.",
+   "start": 13.04,
+   "end": 17.29
+  },
+  {
+   "say": "Pour démarrer, il te faut le Pi, une carte microSD et un outil qui installe le système, comme Raspberry Pi Imager.",
+   "text": "Pour démarrer, il te faut le Pi, une carte microSD et un outil qui installe le système, comme Raspberry Pi Imager.",
+   "start": 17.29,
+   "end": 22.91
+  },
+  {
+   "say": "Limite : un Pi reste modeste, il ne fait pas tout tourner, et une carte SD peut s'user avec le temps.",
+   "text": "Limite : un Pi reste modeste, il ne fait pas tout tourner, et une carte SD peut s'user avec le temps.",
+   "start": 22.91,
+   "end": 27.42
+  },
+  {
+   "say": "Commence par un seul projet, et fais-le marcher avant d'en ajouter un autre.",
+   "text": "Commence par un seul projet, et fais-le marcher avant d'en ajouter un autre.",
+   "start": 27.42,
+   "end": 30.48
+  },
+  {
+   "text": "Commente « FRAMBOISE », et je t'envoie la ressource en message privé.",
+   "say": "Commente framboise, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 30.48,
+   "end": 33.42
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 33.42,
+   "end": 35.99
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 35.99,
+   "end": 40.28
+  }
+ ]
+}

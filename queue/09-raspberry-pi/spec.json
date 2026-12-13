@@ -1,0 +1,11 @@
+{"slug":"raspberry-pi-projets","mot":"FRAMBOISE","title":"Raspberry Pi : 3 projets utiles","kicker":"Matériel · Projets","wipes":[1,4],
+ "thumb":{"title":"3 projets *utiles*|avec un Raspberry Pi","logos":["raspberrypi","pihole","homeassistant","jellyfin"],"accent":"#FF5468"},
+ "lines":[
+ {"say":"Un Raspberry Pi, c'est un petit ordinateur de la taille d'une carte bancaire, qui consomme très peu.","col":"blue"},
+ {"say":"Premier projet : Pi-hole. Il bloque les publicités et les traqueurs à l'échelle de ton réseau à la maison.","col":"red"},
+ {"say":"Deuxième projet : Home Assistant, pour piloter lampes, prises et capteurs depuis une seule application.","col":"blue"},
+ {"say":"Troisième projet : Jellyfin, pour diffuser tes propres films et ta musique sur tous tes écrans.","col":"green"},
+ {"say":"Pour démarrer, il te faut le Pi, une carte microSD et un outil qui installe le système, comme Raspberry Pi Imager.","col":"blue"},
+ {"say":"Limite : un Pi reste modeste, il ne fait pas tout tourner, et une carte SD peut s'user avec le temps.","col":"amber"},
+ {"say":"Commence par un seul projet, et fais-le marcher avant d'en ajouter un autre.","col":"green"}
+]}
