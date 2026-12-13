@@ -27,5 +27,28 @@ Parler régulièrement d'un dépôt GitHub qui explose en étoiles : ce qu'il fa
 - Une vidéo codée en 10 minutes : montrer le terminal et le résultat.
 - Mots de passe / tokens exposés : comment ça se retrouve en ligne.
 
+## File d'attente (≈20 sujets variés — compte à remplir, demande de Furax 13/12)
+Cocher / retirer au fur et à mesure ; vérifier chaque fait à la source le jour J (aucun chiffre inventé).
+1. Comment fonctionne un agent IA (boucle observe → réfléchit → agit)
+2. Prompt injection en 30 s
+3. Pourquoi un LLM hallucine
+4. Sandbox : c'est quoi, comment un agent en sort
+5. Open source vs payant : ce que les outils gratuits remplacent
+6. Mots de passe / tokens exposés : comment ça fuite
+7. Passkeys : pourquoi ça remplace le mot de passe
+8. Qu'est-ce qu'un VPN protège (et ne protège pas)
+9. Raspberry Pi / petit matériel : 3 projets utiles
+10. Terminal : 5 commandes qu'on sous-estime
+11. Git : annuler une erreur sans paniquer
+12. Dockerfile en 30 s : conteneur expliqué
+13. Quantique : « récolter maintenant, déchiffrer plus tard »
+14. Phishing 2026 : 3 signes qui ne trompent pas
+15. Modèle local (Ollama) : lancer une IA sans internet
+16. RAG expliqué : donner ses documents à une IA
+17. MCP expliqué : brancher une IA à ses outils
+18. Histoire : le premier ver informatique (Morris, 1988)
+19. 2FA : SMS vs application vs clé physique
+20. Un repo GitHub qui cartonne (rubrique « repo »)
+
 ## Historique
 Tenir à jour `daily/historique.md` (date · sujet · mot d'appel à l'action · dossier).
