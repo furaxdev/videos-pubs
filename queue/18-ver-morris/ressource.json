@@ -1,0 +1,21 @@
+{
+  "slug": "ver-morris-1988",
+  "mot": "VER",
+  "titre": "1988 : le ver Morris, premier grand ver d'internet",
+  "resume": "Le 2 novembre 1988, un programme se copie sur des milliers d'ordinateurs et en sature beaucoup. Comment, pourquoi, et ce qui en est sorti.",
+  "points": [
+    "Le ver Morris est lancé le 2 novembre 1988 par Robert Tappan Morris, alors étudiant, et se propage d'ordinateur en ordinateur sur l'internet de l'époque.",
+    "Il exploitait des failles connues, notamment dans le logiciel de courrier sendmail et dans le service finger, ainsi que des mots de passe faibles.",
+    "Une erreur dans sa conception lui faisait se recopier beaucoup trop, ce qui saturait les machines et les rendait presque inutilisables.",
+    "Les estimations les plus citées parlent d'environ 6 000 machines touchées, soit une part importante de l'internet de l'époque.",
+    "Après l'incident, la DARPA a financé la création du CERT/CC (Carnegie Mellon). Morris a été condamné en 1990, la première condamnation aux États-Unis sous la loi sur la fraude et les abus informatiques (CFAA)."
+  ],
+  "sources": [
+    {"titre": "FBI — The Morris Worm (30 ans après)", "url": "https://www.fbi.gov/news/stories/morris-worm-30-years-since-first-major-attack-on-internet-110218"},
+    {"titre": "Wikipédia — Ver Morris", "url": "https://fr.wikipedia.org/wiki/Ver_Morris"}
+  ],
+  "tags": ["Histoire", "Cybersécurité"],
+  "date": "",
+  "video": "ver-morris-1988.mp4",
+  "thumb_at": 10
+}

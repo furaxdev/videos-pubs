@@ -1,0 +1,11 @@
+{"slug":"ver-morris-1988","mot":"VER","title":"1988 : le premier grand ver d'internet","kicker":"Histoire · Cybersécurité","wipes":[2,5],
+ "thumb":{"title":"1988 : le *ver Morris*|paralyse internet","logos":[],"accent":"#FF5468"},
+ "lines":[
+ {"say":"Le 2 novembre 1988, un programme se met à se copier d'ordinateur en ordinateur sur le tout jeune internet : c'est le ver Morris.","col":"red"},
+ {"say":"Il a été écrit par Robert Morris, un étudiant, et il exploitait des failles connues, comme celle du logiciel de courrier sendmail.","col":"amber"},
+ {"say":"Son erreur : il se recopiait beaucoup trop, jusqu'à saturer les machines, qui devenaient presque inutilisables.","col":"red"},
+ {"say":"D'après les estimations, environ six mille ordinateurs ont été touchés, soit une part importante de l'internet de l'époque.","col":"red"},
+ {"say":"Après l'incident, la DARPA a financé la création du CERT, un centre de réponse aux incidents.","col":"green"},
+ {"say":"Robert Morris a été la première personne condamnée aux États-Unis pour fraude informatique, en 1990.","col":"amber"},
+ {"say":"La leçon reste actuelle : une faille connue et non corrigée, ça se propage.","col":"blue"}
+]}

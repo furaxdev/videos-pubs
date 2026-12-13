@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Le 2 novembre 1988, un programme se met à se copier d'ordinateur en ordinateur sur le tout jeune internet : c'est le ver Morris.",
+  "start": 0.1,
+  "end": 6.004,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   6.4
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Il a été écrit par Robert Morris, un étudiant, et il exploitait des failles connues, comme celle du logiciel de courrier sendmail.",
+  "start": 6.5,
+  "end": 11.17,
+  "speed": 1.22,
+  "window": [
+   6.4,
+   11.57
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Son erreur : il se recopiait beaucoup trop, jusqu'à saturer les machines, qui devenaient presque inutilisables.",
+  "start": 11.67,
+  "end": 15.916,
+  "speed": 1.22,
+  "window": [
+   11.57,
+   16.32
+  ]
+ },
+ {
+  "i": 3,
+  "text": "D'après les estimations, environ six mille ordinateurs ont été touchés, soit une part importante de l'internet de l'époque.",
+  "start": 16.42,
+  "end": 20.945,
+  "speed": 1.22,
+  "window": [
+   16.32,
+   21.34
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Après l'incident, la DARPA a financé la création du CERT, un centre de réponse aux incidents.",
+  "start": 21.44,
+  "end": 24.951,
+  "speed": 1.22,
+  "window": [
+   21.34,
+   25.36
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Robert Morris a été la première personne condamnée aux États-Unis pour fraude informatique, en 1990.",
+  "start": 25.46,
+  "end": 30.344,
+  "speed": 1.22,
+  "window": [
+   25.36,
+   30.74
+  ]
+ },
+ {
+  "i": 6,
+  "text": "La leçon reste actuelle : une faille connue et non corrigée, ça se propage.",
+  "start": 30.84,
+  "end": 33.859,
+  "speed": 1.22,
+  "window": [
+   30.74,
+   34.26
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « VER », et je t'envoie la ressource en message privé.",
+  "start": 34.36,
+  "end": 36.394,
+  "speed": 1.22,
+  "window": [
+   34.26,
+   36.79
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 36.89,
+  "end": 39.115,
+  "speed": 1.22,
+  "window": [
+   36.79,
+   39.52
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 39.62,
+  "end": 42.908,
+  "speed": 1.22,
+  "window": [
+   39.52,
+   43.41
+  ]
+ }
+]

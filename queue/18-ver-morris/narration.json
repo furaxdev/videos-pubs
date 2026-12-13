@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 43.41,
+ "lines": [
+  {
+   "say": "Le 2 novembre 1988, un programme se met à se copier d'ordinateur en ordinateur sur le tout jeune internet : c'est le ver Morris.",
+   "emo": "(serious tone)",
+   "text": "Le 2 novembre 1988, un programme se met à se copier d'ordinateur en ordinateur sur le tout jeune internet : c'est le ver Morris.",
+   "start": 0.0,
+   "end": 6.4
+  },
+  {
+   "say": "Il a été écrit par Robert Morris, un étudiant, et il exploitait des failles connues, comme celle du logiciel de courrier sendmail.",
+   "text": "Il a été écrit par Robert Morris, un étudiant, et il exploitait des failles connues, comme celle du logiciel de courrier sendmail.",
+   "start": 6.4,
+   "end": 11.57
+  },
+  {
+   "say": "Son erreur : il se recopiait beaucoup trop, jusqu'à saturer les machines, qui devenaient presque inutilisables.",
+   "text": "Son erreur : il se recopiait beaucoup trop, jusqu'à saturer les machines, qui devenaient presque inutilisables.",
+   "start": 11.57,
+   "end": 16.32
+  },
+  {
+   "say": "D'après les estimations, environ six mille ordinateurs ont été touchés, soit une part importante de l'internet de l'époque.",
+   "text": "D'après les estimations, environ six mille ordinateurs ont été touchés, soit une part importante de l'internet de l'époque.",
+   "start": 16.32,
+   "end": 21.34
+  },
+  {
+   "say": "Après l'incident, la DARPA a financé la création du CERT, un centre de réponse aux incidents.",
+   "text": "Après l'incident, la DARPA a financé la création du CERT, un centre de réponse aux incidents.",
+   "start": 21.34,
+   "end": 25.36
+  },
+  {
+   "say": "Robert Morris a été la première personne condamnée aux États-Unis pour fraude informatique, en 1990.",
+   "text": "Robert Morris a été la première personne condamnée aux États-Unis pour fraude informatique, en 1990.",
+   "start": 25.36,
+   "end": 30.74
+  },
+  {
+   "say": "La leçon reste actuelle : une faille connue et non corrigée, ça se propage.",
+   "text": "La leçon reste actuelle : une faille connue et non corrigée, ça se propage.",
+   "start": 30.74,
+   "end": 34.26
+  },
+  {
+   "text": "Commente « VER », et je t'envoie la ressource en message privé.",
+   "say": "Commente ver, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 34.26,
+   "end": 36.79
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 36.79,
+   "end": 39.52
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 39.52,
+   "end": 43.41
+  }
+ ]
+}
