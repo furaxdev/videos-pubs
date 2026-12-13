@@ -24,3 +24,7 @@ Pour publier une vidéo : copier son dossier dans `daily/AAAA-MM-JJ-slug/`, rens
 | 18 | 18-ver-morris | Ver Morris 1988 | VER |
 | 19 | 19-2fa | 2FA : SMS, appli ou clé | DOUBLE |
 | 20 | 20-cve | CVE | FAILLE |
+
+## Publication (13/12) — 20 posts Metricool programmés (Instagram Reel + TikTok + YouTube Short, couverture = miniature)
+Heures Europe/Paris : 01 → 13/12 20:30 ; puis 2 par jour à 09:30 et 18:30 du 14/12 au 22/12 (02…19) ; 20 → 23/12 09:30.
+Vidéos 19 et 20 : voix du modèle gratuit Fish (à refaire en `s1` quand le crédit est rechargé).
