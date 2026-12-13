@@ -11,12 +11,25 @@
     "Limites : support surtout communautaire, formats de fichiers à convertir, habitudes à changer. Télécharger uniquement depuis le site officiel du projet."
   ],
   "sources": [
-    {"titre": "Open Source Initiative — Définition de l'open source", "url": "https://opensource.org/osd"},
-    {"titre": "Blender — Open movies", "url": "https://studio.blender.org/films/"},
-    {"titre": "LibreOffice", "url": "https://www.libreoffice.org/"}
+    {
+      "titre": "Open Source Initiative — Définition de l'open source",
+      "url": "https://opensource.org/osd"
+    },
+    {
+      "titre": "Blender — Open movies",
+      "url": "https://studio.blender.org/films/"
+    },
+    {
+      "titre": "LibreOffice",
+      "url": "https://www.libreoffice.org/"
+    }
   ],
-  "tags": ["Open source", "Outils", "Gratuit"],
-  "date": "",
+  "tags": [
+    "Open source",
+    "Outils",
+    "Gratuit"
+  ],
+  "date": "2026-12-15",
   "video": "open-source-gratuit.mp4",
   "thumb_at": 12
 }

@@ -10,4 +10,4 @@ INSTAGRAM
 Clé privée sur ton appareil, clé publique sur le site : comment fonctionne une passkey, ce qu'elle protège et ses limites. Commente PASSKEY et je t'envoie la ressource en DM.
 #Cybersécurité #Comptes #Bases #Tech #Dev
 
-DM : <url-du-site>/?q=PASSKEY
+DM : https://furaxdev-ressources.vercel.app/?q=PASSKEY

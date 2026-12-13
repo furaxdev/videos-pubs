@@ -11,11 +11,21 @@
     "Prévention : ajouter .env au .gitignore, utiliser un gestionnaire de secrets, activer un scan des secrets avant l'envoi (pre-commit, push protection)."
   ],
   "sources": [
-    {"titre": "GitHub Docs — À propos de l'analyse des secrets", "url": "https://docs.github.com/fr/code-security/secret-scanning/introduction/about-secret-scanning"},
-    {"titre": "GitHub Docs — Supprimer des données sensibles d'un dépôt", "url": "https://docs.github.com/fr/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"}
+    {
+      "titre": "GitHub Docs — À propos de l'analyse des secrets",
+      "url": "https://docs.github.com/fr/code-security/secret-scanning/introduction/about-secret-scanning"
+    },
+    {
+      "titre": "GitHub Docs — Supprimer des données sensibles d'un dépôt",
+      "url": "https://docs.github.com/fr/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+    }
   ],
-  "tags": ["Cybersécurité", "Dev", "GitHub"],
-  "date": "",
+  "tags": [
+    "Cybersécurité",
+    "Dev",
+    "GitHub"
+  ],
+  "date": "2026-12-16",
   "video": "cles-exposees.mp4",
   "thumb_at": 10
 }

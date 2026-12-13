@@ -10,4 +10,4 @@ INSTAGRAM
 LibreOffice, GIMP, Blender, OBS Studio, VLC : des alternatives libres, leurs avantages, leurs limites et le bon réflexe de téléchargement. Commente OPEN et je t'envoie la ressource en DM.
 #Opensource #Outils #Gratuit #Tech #Dev
 
-DM : <url-du-site>/?q=OPEN
+DM : https://furaxdev-ressources.vercel.app/?q=OPEN

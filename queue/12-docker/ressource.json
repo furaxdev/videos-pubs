@@ -11,15 +11,30 @@
     "Un conteneur n'est pas une machine virtuelle : il partage le noyau du système hôte, ce qui le rend plus léger mais moins isolé."
   ],
   "commandes": [
-    {"titre": "Construire l'image", "code": "docker build -t app ."},
-    {"titre": "Lancer un conteneur", "code": "docker run app"}
+    {
+      "titre": "Construire l'image",
+      "code": "docker build -t app ."
+    },
+    {
+      "titre": "Lancer un conteneur",
+      "code": "docker run app"
+    }
   ],
   "sources": [
-    {"titre": "Docker Docs — Dockerfile reference", "url": "https://docs.docker.com/reference/dockerfile/"},
-    {"titre": "Docker Docs — What is a container?", "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"}
+    {
+      "titre": "Docker Docs — Dockerfile reference",
+      "url": "https://docs.docker.com/reference/dockerfile/"
+    },
+    {
+      "titre": "Docker Docs — What is a container?",
+      "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+    }
   ],
-  "tags": ["Dev", "Docker"],
-  "date": "",
+  "tags": [
+    "Dev",
+    "Docker"
+  ],
+  "date": "2026-12-19",
   "video": "docker-dockerfile.mp4",
   "thumb_at": 10
 }

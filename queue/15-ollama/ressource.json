@@ -11,15 +11,31 @@
     "Limites : la vitesse et la qualité dépendent de la machine (surtout la mémoire), et les petits modèles sont moins performants que les gros services en ligne."
   ],
   "commandes": [
-    {"titre": "Lancer un modèle (le télécharge au premier usage)", "code": "ollama run <modèle>"},
-    {"titre": "Voir les modèles installés", "code": "ollama list"}
+    {
+      "titre": "Lancer un modèle (le télécharge au premier usage)",
+      "code": "ollama run <modèle>"
+    },
+    {
+      "titre": "Voir les modèles installés",
+      "code": "ollama list"
+    }
   ],
   "sources": [
-    {"titre": "Ollama — site officiel", "url": "https://ollama.com/"},
-    {"titre": "Ollama — dépôt GitHub", "url": "https://github.com/ollama/ollama"}
+    {
+      "titre": "Ollama — site officiel",
+      "url": "https://ollama.com/"
+    },
+    {
+      "titre": "Ollama — dépôt GitHub",
+      "url": "https://github.com/ollama/ollama"
+    }
   ],
-  "tags": ["IA", "Open source", "Outils"],
-  "date": "",
+  "tags": [
+    "IA",
+    "Open source",
+    "Outils"
+  ],
+  "date": "2026-12-20",
   "video": "ollama-ia-locale.mp4",
   "thumb_at": 8
 }

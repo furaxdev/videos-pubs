@@ -11,13 +11,29 @@
     "Pour démarrer : un Raspberry Pi, une carte microSD et Raspberry Pi Imager pour installer le système. Limites : puissance modeste et usure possible des cartes SD."
   ],
   "sources": [
-    {"titre": "Raspberry Pi — Raspberry Pi Imager", "url": "https://www.raspberrypi.com/software/"},
-    {"titre": "Pi-hole", "url": "https://pi-hole.net/"},
-    {"titre": "Home Assistant", "url": "https://www.home-assistant.io/"},
-    {"titre": "Jellyfin", "url": "https://jellyfin.org/"}
+    {
+      "titre": "Raspberry Pi — Raspberry Pi Imager",
+      "url": "https://www.raspberrypi.com/software/"
+    },
+    {
+      "titre": "Pi-hole",
+      "url": "https://pi-hole.net/"
+    },
+    {
+      "titre": "Home Assistant",
+      "url": "https://www.home-assistant.io/"
+    },
+    {
+      "titre": "Jellyfin",
+      "url": "https://jellyfin.org/"
+    }
   ],
-  "tags": ["Raspberry Pi", "Projets", "Open source"],
-  "date": "",
+  "tags": [
+    "Raspberry Pi",
+    "Projets",
+    "Open source"
+  ],
+  "date": "2026-12-17",
   "video": "raspberry-pi-projets.mp4",
   "thumb_at": 8
 }

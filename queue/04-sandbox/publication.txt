@@ -10,4 +10,4 @@ INSTAGRAM
 Ce qu'est un sandbox, comment on l'isole du reste de la machine, et pourquoi il ne suffit pas à lui seul. Commente SANDBOX et je t'envoie la ressource en DM.
 #Cybersécurité #IA #Bases #Tech #Dev
 
-DM : <url-du-site>/?q=SANDBOX
+DM : https://furaxdev-ressources.vercel.app/?q=SANDBOX

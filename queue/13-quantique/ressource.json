@@ -11,11 +11,21 @@
     "Les chiffrements symétriques comme AES-256 sont considérés comme beaucoup moins menacés ; la priorité est la migration de l'échange de clés. Des navigateurs et services ont déjà commencé à activer des échanges de clés hybrides."
   ],
   "sources": [
-    {"titre": "NIST — Premiers standards de chiffrement post-quantique (août 2024)", "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"},
-    {"titre": "ANSSI — Cryptographie post-quantique", "url": "https://cyber.gouv.fr/la-cryptographie-post-quantique"}
+    {
+      "titre": "NIST — Premiers standards de chiffrement post-quantique (août 2024)",
+      "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
+    },
+    {
+      "titre": "ANSSI — Cryptographie post-quantique",
+      "url": "https://cyber.gouv.fr/la-cryptographie-post-quantique"
+    }
   ],
-  "tags": ["Cybersécurité", "Quantique", "Cryptographie"],
-  "date": "",
+  "tags": [
+    "Cybersécurité",
+    "Quantique",
+    "Cryptographie"
+  ],
+  "date": "2026-12-19",
   "video": "recolter-dechiffrer.mp4",
   "thumb_at": 12
 }

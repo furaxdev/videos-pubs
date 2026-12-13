@@ -11,11 +11,21 @@
     "Dans le doute, n'utilise pas le lien : ouvre le site ou l'application officielle toi-même. Si tu as saisi un mot de passe, change-le immédiatement et active la double authentification."
   ],
   "sources": [
-    {"titre": "Cybermalveillance.gouv.fr — Hameçonnage (phishing)", "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/hameconnage-phishing"},
-    {"titre": "ANSSI — Recommandations contre le phishing", "url": "https://cyber.gouv.fr/"}
+    {
+      "titre": "Cybermalveillance.gouv.fr — Hameçonnage (phishing)",
+      "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/hameconnage-phishing"
+    },
+    {
+      "titre": "ANSSI — Recommandations contre le phishing",
+      "url": "https://cyber.gouv.fr/"
+    }
   ],
-  "tags": ["Cybersécurité", "Arnaques", "Bases"],
-  "date": "",
+  "tags": [
+    "Cybersécurité",
+    "Arnaques",
+    "Bases"
+  ],
+  "date": "2026-12-20",
   "video": "phishing-3-signes.mp4",
   "thumb_at": 10
 }

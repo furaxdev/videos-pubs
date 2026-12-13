@@ -11,18 +11,45 @@
     "git reflog liste les derniers déplacements de HEAD et permet souvent de retrouver un commit qui semble perdu."
   ],
   "commandes": [
-    {"titre": "Annuler les modifications d'un fichier", "code": "git restore app.py"},
-    {"titre": "Corriger le dernier commit", "code": ["git add config.py", "git commit --amend"]},
-    {"titre": "Annuler un commit déjà partagé", "code": "git revert <commit>"},
-    {"titre": "Retrouver un commit perdu", "code": "git reflog"}
+    {
+      "titre": "Annuler les modifications d'un fichier",
+      "code": "git restore app.py"
+    },
+    {
+      "titre": "Corriger le dernier commit",
+      "code": [
+        "git add config.py",
+        "git commit --amend"
+      ]
+    },
+    {
+      "titre": "Annuler un commit déjà partagé",
+      "code": "git revert <commit>"
+    },
+    {
+      "titre": "Retrouver un commit perdu",
+      "code": "git reflog"
+    }
   ],
   "sources": [
-    {"titre": "Git — git-restore", "url": "https://git-scm.com/docs/git-restore"},
-    {"titre": "Git — git-revert", "url": "https://git-scm.com/docs/git-revert"},
-    {"titre": "Git — git-reflog", "url": "https://git-scm.com/docs/git-reflog"}
+    {
+      "titre": "Git — git-restore",
+      "url": "https://git-scm.com/docs/git-restore"
+    },
+    {
+      "titre": "Git — git-revert",
+      "url": "https://git-scm.com/docs/git-revert"
+    },
+    {
+      "titre": "Git — git-reflog",
+      "url": "https://git-scm.com/docs/git-reflog"
+    }
   ],
-  "tags": ["Dev", "Git"],
-  "date": "",
+  "tags": [
+    "Dev",
+    "Git"
+  ],
+  "date": "2026-12-18",
   "video": "git-annuler.mp4",
   "thumb_at": 12
 }

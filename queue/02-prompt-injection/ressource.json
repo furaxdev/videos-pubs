@@ -11,11 +11,21 @@
     "Parades courantes : droits limités, contenu extérieur isolé des consignes, validation humaine avant les actions sensibles."
   ],
   "sources": [
-    {"titre": "OWASP — Top 10 pour les applications LLM (LLM01 : Prompt Injection)", "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"},
-    {"titre": "Simon Willison — Prompt injection", "url": "https://simonwillison.net/series/prompt-injection/"}
+    {
+      "titre": "OWASP — Top 10 pour les applications LLM (LLM01 : Prompt Injection)",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+      "titre": "Simon Willison — Prompt injection",
+      "url": "https://simonwillison.net/series/prompt-injection/"
+    }
   ],
-  "tags": ["IA", "Cybersécurité", "Bases"],
-  "date": "",
+  "tags": [
+    "IA",
+    "Cybersécurité",
+    "Bases"
+  ],
+  "date": "2026-12-14",
   "video": "prompt-injection.mp4",
   "thumb_at": 14
 }

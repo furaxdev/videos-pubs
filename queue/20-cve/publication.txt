@@ -10,4 +10,4 @@ INSTAGRAM
 Ce que signifie un CVE, comment lire son numéro, ce que mesure le score CVSS et quoi faire quand un logiciel que tu utilises est concerné. Commente FAILLE et je t'envoie la ressource en DM.
 #Cybersécurité #Bases #Tech #Dev
 
-DM : <url-du-site>/?q=FAILLE
+DM : https://furaxdev-ressources.vercel.app/?q=FAILLE

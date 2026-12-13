@@ -92,6 +92,8 @@ def main():
     for r in items:
         slug = re.sub(r'[^a-z0-9-]+', '-', norm(r['slug']).replace(' ', '-')).strip('-'); out = os.path.join(DIST, 'r', slug); os.makedirs(out)
         th = thumb(r, r['_folder'], out); vid = ''
+        mf = os.path.join(r['_folder'], 'miniature.jpg')
+        if os.path.exists(mf): shutil.copy(mf, os.path.join(out, 'miniature.jpg'))
         if r.get('video') and os.path.exists(os.path.join(r['_folder'], r['video'])): shutil.copy(os.path.join(r['_folder'], r['video']), os.path.join(out, 'video.mp4')); vid = 'video.mp4'
         pts = ''.join(f'<li>{E(p)}</li>' for p in r.get('points', [])); srcs = ''.join(f'<li><a href="{E(s["url"])}" target="_blank" rel="noopener">{E(s["titre"])}</a></li>' for s in r.get('sources', []))
         page = HEAD(r['titre'] + ' · FuraxDev', r['resume']) + TOP('../../') + f'<a class="back" href="../../">← Toutes les ressources</a><span class="pill">{E(r["mot"])}</span><h1 style="view-transition-name:ti-{slug}">{E(r["titre"])}</h1><div class="meta">{E(fdate(r.get("date", "")))}</div>'

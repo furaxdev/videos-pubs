@@ -11,11 +11,21 @@
     "Limites : tous les services ne la proposent pas encore, et la récupération dépend du gestionnaire où les passkeys sont synchronisées (Apple, Google, gestionnaire de mots de passe)."
   ],
   "sources": [
-    {"titre": "FIDO Alliance — Passkeys", "url": "https://fidoalliance.org/passkeys/"},
-    {"titre": "passkeys.dev — Ressources pour développeurs", "url": "https://passkeys.dev/"}
+    {
+      "titre": "FIDO Alliance — Passkeys",
+      "url": "https://fidoalliance.org/passkeys/"
+    },
+    {
+      "titre": "passkeys.dev — Ressources pour développeurs",
+      "url": "https://passkeys.dev/"
+    }
   ],
-  "tags": ["Cybersécurité", "Comptes", "Bases"],
-  "date": "",
+  "tags": [
+    "Cybersécurité",
+    "Comptes",
+    "Bases"
+  ],
+  "date": "2026-12-16",
   "video": "passkeys.mp4",
   "thumb_at": 14
 }

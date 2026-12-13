@@ -11,11 +11,21 @@
     "Précaution : un serveur MCP donne des capacités à l'agent. N'installer que des serveurs de confiance et limiter leurs droits."
   ],
   "sources": [
-    {"titre": "Anthropic — Introducing the Model Context Protocol", "url": "https://www.anthropic.com/news/model-context-protocol"},
-    {"titre": "Model Context Protocol — documentation officielle", "url": "https://modelcontextprotocol.io/"}
+    {
+      "titre": "Anthropic — Introducing the Model Context Protocol",
+      "url": "https://www.anthropic.com/news/model-context-protocol"
+    },
+    {
+      "titre": "Model Context Protocol — documentation officielle",
+      "url": "https://modelcontextprotocol.io/"
+    }
   ],
-  "tags": ["IA", "Agents", "MCP"],
-  "date": "",
+  "tags": [
+    "IA",
+    "Agents",
+    "MCP"
+  ],
+  "date": "2026-12-21",
   "video": "mcp-explique.mp4",
   "thumb_at": 12
 }

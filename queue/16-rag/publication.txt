@@ -10,4 +10,4 @@ INSTAGRAM
 Le RAG (génération augmentée par la récupération) : chercher les bons passages, les ajouter à la question, puis répondre. Principe et limites. Commente DOCUMENTS et je t'envoie la ressource en DM.
 #IA #RAG #Bases #Tech #Dev
 
-DM : <url-du-site>/?q=DOCUMENTS
+DM : https://furaxdev-ressources.vercel.app/?q=DOCUMENTS

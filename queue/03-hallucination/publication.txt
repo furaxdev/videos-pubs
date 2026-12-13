@@ -10,4 +10,4 @@ INSTAGRAM
 Un modèle de langage prédit le mot probable, il ne vérifie pas les faits : il peut inventer avec aplomb. Les parades qui marchent. Commente HALLU et je t'envoie la ressource en DM.
 #IA #LLM #Bases #Tech #Dev
 
-DM : <url-du-site>/?q=HALLU
+DM : https://furaxdev-ressources.vercel.app/?q=HALLU

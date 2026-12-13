@@ -11,11 +11,21 @@
     "Limite : si la recherche renvoie de mauvais passages, la réponse peut être fausse. Le RAG réduit les erreurs mais ne les supprime pas."
   ],
   "sources": [
-    {"titre": "Lewis et al. — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)", "url": "https://arxiv.org/abs/2005.11401"},
-    {"titre": "IBM — Qu'est-ce que le RAG ?", "url": "https://www.ibm.com/fr-fr/think/topics/retrieval-augmented-generation"}
+    {
+      "titre": "Lewis et al. — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+      "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+      "titre": "IBM — Qu'est-ce que le RAG ?",
+      "url": "https://www.ibm.com/fr-fr/think/topics/retrieval-augmented-generation"
+    }
   ],
-  "tags": ["IA", "RAG", "Bases"],
-  "date": "",
+  "tags": [
+    "IA",
+    "RAG",
+    "Bases"
+  ],
+  "date": "2026-12-21",
   "video": "rag-explique.mp4",
   "thumb_at": 10
 }

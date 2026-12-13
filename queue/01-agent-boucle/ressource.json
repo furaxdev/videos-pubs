@@ -11,11 +11,21 @@
     "La boucle s'arrête quand la tâche est finie ou qu'une limite est atteinte ; on limite donc les droits des outils et on garde une validation humaine pour les actions sensibles."
   ],
   "sources": [
-    {"titre": "Anthropic — Building effective agents", "url": "https://www.anthropic.com/engineering/building-effective-agents"},
-    {"titre": "OpenAI — A practical guide to building agents", "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"}
+    {
+      "titre": "Anthropic — Building effective agents",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+      "titre": "OpenAI — A practical guide to building agents",
+      "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"
+    }
   ],
-  "tags": ["IA", "Agents", "Bases"],
-  "date": "",
+  "tags": [
+    "IA",
+    "Agents",
+    "Bases"
+  ],
+  "date": "2026-12-13",
   "video": "agent-boucle.mp4",
   "thumb_at": 12
 }

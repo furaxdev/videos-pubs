@@ -10,4 +10,4 @@ INSTAGRAM
 Le MCP est un standard ouvert qui relie les applications d'IA à des outils et des données via des serveurs. Principe, adoption et précautions. Commente PRISE et je t'envoie la ressource en DM.
 #IA #Agents #MCP #Tech #Dev
 
-DM : <url-du-site>/?q=PRISE
+DM : https://furaxdev-ressources.vercel.app/?q=PRISE

@@ -11,12 +11,24 @@
     "Si un CVE concerne un logiciel que tu utilises : chercher l'avis de l'éditeur, trouver le correctif et installer la mise à jour."
   ],
   "sources": [
-    {"titre": "CVE Program", "url": "https://www.cve.org/"},
-    {"titre": "FIRST — Spécification CVSS", "url": "https://www.first.org/cvss/"},
-    {"titre": "CISA — Known Exploited Vulnerabilities Catalog", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"}
+    {
+      "titre": "CVE Program",
+      "url": "https://www.cve.org/"
+    },
+    {
+      "titre": "FIRST — Spécification CVSS",
+      "url": "https://www.first.org/cvss/"
+    },
+    {
+      "titre": "CISA — Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
   ],
-  "tags": ["Cybersécurité", "Bases"],
-  "date": "",
+  "tags": [
+    "Cybersécurité",
+    "Bases"
+  ],
+  "date": "2026-12-23",
   "video": "cve-explique.mp4",
   "thumb_at": 12
 }

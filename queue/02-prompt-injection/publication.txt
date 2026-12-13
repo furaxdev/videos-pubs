@@ -10,4 +10,4 @@ INSTAGRAM
 Une IA lit pages, mails et documents comme du texte : une consigne cachée dedans peut la faire agir. Ce que c'est et comment réduire le risque. Commente INJECTION et je t'envoie la ressource en DM.
 #IA #Cybersécurité #Bases #Tech #Dev
 
-DM : <url-du-site>/?q=INJECTION
+DM : https://furaxdev-ressources.vercel.app/?q=INJECTION

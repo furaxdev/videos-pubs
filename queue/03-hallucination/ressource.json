@@ -11,11 +11,21 @@
     "Pour réduire le risque : demander les sources, connecter le modèle à de vrais documents (RAG), et vérifier soi-même les informations importantes."
   ],
   "sources": [
-    {"titre": "OpenAI — Why language models hallucinate", "url": "https://openai.com/index/why-language-models-hallucinate/"},
-    {"titre": "IBM — Qu'est-ce qu'une hallucination d'IA ?", "url": "https://www.ibm.com/fr-fr/think/topics/ai-hallucinations"}
+    {
+      "titre": "OpenAI — Why language models hallucinate",
+      "url": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+      "titre": "IBM — Qu'est-ce qu'une hallucination d'IA ?",
+      "url": "https://www.ibm.com/fr-fr/think/topics/ai-hallucinations"
+    }
   ],
-  "tags": ["IA", "LLM", "Bases"],
-  "date": "",
+  "tags": [
+    "IA",
+    "LLM",
+    "Bases"
+  ],
+  "date": "2026-12-14",
   "video": "hallucination-llm.mp4",
   "thumb_at": 12
 }

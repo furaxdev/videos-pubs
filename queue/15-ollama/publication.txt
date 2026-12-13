@@ -10,4 +10,4 @@ INSTAGRAM
 Installer Ollama, lancer un modèle en une commande, ce que ça apporte (données chez toi) et ses limites (mémoire, qualité). Commente LOCAL et je t'envoie la ressource en DM.
 #IA #Opensource #Outils #Tech #Dev
 
-DM : <url-du-site>/?q=LOCAL
+DM : https://furaxdev-ressources.vercel.app/?q=LOCAL

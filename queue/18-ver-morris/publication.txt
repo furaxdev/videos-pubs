@@ -10,4 +10,4 @@ INSTAGRAM
 Le 2 novembre 1988, un programme se copie sur des milliers d'ordinateurs et en sature beaucoup. Comment, pourquoi, et ce qui en est sorti. Commente VER et je t'envoie la ressource en DM.
 #Histoire #Cybersécurité #Tech #Dev
 
-DM : <url-du-site>/?q=VER
+DM : https://furaxdev-ressources.vercel.app/?q=VER

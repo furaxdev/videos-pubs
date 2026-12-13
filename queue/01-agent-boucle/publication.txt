@@ -10,4 +10,4 @@ INSTAGRAM
 Un agent IA, c'est un modèle de langage qui tourne en boucle avec des outils : observer, réfléchir, agir. Commente BOUCLE et je t'envoie la ressource en DM.
 #IA #AgentsIA #ClaudeCode #Codex #Tech #Dev
 
-DM : <url-du-site>/?q=BOUCLE
+DM : https://furaxdev-ressources.vercel.app/?q=BOUCLE

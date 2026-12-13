@@ -10,4 +10,4 @@ INSTAGRAM
 Pi-hole, Home Assistant, Jellyfin : trois projets concrets pour un Raspberry Pi, ce qu'il faut pour démarrer et les limites. Commente FRAMBOISE et je t'envoie la ressource en DM.
 #RaspberryPi #Projets #Opensource #Tech #Dev
 
-DM : <url-du-site>/?q=FRAMBOISE
+DM : https://furaxdev-ressources.vercel.app/?q=FRAMBOISE

@@ -10,4 +10,4 @@ INSTAGRAM
 restore, commit --amend, revert, reset --hard et reflog : quelle commande utiliser selon l'erreur. Commente ANNULER et je t'envoie la ressource en DM.
 #Dev #Git #Tech #Dev
 
-DM : <url-du-site>/?q=ANNULER
+DM : https://furaxdev-ressources.vercel.app/?q=ANNULER

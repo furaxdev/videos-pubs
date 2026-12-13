@@ -10,4 +10,4 @@ INSTAGRAM
 Un VPN chiffre ton trafic jusqu'à son serveur. Utile sur un Wi-Fi public, mais il ne te rend pas anonyme. Commente TUNNEL et je t'envoie la ressource en DM.
 #Cybersécurité #Vieprivée #Bases #Tech #Dev
 
-DM : <url-du-site>/?q=TUNNEL
+DM : https://furaxdev-ressources.vercel.app/?q=TUNNEL

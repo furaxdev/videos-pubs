@@ -10,4 +10,4 @@ INSTAGRAM
 Un conteneur embarque ton application et ses dépendances ; le Dockerfile est sa recette. Différence avec une machine virtuelle. Commente CONTENEUR et je t'envoie la ressource en DM.
 #Dev #Docker #Tech #Dev
 
-DM : <url-du-site>/?q=CONTENEUR
+DM : https://furaxdev-ressources.vercel.app/?q=CONTENEUR
