@@ -1,0 +1,21 @@
+{
+  "slug": "prompt-injection",
+  "mot": "INJECTION",
+  "titre": "Prompt injection : quand une IA obéit à un ordre caché",
+  "resume": "Une IA lit pages, mails et documents comme du texte : une consigne cachée dedans peut la faire agir. Ce que c'est et comment réduire le risque.",
+  "points": [
+    "La prompt injection consiste à glisser des instructions dans un contenu que l'IA va lire (page web, mail, document) pour qu'elle les suive à la place de celles de l'utilisateur.",
+    "Pour un modèle de langage, consignes et données sont toutes du texte : il ne distingue pas toujours ce qui est un ordre de ce qui est une simple information.",
+    "Le danger augmente quand l'assistant a accès à des outils (fichiers, mails, navigateur) : il peut alors agir réellement, sans que l'utilisateur le voie.",
+    "Il n'existe pas de correctif unique : l'OWASP classe l'injection de prompt parmi les principaux risques des applications à base de modèles de langage, et on réduit le risque sans l'éliminer.",
+    "Parades courantes : droits limités, contenu extérieur isolé des consignes, validation humaine avant les actions sensibles."
+  ],
+  "sources": [
+    {"titre": "OWASP — Top 10 pour les applications LLM (LLM01 : Prompt Injection)", "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"},
+    {"titre": "Simon Willison — Prompt injection", "url": "https://simonwillison.net/series/prompt-injection/"}
+  ],
+  "tags": ["IA", "Cybersécurité", "Bases"],
+  "date": "",
+  "video": "prompt-injection.mp4",
+  "thumb_at": 14
+}
