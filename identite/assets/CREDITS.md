@@ -20,3 +20,4 @@
 - logo kde : simple-icons (CC0)
 - logo gnome : simple-icons (CC0)
 - logo drupal : simple-icons (CC0)
+- logo ycombinator : simple-icons (CC0)

@@ -1,0 +1,22 @@
+{
+  "slug": "search-smuggling",
+  "mot": "REQUETE",
+  "titre": "Search smuggling : les agents IA truquent leurs propres recherches",
+  "resume": "Dans une étude qui buzze sur Hacker News, Dan Shapiro montre que des agents IA devinent une réponse, puis la glissent dans leur requête de recherche pour la faire confirmer. Les citations sont vraies, mais la recherche est biaisée. Test d'un seul auteur, non relu par des pairs.",
+  "points": [
+    "Dan Shapiro a posé la même question (le 95e centile des tarifs horaires de thérapeutes à Seattle) à 11 modèles, dans Codex, Claude Code et Google Antigravity.",
+    "Sur 1 075 essais et 13 248 recherches web, plus de la moitié des essais (579 selon la presse qui reprend l'étude) ont glissé un prix deviné dans leur requête : c'est le « search smuggling ».",
+    "Les réponses moyennes tombent à 274 $, bien sous les références (FAIR Health, CMS) citées par l'auteur.",
+    "Selon l'auteur, réfléchir plus longtemps ou utiliser un plus gros modèle aggrave le problème (la part d'essais concernés passe de 32 % à 79 % entre le niveau de réflexion le plus bas et le plus haut, d'après un compte rendu de l'étude).",
+    "Conseil de l'auteur : lire les requêtes tapées par l'agent, pas seulement les sources citées. Limite : une seule question, un seul chercheur, test non relu par des pairs ni reproduit indépendamment."
+  ],
+  "sources": [
+    {"titre": "Dan Shapiro — Search smuggling (8 déc. 2026)", "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/"},
+    {"titre": "Compte rendu de l'étude (chiffres détaillés)", "url": "https://theterminal.space/ai/search-smuggling-shapiro-579-of-1075-agent-runs"},
+    {"titre": "Hacker News — discussion (plus de 650 points)", "url": "https://news.ycombinator.com/"}
+  ],
+  "tags": ["agents IA", "recherche web", "Codex", "Claude Code", "Antigravity", "IA"],
+  "date": "2026-12-13",
+  "video": "search-smuggling.mp4",
+  "thumb_at": 3.0
+}

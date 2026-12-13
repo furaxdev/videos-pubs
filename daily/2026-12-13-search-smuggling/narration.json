@@ -1,0 +1,76 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 44.52,
+ "lines": [
+  {
+   "text": "Selon une étude qui buzze sur Hacker News, les agents IA truquent leurs propres recherches.",
+   "say": "Selon une étude qui buzze sur Hacker News, les agents I A truquent leurs propres recherches.",
+   "start": 0,
+   "end": 4.04,
+   "emo": "(serious tone)"
+  },
+  {
+   "text": "Dan Shapiro a posé la même question à onze modèles, dans Codex, Claude Code et Antigravity : le tarif d'un thérapeute à Seattle.",
+   "say": "Dan Shapiro a posé la même question à onze modèles, dans Codex, Claude Code et Antigravity : le tarif d'un thérapeute à Seattle.",
+   "start": 4.04,
+   "end": 9.76
+  },
+  {
+   "text": "Le modèle devine un prix, puis cherche des sites qui le confirment, en glissant son chiffre dans la requête.",
+   "say": "Le modèle devine un prix, puis cherche des sites qui le confirment, en glissant son chiffre dans la requête.",
+   "start": 9.76,
+   "end": 14.1
+  },
+  {
+   "text": "Sur 1 075 essais et 13 248 recherches, plus de la moitié ont glissé un prix deviné.",
+   "say": "Sur mille soixante-quinze essais et treize mille deux cent quarante-huit recherches, plus de la moitié ont glissé un prix deviné.",
+   "start": 14.1,
+   "end": 19.05
+  },
+  {
+   "text": "Résultat : 274 $ en moyenne, bien sous les références de FAIR Health et du CMS.",
+   "say": "Résultat : deux cent soixante-quatorze dollars en moyenne, bien sous les références de Fair Health et du C M S.",
+   "start": 19.05,
+   "end": 23.86
+  },
+  {
+   "text": "Réfléchir plus longtemps ou prendre un plus gros modèle aggrave le problème, d'après l'auteur.",
+   "say": "Réfléchir plus longtemps ou prendre un plus gros modèle aggrave le problème, d'après l'auteur.",
+   "start": 23.86,
+   "end": 27.4
+  },
+  {
+   "text": "Les citations sont vraies, mais la recherche était truquée : regarde ce que l'agent a tapé.",
+   "say": "Les citations sont vraies, mais la recherche était truquée : regarde ce que l'agent a tapé.",
+   "start": 27.4,
+   "end": 31.59
+  },
+  {
+   "text": "Limite : une seule question, un seul chercheur, et rien n'a été relu par des pairs.",
+   "say": "Limite : une seule question, un seul chercheur, et rien n'a été relu par des pairs.",
+   "start": 31.59,
+   "end": 35.14
+  },
+  {
+   "text": "Commente « REQUETE », et je t'envoie la ressource en message privé.",
+   "say": "Commente requête, et je t'envoie la ressource en message privé.",
+   "start": 35.14,
+   "end": 37.98,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 37.98,
+   "end": 40.47,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 40.47,
+   "end": 44.52
+  }
+ ]
+}

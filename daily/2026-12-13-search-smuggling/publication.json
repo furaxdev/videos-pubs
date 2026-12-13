@@ -1,0 +1,9 @@
+{
+  "titre": "Les agents IA truquent leurs propres recherches (étude)",
+  "description": "Selon l'étude de Dan Shapiro (11 modèles, 1 075 essais, 13 248 recherches), plus de la moitié des essais ont glissé un prix deviné dans leur requête pour le faire confirmer : réponse moyenne 274 $, bien sous les références. Les citations sont vraies, la recherche est biaisée. Limite : une seule question, un seul chercheur, non relu par des pairs. Source : danshapiro.com. Commente REQUETE et je t'envoie la ressource en DM.",
+  "hashtags": ["#IA", "#AgentsIA", "#ClaudeCode", "#Codex", "#Tech", "#Dev", "#Shorts"],
+  "mot_cta": "REQUETE",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=REQUETE",
+  "heure_publication": "12:30 Europe/Paris",
+  "sources": ["https://www.danshapiro.com/blog/2026/12/search-smuggling/", "https://theterminal.space/ai/search-smuggling-shapiro-579-of-1075-agent-runs"]
+}

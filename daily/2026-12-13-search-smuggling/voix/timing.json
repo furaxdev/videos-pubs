@@ -1,0 +1,123 @@
+[
+ {
+  "i": 0,
+  "text": "Selon une étude qui buzze sur Hacker News, les agents IA truquent leurs propres recherches.",
+  "start": 0.1,
+  "end": 3.662,
+  "speed": 1.22,
+  "window": [
+   0,
+   4.04
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Dan Shapiro a posé la même question à onze modèles, dans Codex, Claude Code et Antigravity : le tarif d'un thérapeute à Seattle.",
+  "start": 4.14,
+  "end": 9.369,
+  "speed": 1.22,
+  "window": [
+   4.04,
+   9.76
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Le modèle devine un prix, puis cherche des sites qui le confirment, en glissant son chiffre dans la requête.",
+  "start": 9.86,
+  "end": 13.703,
+  "speed": 1.22,
+  "window": [
+   9.76,
+   14.1
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Sur 1 075 essais et 13 248 recherches, plus de la moitié ont glissé un prix deviné.",
+  "start": 14.2,
+  "end": 18.648,
+  "speed": 1.22,
+  "window": [
+   14.1,
+   19.05
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Résultat : 274 $ en moyenne, bien sous les références de FAIR Health et du CMS.",
+  "start": 19.15,
+  "end": 23.458,
+  "speed": 1.22,
+  "window": [
+   19.05,
+   23.86
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Réfléchir plus longtemps ou prendre un plus gros modèle aggrave le problème, d'après l'auteur.",
+  "start": 23.96,
+  "end": 27.0,
+  "speed": 1.22,
+  "window": [
+   23.86,
+   27.4
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Les citations sont vraies, mais la recherche était truquée : regarde ce que l'agent a tapé.",
+  "start": 27.5,
+  "end": 31.192,
+  "speed": 1.22,
+  "window": [
+   27.4,
+   31.59
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Limite : une seule question, un seul chercheur, et rien n'a été relu par des pairs.",
+  "start": 31.69,
+  "end": 34.738,
+  "speed": 1.22,
+  "window": [
+   31.59,
+   35.14
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Commente « REQUETE », et je t'envoie la ressource en message privé.",
+  "start": 35.24,
+  "end": 37.58,
+  "speed": 1.22,
+  "window": [
+   35.14,
+   37.98
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 38.08,
+  "end": 40.07,
+  "speed": 1.22,
+  "window": [
+   37.98,
+   40.47
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 40.57,
+  "end": 44.122,
+  "speed": 1.22,
+  "window": [
+   40.47,
+   44.52
+  ]
+ }
+]
