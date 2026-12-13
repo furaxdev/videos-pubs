@@ -1,0 +1,76 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 40.34,
+ "lines": [
+  {
+   "say": "Un agent I A, ce n'est pas magique : c'est un modèle de langage qui tourne en boucle.",
+   "text": "Un agent IA, ce n'est pas magique : c'est un modèle de langage qui tourne en boucle.",
+   "emo": "(serious tone)",
+   "start": 0.0,
+   "end": 3.8
+  },
+  {
+   "say": "D'abord, il observe : il lit ta demande et ce qu'il a sous les yeux, par exemple un dossier de code.",
+   "text": "D'abord, il observe : il lit ta demande et ce qu'il a sous les yeux, par exemple un dossier de code.",
+   "start": 3.8,
+   "end": 7.88
+  },
+  {
+   "say": "Ensuite, il réfléchit : il choisit la prochaine action, lancer une commande, ouvrir un fichier ou faire une recherche.",
+   "text": "Ensuite, il réfléchit : il choisit la prochaine action, lancer une commande, ouvrir un fichier ou faire une recherche.",
+   "start": 7.88,
+   "end": 12.53
+  },
+  {
+   "say": "Puis il agit : un outil exécute l'action, comme un terminal ou un navigateur.",
+   "text": "Puis il agit : un outil exécute l'action, comme un terminal ou un navigateur.",
+   "start": 12.53,
+   "end": 16.23
+  },
+  {
+   "say": "Le résultat revient dans la boucle, et le modèle le relit avant de choisir la suite.",
+   "text": "Le résultat revient dans la boucle, et le modèle le relit avant de choisir la suite.",
+   "start": 16.23,
+   "end": 19.79
+  },
+  {
+   "say": "Ça recommence jusqu'à ce que la tâche soit finie, ou qu'une limite l'arrête.",
+   "text": "Ça recommence jusqu'à ce que la tâche soit finie, ou qu'une limite l'arrête.",
+   "start": 19.79,
+   "end": 23.02
+  },
+  {
+   "say": "Le point important : le modèle ne fait rien tout seul, ce sont les outils qui touchent vraiment à ta machine.",
+   "text": "Le point important : le modèle ne fait rien tout seul, ce sont les outils qui touchent vraiment à ta machine.",
+   "start": 23.02,
+   "end": 27.33
+  },
+  {
+   "say": "C'est pour ça qu'on limite ses droits, et qu'on garde un humain pour valider les actions sensibles.",
+   "text": "C'est pour ça qu'on limite ses droits, et qu'on garde un humain pour valider les actions sensibles.",
+   "start": 27.33,
+   "end": 30.89
+  },
+  {
+   "text": "Commente « BOUCLE », et je t'envoie la ressource en message privé.",
+   "say": "Commente boucle, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 30.89,
+   "end": 33.42
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 33.42,
+   "end": 36.41
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 36.41,
+   "end": 40.34
+  }
+ ]
+}

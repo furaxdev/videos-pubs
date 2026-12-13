@@ -1,0 +1,123 @@
+[
+ {
+  "i": 0,
+  "text": "Un agent IA, ce n'est pas magique : c'est un modèle de langage qui tourne en boucle.",
+  "start": 0.1,
+  "end": 3.399,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   3.8
+  ]
+ },
+ {
+  "i": 1,
+  "text": "D'abord, il observe : il lit ta demande et ce qu'il a sous les yeux, par exemple un dossier de code.",
+  "start": 3.9,
+  "end": 7.478,
+  "speed": 1.22,
+  "window": [
+   3.8,
+   7.88
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Ensuite, il réfléchit : il choisit la prochaine action, lancer une commande, ouvrir un fichier ou faire une recherche.",
+  "start": 7.98,
+  "end": 12.136,
+  "speed": 1.22,
+  "window": [
+   7.88,
+   12.53
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Puis il agit : un outil exécute l'action, comme un terminal ou un navigateur.",
+  "start": 12.63,
+  "end": 15.826,
+  "speed": 1.22,
+  "window": [
+   12.53,
+   16.23
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Le résultat revient dans la boucle, et le modèle le relit avant de choisir la suite.",
+  "start": 16.33,
+  "end": 19.396,
+  "speed": 1.22,
+  "window": [
+   16.23,
+   19.79
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Ça recommence jusqu'à ce que la tâche soit finie, ou qu'une limite l'arrête.",
+  "start": 19.89,
+  "end": 22.615,
+  "speed": 1.22,
+  "window": [
+   19.79,
+   23.02
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Le point important : le modèle ne fait rien tout seul, ce sont les outils qui touchent vraiment à ta machine.",
+  "start": 23.12,
+  "end": 26.93,
+  "speed": 1.22,
+  "window": [
+   23.02,
+   27.33
+  ]
+ },
+ {
+  "i": 7,
+  "text": "C'est pour ça qu'on limite ses droits, et qu'on garde un humain pour valider les actions sensibles.",
+  "start": 27.43,
+  "end": 30.493,
+  "speed": 1.22,
+  "window": [
+   27.33,
+   30.89
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Commente « BOUCLE », et je t'envoie la ressource en message privé.",
+  "start": 30.99,
+  "end": 33.02,
+  "speed": 1.22,
+  "window": [
+   30.89,
+   33.42
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 33.52,
+  "end": 36.007,
+  "speed": 1.22,
+  "window": [
+   33.42,
+   36.41
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 36.51,
+  "end": 39.839,
+  "speed": 1.22,
+  "window": [
+   36.41,
+   40.34
+  ]
+ }
+]

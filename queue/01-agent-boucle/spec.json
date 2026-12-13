@@ -1,0 +1,12 @@
+{"slug":"agent-boucle","mot":"BOUCLE","title":"Comment fonctionne un agent IA","kicker":"IA · Les bases","wipes":[3,6],
+ "thumb":{"title":"Un agent IA,|c'est une *boucle*","logos":[]},
+ "lines":[
+ {"say":"Un agent I A, ce n'est pas magique : c'est un modèle de langage qui tourne en boucle.","text":"Un agent IA, ce n'est pas magique : c'est un modèle de langage qui tourne en boucle.","col":"blue"},
+ {"say":"D'abord, il observe : il lit ta demande et ce qu'il a sous les yeux, par exemple un dossier de code.","col":"blue"},
+ {"say":"Ensuite, il réfléchit : il choisit la prochaine action, lancer une commande, ouvrir un fichier ou faire une recherche.","col":"amber"},
+ {"say":"Puis il agit : un outil exécute l'action, comme un terminal ou un navigateur.","col":"green"},
+ {"say":"Le résultat revient dans la boucle, et le modèle le relit avant de choisir la suite.","col":"blue"},
+ {"say":"Ça recommence jusqu'à ce que la tâche soit finie, ou qu'une limite l'arrête.","col":"blue"},
+ {"say":"Le point important : le modèle ne fait rien tout seul, ce sont les outils qui touchent vraiment à ta machine.","col":"amber"},
+ {"say":"C'est pour ça qu'on limite ses droits, et qu'on garde un humain pour valider les actions sensibles.","col":"green"}
+]}

@@ -1,0 +1,21 @@
+{
+  "slug": "agent-ia-boucle",
+  "mot": "BOUCLE",
+  "titre": "Comment fonctionne un agent IA : la boucle observer, réfléchir, agir",
+  "resume": "Un agent IA est un modèle de langage qui tourne en boucle avec des outils. Voici les étapes, et pourquoi on limite ses droits.",
+  "points": [
+    "Un agent IA est un modèle de langage utilisé en boucle : il reçoit une demande, choisit une action, voit le résultat, puis recommence.",
+    "Observer : l'agent lit la demande et le contexte disponible (fichiers, pages, sorties de commandes).",
+    "Réfléchir : le modèle décide de la prochaine action, par exemple ouvrir un fichier, lancer une commande ou faire une recherche.",
+    "Agir : ce sont des outils (terminal, navigateur, API) qui exécutent l'action, pas le modèle lui-même ; le résultat est renvoyé au modèle.",
+    "La boucle s'arrête quand la tâche est finie ou qu'une limite est atteinte ; on limite donc les droits des outils et on garde une validation humaine pour les actions sensibles."
+  ],
+  "sources": [
+    {"titre": "Anthropic — Building effective agents", "url": "https://www.anthropic.com/engineering/building-effective-agents"},
+    {"titre": "OpenAI — A practical guide to building agents", "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"}
+  ],
+  "tags": ["IA", "Agents", "Bases"],
+  "date": "",
+  "video": "agent-boucle.mp4",
+  "thumb_at": 12
+}
