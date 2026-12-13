@@ -1,0 +1,11 @@
+{"slug":"passkeys","mot":"PASSKEY","title":"Passkeys : pourquoi elles remplacent le mot de passe","kicker":"Sécurité · Comptes","wipes":[3,5],
+ "thumb":{"title":"Les *passkeys*|remplacent le mot de passe","logos":["apple","google"],"accent":"#5B86FF"},
+ "lines":[
+ {"say":"Une passkey, ou clé d'accès, remplace ton mot de passe par une paire de clés.","col":"blue"},
+ {"say":"Quand tu la crées, ton appareil garde une clé privée, et le site ne reçoit qu'une clé publique.","col":"blue"},
+ {"say":"Pour te connecter, tu déverrouilles ton appareil avec ton visage ou ton empreinte, et il signe un défi du site.","col":"amber"},
+ {"say":"Aucun secret ne circule : il n'y a pas de mot de passe à voler sur le site, ni à taper sur une fausse page.","col":"green"},
+ {"say":"Et la passkey est liée au vrai site, donc elle ne marche pas sur une page de phishing.","col":"green"},
+ {"say":"Limite : tout le monde ne la propose pas encore, et ça dépend de l'endroit où tes passkeys sont sauvegardées.","col":"amber"},
+ {"say":"Si un site te propose une passkey, active-la : c'est en général plus sûr qu'un mot de passe.","col":"green"}
+]}

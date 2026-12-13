@@ -26,3 +26,5 @@
 - logo obsstudio : simple-icons (CC0)
 - logo libreoffice : simple-icons (CC0)
 - logo vlcmediaplayer : simple-icons (CC0)
+- logo apple : simple-icons (CC0)
+- logo google : simple-icons (CC0)

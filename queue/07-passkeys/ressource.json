@@ -1,0 +1,21 @@
+{
+  "slug": "passkeys-fin-du-mot-de-passe",
+  "mot": "PASSKEY",
+  "titre": "Passkeys : pourquoi elles remplacent le mot de passe",
+  "resume": "Clé privée sur ton appareil, clé publique sur le site : comment fonctionne une passkey, ce qu'elle protège et ses limites.",
+  "points": [
+    "Une passkey (clé d'accès) repose sur la cryptographie à clé publique, via les standards FIDO2 et WebAuthn.",
+    "À la création, l'appareil garde une clé privée ; le site ne reçoit et ne stocke qu'une clé publique.",
+    "À la connexion, on déverrouille l'appareil (visage, empreinte ou code) et il signe un défi envoyé par le site ; la clé privée ne quitte pas l'appareil.",
+    "Comme la passkey est liée au nom de domaine du vrai site, elle ne fonctionne pas sur une fausse page : c'est une protection contre le phishing, et il n'y a pas de mot de passe à voler dans la base du site.",
+    "Limites : tous les services ne la proposent pas encore, et la récupération dépend du gestionnaire où les passkeys sont synchronisées (Apple, Google, gestionnaire de mots de passe)."
+  ],
+  "sources": [
+    {"titre": "FIDO Alliance — Passkeys", "url": "https://fidoalliance.org/passkeys/"},
+    {"titre": "passkeys.dev — Ressources pour développeurs", "url": "https://passkeys.dev/"}
+  ],
+  "tags": ["Cybersécurité", "Comptes", "Bases"],
+  "date": "",
+  "video": "passkeys.mp4",
+  "thumb_at": 14
+}

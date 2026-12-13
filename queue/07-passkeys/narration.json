@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 37.26,
+ "lines": [
+  {
+   "say": "Une passkey, ou clé d'accès, remplace ton mot de passe par une paire de clés.",
+   "emo": "(serious tone)",
+   "text": "Une passkey, ou clé d'accès, remplace ton mot de passe par une paire de clés.",
+   "start": 0.0,
+   "end": 3.25
+  },
+  {
+   "say": "Quand tu la crées, ton appareil garde une clé privée, et le site ne reçoit qu'une clé publique.",
+   "text": "Quand tu la crées, ton appareil garde une clé privée, et le site ne reçoit qu'une clé publique.",
+   "start": 3.25,
+   "end": 7.32
+  },
+  {
+   "say": "Pour te connecter, tu déverrouilles ton appareil avec ton visage ou ton empreinte, et il signe un défi du site.",
+   "text": "Pour te connecter, tu déverrouilles ton appareil avec ton visage ou ton empreinte, et il signe un défi du site.",
+   "start": 7.32,
+   "end": 11.51
+  },
+  {
+   "say": "Aucun secret ne circule : il n'y a pas de mot de passe à voler sur le site, ni à taper sur une fausse page.",
+   "text": "Aucun secret ne circule : il n'y a pas de mot de passe à voler sur le site, ni à taper sur une fausse page.",
+   "start": 11.51,
+   "end": 15.71
+  },
+  {
+   "say": "Et la passkey est liée au vrai site, donc elle ne marche pas sur une page de phishing.",
+   "text": "Et la passkey est liée au vrai site, donc elle ne marche pas sur une page de phishing.",
+   "start": 15.71,
+   "end": 19.03
+  },
+  {
+   "say": "Limite : tout le monde ne la propose pas encore, et ça dépend de l'endroit où tes passkeys sont sauvegardées.",
+   "text": "Limite : tout le monde ne la propose pas encore, et ça dépend de l'endroit où tes passkeys sont sauvegardées.",
+   "start": 19.03,
+   "end": 23.56
+  },
+  {
+   "say": "Si un site te propose une passkey, active-la : c'est en général plus sûr qu'un mot de passe.",
+   "text": "Si un site te propose une passkey, active-la : c'est en général plus sûr qu'un mot de passe.",
+   "start": 23.56,
+   "end": 27.66
+  },
+  {
+   "text": "Commente « PASSKEY », et je t'envoie la ressource en message privé.",
+   "say": "Commente passkey, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 27.66,
+   "end": 30.31
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 30.31,
+   "end": 32.84
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 32.84,
+   "end": 37.26
+  }
+ ]
+}
