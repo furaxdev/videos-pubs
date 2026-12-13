@@ -1,0 +1,11 @@
+{"slug":"vpn-protege","mot":"TUNNEL","title":"Ce qu'un VPN protège (et ne protège pas)","kicker":"Cybersécurité · Vie privée","wipes":[3,5],
+ "thumb":{"title":"Un *VPN* protège quoi,|exactement ?","logos":[],"accent":"#5B86FF"},
+ "lines":[
+ {"say":"Un V P N, c'est un tunnel chiffré entre ton appareil et un serveur, par lequel passe ton trafic internet.","text":"Un VPN, c'est un tunnel chiffré entre ton appareil et un serveur, par lequel passe ton trafic internet.","col":"blue"},
+ {"say":"Ton fournisseur d'accès ou le Wi-Fi public ne voit plus quels sites tu visites, seulement que tu parles à un V P N.","text":"Ton fournisseur d'accès ou le Wi-Fi public ne voit plus quels sites tu visites, seulement que tu parles à un VPN.","col":"blue"},
+ {"say":"Les sites, eux, voient l'adresse du serveur du V P N, et plus la tienne.","text":"Les sites, eux, voient l'adresse du serveur du VPN, et plus la tienne.","col":"green"},
+ {"say":"Par contre, il ne te rend pas anonyme : c'est maintenant l'entreprise du V P N qui voit ton trafic.","text":"Par contre, il ne te rend pas anonyme : c'est maintenant l'entreprise du VPN qui voit ton trafic.","col":"amber"},
+ {"say":"Il ne bloque pas non plus le phishing ni les virus, et la plupart des sites sont déjà chiffrés en H T T P S.","text":"Il ne bloque pas non plus le phishing ni les virus, et la plupart des sites sont déjà chiffrés en HTTPS.","col":"red"},
+ {"say":"Il est utile sur un Wi-Fi public, ou pour changer de pays. Pour le reste, il ne remplace pas de bonnes habitudes.","col":"green"},
+ {"say":"Si tu en prends un, choisis un service dont tu peux vérifier la réputation, pas le moins cher vu dans une pub.","col":"blue"}
+]}

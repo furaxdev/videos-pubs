@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Un VPN, c'est un tunnel chiffré entre ton appareil et un serveur, par lequel passe ton trafic internet.",
+  "start": 0.1,
+  "end": 3.971,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   4.37
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Ton fournisseur d'accès ou le Wi-Fi public ne voit plus quels sites tu visites, seulement que tu parles à un VPN.",
+  "start": 4.47,
+  "end": 8.602,
+  "speed": 1.22,
+  "window": [
+   4.37,
+   9.0
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Les sites, eux, voient l'adresse du serveur du VPN, et plus la tienne.",
+  "start": 9.1,
+  "end": 12.035,
+  "speed": 1.22,
+  "window": [
+   9.0,
+   12.44
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Par contre, il ne te rend pas anonyme : c'est maintenant l'entreprise du VPN qui voit ton trafic.",
+  "start": 12.54,
+  "end": 16.348,
+  "speed": 1.22,
+  "window": [
+   12.44,
+   16.75
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Il ne bloque pas non plus le phishing ni les virus, et la plupart des sites sont déjà chiffrés en HTTPS.",
+  "start": 16.85,
+  "end": 21.443,
+  "speed": 1.22,
+  "window": [
+   16.75,
+   21.84
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Il est utile sur un Wi-Fi public, ou pour changer de pays. Pour le reste, il ne remplace pas de bonnes habitudes.",
+  "start": 21.94,
+  "end": 25.765,
+  "speed": 1.22,
+  "window": [
+   21.84,
+   26.16
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Si tu en prends un, choisis un service dont tu peux vérifier la réputation, pas le moins cher vu dans une pub.",
+  "start": 26.26,
+  "end": 30.331,
+  "speed": 1.22,
+  "window": [
+   26.16,
+   30.73
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « TUNNEL », et je t'envoie la ressource en message privé.",
+  "start": 30.83,
+  "end": 33.286,
+  "speed": 1.22,
+  "window": [
+   30.73,
+   33.69
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 33.79,
+  "end": 35.891,
+  "speed": 1.22,
+  "window": [
+   33.69,
+   36.29
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 36.39,
+  "end": 39.752,
+  "speed": 1.22,
+  "window": [
+   36.29,
+   40.25
+  ]
+ }
+]

@@ -1,0 +1,21 @@
+{
+  "slug": "vpn-ce-quil-protege",
+  "mot": "TUNNEL",
+  "titre": "Ce qu'un VPN protège, et ce qu'il ne protège pas",
+  "resume": "Un VPN chiffre ton trafic jusqu'à son serveur. Utile sur un Wi-Fi public, mais il ne te rend pas anonyme.",
+  "points": [
+    "Un VPN crée un tunnel chiffré entre ton appareil et un serveur ; ton trafic passe par ce serveur avant d'atteindre internet.",
+    "Ton fournisseur d'accès ou le réseau Wi-Fi que tu utilises ne voient plus les sites visités, seulement la connexion vers le VPN.",
+    "Les sites voient l'adresse IP du serveur du VPN et non la tienne.",
+    "Le VPN ne rend pas anonyme : son fournisseur peut voir ton trafic, d'où l'importance de choisir un service de confiance.",
+    "Il ne remplace ni la vigilance contre le phishing ni un antivirus, et beaucoup de sites sont déjà chiffrés en HTTPS."
+  ],
+  "sources": [
+    {"titre": "CNIL — Les réseaux privés virtuels (VPN)", "url": "https://www.cnil.fr/fr/vpn"},
+    {"titre": "EFF — Surveillance Self-Defense : VPN", "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you"}
+  ],
+  "tags": ["Cybersécurité", "Vie privée", "Bases"],
+  "date": "",
+  "video": "vpn-protege.mp4",
+  "thumb_at": 10
+}

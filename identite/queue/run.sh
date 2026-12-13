@@ -7,4 +7,4 @@ case "$2$3" in --fromscene|--fromrender) ;; *) $B voice;; esac
 python3 $R/identite/qa/check.py $D/$S.mp4 | tail -4 || true
 (cd $D && node $R/identite/qa/audit.js . | tail -8) || true
 $B mux | tail -1; $B thumb >/dev/null
-python3 $R/identite/qa/variety.py $D 2>&1 | tail -4
+python3 $R/identite/qa/variety.py $D $NOB 2>&1 | tail -4

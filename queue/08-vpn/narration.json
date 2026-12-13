@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 40.25,
+ "lines": [
+  {
+   "say": "Un V P N, c'est un tunnel chiffré entre ton appareil et un serveur, par lequel passe ton trafic internet.",
+   "text": "Un VPN, c'est un tunnel chiffré entre ton appareil et un serveur, par lequel passe ton trafic internet.",
+   "emo": "(serious tone)",
+   "start": 0.0,
+   "end": 4.37
+  },
+  {
+   "say": "Ton fournisseur d'accès ou le Wi-Fi public ne voit plus quels sites tu visites, seulement que tu parles à un V P N.",
+   "text": "Ton fournisseur d'accès ou le Wi-Fi public ne voit plus quels sites tu visites, seulement que tu parles à un VPN.",
+   "start": 4.37,
+   "end": 9.0
+  },
+  {
+   "say": "Les sites, eux, voient l'adresse du serveur du V P N, et plus la tienne.",
+   "text": "Les sites, eux, voient l'adresse du serveur du VPN, et plus la tienne.",
+   "start": 9.0,
+   "end": 12.44
+  },
+  {
+   "say": "Par contre, il ne te rend pas anonyme : c'est maintenant l'entreprise du V P N qui voit ton trafic.",
+   "text": "Par contre, il ne te rend pas anonyme : c'est maintenant l'entreprise du VPN qui voit ton trafic.",
+   "start": 12.44,
+   "end": 16.75
+  },
+  {
+   "say": "Il ne bloque pas non plus le phishing ni les virus, et la plupart des sites sont déjà chiffrés en H T T P S.",
+   "text": "Il ne bloque pas non plus le phishing ni les virus, et la plupart des sites sont déjà chiffrés en HTTPS.",
+   "start": 16.75,
+   "end": 21.84
+  },
+  {
+   "say": "Il est utile sur un Wi-Fi public, ou pour changer de pays. Pour le reste, il ne remplace pas de bonnes habitudes.",
+   "text": "Il est utile sur un Wi-Fi public, ou pour changer de pays. Pour le reste, il ne remplace pas de bonnes habitudes.",
+   "start": 21.84,
+   "end": 26.16
+  },
+  {
+   "say": "Si tu en prends un, choisis un service dont tu peux vérifier la réputation, pas le moins cher vu dans une pub.",
+   "text": "Si tu en prends un, choisis un service dont tu peux vérifier la réputation, pas le moins cher vu dans une pub.",
+   "start": 26.16,
+   "end": 30.73
+  },
+  {
+   "text": "Commente « TUNNEL », et je t'envoie la ressource en message privé.",
+   "say": "Commente tunnel, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 30.73,
+   "end": 33.69
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 33.69,
+   "end": 36.29
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 36.29,
+   "end": 40.25
+  }
+ ]
+}
