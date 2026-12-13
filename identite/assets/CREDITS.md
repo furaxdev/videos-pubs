@@ -33,3 +33,4 @@
 - logo jellyfin : simple-icons (CC0)
 - logo pihole : simple-icons (CC0)
 - logo git : simple-icons (CC0)
+- logo paypal : simple-icons (CC0)

@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 41.28,
+ "lines": [
+  {
+   "say": "Un message qui prétend venir de ta banque ou d'un service connu, mais qui veut te piéger : c'est du phishing.",
+   "emo": "(serious tone)",
+   "text": "Un message qui prétend venir de ta banque ou d'un service connu, mais qui veut te piéger : c'est du phishing.",
+   "start": 0.0,
+   "end": 4.55
+  },
+  {
+   "say": "Premier signe : l'urgence. Compte bloqué, colis en attente, paiement refusé : on veut que tu cliques sans réfléchir.",
+   "text": "Premier signe : l'urgence. Compte bloqué, colis en attente, paiement refusé : on veut que tu cliques sans réfléchir.",
+   "start": 4.55,
+   "end": 9.84
+  },
+  {
+   "say": "Deuxième signe : l'adresse. Regarde le nom de domaine, une lettre changée suffit pour imiter un vrai site.",
+   "text": "Deuxième signe : l'adresse. Regarde le nom de domaine, une lettre changée suffit pour imiter un vrai site.",
+   "start": 9.84,
+   "end": 15.16
+  },
+  {
+   "say": "Troisième signe : un vrai service ne te demande jamais ton mot de passe ou ton code par message.",
+   "text": "Troisième signe : un vrai service ne te demande jamais ton mot de passe ou ton code par message.",
+   "start": 15.16,
+   "end": 19.35
+  },
+  {
+   "say": "Dans le doute, n'utilise pas le lien du message : ouvre toi-même le site officiel.",
+   "text": "Dans le doute, n'utilise pas le lien du message : ouvre toi-même le site officiel.",
+   "start": 19.35,
+   "end": 23.05
+  },
+  {
+   "say": "Si tu as quand même saisi un mot de passe, change-le tout de suite, et active la double authentification.",
+   "text": "Si tu as quand même saisi un mot de passe, change-le tout de suite, et active la double authentification.",
+   "start": 23.05,
+   "end": 27.09
+  },
+  {
+   "say": "Retiens : urgence, adresse, demande. Si l'un des trois cloche, c'est probablement une arnaque.",
+   "text": "Retiens : urgence, adresse, demande. Si l'un des trois cloche, c'est probablement une arnaque.",
+   "start": 27.09,
+   "end": 31.45
+  },
+  {
+   "text": "Commente « HAMECON », et je t'envoie la ressource en message privé.",
+   "say": "Commente hamecon, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 31.45,
+   "end": 34.57
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 34.57,
+   "end": 37.27
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 37.27,
+   "end": 41.28
+  }
+ ]
+}

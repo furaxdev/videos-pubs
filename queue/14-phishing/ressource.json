@@ -1,0 +1,21 @@
+{
+  "slug": "phishing-3-signes",
+  "mot": "HAMECON",
+  "titre": "Phishing : 3 signes qui ne trompent pas",
+  "resume": "Urgence, adresse, demande : trois réflexes pour repérer un message piégé, et quoi faire si tu as déjà cliqué.",
+  "points": [
+    "Le phishing (hameçonnage) consiste à se faire passer pour un organisme connu afin de voler des identifiants, des codes ou de l'argent.",
+    "Signe n°1 : l'urgence (compte bloqué, colis en attente, paiement refusé) pour te pousser à agir sans réfléchir.",
+    "Signe n°2 : l'adresse de l'expéditeur ou du lien ; un nom de domaine légèrement modifié imite un vrai site.",
+    "Signe n°3 : la demande ; un service légitime ne demande pas ton mot de passe ni tes codes de sécurité par message.",
+    "Dans le doute, n'utilise pas le lien : ouvre le site ou l'application officielle toi-même. Si tu as saisi un mot de passe, change-le immédiatement et active la double authentification."
+  ],
+  "sources": [
+    {"titre": "Cybermalveillance.gouv.fr — Hameçonnage (phishing)", "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/hameconnage-phishing"},
+    {"titre": "ANSSI — Recommandations contre le phishing", "url": "https://cyber.gouv.fr/"}
+  ],
+  "tags": ["Cybersécurité", "Arnaques", "Bases"],
+  "date": "",
+  "video": "phishing-3-signes.mp4",
+  "thumb_at": 10
+}

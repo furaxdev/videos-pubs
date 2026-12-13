@@ -1,0 +1,11 @@
+{"slug":"phishing-3-signes","mot":"HAMECON","title":"Phishing : 3 signes qui ne trompent pas","kicker":"Cybersécurité · Arnaques","wipes":[3,5],
+ "thumb":{"title":"Phishing : *3 signes*|qui ne trompent pas","logos":["paypal"],"accent":"#FF5468"},
+ "lines":[
+ {"say":"Un message qui prétend venir de ta banque ou d'un service connu, mais qui veut te piéger : c'est du phishing.","col":"red"},
+ {"say":"Premier signe : l'urgence. Compte bloqué, colis en attente, paiement refusé : on veut que tu cliques sans réfléchir.","col":"red"},
+ {"say":"Deuxième signe : l'adresse. Regarde le nom de domaine, une lettre changée suffit pour imiter un vrai site.","col":"amber"},
+ {"say":"Troisième signe : un vrai service ne te demande jamais ton mot de passe ou ton code par message.","col":"amber"},
+ {"say":"Dans le doute, n'utilise pas le lien du message : ouvre toi-même le site officiel.","col":"green"},
+ {"say":"Si tu as quand même saisi un mot de passe, change-le tout de suite, et active la double authentification.","col":"green"},
+ {"say":"Retiens : urgence, adresse, demande. Si l'un des trois cloche, c'est probablement une arnaque.","col":"blue"}
+]}
