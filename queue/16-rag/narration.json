@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 35.71,
+ "lines": [
+  {
+   "say": "Un modèle de langage ne connaît que ce sur quoi il a été entraîné, pas tes documents.",
+   "emo": "(serious tone)",
+   "text": "Un modèle de langage ne connaît que ce sur quoi il a été entraîné, pas tes documents.",
+   "start": 0.0,
+   "end": 3.53
+  },
+  {
+   "say": "Le R A G règle ça : on cherche d'abord les passages utiles dans tes documents.",
+   "text": "Le RAG règle ça : on cherche d'abord les passages utiles dans tes documents.",
+   "start": 3.53,
+   "end": 7.27
+  },
+  {
+   "say": "Ces passages sont ajoutés à ta question, et le modèle répond en s'appuyant dessus.",
+   "text": "Ces passages sont ajoutés à ta question, et le modèle répond en s'appuyant dessus.",
+   "start": 7.27,
+   "end": 10.56
+  },
+  {
+   "say": "Pour les retrouver, on découpe les documents en morceaux, convertis en nombres et rangés dans une base.",
+   "text": "Pour les retrouver, on découpe les documents en morceaux, convertis en nombres et rangés dans une base.",
+   "start": 10.56,
+   "end": 14.67
+  },
+  {
+   "say": "Résultat : des réponses basées sur tes sources, avec la possibilité de citer les passages utilisés.",
+   "text": "Résultat : des réponses basées sur tes sources, avec la possibilité de citer les passages utilisés.",
+   "start": 14.67,
+   "end": 18.78
+  },
+  {
+   "say": "Limite : de mauvais passages donnent une mauvaise réponse. Le R A G réduit les erreurs, il ne les supprime pas.",
+   "text": "Limite : de mauvais passages donnent une mauvaise réponse. Le RAG réduit les erreurs, il ne les supprime pas.",
+   "start": 18.78,
+   "end": 23.69
+  },
+  {
+   "say": "À retenir : le R A G, c'est chercher d'abord, répondre ensuite.",
+   "text": "À retenir : le RAG, c'est chercher d'abord, répondre ensuite.",
+   "start": 23.69,
+   "end": 26.53
+  },
+  {
+   "text": "Commente « DOCUMENTS », et je t'envoie la ressource en message privé.",
+   "say": "Commente documents, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 26.53,
+   "end": 29.32
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 29.32,
+   "end": 31.72
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 31.72,
+   "end": 35.71
+  }
+ ]
+}

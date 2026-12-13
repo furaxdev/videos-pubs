@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Un modèle de langage ne connaît que ce sur quoi il a été entraîné, pas tes documents.",
+  "start": 0.1,
+  "end": 3.135,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   3.53
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Le RAG règle ça : on cherche d'abord les passages utiles dans tes documents.",
+  "start": 3.63,
+  "end": 6.866,
+  "speed": 1.22,
+  "window": [
+   3.53,
+   7.27
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Ces passages sont ajoutés à ta question, et le modèle répond en s'appuyant dessus.",
+  "start": 7.37,
+  "end": 10.158,
+  "speed": 1.22,
+  "window": [
+   7.27,
+   10.56
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Pour les retrouver, on découpe les documents en morceaux, convertis en nombres et rangés dans une base.",
+  "start": 10.66,
+  "end": 14.266,
+  "speed": 1.22,
+  "window": [
+   10.56,
+   14.67
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Résultat : des réponses basées sur tes sources, avec la possibilité de citer les passages utilisés.",
+  "start": 14.77,
+  "end": 18.387,
+  "speed": 1.22,
+  "window": [
+   14.67,
+   18.78
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Limite : de mauvais passages donnent une mauvaise réponse. Le RAG réduit les erreurs, il ne les supprime pas.",
+  "start": 18.88,
+  "end": 23.284,
+  "speed": 1.22,
+  "window": [
+   18.78,
+   23.69
+  ]
+ },
+ {
+  "i": 6,
+  "text": "À retenir : le RAG, c'est chercher d'abord, répondre ensuite.",
+  "start": 23.79,
+  "end": 26.131,
+  "speed": 1.22,
+  "window": [
+   23.69,
+   26.53
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « DOCUMENTS », et je t'envoie la ressource en message privé.",
+  "start": 26.63,
+  "end": 28.922,
+  "speed": 1.22,
+  "window": [
+   26.53,
+   29.32
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 29.42,
+  "end": 31.317,
+  "speed": 1.22,
+  "window": [
+   29.32,
+   31.72
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 31.82,
+  "end": 35.213,
+  "speed": 1.22,
+  "window": [
+   31.72,
+   35.71
+  ]
+ }
+]

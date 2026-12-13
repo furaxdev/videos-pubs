@@ -1,0 +1,21 @@
+{
+  "slug": "rag-donner-ses-documents-a-une-ia",
+  "mot": "DOCUMENTS",
+  "titre": "RAG : donner ses propres documents à une IA",
+  "resume": "Le RAG (génération augmentée par la récupération) : chercher les bons passages, les ajouter à la question, puis répondre. Principe et limites.",
+  "points": [
+    "Un modèle de langage ne connaît que ses données d'entraînement : il ne connaît pas tes documents privés ni les informations récentes.",
+    "Le RAG (Retrieval-Augmented Generation) récupère d'abord des passages pertinents dans une base de documents, puis les ajoute à la question envoyée au modèle.",
+    "Pour la recherche, les documents sont découpés en morceaux, convertis en vecteurs numériques (embeddings) et stockés dans une base vectorielle.",
+    "Les réponses s'appuient sur des sources identifiables : le système peut citer les passages utilisés, ce qui facilite la vérification.",
+    "Limite : si la recherche renvoie de mauvais passages, la réponse peut être fausse. Le RAG réduit les erreurs mais ne les supprime pas."
+  ],
+  "sources": [
+    {"titre": "Lewis et al. — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)", "url": "https://arxiv.org/abs/2005.11401"},
+    {"titre": "IBM — Qu'est-ce que le RAG ?", "url": "https://www.ibm.com/fr-fr/think/topics/retrieval-augmented-generation"}
+  ],
+  "tags": ["IA", "RAG", "Bases"],
+  "date": "",
+  "video": "rag-explique.mp4",
+  "thumb_at": 10
+}

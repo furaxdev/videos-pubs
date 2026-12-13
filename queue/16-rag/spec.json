@@ -1,0 +1,11 @@
+{"slug":"rag-explique","mot":"DOCUMENTS","title":"RAG : donner ses documents à une IA","kicker":"IA · Les bases","wipes":[2,5],
+ "thumb":{"title":"Le *RAG* :|une IA qui lit tes documents","logos":[],"accent":"#5B86FF"},
+ "lines":[
+ {"say":"Un modèle de langage ne connaît que ce sur quoi il a été entraîné, pas tes documents.","col":"blue"},
+ {"say":"Le R A G règle ça : on cherche d'abord les passages utiles dans tes documents.","text":"Le RAG règle ça : on cherche d'abord les passages utiles dans tes documents.","col":"blue"},
+ {"say":"Ces passages sont ajoutés à ta question, et le modèle répond en s'appuyant dessus.","col":"green"},
+ {"say":"Pour les retrouver, on découpe les documents en morceaux, convertis en nombres et rangés dans une base.","col":"amber"},
+ {"say":"Résultat : des réponses basées sur tes sources, avec la possibilité de citer les passages utilisés.","col":"green"},
+ {"say":"Limite : de mauvais passages donnent une mauvaise réponse. Le R A G réduit les erreurs, il ne les supprime pas.","text":"Limite : de mauvais passages donnent une mauvaise réponse. Le RAG réduit les erreurs, il ne les supprime pas.","col":"red"},
+ {"say":"À retenir : le R A G, c'est chercher d'abord, répondre ensuite.","text":"À retenir : le RAG, c'est chercher d'abord, répondre ensuite.","col":"blue"}
+]}
