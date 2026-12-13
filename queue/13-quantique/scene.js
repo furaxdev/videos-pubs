@@ -56,8 +56,8 @@ const BEATS = [
   lt => { table(ctx, lt, { x: 120, y: 470, cols: ['Norme (NIST, 2024)', 'Rôle'], rows: [['FIPS 203 · ML-KEM', 'échange de clés'], ['FIPS 204 · ML-DSA', 'signatures'], ['FIPS 205 · SLH-DSA', 'signatures']], colW: 420, rowH: 100, delay: .2 });
     stamp(ctx, lt, { text: 'STANDARDS', cx: 760, cy: 1000, color: C.green, delay: 2.2, size: 40 }); },
   // 5 symétrique
-  lt => { table(ctx, lt, { x: 120, y: 470, cols: ['Chiffrement', 'Menace quantique'], rows: [['Échange de clés (RSA…)', 'forte'], ['AES-256', 'bien moindre']], colW: 420, rowH: 100, delay: 0 });
-    textFx(ctx, lt, { style: 'focus', text: 'priorité : les clés', x: CX, y: 880, size: 44, color: C.red, delay: 1.6, hold: 2.0, weight: 800, align: 'center', font: 'Inter Display' }); },
+  lt => { iconIn(ctx, lt, { name: 'lock', cx: CX, cy: 430, size: 80, color: C.blue, delay: 0 }); table(ctx, lt, { x: 120, y: 540, cols: ['Chiffrement', 'Menace quantique'], rows: [['Échange de clés (RSA…)', 'forte'], ['AES-256', 'bien moindre']], colW: 420, rowH: 100, delay: 0 });
+    textFx(ctx, lt, { style: 'focus', text: 'priorité : les clés', x: CX, y: 950, size: 44, color: C.red, delay: 1.6, hold: 2.0, weight: 800, align: 'center', font: 'Inter Display' }); },
   // 6 mises à jour
   lt => { toggle(ctx, lt, { cx: CX, cy: 520, at: 1.0, from: false, delay: .2, color: C.green });
     progressBar(ctx, lt, { x: 170, y: 700, w: 740, value: 1, color: C.blue, label: 'Mise à jour', delay: .6 });
