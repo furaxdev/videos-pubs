@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 43.29,
+ "lines": [
+  {
+   "say": "Pour qu'une I A agisse dans tes outils, il fallait la brancher à chacun, avec une intégration sur mesure à chaque fois.",
+   "text": "Pour qu'une IA agisse dans tes outils, il fallait la brancher à chacun, avec une intégration sur mesure à chaque fois.",
+   "emo": "(serious tone)",
+   "start": 0.0,
+   "end": 4.7
+  },
+  {
+   "say": "Le M C P, pour Model Context Protocol, est un standard ouvert lancé par Anthropic fin 2024, qui sert de prise commune.",
+   "text": "Le MCP, pour Model Context Protocol, est un standard ouvert lancé par Anthropic fin 2024, qui sert de prise commune.",
+   "start": 4.7,
+   "end": 10.67
+  },
+  {
+   "say": "D'un côté, une application d'I A, le client. De l'autre, un serveur M C P qui expose des outils, comme lire un fichier.",
+   "text": "D'un côté, une application d'IA, le client. De l'autre, un serveur MCP qui expose des outils, comme lire un fichier.",
+   "start": 10.67,
+   "end": 16.37
+  },
+  {
+   "say": "Si un outil propose un serveur M C P, toute application compatible peut s'y brancher.",
+   "text": "Si un outil propose un serveur MCP, toute application compatible peut s'y brancher.",
+   "start": 16.37,
+   "end": 20.62
+  },
+  {
+   "say": "Plusieurs acteurs l'ont adopté depuis, dont des éditeurs de code et d'autres fournisseurs d'I A.",
+   "text": "Plusieurs acteurs l'ont adopté depuis, dont des éditeurs de code et d'autres fournisseurs d'IA.",
+   "start": 20.62,
+   "end": 25.06
+  },
+  {
+   "say": "Attention : un serveur M C P donne des pouvoirs à l'agent. N'installe que des serveurs de confiance, et limite leurs droits.",
+   "text": "Attention : un serveur MCP donne des pouvoirs à l'agent. N'installe que des serveurs de confiance, et limite leurs droits.",
+   "start": 25.06,
+   "end": 30.41
+  },
+  {
+   "say": "À retenir : le M C P, c'est la prise commune entre l'I A et tes outils.",
+   "text": "À retenir : le MCP, c'est la prise commune entre l'IA et tes outils.",
+   "start": 30.41,
+   "end": 33.92
+  },
+  {
+   "text": "Commente « PRISE », et je t'envoie la ressource en message privé.",
+   "say": "Commente prise, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 33.92,
+   "end": 36.73
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 36.73,
+   "end": 39.12
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 39.12,
+   "end": 43.29
+  }
+ ]
+}

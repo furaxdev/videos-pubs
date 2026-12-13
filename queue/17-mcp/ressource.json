@@ -1,0 +1,21 @@
+{
+  "slug": "mcp-brancher-une-ia-a-tes-outils",
+  "mot": "PRISE",
+  "titre": "MCP (Model Context Protocol) : brancher une IA à tes outils",
+  "resume": "Le MCP est un standard ouvert qui relie les applications d'IA à des outils et des données via des serveurs. Principe, adoption et précautions.",
+  "points": [
+    "Le Model Context Protocol (MCP) est un standard ouvert présenté par Anthropic en novembre 2024 pour connecter des applications d'IA à des outils et à des sources de données.",
+    "Architecture : une application d'IA (le client) se connecte à un ou plusieurs serveurs MCP, qui exposent des outils (lire un fichier, interroger une base, appeler une API).",
+    "Un outil qui propose un serveur MCP peut être utilisé par toute application compatible, sans intégration sur mesure.",
+    "Le protocole a été adopté depuis par plusieurs éditeurs de code et fournisseurs d'IA.",
+    "Précaution : un serveur MCP donne des capacités à l'agent. N'installer que des serveurs de confiance et limiter leurs droits."
+  ],
+  "sources": [
+    {"titre": "Anthropic — Introducing the Model Context Protocol", "url": "https://www.anthropic.com/news/model-context-protocol"},
+    {"titre": "Model Context Protocol — documentation officielle", "url": "https://modelcontextprotocol.io/"}
+  ],
+  "tags": ["IA", "Agents", "MCP"],
+  "date": "",
+  "video": "mcp-explique.mp4",
+  "thumb_at": 12
+}

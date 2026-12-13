@@ -1,0 +1,11 @@
+{"slug":"mcp-explique","mot":"PRISE","title":"MCP : brancher une IA à tes outils","kicker":"IA · Agents","wipes":[2,5],
+ "thumb":{"title":"Le *MCP* :|la prise commune des IA","logos":["anthropic","github"],"accent":"#5B86FF"},
+ "lines":[
+ {"say":"Pour qu'une I A agisse dans tes outils, il fallait la brancher à chacun, avec une intégration sur mesure à chaque fois.","text":"Pour qu'une IA agisse dans tes outils, il fallait la brancher à chacun, avec une intégration sur mesure à chaque fois.","col":"amber"},
+ {"say":"Le M C P, pour Model Context Protocol, est un standard ouvert lancé par Anthropic fin 2024, qui sert de prise commune.","text":"Le MCP, pour Model Context Protocol, est un standard ouvert lancé par Anthropic fin 2024, qui sert de prise commune.","col":"blue"},
+ {"say":"D'un côté, une application d'I A, le client. De l'autre, un serveur M C P qui expose des outils, comme lire un fichier.","text":"D'un côté, une application d'IA, le client. De l'autre, un serveur MCP qui expose des outils, comme lire un fichier.","col":"blue"},
+ {"say":"Si un outil propose un serveur M C P, toute application compatible peut s'y brancher.","text":"Si un outil propose un serveur MCP, toute application compatible peut s'y brancher.","col":"green"},
+ {"say":"Plusieurs acteurs l'ont adopté depuis, dont des éditeurs de code et d'autres fournisseurs d'I A.","text":"Plusieurs acteurs l'ont adopté depuis, dont des éditeurs de code et d'autres fournisseurs d'IA.","col":"green"},
+ {"say":"Attention : un serveur M C P donne des pouvoirs à l'agent. N'installe que des serveurs de confiance, et limite leurs droits.","text":"Attention : un serveur MCP donne des pouvoirs à l'agent. N'installe que des serveurs de confiance, et limite leurs droits.","col":"red"},
+ {"say":"À retenir : le M C P, c'est la prise commune entre l'I A et tes outils.","text":"À retenir : le MCP, c'est la prise commune entre l'IA et tes outils.","col":"blue"}
+]}
