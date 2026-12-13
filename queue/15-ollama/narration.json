@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 37.93,
+ "lines": [
+  {
+   "say": "Tu peux faire tourner une I A directement sur ton ordinateur, sans envoyer tes textes à un service en ligne.",
+   "emo": "(serious tone)",
+   "text": "Tu peux faire tourner une I A directement sur ton ordinateur, sans envoyer tes textes à un service en ligne.",
+   "start": 0.0,
+   "end": 4.4
+  },
+  {
+   "say": "Pour ça, il existe Ollama, un outil gratuit et open source qui télécharge et lance des modèles en une commande.",
+   "text": "Pour ça, il existe Ollama, un outil gratuit et open source qui télécharge et lance des modèles en une commande.",
+   "start": 4.4,
+   "end": 9.06
+  },
+  {
+   "say": "Tu l'installes depuis le site officiel, puis tu tapes ollama run, suivi du nom d'un modèle.",
+   "text": "Tu l'installes depuis le site officiel, puis tu tapes ollama run, suivi du nom d'un modèle.",
+   "start": 9.06,
+   "end": 12.83
+  },
+  {
+   "say": "Le modèle se télécharge une seule fois, et ensuite il répond même sans connexion internet.",
+   "text": "Le modèle se télécharge une seule fois, et ensuite il répond même sans connexion internet.",
+   "start": 12.83,
+   "end": 16.71
+  },
+  {
+   "say": "Avantage : tes données restent chez toi. Autre avantage : pas d'abonnement.",
+   "text": "Avantage : tes données restent chez toi. Autre avantage : pas d'abonnement.",
+   "start": 16.71,
+   "end": 20.06
+  },
+  {
+   "say": "Limite : la vitesse dépend de ta machine, surtout de la mémoire, et les petits modèles sont moins forts.",
+   "text": "Limite : la vitesse dépend de ta machine, surtout de la mémoire, et les petits modèles sont moins forts.",
+   "start": 20.06,
+   "end": 24.26
+  },
+  {
+   "say": "Pour tester, prends un petit modèle, et regarde si ça répond assez vite sur ton ordinateur.",
+   "text": "Pour tester, prends un petit modèle, et regarde si ça répond assez vite sur ton ordinateur.",
+   "start": 24.26,
+   "end": 27.94
+  },
+  {
+   "text": "Commente « LOCAL », et je t'envoie la ressource en message privé.",
+   "say": "Commente local, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 27.94,
+   "end": 30.87
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 30.87,
+   "end": 33.79
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 33.79,
+   "end": 37.93
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Tu peux faire tourner une I A directement sur ton ordinateur, sans envoyer tes textes à un service en ligne.",
+  "start": 0.1,
+  "end": 4.004,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   4.4
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Pour ça, il existe Ollama, un outil gratuit et open source qui télécharge et lance des modèles en une commande.",
+  "start": 4.5,
+  "end": 8.655,
+  "speed": 1.22,
+  "window": [
+   4.4,
+   9.06
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Tu l'installes depuis le site officiel, puis tu tapes ollama run, suivi du nom d'un modèle.",
+  "start": 9.16,
+  "end": 12.432,
+  "speed": 1.22,
+  "window": [
+   9.06,
+   12.83
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Le modèle se télécharge une seule fois, et ensuite il répond même sans connexion internet.",
+  "start": 12.93,
+  "end": 16.308,
+  "speed": 1.22,
+  "window": [
+   12.83,
+   16.71
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Avantage : tes données restent chez toi. Autre avantage : pas d'abonnement.",
+  "start": 16.81,
+  "end": 19.658,
+  "speed": 1.22,
+  "window": [
+   16.71,
+   20.06
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Limite : la vitesse dépend de ta machine, surtout de la mémoire, et les petits modèles sont moins forts.",
+  "start": 20.16,
+  "end": 23.866,
+  "speed": 1.22,
+  "window": [
+   20.06,
+   24.26
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Pour tester, prends un petit modèle, et regarde si ça répond assez vite sur ton ordinateur.",
+  "start": 24.36,
+  "end": 27.536,
+  "speed": 1.22,
+  "window": [
+   24.26,
+   27.94
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « LOCAL », et je t'envoie la ressource en message privé.",
+  "start": 28.04,
+  "end": 30.471,
+  "speed": 1.22,
+  "window": [
+   27.94,
+   30.87
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 30.97,
+  "end": 33.394,
+  "speed": 1.22,
+  "window": [
+   30.87,
+   33.79
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 33.89,
+  "end": 37.428,
+  "speed": 1.22,
+  "window": [
+   33.79,
+   37.93
+  ]
+ }
+]

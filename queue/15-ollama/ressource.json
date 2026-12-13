@@ -1,0 +1,25 @@
+{
+  "slug": "ollama-ia-locale",
+  "mot": "LOCAL",
+  "titre": "Ollama : lancer une IA sur ton ordinateur, sans internet",
+  "resume": "Installer Ollama, lancer un modèle en une commande, ce que ça apporte (données chez toi) et ses limites (mémoire, qualité).",
+  "points": [
+    "Ollama est un outil libre qui télécharge et exécute des modèles de langage en local sur macOS, Windows et Linux.",
+    "On l'installe depuis le site officiel, puis on lance un modèle avec la commande ollama run suivie du nom du modèle.",
+    "Le modèle est téléchargé une seule fois ; ensuite il peut répondre sans connexion internet.",
+    "Avantages : les données restent sur la machine et il n'y a pas d'abonnement.",
+    "Limites : la vitesse et la qualité dépendent de la machine (surtout la mémoire), et les petits modèles sont moins performants que les gros services en ligne."
+  ],
+  "commandes": [
+    {"titre": "Lancer un modèle (le télécharge au premier usage)", "code": "ollama run <modèle>"},
+    {"titre": "Voir les modèles installés", "code": "ollama list"}
+  ],
+  "sources": [
+    {"titre": "Ollama — site officiel", "url": "https://ollama.com/"},
+    {"titre": "Ollama — dépôt GitHub", "url": "https://github.com/ollama/ollama"}
+  ],
+  "tags": ["IA", "Open source", "Outils"],
+  "date": "",
+  "video": "ollama-ia-locale.mp4",
+  "thumb_at": 8
+}

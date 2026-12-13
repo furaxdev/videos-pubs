@@ -1,0 +1,11 @@
+{"slug":"ollama-ia-locale","mot":"LOCAL","title":"Ollama : lancer une IA sur ton ordinateur","kicker":"IA · Outils","wipes":[2,5],
+ "thumb":{"title":"Une IA *sans internet*|sur ton ordinateur","logos":["linux","apple"],"accent":"#12B76A"},
+ "lines":[
+ {"say":"Tu peux faire tourner une I A directement sur ton ordinateur, sans envoyer tes textes à un service en ligne.","col":"green"},
+ {"say":"Pour ça, il existe Ollama, un outil gratuit et open source qui télécharge et lance des modèles en une commande.","col":"blue"},
+ {"say":"Tu l'installes depuis le site officiel, puis tu tapes ollama run, suivi du nom d'un modèle.","col":"blue"},
+ {"say":"Le modèle se télécharge une seule fois, et ensuite il répond même sans connexion internet.","col":"green"},
+ {"say":"Avantage : tes données restent chez toi. Autre avantage : pas d'abonnement.","col":"green"},
+ {"say":"Limite : la vitesse dépend de ta machine, surtout de la mémoire, et les petits modèles sont moins forts.","col":"amber"},
+ {"say":"Pour tester, prends un petit modèle, et regarde si ça répond assez vite sur ton ordinateur.","col":"blue"}
+]}
