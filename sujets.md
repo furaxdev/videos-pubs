@@ -48,7 +48,7 @@ Cocher / retirer au fur et à mesure ; vérifier chaque fait à la source le jou
 17. MCP expliqué : brancher une IA à ses outils
 18. Histoire : le premier ver informatique (Morris, 1988)
 19. 2FA : SMS vs application vs clé physique
-20. Un repo GitHub qui cartonne (rubrique « repo »)
+20. CVE : le numéro d'une faille (la rubrique « repo qui cartonne » reste à part, avec données du jour)
 
 ## Historique
 Tenir à jour `daily/historique.md` (date · sujet · mot d'appel à l'action · dossier).

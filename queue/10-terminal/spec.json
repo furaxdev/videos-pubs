@@ -1,11 +1,52 @@
-{"slug":"terminal-5-commandes","mot":"COMMANDE","title":"Terminal : 5 commandes qu'on sous-estime","kicker":"Dev · Terminal","wipes":[2,4],
- "thumb":{"title":"5 commandes *terminal*|qu'on sous-estime","logos":["linux"],"accent":"#12B76A"},
- "lines":[
- {"say":"Le terminal fait peur, mais cinq commandes simples te font déjà gagner du temps.","col":"blue"},
- {"say":"Une : Contrôle et R, pour chercher dans tout ton historique de commandes, en tapant juste un bout.","text":"Une : Ctrl + R, pour chercher dans tout ton historique de commandes, en tapant juste un bout.","col":"blue"},
- {"say":"Deux : deux points d'exclamation, pour relancer la dernière commande, par exemple avec sudo devant si tu as oublié les droits.","text":"Deux : « !! », pour relancer la dernière commande, par exemple avec sudo devant si tu as oublié les droits.","col":"amber"},
- {"say":"Trois : c d, tiret, pour revenir au dossier où tu étais juste avant.","text":"Trois : cd -, pour revenir au dossier où tu étais juste avant.","col":"green"},
- {"say":"Quatre : grep tiret r, pour chercher un mot dans tous les fichiers d'un dossier.","text":"Quatre : grep -r, pour chercher un mot dans tous les fichiers d'un dossier.","col":"blue"},
- {"say":"Cinq : tail tiret f, pour suivre un fichier de journal en direct, ligne par ligne.","text":"Cinq : tail -f, pour suivre un fichier de journal en direct, ligne par ligne.","col":"amber"},
- {"say":"Teste-les une fois chacune, et ton terminal deviendra beaucoup moins intimidant.","col":"green"}
-]}
+{
+ "slug": "terminal-5-commandes",
+ "mot": "COMMANDE",
+ "title": "Terminal : 5 commandes qu'on sous-estime",
+ "kicker": "Dev · Terminal",
+ "wipes": [
+  2,
+  4
+ ],
+ "thumb": {
+  "title": "5 commandes|*terminal*|qu'on sous-estime",
+  "logos": [
+   "linux"
+  ],
+  "accent": "#12B76A"
+ },
+ "lines": [
+  {
+   "say": "Le terminal fait peur, mais cinq commandes simples te font déjà gagner du temps.",
+   "col": "blue"
+  },
+  {
+   "say": "Une : Contrôle et R, pour chercher dans tout ton historique de commandes, en tapant juste un bout.",
+   "text": "Une : Ctrl + R, pour chercher dans tout ton historique de commandes, en tapant juste un bout.",
+   "col": "blue"
+  },
+  {
+   "say": "Deux : deux points d'exclamation, pour relancer la dernière commande, par exemple avec sudo devant si tu as oublié les droits.",
+   "text": "Deux : « !! », pour relancer la dernière commande, par exemple avec sudo devant si tu as oublié les droits.",
+   "col": "amber"
+  },
+  {
+   "say": "Trois : c d, tiret, pour revenir au dossier où tu étais juste avant.",
+   "text": "Trois : cd -, pour revenir au dossier où tu étais juste avant.",
+   "col": "green"
+  },
+  {
+   "say": "Quatre : grep tiret r, pour chercher un mot dans tous les fichiers d'un dossier.",
+   "text": "Quatre : grep -r, pour chercher un mot dans tous les fichiers d'un dossier.",
+   "col": "blue"
+  },
+  {
+   "say": "Cinq : tail tiret f, pour suivre un fichier de journal en direct, ligne par ligne.",
+   "text": "Cinq : tail -f, pour suivre un fichier de journal en direct, ligne par ligne.",
+   "col": "amber"
+  },
+  {
+   "say": "Teste-les une fois chacune, et ton terminal deviendra beaucoup moins intimidant.",
+   "col": "green"
+  }
+ ]
+}

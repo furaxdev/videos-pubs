@@ -1,0 +1,22 @@
+{
+  "slug": "cve-numero-de-faille",
+  "mot": "FAILLE",
+  "titre": "CVE : le numéro d'identité d'une faille de sécurité",
+  "resume": "Ce que signifie un CVE, comment lire son numéro, ce que mesure le score CVSS et quoi faire quand un logiciel que tu utilises est concerné.",
+  "points": [
+    "CVE (Common Vulnerabilities and Exposures) est un catalogue public qui attribue un identifiant unique à chaque faille de sécurité connue, au format CVE-ANNÉE-NUMÉRO.",
+    "L'identifiant contient l'année puis un numéro de séquence : il permet à tous (éditeurs, chercheurs, outils) de parler de la même faille.",
+    "Le score CVSS, de 0 à 10, mesure la gravité d'une faille ; de 9,0 à 10,0, la gravité est qualifiée de critique.",
+    "Un score élevé ne signifie pas que la faille est déjà exploitée : la CISA publie à part un catalogue des vulnérabilités connues pour être exploitées (KEV).",
+    "Si un CVE concerne un logiciel que tu utilises : chercher l'avis de l'éditeur, trouver le correctif et installer la mise à jour."
+  ],
+  "sources": [
+    {"titre": "CVE Program", "url": "https://www.cve.org/"},
+    {"titre": "FIRST — Spécification CVSS", "url": "https://www.first.org/cvss/"},
+    {"titre": "CISA — Known Exploited Vulnerabilities Catalog", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"}
+  ],
+  "tags": ["Cybersécurité", "Bases"],
+  "date": "",
+  "video": "cve-explique.mp4",
+  "thumb_at": 12
+}

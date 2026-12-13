@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 46.65,
+ "lines": [
+  {
+   "say": "Tu as déjà vu un nom comme C V E, tiret, 2024, tiret, un numéro : c'est l'identifiant d'une faille.",
+   "text": "Tu as déjà vu un nom comme CVE-2024-xxxx : c'est l'identifiant d'une faille.",
+   "emo": "(serious tone)",
+   "start": 0.0,
+   "end": 5.88
+  },
+  {
+   "say": "CVE, c'est un catalogue public où chaque faille connue reçoit un numéro unique.",
+   "text": "CVE, c'est un catalogue public où chaque faille connue reçoit un numéro unique.",
+   "start": 5.88,
+   "end": 9.63
+  },
+  {
+   "say": "Le numéro contient l'année, puis un identifiant : tout le monde peut ainsi parler de la même faille.",
+   "text": "Le numéro contient l'année, puis un identifiant : tout le monde peut ainsi parler de la même faille.",
+   "start": 9.63,
+   "end": 14.31
+  },
+  {
+   "say": "À côté, un score appelé C V S S, de zéro à dix, mesure la gravité. À partir de neuf, on parle de gravité critique.",
+   "text": "À côté, un score appelé CVSS, de zéro à dix, mesure la gravité. À partir de neuf, on parle de gravité critique.",
+   "start": 14.31,
+   "end": 21.36
+  },
+  {
+   "say": "Un score élevé ne dit pas qu'une faille est exploitée : la CISA tient une liste des failles déjà attaquées.",
+   "text": "Un score élevé ne dit pas qu'une faille est exploitée : la CISA tient une liste des failles déjà attaquées.",
+   "start": 21.36,
+   "end": 25.81
+  },
+  {
+   "say": "Si tu vois un C V E sur un logiciel que tu utilises, cherche le correctif et installe la mise à jour.",
+   "text": "Si tu vois un CVE sur un logiciel que tu utilises, cherche le correctif et installe la mise à jour.",
+   "start": 25.81,
+   "end": 30.31
+  },
+  {
+   "say": "Retiens : le C V E donne le nom, le C V S S donne la gravité, et la mise à jour donne la solution.",
+   "text": "Retiens : le CVE donne le nom, le CVSS donne la gravité, et la mise à jour donne la solution.",
+   "start": 30.31,
+   "end": 36.2
+  },
+  {
+   "text": "Commente « FAILLE », et je t'envoie la ressource en message privé.",
+   "say": "Commente faille, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 36.2,
+   "end": 38.99
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 38.99,
+   "end": 42.25
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 42.25,
+   "end": 46.65
+  }
+ ]
+}

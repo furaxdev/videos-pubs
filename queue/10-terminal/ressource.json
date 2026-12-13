@@ -11,17 +11,42 @@
     "tail -f fichier.log : affiche la fin d'un fichier et suit les nouvelles lignes en direct, pratique pour les journaux (logs)."
   ],
   "commandes": [
-    {"titre": "Recherche dans l'historique", "code": "Ctrl + R"},
-    {"titre": "Relancer avec sudo", "code": "sudo !!"},
-    {"titre": "Dossier précédent", "code": "cd -"},
-    {"titre": "Chercher dans tous les fichiers", "code": "grep -r \"mot\" ."},
-    {"titre": "Suivre un journal en direct", "code": "tail -f fichier.log"}
+    {
+      "titre": "Recherche dans l'historique",
+      "code": "Ctrl + R"
+    },
+    {
+      "titre": "Relancer avec sudo",
+      "code": "sudo !!"
+    },
+    {
+      "titre": "Dossier précédent",
+      "code": "cd -"
+    },
+    {
+      "titre": "Chercher dans tous les fichiers",
+      "code": "grep -r \"mot\" ."
+    },
+    {
+      "titre": "Suivre un journal en direct",
+      "code": "tail -f fichier.log"
+    }
   ],
   "sources": [
-    {"titre": "GNU Bash — Reference Manual (history)", "url": "https://www.gnu.org/software/bash/manual/html_node/Commands-For-History.html"},
-    {"titre": "GNU grep — Manual", "url": "https://www.gnu.org/software/grep/manual/grep.html"}
+    {
+      "titre": "Wikipédia — Bash (Unix shell)",
+      "url": "https://en.wikipedia.org/wiki/Bash_(Unix_shell)"
+    },
+    {
+      "titre": "GNU grep — Manual",
+      "url": "https://www.gnu.org/software/grep/manual/grep.html"
+    }
   ],
-  "tags": ["Dev", "Terminal", "Linux"],
+  "tags": [
+    "Dev",
+    "Terminal",
+    "Linux"
+  ],
   "date": "",
   "video": "terminal-5-commandes.mp4",
   "thumb_at": 10

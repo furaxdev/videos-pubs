@@ -1,0 +1,50 @@
+{
+ "slug": "cve-explique",
+ "mot": "FAILLE",
+ "title": "CVE : le numéro d'une faille de sécurité",
+ "kicker": "Cybersécurité · Bases",
+ "wipes": [
+  2,
+  4
+ ],
+ "thumb": {
+  "title": "C'est quoi|un *CVE* ?",
+  "logos": [],
+  "accent": "#FF5468"
+ },
+ "lines": [
+  {
+   "say": "Tu as déjà vu un nom comme C V E, tiret, 2024, tiret, un numéro : c'est l'identifiant d'une faille.",
+   "text": "Tu as déjà vu un nom comme CVE-2024-xxxx : c'est l'identifiant d'une faille.",
+   "col": "red"
+  },
+  {
+   "say": "CVE, c'est un catalogue public où chaque faille connue reçoit un numéro unique.",
+   "text": "CVE, c'est un catalogue public où chaque faille connue reçoit un numéro unique.",
+   "col": "blue"
+  },
+  {
+   "say": "Le numéro contient l'année, puis un identifiant : tout le monde peut ainsi parler de la même faille.",
+   "col": "blue"
+  },
+  {
+   "say": "À côté, un score appelé C V S S, de zéro à dix, mesure la gravité. À partir de neuf, on parle de gravité critique.",
+   "text": "À côté, un score appelé CVSS, de zéro à dix, mesure la gravité. À partir de neuf, on parle de gravité critique.",
+   "col": "amber"
+  },
+  {
+   "say": "Un score élevé ne dit pas qu'une faille est exploitée : la CISA tient une liste des failles déjà attaquées.",
+   "col": "red"
+  },
+  {
+   "say": "Si tu vois un C V E sur un logiciel que tu utilises, cherche le correctif et installe la mise à jour.",
+   "text": "Si tu vois un CVE sur un logiciel que tu utilises, cherche le correctif et installe la mise à jour.",
+   "col": "green"
+  },
+  {
+   "say": "Retiens : le C V E donne le nom, le C V S S donne la gravité, et la mise à jour donne la solution.",
+   "text": "Retiens : le CVE donne le nom, le CVSS donne la gravité, et la mise à jour donne la solution.",
+   "col": "blue"
+  }
+ ]
+}

@@ -11,10 +11,20 @@
     "Il ne remplace ni la vigilance contre le phishing ni un antivirus, et beaucoup de sites sont déjà chiffrés en HTTPS."
   ],
   "sources": [
-    {"titre": "CNIL — Les réseaux privés virtuels (VPN)", "url": "https://www.cnil.fr/fr/vpn"},
-    {"titre": "EFF — Surveillance Self-Defense : VPN", "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you"}
+    {
+      "titre": "Wikipédia — Réseau privé virtuel",
+      "url": "https://fr.wikipedia.org/wiki/R%C3%A9seau_priv%C3%A9_virtuel"
+    },
+    {
+      "titre": "EFF — Surveillance Self-Defense : VPN",
+      "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you"
+    }
   ],
-  "tags": ["Cybersécurité", "Vie privée", "Bases"],
+  "tags": [
+    "Cybersécurité",
+    "Vie privée",
+    "Bases"
+  ],
   "date": "",
   "video": "vpn-protege.mp4",
   "thumb_at": 10
