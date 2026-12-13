@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Tu as fait une erreur avec Git ? Dans la plupart des cas, elle se rattrape.",
+  "start": 0.1,
+  "end": 2.824,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   3.22
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Si tu as modifié un fichier et que tu veux revenir en arrière avant de commiter : git restore, suivi du nom du fichier.",
+  "start": 3.32,
+  "end": 7.776,
+  "speed": 1.22,
+  "window": [
+   3.22,
+   8.18
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Si tu as oublié un fichier dans ton dernier commit : tu l'ajoutes, puis git commit --amend.",
+  "start": 8.28,
+  "end": 12.157,
+  "speed": 1.22,
+  "window": [
+   8.18,
+   12.56
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Si le commit est déjà partagé : git revert crée un nouveau commit qui annule l'ancien, sans réécrire l'histoire.",
+  "start": 12.66,
+  "end": 17.112,
+  "speed": 1.22,
+  "window": [
+   12.56,
+   17.51
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Attention à git reset --hard : il efface tes modifications locales, sans retour possible.",
+  "start": 17.61,
+  "end": 21.706,
+  "speed": 1.22,
+  "window": [
+   17.51,
+   22.1
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Si tout semble perdu, git reflog garde la trace de tes derniers déplacements : tu retrouves souvent ton commit.",
+  "start": 22.2,
+  "end": 26.388,
+  "speed": 1.22,
+  "window": [
+   22.1,
+   26.79
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Retiens : restore avant le commit, amend juste après, revert une fois partagé.",
+  "start": 26.89,
+  "end": 30.153,
+  "speed": 1.22,
+  "window": [
+   26.79,
+   30.56
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « ANNULER », et je t'envoie la ressource en message privé.",
+  "start": 30.66,
+  "end": 33.175,
+  "speed": 1.22,
+  "window": [
+   30.56,
+   33.57
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 33.67,
+  "end": 35.919,
+  "speed": 1.22,
+  "window": [
+   33.57,
+   36.32
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 36.42,
+  "end": 39.941,
+  "speed": 1.22,
+  "window": [
+   36.32,
+   40.44
+  ]
+ }
+]

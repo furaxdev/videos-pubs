@@ -32,3 +32,4 @@
 - logo homeassistant : simple-icons (CC0)
 - logo jellyfin : simple-icons (CC0)
 - logo pihole : simple-icons (CC0)
+- logo git : simple-icons (CC0)

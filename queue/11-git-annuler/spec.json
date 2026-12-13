@@ -1,0 +1,11 @@
+{"slug":"git-annuler","mot":"ANNULER","title":"Git : annuler une erreur sans paniquer","kicker":"Dev · Git","wipes":[3,5],
+ "thumb":{"title":"Git : *annuler*|sans paniquer","logos":["git","github"],"accent":"#FF8A4C"},
+ "lines":[
+ {"say":"Tu as fait une erreur avec Git ? Dans la plupart des cas, elle se rattrape.","col":"blue"},
+ {"say":"Si tu as modifié un fichier et que tu veux revenir en arrière avant de commiter : git restore, suivi du nom du fichier.","col":"blue"},
+ {"say":"Si tu as oublié un fichier dans ton dernier commit : tu l'ajoutes, puis git commit tiret tiret amend.","text":"Si tu as oublié un fichier dans ton dernier commit : tu l'ajoutes, puis git commit --amend.","col":"amber"},
+ {"say":"Si le commit est déjà partagé : git revert crée un nouveau commit qui annule l'ancien, sans réécrire l'histoire.","col":"green"},
+ {"say":"Attention à git reset tiret tiret hard : il efface tes modifications locales, sans retour possible.","text":"Attention à git reset --hard : il efface tes modifications locales, sans retour possible.","col":"red"},
+ {"say":"Si tout semble perdu, git reflog garde la trace de tes derniers déplacements : tu retrouves souvent ton commit.","col":"blue"},
+ {"say":"Retiens : restore avant le commit, amend juste après, revert une fois partagé.","col":"green"}
+]}

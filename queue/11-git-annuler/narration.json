@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 40.44,
+ "lines": [
+  {
+   "say": "Tu as fait une erreur avec Git ? Dans la plupart des cas, elle se rattrape.",
+   "emo": "(serious tone)",
+   "text": "Tu as fait une erreur avec Git ? Dans la plupart des cas, elle se rattrape.",
+   "start": 0.0,
+   "end": 3.22
+  },
+  {
+   "say": "Si tu as modifié un fichier et que tu veux revenir en arrière avant de commiter : git restore, suivi du nom du fichier.",
+   "text": "Si tu as modifié un fichier et que tu veux revenir en arrière avant de commiter : git restore, suivi du nom du fichier.",
+   "start": 3.22,
+   "end": 8.18
+  },
+  {
+   "say": "Si tu as oublié un fichier dans ton dernier commit : tu l'ajoutes, puis git commit tiret tiret amend.",
+   "text": "Si tu as oublié un fichier dans ton dernier commit : tu l'ajoutes, puis git commit --amend.",
+   "start": 8.18,
+   "end": 12.56
+  },
+  {
+   "say": "Si le commit est déjà partagé : git revert crée un nouveau commit qui annule l'ancien, sans réécrire l'histoire.",
+   "text": "Si le commit est déjà partagé : git revert crée un nouveau commit qui annule l'ancien, sans réécrire l'histoire.",
+   "start": 12.56,
+   "end": 17.51
+  },
+  {
+   "say": "Attention à git reset tiret tiret hard : il efface tes modifications locales, sans retour possible.",
+   "text": "Attention à git reset --hard : il efface tes modifications locales, sans retour possible.",
+   "start": 17.51,
+   "end": 22.1
+  },
+  {
+   "say": "Si tout semble perdu, git reflog garde la trace de tes derniers déplacements : tu retrouves souvent ton commit.",
+   "text": "Si tout semble perdu, git reflog garde la trace de tes derniers déplacements : tu retrouves souvent ton commit.",
+   "start": 22.1,
+   "end": 26.79
+  },
+  {
+   "say": "Retiens : restore avant le commit, amend juste après, revert une fois partagé.",
+   "text": "Retiens : restore avant le commit, amend juste après, revert une fois partagé.",
+   "start": 26.79,
+   "end": 30.56
+  },
+  {
+   "text": "Commente « ANNULER », et je t'envoie la ressource en message privé.",
+   "say": "Commente annuler, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 30.56,
+   "end": 33.57
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 33.57,
+   "end": 36.32
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 36.32,
+   "end": 40.44
+  }
+ ]
+}

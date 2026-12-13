@@ -1,0 +1,28 @@
+{
+  "slug": "git-annuler-une-erreur",
+  "mot": "ANNULER",
+  "titre": "Git : annuler une erreur sans paniquer",
+  "resume": "restore, commit --amend, revert, reset --hard et reflog : quelle commande utiliser selon l'erreur.",
+  "points": [
+    "Fichier modifié mais pas encore commité : git restore <fichier> remet le fichier dans l'état du dernier commit (les modifications locales sont perdues).",
+    "Fichier oublié dans le dernier commit : l'ajouter avec git add, puis git commit --amend (à éviter si le commit est déjà partagé).",
+    "Commit déjà partagé : git revert <commit> crée un nouveau commit qui annule les changements, sans réécrire l'historique.",
+    "git reset --hard supprime les modifications locales non commitées : à utiliser avec précaution.",
+    "git reflog liste les derniers déplacements de HEAD et permet souvent de retrouver un commit qui semble perdu."
+  ],
+  "commandes": [
+    {"titre": "Annuler les modifications d'un fichier", "code": "git restore app.py"},
+    {"titre": "Corriger le dernier commit", "code": ["git add config.py", "git commit --amend"]},
+    {"titre": "Annuler un commit déjà partagé", "code": "git revert <commit>"},
+    {"titre": "Retrouver un commit perdu", "code": "git reflog"}
+  ],
+  "sources": [
+    {"titre": "Git — git-restore", "url": "https://git-scm.com/docs/git-restore"},
+    {"titre": "Git — git-revert", "url": "https://git-scm.com/docs/git-revert"},
+    {"titre": "Git — git-reflog", "url": "https://git-scm.com/docs/git-reflog"}
+  ],
+  "tags": ["Dev", "Git"],
+  "date": "",
+  "video": "git-annuler.mp4",
+  "thumb_at": 12
+}

@@ -361,5 +361,9 @@
  "pihole": {
   "title": "Pi-hole",
   "hex": "96060C"
+ },
+ "git": {
+  "title": "Git",
+  "hex": "F05032"
  }
 }
