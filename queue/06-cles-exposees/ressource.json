@@ -1,0 +1,21 @@
+{
+  "slug": "cles-et-mots-de-passe-exposes",
+  "mot": "SECRET",
+  "titre": "Clés et mots de passe exposés en ligne : comment ça arrive",
+  "resume": "Une clé API qui part sur GitHub par accident, l'historique qui la garde, et les bons réflexes : révoquer, remplacer, prévenir.",
+  "points": [
+    "La cause la plus courante est banale : un fichier de configuration (.env) avec une clé secrète est envoyé par erreur dans un dépôt public.",
+    "Des outils automatiques et des robots analysent les dépôts publics ; GitHub propose aussi une analyse des secrets (secret scanning) qui détecte les clés connues.",
+    "Supprimer le fichier dans un commit suivant ne suffit pas : la clé reste dans l'historique Git du dépôt.",
+    "Une clé exposée doit être considérée comme compromise : la révoquer immédiatement, en créer une nouvelle, puis mettre à jour les services qui l'utilisent.",
+    "Prévention : ajouter .env au .gitignore, utiliser un gestionnaire de secrets, activer un scan des secrets avant l'envoi (pre-commit, push protection)."
+  ],
+  "sources": [
+    {"titre": "GitHub Docs — À propos de l'analyse des secrets", "url": "https://docs.github.com/fr/code-security/secret-scanning/introduction/about-secret-scanning"},
+    {"titre": "GitHub Docs — Supprimer des données sensibles d'un dépôt", "url": "https://docs.github.com/fr/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"}
+  ],
+  "tags": ["Cybersécurité", "Dev", "GitHub"],
+  "date": "",
+  "video": "cles-exposees.mp4",
+  "thumb_at": 10
+}

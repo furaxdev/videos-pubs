@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 39.26,
+ "lines": [
+  {
+   "say": "Un mot de passe ou une clé d'accès qui se retrouve en ligne, ça arrive souvent, et presque toujours par accident.",
+   "emo": "(serious tone)",
+   "text": "Un mot de passe ou une clé d'accès qui se retrouve en ligne, ça arrive souvent, et presque toujours par accident.",
+   "start": 0.0,
+   "end": 4.44
+  },
+  {
+   "say": "Le cas classique : un développeur envoie son code sur GitHub, et un fichier de configuration avec une clé secrète part avec.",
+   "text": "Le cas classique : un développeur envoie son code sur GitHub, et un fichier de configuration avec une clé secrète part avec.",
+   "start": 4.44,
+   "end": 9.63
+  },
+  {
+   "say": "Des robots surveillent en permanence les dépôts publics, et ils peuvent repérer une clé très vite.",
+   "text": "Des robots surveillent en permanence les dépôts publics, et ils peuvent repérer une clé très vite.",
+   "start": 9.63,
+   "end": 13.48
+  },
+  {
+   "say": "Même si tu supprimes le fichier après, la clé reste visible dans l'historique du dépôt.",
+   "text": "Même si tu supprimes le fichier après, la clé reste visible dans l'historique du dépôt.",
+   "start": 13.48,
+   "end": 17.11
+  },
+  {
+   "say": "Dans ce cas, le bon réflexe, c'est de révoquer la clé tout de suite et d'en créer une nouvelle.",
+   "text": "Dans ce cas, le bon réflexe, c'est de révoquer la clé tout de suite et d'en créer une nouvelle.",
+   "start": 17.11,
+   "end": 20.94
+  },
+  {
+   "say": "Pour éviter ça : un fichier d'environnement ignoré par Git, un gestionnaire de secrets, et un outil qui scanne avant l'envoi.",
+   "text": "Pour éviter ça : un fichier d'environnement ignoré par Git, un gestionnaire de secrets, et un outil qui scanne avant l'envoi.",
+   "start": 20.94,
+   "end": 26.14
+  },
+  {
+   "say": "Retiens une règle simple : une clé qui a été publiée est une clé perdue.",
+   "text": "Retiens une règle simple : une clé qui a été publiée est une clé perdue.",
+   "start": 26.14,
+   "end": 29.6
+  },
+  {
+   "text": "Commente « SECRET », et je t'envoie la ressource en message privé.",
+   "say": "Commente secret, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 29.6,
+   "end": 32.44
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 32.44,
+   "end": 35.15
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 35.15,
+   "end": 39.26
+  }
+ ]
+}

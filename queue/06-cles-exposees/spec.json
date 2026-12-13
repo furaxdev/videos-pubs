@@ -1,0 +1,11 @@
+{"slug":"cles-exposees","mot":"SECRET","title":"Clés et mots de passe exposés en ligne","kicker":"Cybersécurité · Dev","wipes":[2,4],
+ "thumb":{"title":"Une clé *exposée*,|une clé perdue","logos":["github"],"accent":"#FF5468"},
+ "lines":[
+ {"say":"Un mot de passe ou une clé d'accès qui se retrouve en ligne, ça arrive souvent, et presque toujours par accident.","col":"red"},
+ {"say":"Le cas classique : un développeur envoie son code sur GitHub, et un fichier de configuration avec une clé secrète part avec.","col":"blue"},
+ {"say":"Des robots surveillent en permanence les dépôts publics, et ils peuvent repérer une clé très vite.","col":"red"},
+ {"say":"Même si tu supprimes le fichier après, la clé reste visible dans l'historique du dépôt.","col":"amber"},
+ {"say":"Dans ce cas, le bon réflexe, c'est de révoquer la clé tout de suite et d'en créer une nouvelle.","col":"green"},
+ {"say":"Pour éviter ça : un fichier d'environnement ignoré par Git, un gestionnaire de secrets, et un outil qui scanne avant l'envoi.","col":"green"},
+ {"say":"Retiens une règle simple : une clé qui a été publiée est une clé perdue.","col":"red"}
+]}

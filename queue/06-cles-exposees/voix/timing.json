@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Un mot de passe ou une clé d'accès qui se retrouve en ligne, ça arrive souvent, et presque toujours par accident.",
+  "start": 0.1,
+  "end": 4.038,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   4.44
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Le cas classique : un développeur envoie son code sur GitHub, et un fichier de configuration avec une clé secrète part avec.",
+  "start": 4.54,
+  "end": 9.236,
+  "speed": 1.22,
+  "window": [
+   4.44,
+   9.63
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Des robots surveillent en permanence les dépôts publics, et ils peuvent repérer une clé très vite.",
+  "start": 9.73,
+  "end": 13.073,
+  "speed": 1.22,
+  "window": [
+   9.63,
+   13.48
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Même si tu supprimes le fichier après, la clé reste visible dans l'historique du dépôt.",
+  "start": 13.58,
+  "end": 16.713,
+  "speed": 1.22,
+  "window": [
+   13.48,
+   17.11
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Dans ce cas, le bon réflexe, c'est de révoquer la clé tout de suite et d'en créer une nouvelle.",
+  "start": 17.21,
+  "end": 20.54,
+  "speed": 1.22,
+  "window": [
+   17.11,
+   20.94
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Pour éviter ça : un fichier d'environnement ignoré par Git, un gestionnaire de secrets, et un outil qui scanne avant l'envoi.",
+  "start": 21.04,
+  "end": 25.742,
+  "speed": 1.22,
+  "window": [
+   20.94,
+   26.14
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Retiens une règle simple : une clé qui a été publiée est une clé perdue.",
+  "start": 26.24,
+  "end": 29.199,
+  "speed": 1.22,
+  "window": [
+   26.14,
+   29.6
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « SECRET », et je t'envoie la ressource en message privé.",
+  "start": 29.7,
+  "end": 32.037,
+  "speed": 1.22,
+  "window": [
+   29.6,
+   32.44
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 32.54,
+  "end": 34.748,
+  "speed": 1.22,
+  "window": [
+   32.44,
+   35.15
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 35.25,
+  "end": 38.762,
+  "speed": 1.22,
+  "window": [
+   35.15,
+   39.26
+  ]
+ }
+]
