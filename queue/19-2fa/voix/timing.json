@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "La double authentification ajoute une deuxième preuve, mais toutes les méthodes ne se valent pas.",
+  "start": 0.1,
+  "end": 3.664,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   4.06
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Le SMS est mieux que rien, mais il peut être intercepté, ou détourné par un échange frauduleux de carte SIM.",
+  "start": 4.16,
+  "end": 9.767,
+  "speed": 1.22,
+  "window": [
+   4.06,
+   10.17
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Une application génère un code qui change toutes les trente secondes, sans passer par le réseau téléphonique.",
+  "start": 10.27,
+  "end": 14.182,
+  "speed": 1.22,
+  "window": [
+   10.17,
+   14.58
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Mais ce code peut quand même être volé si tu le tapes sur une fausse page.",
+  "start": 14.68,
+  "end": 17.26,
+  "speed": 1.22,
+  "window": [
+   14.58,
+   17.66
+  ]
+ },
+ {
+  "i": 4,
+  "text": "La clé de sécurité physique, elle, est liée au vrai site, donc elle résiste au phishing.",
+  "start": 17.76,
+  "end": 21.553,
+  "speed": 1.22,
+  "window": [
+   17.66,
+   21.96
+  ]
+ },
+ {
+  "i": 5,
+  "text": "En pratique : une clé ou une passkey si possible, sinon une application, et le SMS en dernier recours.",
+  "start": 22.06,
+  "end": 26.806,
+  "speed": 1.22,
+  "window": [
+   21.96,
+   27.2
+  ]
+ },
+ {
+  "i": 6,
+  "text": "L'essentiel, c'est de l'activer sur tes comptes importants : messagerie, banque et réseaux sociaux.",
+  "start": 27.3,
+  "end": 31.387,
+  "speed": 1.22,
+  "window": [
+   27.2,
+   31.79
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « DOUBLE », et je t'envoie la ressource en message privé.",
+  "start": 31.89,
+  "end": 34.295,
+  "speed": 1.22,
+  "window": [
+   31.79,
+   34.69
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 34.79,
+  "end": 37.232,
+  "speed": 1.22,
+  "window": [
+   34.69,
+   37.64
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 37.74,
+  "end": 41.372,
+  "speed": 1.22,
+  "window": [
+   37.64,
+   41.87
+  ]
+ }
+]

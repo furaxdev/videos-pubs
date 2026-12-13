@@ -1,0 +1,11 @@
+{"slug":"2fa-sms-appli-cle","mot":"DOUBLE","title":"2FA : SMS, application ou clé physique","kicker":"Cybersécurité · Comptes","wipes":[3,5],
+ "thumb":{"title":"2FA : *SMS*, appli ou clé ?","logos":[],"accent":"#12B76A"},
+ "lines":[
+ {"say":"La double authentification ajoute une deuxième preuve, mais toutes les méthodes ne se valent pas.","col":"blue"},
+ {"say":"Le S M S est mieux que rien, mais il peut être intercepté, ou détourné par un échange frauduleux de carte S I M.","text":"Le SMS est mieux que rien, mais il peut être intercepté, ou détourné par un échange frauduleux de carte SIM.","col":"amber"},
+ {"say":"Une application génère un code qui change toutes les trente secondes, sans passer par le réseau téléphonique.","col":"green"},
+ {"say":"Mais ce code peut quand même être volé si tu le tapes sur une fausse page.","col":"red"},
+ {"say":"La clé de sécurité physique, elle, est liée au vrai site, donc elle résiste au phishing.","col":"green"},
+ {"say":"En pratique : une clé ou une passkey si possible, sinon une application, et le S M S en dernier recours.","text":"En pratique : une clé ou une passkey si possible, sinon une application, et le SMS en dernier recours.","col":"blue"},
+ {"say":"L'essentiel, c'est de l'activer sur tes comptes importants : messagerie, banque et réseaux sociaux.","col":"green"}
+]}

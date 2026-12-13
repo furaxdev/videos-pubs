@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 41.87,
+ "lines": [
+  {
+   "say": "La double authentification ajoute une deuxième preuve, mais toutes les méthodes ne se valent pas.",
+   "emo": "(serious tone)",
+   "text": "La double authentification ajoute une deuxième preuve, mais toutes les méthodes ne se valent pas.",
+   "start": 0.0,
+   "end": 4.06
+  },
+  {
+   "say": "Le S M S est mieux que rien, mais il peut être intercepté, ou détourné par un échange frauduleux de carte S I M.",
+   "text": "Le SMS est mieux que rien, mais il peut être intercepté, ou détourné par un échange frauduleux de carte SIM.",
+   "start": 4.06,
+   "end": 10.17
+  },
+  {
+   "say": "Une application génère un code qui change toutes les trente secondes, sans passer par le réseau téléphonique.",
+   "text": "Une application génère un code qui change toutes les trente secondes, sans passer par le réseau téléphonique.",
+   "start": 10.17,
+   "end": 14.58
+  },
+  {
+   "say": "Mais ce code peut quand même être volé si tu le tapes sur une fausse page.",
+   "text": "Mais ce code peut quand même être volé si tu le tapes sur une fausse page.",
+   "start": 14.58,
+   "end": 17.66
+  },
+  {
+   "say": "La clé de sécurité physique, elle, est liée au vrai site, donc elle résiste au phishing.",
+   "text": "La clé de sécurité physique, elle, est liée au vrai site, donc elle résiste au phishing.",
+   "start": 17.66,
+   "end": 21.96
+  },
+  {
+   "say": "En pratique : une clé ou une passkey si possible, sinon une application, et le S M S en dernier recours.",
+   "text": "En pratique : une clé ou une passkey si possible, sinon une application, et le SMS en dernier recours.",
+   "start": 21.96,
+   "end": 27.2
+  },
+  {
+   "say": "L'essentiel, c'est de l'activer sur tes comptes importants : messagerie, banque et réseaux sociaux.",
+   "text": "L'essentiel, c'est de l'activer sur tes comptes importants : messagerie, banque et réseaux sociaux.",
+   "start": 27.2,
+   "end": 31.79
+  },
+  {
+   "text": "Commente « DOUBLE », et je t'envoie la ressource en message privé.",
+   "say": "Commente double, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 31.79,
+   "end": 34.69
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 34.69,
+   "end": 37.64
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 37.64,
+   "end": 41.87
+  }
+ ]
+}

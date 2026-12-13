@@ -27,7 +27,7 @@ for i,l in enumerate(cfg["lines"]):
             pieces.append(lib);continue
         txt=((l["emo"]+" ") if l.get("emo") else "")+sg.strip();raw=f"{out}/l{i}_{j}.mp3";w=f"{out}/l{i}_{j}.wav"
         body=json.dumps({"text":txt,"reference_id":cfg["voice"],"format":"mp3","latency":"normal"})
-        if not (os.environ.get("REUSE") and os.path.exists(raw)): subprocess.run(["curl","-sS","-f","-o",raw,"-X","POST","https://api.fish.audio/v1/tts","-H","Content-Type: application/json","-H","Authorization: Bearer proxy-injected","-H","model: s1","-d",body],check=True)
+        if not (os.environ.get("REUSE") and os.path.exists(raw)): subprocess.run(["curl","-sS","-f","-o",raw,"-X","POST","https://api.fish.audio/v1/tts","-H","Content-Type: application/json","-H","Authorization: Bearer proxy-injected","-H","model: "+os.environ.get("FISH_MODEL","s1"),"-d",body],check=True)
         sh("ffmpeg","-y","-i",raw,"-af","silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse","-ar","44100","-ac","1",w);pieces.append(w)
     if len(pieces)==1:sh("ffmpeg","-y","-i",pieces[0],"-ar","44100","-ac","1",trim)
     else:sh("ffmpeg","-y",*sum((["-i",x] for x in pieces),[]),"-filter_complex",f"concat=n={len(pieces)}:v=0:a=1",trim)

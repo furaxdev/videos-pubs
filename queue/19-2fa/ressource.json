@@ -1,0 +1,21 @@
+{
+  "slug": "double-authentification-sms-appli-cle",
+  "mot": "DOUBLE",
+  "titre": "Double authentification : SMS, application ou clé physique ?",
+  "resume": "Toutes les méthodes de 2FA ne se valent pas : du SMS à la clé de sécurité, laquelle choisir et pourquoi.",
+  "points": [
+    "La double authentification (2FA) ajoute une deuxième preuve à ton mot de passe : un code, une application, une clé physique.",
+    "Le SMS est mieux que rien, mais il peut être intercepté ou détourné par un échange frauduleux de carte SIM (SIM swapping).",
+    "Une application d'authentification génère un code (TOTP) qui change environ toutes les 30 secondes, sans passer par le réseau téléphonique.",
+    "Un code saisi sur une fausse page peut être récupéré par l'attaquant ; une clé de sécurité FIDO2 ou une passkey est liée au vrai site et résiste au phishing.",
+    "Ordre de préférence courant : clé de sécurité ou passkey, puis application, puis SMS. L'essentiel est de l'activer sur les comptes importants (messagerie, banque, réseaux sociaux)."
+  ],
+  "sources": [
+    {"titre": "CISA — Implementing phishing-resistant MFA", "url": "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf"},
+    {"titre": "Cybermalveillance.gouv.fr — Sécuriser ses accès avec la double authentification", "url": "https://www.cybermalveillance.gouv.fr/"}
+  ],
+  "tags": ["Cybersécurité", "Comptes", "Bases"],
+  "date": "",
+  "video": "2fa-sms-appli-cle.mp4",
+  "thumb_at": 12
+}
