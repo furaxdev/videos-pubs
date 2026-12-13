@@ -1,0 +1,11 @@
+{"slug":"hallucination-llm","mot":"HALLU","title":"Pourquoi une IA hallucine","kicker":"IA · Les bases","wipes":[3,5],
+ "thumb":{"title":"Pourquoi une IA|*hallucine*","logos":[],"accent":"#FFB020"},
+ "lines":[
+ {"say":"Une I A te répond avec aplomb, et pourtant elle peut se tromper complètement : on appelle ça une hallucination.","text":"Une IA te répond avec aplomb, et pourtant elle peut se tromper complètement : on appelle ça une hallucination.","col":"amber"},
+ {"say":"Un modèle de langage ne cherche pas la vérité : il prédit le mot le plus probable après les précédents.","col":"blue"},
+ {"say":"Il ne vérifie rien dans une base de faits, il produit un texte qui a l'air juste.","col":"amber"},
+ {"say":"Résultat : une citation, un chiffre ou une source peuvent être inventés, avec un ton parfaitement sûr.","col":"red"},
+ {"say":"Et quand il ne sait pas, il a plutôt tendance à répondre quelque chose qu'à dire qu'il ne sait pas.","col":"red"},
+ {"say":"Pour réduire le risque : demande les sources, branche le modèle sur de vrais documents, et vérifie les points clés.","col":"green"},
+ {"say":"Retiens ça : un texte plausible n'est pas un fait vérifié.","col":"blue"}
+]}

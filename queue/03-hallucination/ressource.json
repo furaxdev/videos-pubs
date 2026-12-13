@@ -1,0 +1,21 @@
+{
+  "slug": "pourquoi-ia-hallucine",
+  "mot": "HALLU",
+  "titre": "Pourquoi une IA hallucine (et comment s'en protéger)",
+  "resume": "Un modèle de langage prédit le mot probable, il ne vérifie pas les faits : il peut inventer avec aplomb. Les parades qui marchent.",
+  "points": [
+    "Une hallucination, c'est une réponse fausse ou inventée donnée sur un ton sûr : citation, chiffre, source ou fait qui n'existe pas.",
+    "Un modèle de langage est entraîné à prédire la suite la plus probable d'un texte ; il n'interroge pas une base de faits vérifiés.",
+    "Le résultat est un texte plausible, pas forcément exact : la fluidité ne prouve pas la véracité.",
+    "Des travaux de recherche récents (dont ceux d'OpenAI en 2025) expliquent que l'entraînement et les évaluations récompensent souvent la réponse tentée plutôt que l'aveu d'ignorance, ce qui encourage les réponses inventées.",
+    "Pour réduire le risque : demander les sources, connecter le modèle à de vrais documents (RAG), et vérifier soi-même les informations importantes."
+  ],
+  "sources": [
+    {"titre": "OpenAI — Why language models hallucinate", "url": "https://openai.com/index/why-language-models-hallucinate/"},
+    {"titre": "IBM — Qu'est-ce qu'une hallucination d'IA ?", "url": "https://www.ibm.com/fr-fr/think/topics/ai-hallucinations"}
+  ],
+  "tags": ["IA", "LLM", "Bases"],
+  "date": "",
+  "video": "hallucination-llm.mp4",
+  "thumb_at": 12
+}

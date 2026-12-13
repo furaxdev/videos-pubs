@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 37.06,
+ "lines": [
+  {
+   "say": "Une I A te répond avec aplomb, et pourtant elle peut se tromper complètement : on appelle ça une hallucination.",
+   "text": "Une IA te répond avec aplomb, et pourtant elle peut se tromper complètement : on appelle ça une hallucination.",
+   "emo": "(serious tone)",
+   "start": 0.0,
+   "end": 4.71
+  },
+  {
+   "say": "Un modèle de langage ne cherche pas la vérité : il prédit le mot le plus probable après les précédents.",
+   "text": "Un modèle de langage ne cherche pas la vérité : il prédit le mot le plus probable après les précédents.",
+   "start": 4.71,
+   "end": 8.78
+  },
+  {
+   "say": "Il ne vérifie rien dans une base de faits, il produit un texte qui a l'air juste.",
+   "text": "Il ne vérifie rien dans une base de faits, il produit un texte qui a l'air juste.",
+   "start": 8.78,
+   "end": 12.25
+  },
+  {
+   "say": "Résultat : une citation, un chiffre ou une source peuvent être inventés, avec un ton parfaitement sûr.",
+   "text": "Résultat : une citation, un chiffre ou une source peuvent être inventés, avec un ton parfaitement sûr.",
+   "start": 12.25,
+   "end": 16.66
+  },
+  {
+   "say": "Et quand il ne sait pas, il a plutôt tendance à répondre quelque chose qu'à dire qu'il ne sait pas.",
+   "text": "Et quand il ne sait pas, il a plutôt tendance à répondre quelque chose qu'à dire qu'il ne sait pas.",
+   "start": 16.66,
+   "end": 20.57
+  },
+  {
+   "say": "Pour réduire le risque : demande les sources, branche le modèle sur de vrais documents, et vérifie les points clés.",
+   "text": "Pour réduire le risque : demande les sources, branche le modèle sur de vrais documents, et vérifie les points clés.",
+   "start": 20.57,
+   "end": 25.07
+  },
+  {
+   "say": "Retiens ça : un texte plausible n'est pas un fait vérifié.",
+   "text": "Retiens ça : un texte plausible n'est pas un fait vérifié.",
+   "start": 25.07,
+   "end": 27.88
+  },
+  {
+   "text": "Commente « HALLU », et je t'envoie la ressource en message privé.",
+   "say": "Commente hallu, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 27.88,
+   "end": 30.44
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 30.44,
+   "end": 32.77
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 32.77,
+   "end": 37.06
+  }
+ ]
+}
