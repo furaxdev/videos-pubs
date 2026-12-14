@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 40.41,
+ "lines": [
+  {
+   "text": "Selon une étude qui buzze sur Hacker News, l'IA écrirait l'équivalent du web public tous les 15 jours.",
+   "say": "Selon une étude qui buzze sur Hacker News, l'I A écrirait l'équivalent du web public tous les quinze jours.",
+   "start": 0,
+   "end": 4.31,
+   "emo": "(serious tone)"
+  },
+  {
+   "text": "Leur estimation : environ 15 quadrillions de tokens produits en 2026, contre 600 000 milliards pour le web public indexé.",
+   "say": "Leur estimation : environ quinze quadrillions de tokens produits en deux mille vingt-six, contre six cent mille milliards pour le web public indexé.",
+   "start": 4.31,
+   "end": 10.33
+  },
+  {
+   "text": "La production des modèles aurait dépassé le web public dès début février.",
+   "say": "La production des modèles aurait dépassé le web public dès début février.",
+   "start": 10.33,
+   "end": 13.82
+  },
+  {
+   "text": "Elle représenterait déjà 1,7 fois tout ce que les humains ont écrit en numérique.",
+   "say": "Elle représenterait déjà une virgule sept fois tout ce que les humains ont écrit en numérique.",
+   "start": 13.82,
+   "end": 17.19
+  },
+  {
+   "text": "Pour 2027, ils projettent un web public tous les 5 jours, puis tous les 2 jours en 2028.",
+   "say": "Pour deux mille vingt-sept, ils projettent un web public tous les cinq jours, puis tous les deux jours en deux mille vingt-huit.",
+   "start": 17.19,
+   "end": 21.52
+  },
+  {
+   "text": "Mais ce sont des estimations : la Chine est une grande inconnue, et la taille du web public reste incertaine.",
+   "say": "Mais ce sont des estimations : la Chine est une grande inconnue, et la taille du web public reste incertaine.",
+   "start": 21.52,
+   "end": 25.63
+  },
+  {
+   "text": "Dans les commentaires, on note que beaucoup de tokens sont des raisonnements internes jamais lus.",
+   "say": "Dans les commentaires, on note que beaucoup de tokens sont des raisonnements internes jamais lus.",
+   "start": 25.63,
+   "end": 30.04
+  },
+  {
+   "text": "Commente « VOLUME », et je t'envoie la ressource en message privé.",
+   "say": "Commente volume, et je t'envoie la ressource en message privé.",
+   "start": 30.04,
+   "end": 33.32,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 33.32,
+   "end": 36.34,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 36.34,
+   "end": 40.41
+  }
+ ]
+}

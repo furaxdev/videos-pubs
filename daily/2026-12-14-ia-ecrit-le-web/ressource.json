@@ -1,0 +1,21 @@
+{
+  "slug": "ia-ecrit-le-web",
+  "mot": "VOLUME",
+  "titre": "L'IA écrirait l'équivalent du web public tous les 15 jours (étude SID)",
+  "resume": "Une étude de SID Research, n°1 de Hacker News le 13 décembre, estime que les modèles de langage ont produit en 2026 environ 15 quadrillions de tokens en sortie, soit plus que le web public indexé et ~1,7 fois tout le texte humain. Ce sont des estimations, pas des mesures.",
+  "points": [
+    "Estimation de SID Research : environ 15 quadrillions (15 Q) de tokens produits en sortie par les modèles en 2026, contre ~602 T (mille milliards) pour le web public indexé.",
+    "Leur calcul : la production des modèles aurait dépassé le web public début février 2026 et représenterait ~1,7 fois tout le texte écrit par les humains (≈ 8,7 Q, privé compris).",
+    "Projection des auteurs : ~44 Q en 2027 (un web public tous les ~5 jours) puis ~130 Q en 2028 (tous les ~2 jours).",
+    "Limites reconnues : la Chine est la plus grande inconnue, la taille du web public a une fourchette à 95 % de 130 à 2 100 T, et seuls les tokens de sortie sont comptés.",
+    "Sur Hacker News (404 points, 256 commentaires), des commentateurs rappellent que beaucoup de tokens sont des raisonnements internes ou des appels d'outils que personne ne lit : c'est un avis, pas une mesure."
+  ],
+  "sources": [
+    {"titre": "SID Research — AI is writing the equivalent of the public internet every 15 days", "url": "https://www.sid.ai/research/llm-output-vs-human-text"},
+    {"titre": "Hacker News — discussion (404 points)", "url": "https://news.ycombinator.com/item?id=50879862"}
+  ],
+  "tags": ["IA", "tokens", "web", "Hacker News", "étude"],
+  "date": "2026-12-14",
+  "video": "ia-ecrit-le-web.mp4",
+  "thumb_at": 3.0
+}

@@ -1,0 +1,9 @@
+{
+  "titre": "L'IA écrirait le web public tous les 15 jours (étude)",
+  "description": "Selon SID Research (n°1 de Hacker News, 404 points), les modèles ont produit en 2026 ~15 quadrillions de tokens en sortie : plus que le web public indexé, ~1,7 fois tout le texte humain. Estimations, pas des mesures (Chine = inconnue). Source : sid.ai/research. Commente VOLUME et je t'envoie la ressource en DM.",
+  "hashtags": ["#IA", "#LLM", "#Tokens", "#HackerNews", "#Tech", "#Dev", "#Shorts"],
+  "mot_cta": "VOLUME",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=VOLUME",
+  "heure_publication": "12:30 Europe/Paris",
+  "sources": ["https://www.sid.ai/research/llm-output-vs-human-text", "https://news.ycombinator.com/item?id=50879862"]
+}
