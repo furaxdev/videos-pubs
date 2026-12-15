@@ -2,3 +2,4 @@ node_modules/
 site/dist/
 queue/*/voix/*.wav
 Le mieux c'est/short1/node_modules/
+Le mieux c'est/*/node_modules/
