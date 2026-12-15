@@ -11,10 +11,8 @@ Format : short vertical 9:16 (source en 1080×1920, 30 i/s).
 - Sous-titre incrusté au centre-bas, un mot ou un court groupe à la fois (ex. « pas »).
 - Montage CapCut, humour, langue française.
 
-## Ce qui reste à relever (la vidéo n'a pas pu être téléchargée : YouTube refuse le flux depuis cet environnement)
-- Voix : timbre, débit, ton, façon de parler, expressions récurrentes.
-- Structure : accroche, enchaînement, chute, durée, rythme des coupes.
-- Style visuel : caméra, effets CapCut, transitions, polices, couleurs, bruitages, musique.
-- Texte intégral de la narration.
+## Analyse faite à partir du fichier mp4 fourni par Furax (reference/short-source.mp4)
+Voir `script.md` (texte + minutage), `voix.md` (voix, débit, façon de parler) et `style.md` (visuel, habillage, montage). Planche contact : `reference/planche-contact.png`, moments clés : `reference/moments-cles.png`.
 
-Pour compléter : envoyer le fichier mp4 du short (Drive ou autre), je l'analyse image par image + transcription, puis je remplis `style.md` et `voix.md` et je refais le short à l'identique.
+## Reste à vérifier
+- Musique et bruitages précis (écoute au spectre à faire).
