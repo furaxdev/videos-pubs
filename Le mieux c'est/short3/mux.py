@@ -21,7 +21,7 @@ ev=[(A['vous']-.1,'whoosh',-20),(A['vous']-.05,'pop',-20),(A['oui']-.15,'whoosh'
 (A['s360']-.05,'pop',-20),(A['s360']+.12,'riser',-18),(A['s360']+.35,'whoosh',-16),
 (A['sniper']-.1,'laser',-16),(A['sniper']+.3,'boom',-8),(A['sniper']+.3,'snare',-14),
 (A['rayon']-.1,'pop_high',-20),(A['cons']-.05,'crack',-8),(A['cons']-.03,'slam',-9),(A['cons']+.15,'achievement',-18),
-(A['sinon']-.2,'pop',-20),(A['sans2']-.15,'error',-18),(A['sans2']-.1,'thud',-14)]
+]+([] if os.environ.get('SANS_FIN') else [(A['sinon']-.2,'pop',-20),(A['sans2']-.15,'error',-18),(A['sans2']-.1,'thud',-14)])
 for k in range(9): ev.append((A['cons']+k*.06,['tick','knock','tap'][k%3],-18))
 def rd(p):
     w=wave.open(p);a=np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16).astype(np.float32)/32768

@@ -10,7 +10,9 @@ W=json.loads(open('words.js').read().split(';window.DURATION')[0][len('window.WO
 def rd(p):
     w=wave.open(p);return np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16).astype(np.float32)/32768
 mix=np.zeros(int(D*SR)+SR);k=0
+NL=int(os.environ.get('NLINES',len(LINES)))
 for i,L in enumerate(LINES):
+    if i>=NL: break
     s0=W[k][1];s1=W[k+len(L)-1][2];k+=len(L);win=s1-s0
     say=TAGS[i]+' '+" ".join(x[1] for x in L)+PUNCT[i];raw=f'voix/e{i}.wav'
     if not(os.environ.get('REUSE') and os.path.exists(raw)):
