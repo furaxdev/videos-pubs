@@ -1,0 +1,68 @@
+[
+ {
+  "i": 0,
+  "text": "Tu savais que quand la caissière te dit : « Vous voulez un sac avec ceci ? »",
+  "start": 0.1,
+  "end": 2.887,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   3.7
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Tu dois lui dire : « Oui, s'il vous plaît ».",
+  "start": 3.7,
+  "end": 5.128,
+  "speed": 1.22,
+  "window": [
+   3.6,
+   5.7
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Et bah lui envoyer un uppercut, lui faire une prise de catch,",
+  "start": 5.7,
+  "end": 7.976,
+  "speed": 1.22,
+  "window": [
+   5.6,
+   8.6
+  ]
+ },
+ {
+  "i": 3,
+  "text": "et lui envoyer un trois cent soixante no scope au sniper dans sa mère",
+  "start": 8.7,
+  "end": 11.168,
+  "speed": 1.35,
+  "window": [
+   8.6,
+   11.3
+  ]
+ },
+ {
+  "i": 4,
+  "text": "pour l'envoyer à travers le rayon boîtes de conserve.",
+  "start": 11.3,
+  "end": 13.261,
+  "speed": 1.22,
+  "window": [
+   11.2,
+   13.9
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Sinon, tu vas finir sans caissière et sans course.",
+  "start": 13.9,
+  "end": 15.916,
+  "speed": 1.22,
+  "window": [
+   13.8,
+   16.6
+  ]
+ }
+]
