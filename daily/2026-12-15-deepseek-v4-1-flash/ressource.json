@@ -2,7 +2,7 @@
   "slug": "deepseek-v4-1-flash",
   "mot": "DEEPSEEK",
   "titre": "DeepSeek-V4.1-Flash-1214 : un modèle qui pilote un ordinateur",
-  "resume": "DeepSeek a publié le 14 décembre 2026 V4.1-Flash-1214, annoncé comme bien meilleur pour utiliser un ordinateur seul sur des tâches longues et pour lancer plusieurs outils en parallèle. L'annonce a dépassé 2 000 points sur Hacker News. Les scores sont ceux de DeepSeek, pas encore confirmés de façon indépendante.",
+  "resume": "DeepSeek a publié le 14 décembre 2026 V4.1-Flash-1214, annoncé comme bien meilleur pour utiliser un ordinateur seul sur des tâches longues et pour lancer plusieurs outils en parallèle. L'annonce a dépassé 2 000 points sur HN. Les scores sont ceux de DeepSeek, pas encore confirmés de façon indépendante.",
   "points": [
     "Le changelog officiel de DeepSeek (14 déc. 2026) dit que le modèle améliore nettement sa capacité à opérer un ordinateur de façon autonome sur des tâches longues.",
     "Il utilise des appels d'outils parallèles pour réduire le nombre d'attentes de résultats, avec une longueur de sortie similaire à la version précédente.",
@@ -13,7 +13,7 @@
   "sources": [
     {"titre": "DeepSeek — Change Log (entrée du 14 déc. 2026)", "url": "https://api-docs.deepseek.com/updates/"},
     {"titre": "Let's Data Science — DeepSeek V4.1-Flash-1214 (poids MIT, benchmarks du constructeur)", "url": "https://letsdatascience.com/news/deepseek-releases-v41-flash-1214-with-open-weights-and-compu-e8a3ce5f"},
-    {"titre": "Hacker News — discussion (plus de 2 000 points)", "url": "https://news.ycombinator.com/item?id=50889013"}
+    {"titre": "HN — discussion (plus de 2 000 points)", "url": "https://news.ycombinator.com/item?id=50889013"}
   ],
   "tags": ["DeepSeek", "agents IA", "computer use", "open weights", "IA"],
   "date": "2026-12-15",
