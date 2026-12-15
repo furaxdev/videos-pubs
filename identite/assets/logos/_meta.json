@@ -365,5 +365,10 @@
  "git": {
   "title": "Git",
   "hex": "F05032"
+ },
+ "deepseek": {
+  "title": "deepseek",
+  "hex": "",
+  "colored": true
  }
 }
