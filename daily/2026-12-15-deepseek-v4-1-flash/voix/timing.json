@@ -12,123 +12,123 @@
  },
  {
   "i": 1,
-  "text": "Il s'appelle V4.1 Flash 1214, et Hacker News lui a donné plus de 2 000 points.",
+  "text": "Sa version Flash 1214 a dépassé 2 000 points sur Hacker News.",
   "start": 4.22,
-  "end": 7.82,
+  "end": 8.185,
   "speed": 1.22,
   "window": [
    4.12,
-   8.97
+   8.67
   ]
  },
  {
   "i": 2,
   "text": "D'après DeepSeek, il peut piloter un ordinateur seul sur de longues tâches.",
-  "start": 9.07,
-  "end": 12.451,
+  "start": 8.77,
+  "end": 12.151,
   "speed": 1.22,
   "window": [
-   8.97,
-   13.19
+   8.67,
+   12.89
   ]
  },
  {
   "i": 3,
   "text": "Il lance aussi plusieurs outils en même temps, au lieu d'attendre chaque résultat.",
-  "start": 13.29,
-  "end": 15.989,
+  "start": 12.99,
+  "end": 15.689,
   "speed": 1.22,
   "window": [
-   13.19,
-   16.81
+   12.89,
+   16.52
   ]
  },
  {
   "i": 4,
   "text": "Sur OSWorld, un test de pilotage d'ordinateur, il passe de 74,9 à 83,3.",
-  "start": 16.91,
-  "end": 22.578,
+  "start": 16.62,
+  "end": 22.288,
   "speed": 1.22,
   "window": [
-   16.81,
-   23.06
+   16.52,
+   22.76
   ]
  },
  {
   "i": 5,
   "text": "Sur Terminal Bench, un test en ligne de commande, de 39,2 à 61,1.",
-  "start": 23.16,
-  "end": 27.699,
+  "start": 22.86,
+  "end": 27.399,
   "speed": 1.22,
   "window": [
-   23.06,
-   28.36
+   22.76,
+   28.06
   ]
  },
  {
   "i": 6,
-  "text": "Le prix de l'API ne change pas, et les poids sont sous licence MIT, d'après la presse.",
-  "start": 28.46,
-  "end": 31.835,
+  "text": "Le prix ne change pas, et les poids sont publiés en libre, d'après la presse.",
+  "start": 28.16,
+  "end": 30.71,
   "speed": 1.22,
   "window": [
-   28.36,
-   33.07
+   28.06,
+   31.79
   ]
  },
  {
   "i": 7,
   "text": "Limite : ces chiffres viennent de DeepSeek, et rien n'est encore confirmé de façon indépendante.",
-  "start": 33.17,
-  "end": 36.394,
+  "start": 31.89,
+  "end": 35.114,
   "speed": 1.22,
   "window": [
-   33.07,
-   37.54
+   31.79,
+   36.26
   ]
  },
  {
   "i": 8,
   "text": "Et sur Hacker News, certains s'inquiètent de la confidentialité de l'API.",
-  "start": 37.64,
-  "end": 41.329,
+  "start": 36.36,
+  "end": 40.049,
   "speed": 1.22,
   "window": [
-   37.54,
-   41.82
+   36.26,
+   40.54
   ]
  },
  {
   "i": 9,
   "text": "Commente « DEEPSEEK », et je t'envoie la ressource en message privé.",
-  "start": 41.92,
-  "end": 44.812,
+  "start": 40.64,
+  "end": 43.532,
   "speed": 1.22,
   "window": [
-   41.82,
-   45.64
+   40.54,
+   44.36
   ]
  },
  {
   "i": 10,
   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
-  "start": 45.74,
-  "end": 48.503,
+  "start": 44.46,
+  "end": 48.294,
   "speed": 1.22,
   "window": [
-   45.64,
-   49.03
+   44.36,
+   48.78
   ]
  },
  {
   "i": 11,
   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
-  "start": 49.13,
-  "end": 53.561,
+  "start": 48.88,
+  "end": 53.311,
   "speed": 1.22,
   "window": [
-   49.03,
-   54.33
+   48.78,
+   54.08
   ]
  }
 ]

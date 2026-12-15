@@ -1,20 +1,20 @@
 
 // DeepSeek V4.1 Flash 1214 (14 déc. 2026) — voix de secours, sous-titres de narration en bas.
-const cv = document.getElementById('c'), ctx = cv.getContext('2d'), DURATION = 54.63;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'), DURATION = 54.38;
 const X = 90, CX = 540, SAFE_K = 840 / 900;   // le contenu occupe x 120–960 après mise à l'échelle
 const NARR = [
   [0, 4.12, "DeepSeek vient de sortir un modèle capable d'utiliser un ordinateur tout seul.", C.blue],
-  [4.12, 8.97, "Il s'appelle V4.1 Flash 1214, et Hacker News lui a donné plus de 2 000 points.", C.blue],
-  [8.97, 13.19, "D'après DeepSeek, il peut piloter un ordinateur seul sur de longues tâches.", C.blue],
-  [13.19, 16.81, "Il lance aussi plusieurs outils en même temps, au lieu d'attendre chaque résultat.", C.green],
-  [16.81, 23.06, "Sur OSWorld, un test de pilotage d'ordinateur, il passe de 74,9 à 83,3.", C.blue],
-  [23.06, 28.36, "Sur Terminal Bench, un test en ligne de commande, de 39,2 à 61,1.", C.blue],
-  [28.36, 33.07, "Le prix de l'API ne change pas, et les poids sont sous licence MIT, d'après la presse.", C.green],
-  [33.07, 37.54, "Limite : ces chiffres viennent de DeepSeek, et rien n'est encore confirmé de façon indépendante.", C.amber],
-  [37.54, 41.82, "Et sur Hacker News, certains s'inquiètent de la confidentialité de l'API.", C.amber],
-  [41.82, 45.64, "Commente « DEEPSEEK », et je t'envoie la ressource en message privé.", C.blue],
-  [45.64, 49.03, "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.", C.blue],
-  [49.03, 54.33, "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.", C.blue]
+  [4.12, 8.67, "Sa version Flash 1214 a dépassé 2 000 points sur Hacker News.", C.blue],
+  [8.67, 12.89, "D'après DeepSeek, il peut piloter un ordinateur seul sur de longues tâches.", C.blue],
+  [12.89, 16.52, "Il lance aussi plusieurs outils en même temps, au lieu d'attendre chaque résultat.", C.green],
+  [16.52, 22.76, "Sur OSWorld, un test de pilotage d'ordinateur, il passe de 74,9 à 83,3.", C.blue],
+  [22.76, 28.06, "Sur Terminal Bench, un test en ligne de commande, de 39,2 à 61,1.", C.blue],
+  [28.06, 31.79, "Le prix ne change pas, et les poids sont publiés en libre, d'après la presse.", C.green],
+  [31.79, 36.26, "Limite : ces chiffres viennent de DeepSeek, et rien n'est encore confirmé de façon indépendante.", C.amber],
+  [36.26, 40.54, "Et sur Hacker News, certains s'inquiètent de la confidentialité de l'API.", C.amber],
+  [40.54, 44.36, "Commente « DEEPSEEK », et je t'envoie la ressource en message privé.", C.blue],
+  [44.36, 48.78, "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.", C.blue],
+  [48.78, 54.08, "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.", C.blue]
 ];
 const TIM = (typeof TIMING !== 'undefined') ? TIMING : null;
 function subtitles(t) {
