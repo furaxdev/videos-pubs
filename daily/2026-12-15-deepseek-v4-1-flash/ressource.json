@@ -8,7 +8,7 @@
     "Il utilise des appels d'outils parallèles pour réduire le nombre d'attentes de résultats, avec une longueur de sortie similaire à la version précédente.",
     "Scores annoncés par DeepSeek, V4.1-Flash-1214 contre V4.1-Flash-1017 : OSWorld V2.1 83,3 contre 74,9 ; Terminal Bench 4.1 61,1 contre 39,2.",
     "La méthode d'appel de l'API et les prix restent inchangés (chiffres non détaillés dans le changelog). D'après la presse tech, les poids sont publiés sous licence MIT sur Hugging Face.",
-    "Limite : tous les chiffres viennent de DeepSeek. Sur Hacker News, plusieurs commentaires s'inquiètent de la confidentialité et de la télémétrie de l'API."
+    "Limite : tous les chiffres viennent de DeepSeek. Sur HN, plusieurs commentaires s'inquiètent de la confidentialité et de la télémétrie de l'API."
   ],
   "sources": [
     {"titre": "DeepSeek — Change Log (entrée du 14 déc. 2026)", "url": "https://api-docs.deepseek.com/updates/"},
