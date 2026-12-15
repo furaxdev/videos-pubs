@@ -1,0 +1,9 @@
+{
+  "titre": "DeepSeek sort un modèle qui pilote un ordinateur",
+  "description": "DeepSeek a publié V4.1-Flash-1214 : il opère un ordinateur seul sur de longues tâches et lance plusieurs outils en parallèle. Selon DeepSeek, OSWorld passe de 74,9 à 83,3 et Terminal Bench de 39,2 à 61,1. Prix de l'API inchangé, poids sous licence MIT d'après la presse. Limite : chiffres du constructeur, non vérifiés de façon indépendante. Source : api-docs.deepseek.com. Commente DEEPSEEK et je t'envoie la ressource en DM.",
+  "hashtags": ["#IA", "#DeepSeek", "#AgentsIA", "#OpenSource", "#Tech", "#Dev", "#Shorts"],
+  "mot_cta": "DEEPSEEK",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=DEEPSEEK",
+  "heure_publication": "12:30 Europe/Paris",
+  "sources": ["https://api-docs.deepseek.com/updates/", "https://letsdatascience.com/news/deepseek-releases-v41-flash-1214-with-open-weights-and-compu-e8a3ce5f", "https://news.ycombinator.com/item?id=50889013"]
+}
