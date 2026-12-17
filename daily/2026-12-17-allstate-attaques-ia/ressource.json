@@ -1,0 +1,24 @@
+{
+  "slug": "allstate-attaques-ia",
+  "mot": "ASSUREUR",
+  "titre": "Allstate : « attaqué presque en continu par des outils d'IA »",
+  "resume": "Ce que l'assureur américain Allstate dit dans son communiqué du 15 décembre, ce qu'on sait de la panne de fin novembre, et ce qui reste non vérifié.",
+  "points": [
+    "Dans un communiqué daté du 15 décembre 2026, Allstate écrit avoir été « attaqué presque en continu » ces dernières semaines par des outils d'intelligence artificielle conçus pour pénétrer ou paralyser des systèmes.",
+    "Pour se défendre, l'entreprise dit avoir dû couper ses systèmes par vagues, dont certains qui soutiennent le service client, avec des plans de secours pour les sinistres.",
+    "La panne visible a débuté le lundi 23 novembre (site et appli hors service, juste avant Thanksgiving), d'après TechCrunch ; l'entreprise n'avait alors donné aucune cause.",
+    "Début décembre, le PDG Tom Wilson a dit que l'arrêt était volontaire, pas une erreur humaine (Tech Times), sans préciser l'événement déclencheur.",
+    "Allstate dit avoir annulé des frais de retard, rétabli des polices expirées et promet de rembourser les pertes des clients. Limites : le communiqué ne dit pas quelle attaque ni si des données ont été consultées, et rien n'est confirmé de façon indépendante ; pour d'autres pannes récentes, des responsables américains parlent de mises à niveau et non de cyberattaques."
+  ],
+  "sources": [
+    { "titre": "Allstate — Service Update (communiqué du 15 déc. 2026)", "url": "https://www.allstate.com/serviceupdate" },
+    { "titre": "TechCrunch — Allstate suffers multiday tech outage ahead of Thanksgiving (25 nov.)", "url": "https://techcrunch.com/2026/11/25/allstate-suffers-multi-day-tech-outage-ahead-of-thanksgiving" },
+    { "titre": "Tech Times — Allstate CEO confirms intentional shutdown (8 déc.)", "url": "https://www.techtimes.com/articles/332353/20261208/allstate-ceo-confirms-intentional-shutdown-behind-weeklong-technology-outage.htm" },
+    { "titre": "Hacker News — discussion (472 points)", "url": "https://news.ycombinator.com/item?id=50921788" }
+  ],
+  "tags": ["cybersécurité", "assurance", "agents IA", "panne", "Allstate"],
+  "date": "2026-12-17",
+  "video": "allstate-attaques-ia.mp4",
+  "note": "L'attribution à des outils d'IA vient du seul communiqué d'Allstate ; aucune confirmation indépendante.",
+  "thumb_at": 3.5
+}

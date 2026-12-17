@@ -34,3 +34,4 @@
 - logo pihole : simple-icons (CC0)
 - logo git : simple-icons (CC0)
 - logo paypal : simple-icons (CC0)
+- logo techcrunch : simple-icons (CC0)

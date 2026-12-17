@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 40.96,
+ "lines": [
+  {
+   "text": "Allstate dit, le 15 décembre, être attaqué presque en continu par des outils d'intelligence artificielle.",
+   "say": "Olstéïte dit, le quinze décembre, être attaqué presque en continu par des outils d'intelligence artificielle.",
+   "start": 0,
+   "end": 4.26,
+   "emo": "(serious tone)"
+  },
+  {
+   "text": "Pour se défendre, il a coupé ses systèmes par vagues, dont certains qui servent le service client.",
+   "say": "Pour se défendre, il a coupé ses systèmes par vagues, dont certains qui servent le service client.",
+   "start": 4.26,
+   "end": 8.43
+  },
+  {
+   "text": "La panne visible a commencé le 23 novembre, juste avant Thanksgiving, selon TechCrunch.",
+   "say": "La panne visible a commencé le vingt-trois novembre, juste avant Thanksgiving, selon TechCrunch.",
+   "start": 8.43,
+   "end": 12.67
+  },
+  {
+   "text": "Le patron, Tom Wilson, a dit que l'arrêt était volontaire, pas une erreur, selon Tech Times.",
+   "say": "Le patron, Tomme Wilson, a dit que l'arrêt était volontaire, pas une erreur, selon Tèk Taïmz.",
+   "start": 12.67,
+   "end": 16.28
+  },
+  {
+   "text": "Allstate a annulé des frais de retard, rétabli des contrats expirés, et promet de réparer les pertes.",
+   "say": "Olstéïte a annulé des frais de retard, rétabli des contrats expirés, et promet de réparer les pertes.",
+   "start": 16.28,
+   "end": 21.21
+  },
+  {
+   "text": "Ce qu'il ne dit pas : quelle attaque exactement, ni si des données ont été consultées.",
+   "say": "Ce qu'il ne dit pas : quelle attaque exactement, ni si des données ont été consultées.",
+   "start": 21.21,
+   "end": 24.53
+  },
+  {
+   "text": "Limite : c'est la version de l'entreprise, et pour d'autres pannes, des responsables américains parlent de mises à niveau.",
+   "say": "Limite : c'est la version de l'entreprise, et pour d'autres pannes, des responsables américains parlent de mises à niveau.",
+   "start": 24.53,
+   "end": 29.14
+  },
+  {
+   "text": "Commente « ASSUREUR », et je t'envoie la ressource en message privé.",
+   "say": "Commente assureur, et je t'envoie la ressource en message privé !",
+   "start": 29.14,
+   "end": 32.11,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est Fiurax Dév, et ici on parle d'I A tous les jours.",
+   "start": 32.11,
+   "end": 36.3,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 36.3,
+   "end": 40.76
+  }
+ ]
+}

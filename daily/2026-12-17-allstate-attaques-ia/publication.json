@@ -1,0 +1,9 @@
+{
+  "titre": "Allstate dit être attaqué en continu par des IA",
+  "description": "Dans un communiqué du 15 décembre, l'assureur américain Allstate affirme avoir été attaqué presque en continu par des outils d'IA et avoir coupé ses systèmes par vagues. La panne visible a débuté le 23 novembre ; le PDG parle d'un arrêt volontaire. Limites : pas de détail sur l'attaque ni sur les données, rien de confirmé de façon indépendante. Sources : allstate.com, TechCrunch, Tech Times. Commente ASSUREUR et je t'envoie la ressource en DM.",
+  "hashtags": ["#IA", "#Cybersécurité", "#Allstate", "#Tech", "#Actu", "#Shorts"],
+  "mot_cta": "ASSUREUR",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=ASSUREUR",
+  "heure_publication": "12:30 Europe/Paris",
+  "sources": ["https://www.allstate.com/serviceupdate", "https://techcrunch.com/2026/11/25/allstate-suffers-multi-day-tech-outage-ahead-of-thanksgiving", "https://www.techtimes.com/articles/332353/20261208/allstate-ceo-confirms-intentional-shutdown-behind-weeklong-technology-outage.htm"]
+}

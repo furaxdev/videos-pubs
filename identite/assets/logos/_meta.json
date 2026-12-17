@@ -365,5 +365,9 @@
  "git": {
   "title": "Git",
   "hex": "F05032"
+ },
+ "techcrunch": {
+  "title": "TechCrunch",
+  "hex": "029F00"
  }
 }
