@@ -231,7 +231,7 @@ function update(t) {
   backWall.rotation.x = cq > 0 ? -fall((cq - .1) / .55) : 0;
   frontW.rotation.x = 0; frontW.userData.inner.rotation.x = cq > 0 ? -fall(cq / .4) : 0;
   leftW.userData.inner.rotation.x = cq > 0 ? -fall((cq - .05) / .5) : 0; rightW.userData.inner.rotation.x = cq > 0 ? -fall((cq - .15) / .5) : 0;
-  lamps.forEach((l, i) => { l.visible = !(cq > 0) ; });
+  lamps.forEach((l, i) => { l.visible = !(cq > 0) && !(i === 1 && t >= A.pour - .1 && t < A.et2 - .1); });
   fA.visible = fB.visible = sign.visible = true;
 }
 // ---------------- caméra ----------------
