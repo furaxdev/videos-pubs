@@ -103,7 +103,8 @@ function face(ctx, e, open, must) {
 }
 function makeChar(o) {
   const g = new THREE.Group(), P = { g }; const skin = M(o.skin, { roughness: .55 }), cl = M('#ffffff', { map: knit(o.cloth, o.seed), roughness: .9 }), pan = o.pants ? M(o.pants, { roughness: .75 }) : M('#ffffff', { map: denim, roughness: .9 });
-  P.body = new THREE.Group(); g.add(P.body);
+  P.spin = new THREE.Group(); P.spin.position.y = 1.0; g.add(P.spin); P.inner = new THREE.Group(); P.inner.position.y = -1.0; P.spin.add(P.inner);
+  P.body = new THREE.Group(); P.inner.add(P.body);
   P.torso = mesh(rbox(.76, .84, .44, .1), cl, 0, 1.18, 0); P.body.add(P.torso);
   P.body.add(mesh(rbox(.56, .14, .36, .06), M(o.collar, { roughness: .9 }), 0, 1.63, 0));
   if (o.extra) o.extra(P, cl);
@@ -115,7 +116,7 @@ function makeChar(o) {
   let last = ''; P.setFace = (e, op) => { const k = e + Math.round(op * 8); if (k === last) return; last = k; face(fc.getContext('2d'), e, op, o.must); ft.needsUpdate = true; };
   P.hair = new THREE.Group(); P.head.add(P.hair); o.hair(P.hair);
   [-1, 1].forEach(s => { const a = new THREE.Group(); a.position.set(s * .5, 1.52, 0); a.add(mesh(rbox(.25, .78, .27, .08), cl, 0, -.32, 0)); a.add(mesh(rbox(.22, .1, .24, .03), cl, 0, -.68, 0)); a.add(mesh(rbox(.2, .2, .22, .07), skin, 0, -.8, 0)); P.body.add(a); P[s < 0 ? 'armL' : 'armR'] = a;
-    const l = new THREE.Group(); l.position.set(s * .2, .78, 0); l.add(mesh(rbox(.31, .74, .33, .07), pan, 0, -.38, 0)); l.add(mesh(rbox(.33, .1, .45, .04), M(o.shoe || '#f3f3f3', { roughness: o.shoe ? .25 : .6 }), 0, -.73, .05)); l.add(mesh(rbox(.34, .05, .47, .02), M(o.shoe ? '#111' : '#9aa0a6'), 0, -.775, .05)); g.add(l); P[s < 0 ? 'legL' : 'legR'] = l; });
+    const l = new THREE.Group(); l.position.set(s * .2, .78, 0); l.add(mesh(rbox(.31, .74, .33, .07), pan, 0, -.38, 0)); l.add(mesh(rbox(.33, .1, .45, .04), M(o.shoe || '#f3f3f3', { roughness: o.shoe ? .25 : .6 }), 0, -.73, .05)); l.add(mesh(rbox(.34, .05, .47, .02), M(o.shoe ? '#111' : '#9aa0a6'), 0, -.775, .05)); P.inner.add(l); P[s < 0 ? 'legL' : 'legR'] = l; });
   P.setFace('neutral', 0); return P;
 }
 const P = makeChar({ skin: '#a5653c', cloth: '#2F5BFF', collar: '#1f44d0', seed: 7, hair: h => { const m = M('#1e130d', { roughness: .75 }); h.add(mesh(rbox(.68, .22, .64, .07), m, 0, .35, -.02)); h.add(mesh(rbox(.12, .46, .6, .04), m, -.34, .08, -.02)); h.add(mesh(rbox(.12, .46, .6, .04), m, .34, .08, -.02)); h.add(mesh(rbox(.68, .46, .12, .05), m, 0, .04, -.3)); }, extra: (C, cl) => C.body.add(mesh(rbox(.5, .18, .1, .05), cl, 0, .98, .21)) });
@@ -154,6 +155,12 @@ window.__A = A;
 // ---------------- animation ----------------
 function pose(C, o = {}) { C.armL.rotation.set(o.alx || 0, 0, o.alz ?? .06); C.armR.rotation.set(o.arx || 0, 0, o.arz ?? -.06); C.legL.rotation.x = o.ll || 0; C.legR.rotation.x = o.lr || 0; C.head.rotation.set(o.hx || 0, o.hy || 0, o.hz || 0); C.body.rotation.set(o.bx || 0, 0, o.bz || 0); }
 const talkIn = (t, a, b) => t >= a && t <= b ? .35 + .65 * Math.abs(Math.sin(t * 26)) : 0;
+const _bb = new THREE.Box3();
+function place(C, o) {
+  C.g.position.set(o.x, 0, o.z); C.g.rotation.set(0, o.ry, 0); C.spin.rotation.set(o.rx, 0, o.rz || 0, 'XYZ'); pose(C, o.pose); C.setFace(o.face, o.op);
+  if (o.free) { C.g.position.y = o.y - 1.0; return; }
+  C.g.updateMatrixWorld(true); _bb.setFromObject(C.inner); C.g.position.y = o.y - _bb.min.y;
+}
 const WALLZ = -HW + .5;   // le serveur s'écrase ici
 const st = { p: null, f: null };
 function update(t) {
@@ -167,33 +174,32 @@ function update(t) {
   // RKO : saut, prise de tête, tout le monde au sol
   if (t >= A.rko - .12 && t < A.ret - .04) { const T0 = A.rko - .12, T = (A.ret - .04) - T0, k = (t - T0) / T; p.face = 'angry';
     const j = clamp(k / .5); p.z = lerp(1.2, .15, ez(j)); p.y = Math.sin(Math.PI * clamp(k / .62)) * .95; p.pose = { arx: -2.7, alx: -2.7, arz: -.2, alz: .2, ll: -.4, lr: -.2 };
-    if (k > .5) { const q = sm((k - .5) / .4); p.rx = -1.4 * q; p.z = lerp(.15, .45, q); p.pose.arx = lerp(-2.7, -3.0, q); }
+    if (k > .5) { const q = sm((k - .5) / .4); p.rx = -1.4 * q; p.z = lerp(.15, .75, q); p.pose.arx = lerp(-2.7, -3.0, q); }
     f.face = k < .5 ? 'surprised' : 'pain'; f.pose = { alx: -1.6, arx: -1.4, alz: .3, arz: -.3 };
-    if (k > .45) { const q = ei((k - .45) / .35); f.rx = 1.5 * Math.min(1, q); f.z = lerp(-.6, -.45, q); } }
+    if (k > .45) { const q = ei((k - .45) / .35); f.rx = 1.5 * Math.min(1, q); f.z = lerp(-.6, -1.0, Math.min(1, q)); } }
   // retourné acrobatique
   if (t >= A.ret - .04 && t < A.pour) { const T0 = A.ret - .04, k = (t - T0) / (A.kick - T0); p.face = 'angry';
-    const up = sm(k / .3); p.rx = lerp(-1.4, 0, up); p.z = .45; p.y = 0; p.pose = { arx: -.4, alx: -.4 };
-    if (k > .3) { const q = clamp((k - .3) / .7); p.y = Math.sin(Math.PI * Math.min(1, q * .62)) * 1.9; p.rx = -Math.PI * 1.15 * ez(q); p.pose = { arx: -2.6, alx: -2.6, lr: -2.4 * sm((q - .4) / .6), ll: .5 }; }
-    if (t > A.kick) { const q = clamp((t - A.kick) / (A.pour - A.kick)); p.rx = lerp(-Math.PI * 1.15, -Math.PI * 2, ez(q)); p.y = lerp(1.9 * Math.sin(Math.PI * .62), 0, ei(q)); p.pose = { arx: -1.4, alx: -1.4, lr: lerp(-2.4, -.3, q), ll: -.6 * q }; }
-    f.face = 'pain'; const b = clamp(k); f.rx = 1.5 + Math.PI * 1.2 * sm(b); f.y = Math.sin(Math.PI * clamp(b * .5)) * 2.15; f.z = -.3; f.pose = { alx: -2.8, arx: -2.6, ll: .4, lr: -.3 }; }
+    const up = sm(k / .3); p.rx = lerp(-1.4, 0, up); p.z = lerp(.75, .1, up); p.y = 0; p.pose = { arx: -.4, alx: -.4 };
+    if (k > .3) { const q = clamp((k - .3) / .7); p.y = Math.sin(Math.PI * Math.min(1, q * .62)) * .9; p.rx = -Math.PI * 1.15 * ez(q); p.pose = { arx: -2.6, alx: -2.6, lr: -2.4 * sm((q - .4) / .6), ll: .5 }; }
+    if (t > A.kick) { const q = clamp((t - A.kick) / (A.pour - A.kick)); p.rx = lerp(-Math.PI * 1.15, -Math.PI * 2, ez(q)); p.y = lerp(.9 * Math.sin(Math.PI * .62), 0, ei(q)); p.pose = { arx: -1.4, alx: -1.4, lr: lerp(-2.4, -.3, q), ll: -.6 * q }; }
+    f.face = 'pain'; const b = clamp(k); f.rx = 1.5 + .35 * sm(b); f.y = Math.sin(Math.PI * clamp(b * .5)) * 1.25; f.z = lerp(-1.0, -1.9, sm(b)); f.pose = { alx: -2.8, arx: -2.6, ll: .4, lr: -.3 }; }
   // vol jusqu'au mur
   const flyStart = A.kick;
-  if (t >= flyStart && t < A.mur) { const k = (t - flyStart) / (A.mur - flyStart); f.face = 'pain'; f.z = lerp(-.3, WALLZ, ei(k * .4 + k * k * .6)); f.y = 2.15 - .6 * k + Math.sin(Math.PI * k) * .5; f.rx = 1.5 + Math.PI * 1.2 + k * Math.PI * 3.3; f.pose = { alx: -2.8, arx: -2.6, ll: .5, lr: -.5 }; }
+  if (t >= flyStart && t < A.mur) { const k = (t - flyStart) / (A.mur - flyStart); f.face = 'pain'; f.z = lerp(-.3, WALLZ, ei(k * .4 + k * k * .6)); f.y = 1.25 - .5 * k + Math.sin(Math.PI * k) * .4; f.z = lerp(-1.9, WALLZ, ei(k * .4 + k * k * .6)); f.rx = 1.85 + k * Math.PI * 3.3; f.pose = { alx: -2.8, arx: -2.6, ll: .5, lr: -.5 }; }
   // écrasé contre le mur, puis glisse
   if (t >= A.mur && t < A.boom) { const q = t - A.mur; f.z = WALLZ - .02; f.rx = 0; f.rz = 0; f.face = q < .5 ? 'pain' : 'dizzy'; const s = sm((q - .4) / .5); f.y = lerp(.55, 0, s); f.pose = { alz: lerp(1.5, .4, s), arz: lerp(-1.5, -.4, s), ll: lerp(.45, 0, s), lr: lerp(-.45, 0, s), hz: .15 * Math.sin(t * 5) * s }; f.ry = Math.PI; f.ry = 0; f.rx = 0; f.x = 0; f.rotZ = 0; f.legSpread = 1 - s; }
   // le joueur se relève, sort le bazooka
-  if (t >= A.pour && t < A.ruin) { p.rx = 0; p.y = 0; p.z = .45; p.face = 'angry'; p.pose = { arx: -.3, alx: -.3 };
+  if (t >= A.pour && t < A.ruin) { p.rx = 0; p.y = 0; p.z = lerp(.1, .45, sm((t - A.pour) / .5)); p.face = 'angry'; p.pose = { arx: -.3, alx: -.3 };
     if (t >= A.et2 - .1) { const k = sm((t - A.et2 + .1) / .3); p.pose = { arx: -1.45 * k, arz: -.15, alx: -1.3 * k, alz: .55 * k, hx: .05 }; if (t > A.fire && t < A.fire + .2) p.pose.bx = -.15 * Math.sin(Math.PI * (t - A.fire) / .2); } }
   // explosion : le serveur part au ciel
   if (t >= A.boom && t < A.space + .1) { const q = t - A.boom; f.face = 'pain'; f.z = WALLZ + .2 - q * 1.5; f.y = .4 + 55 * q * q + 4 * q; f.rx = q * 9; f.rz = q * 5; f.pose = { alx: -2.9, arx: -2.7, ll: .6, lr: -.6 }; }
   // dans l'espace
-  if (t >= A.space && t < A.impact + .4) { const k = clamp((t - A.space) / (A.impact - A.space)); const d = (MARS.z - SPACE.z) + MARS_R + .9; const z = SPACE.z + d * Math.pow(k, 1.15); f.x = SPACE.x + Math.sin(k * 3) * .4; f.y = SPACE.y - 3 * k + .2; f.z = z; f.rx = -Math.PI / 2 + Math.sin(t * 3) * .2; f.rz = t * 4; f.face = 'pain'; f.pose = { alx: -2.9, arx: -2.9, ll: .3, lr: -.3 };
+  if (t >= A.space && t < A.impact + .4) { const k = clamp((t - A.space) / (A.impact - A.space)); const d = (MARS.z - SPACE.z) + MARS_R + .9; const z = SPACE.z + d * Math.pow(k, 1.15); f.x = SPACE.x + Math.sin(k * 3) * .4; f.y = SPACE.y - 3 * k + .2; f.z = z; f.rx = -Math.PI / 2 + Math.sin(t * 3) * .2; f.rz = t * 4; f.face = 'pain'; f.free = true; f.pose = { alx: -2.9, arx: -2.9, ll: .3, lr: -.3 };
     if (t >= A.impact) { f.z = SPACE.z + d; f.y = SPACE.y - 3 + .2; f.rz = A.impact * 4; f.face = 'dizzy'; } }
   // ruines : le joueur se retourne vers la caméra
   if (t >= A.ruin) { p.ry = 0; p.z = .45; p.face = t >= A.sans2 - .05 ? 'surprised' : 'neutral'; p.pose = { hx: .02, hy: t >= A.sans2 ? .25 * Math.sin((t - A.sans2) * 4) : 0, arx: -.05, alx: -.05 }; }
   // appliquer
-  P.g.position.set(p.x, p.y, p.z); P.g.rotation.set(p.rx, p.ry, 0, 'YXZ'); pose(P, p.pose); P.setFace(p.face, p.op);
-  F.g.position.set(f.x, f.y, f.z); F.g.rotation.set(f.rx, f.ry, f.rz, 'YXZ'); pose(F, f.pose); F.setFace(f.face, f.op);
+  place(P, p); place(F, f);
   if (f.legSpread) { F.legL.rotation.z = -.35 * f.legSpread; F.legR.rotation.z = .35 * f.legSpread; } else { F.legL.rotation.z = 0; F.legR.rotation.z = 0; }
   notepad.visible = t < A.rko;
   F.g.visible = !(t >= A.space + .1 && t < A.space) ;
@@ -233,8 +239,8 @@ const C = [
   [A.tu - .1, A.et - .05, V(-1.15, 2.08, -.45), V(-1.0, 2.05, -.3), V(0, 1.7, 1.2), V(0, 1.74, 1.2), 62, 56, .005],
   [A.et - .05, A.rko - .12, V(-1.05, 2.05, -.3), V(-.85, 2.0, -.1), V(0, 1.78, 1.2), V(0, 1.8, 1.2), 56, 46, .012],
   [A.rko - .12, A.ret - .04, V(-4.2, 1.6, .5), V(-3.8, 1.5, .4), V(0, 1.2, .3), V(0, .9, .1), 56, 54, .02],
-  [A.ret - .04, A.pour - .1, V(4.3, 1.1, .9), V(4.6, 1.3, .2), V(0, 1.9, .1), V(0, 2.2, -.6), 62, 60, .02],
-  [A.pour - .1, A.et2 - .1, V(4.6, 2.1, -1.6), V(4.2, 2.0, -2.6), V(0, 1.8, -3.2), V(0, 1.5, -5.4), 56, 52, .015],
+  [A.ret - .04, A.pour - .1, V(-5.3, 1.6, -.1), V(-5.5, 1.8, -.6), V(0, 1.7, -.55), V(0, 2.0, -.9), 66, 64, .02],
+  [A.pour - .1, A.et2 - .1, V(4.4, 2.2, -.8), V(4.0, 2.0, -2.4), null, null, 56, 52, .015, 'follow'],
   [A.et2 - .1, A.boom + .15, V(1.05, 2.35, 2.6), V(.95, 2.3, 2.35), V(0, 1.6, -4.5), V(0, 1.5, -5.2), 52, 48, .01],
   [A.boom + .15, A.space, V(16, 2.2, 13), V(17, 2.6, 14), null, null, 66, 66, .01, 'ext'],
   [A.space, A.impact + .35, null, null, null, null, 56, 50, .004, 'space'],
@@ -246,7 +252,8 @@ function camera(t) {
   const space = s[9] === 'space';
   sky.visible = !space; S.fog = space ? null : FOG; S.background = space ? new THREE.Color('#020309') : null; stars.visible = space; mars.visible = space;
   if (s[9] === 'ext') { cam.position.lerpVectors(s[2], s[3], e); F.g.getWorldPosition(fpos); cam.lookAt(0, Math.min(16, 2.2 + fpos.y * .38), -4.5); }
-  else if (space) { F.g.getWorldPosition(fpos); const off = V(lerp(1.5, 2.0, e), lerp(1.2, 1.7, e), lerp(5.0, 6.2, e)); cam.position.copy(fpos).add(off); cam.lookAt(fpos.clone().add(V(0, -.3, -1.2))); }
+  else if (s[9] === 'follow') { cam.position.lerpVectors(s[2], s[3], e); F.spin.getWorldPosition(fpos); fpos.y = Math.min(fpos.y, 2.6); cam.lookAt(fpos.x * .7, fpos.y, fpos.z); }
+  else if (space) { F.spin.getWorldPosition(fpos); const off = V(lerp(1.5, 2.0, e), lerp(1.2, 1.7, e), lerp(5.0, 6.2, e)); cam.position.copy(fpos).add(off); cam.lookAt(fpos.clone().add(V(0, -.3, -1.2))); }
   else { cam.position.lerpVectors(s[2], s[3], e); cam.lookAt(new THREE.Vector3().lerpVectors(s[4], s[5], e)); }
   cam.fov = lerp(s[6], s[7], e);
   const sh = s[8], hit = [A.hit, A.kick, A.mur, A.boom, A.impact, A.sans2].some(h => t > h - .03 && t < h + .3) ? 4 : 1; cam.position.x += Math.sin(t * 37) * sh * .5 * hit; cam.position.y += Math.sin(t * 43 + 1) * sh * .5 * hit; cam.rotation.z += Math.sin(t * 29) * sh * .3 * hit; cam.updateProjectionMatrix();
