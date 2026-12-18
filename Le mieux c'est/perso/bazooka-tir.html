@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="720" height="1280"></canvas>
+<script type="module">
+// Tir au bazooka : épaule → visée → départ (souffle arrière) → caméra roquette → explosion de la pile de caisses.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeHero } from './hero.js';
+import { makeBazooka, makeRoquette } from "./bazooka.js";
+import { makeFlamme, makeFumee } from "./effets-tir.js";
+import { makeSouffleArriere, makeRoquetteEnVol, makeExplosion } from "./effets-explosion.js";
+const W = 720, H = 1280, cv = document.getElementById('c'), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace; R.autoClear = false;
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#bcd3ea'); sc.fog = new THREE.Fog('#bcd3ea', 30, 140);
+sc.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const sun = new THREE.DirectionalLight('#fff1dc', 2.6); sun.position.set(6, 12, 2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, far: 40 }); sun.shadow.radius = 3; sc.add(sun, sun.target);
+sc.add(new THREE.HemisphereLight('#ffffff', '#7d8a5a', 1.1));
+// ---- stand de tir : herbe, allée de sable, caisses, plots, cible à 45 m
+const rand = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(11);
+const gc = document.createElement('canvas'); gc.width = gc.height = 256; const g2 = gc.getContext('2d'); g2.fillStyle = '#7fa457'; g2.fillRect(0, 0, 256, 256);
+for (let i = 0; i < 3000; i++) { g2.fillStyle = `rgba(${40 + rand() * 60},${90 + rand() * 60},30,.35)`; g2.fillRect(rand() * 256, rand() * 256, 2, 4); }
+const gt = new THREE.CanvasTexture(gc); gt.wrapS = gt.wrapT = THREE.RepeatWrapping; gt.repeat.set(60, 60); gt.colorSpace = THREE.SRGBColorSpace;
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ map: gt, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; sc.add(ground);
+const lane = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 60), new THREE.MeshStandardMaterial({ color: '#c9b78e', roughness: 1 })); lane.rotation.x = -Math.PI / 2; lane.position.set(.6, .005, 25); lane.receiveShadow = true; sc.add(lane);
+const crateM = new THREE.MeshStandardMaterial({ color: '#a7783f', roughness: .8 }), coneM = new THREE.MeshStandardMaterial({ color: '#ff7a1a', roughness: .6 });
+[[3, 8], [-2.4, 15], [3.4, 21], [-2.8, 33], [3.2, 40]].forEach(([x, z], i) => { const b = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), crateM); b.position.set(x, .5, z); b.rotation.y = i; b.castShadow = b.receiveShadow = true; sc.add(b); });
+for (let z = 5; z < 45; z += 5) [-1, 1].forEach(s => { const c = new THREE.Mesh(new THREE.ConeGeometry(.16, .4, 16), coneM); c.position.set(.6 + s * 1.7, .2, z); c.castShadow = true; sc.add(c); });
+// cible : planche + cercles concentriques (canvas), sur deux pieds
+// ---- perso + bazooka
+const P = makeHero(), Wb = makeBazooka(); sc.add(P.g, Wb.g); P.setFace('angry', 0);
+const down = new THREE.Vector3(0, -1, 0), tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
+function aim(arm, tg) { arm.parent.updateMatrixWorld(true); arm.getWorldPosition(tmp2); arm.quaternion.setFromUnitVectors(down, tmp.copy(tg).sub(tmp2).normalize()); }
+function pose(rc) { P.armR.rotation.set(Wb.bras - .1 * rc, 0, 0); P.g.updateMatrixWorld(true); const hand = P.armR.localToWorld(new THREE.Vector3(0, -.68, 0));
+  Wb.g.position.copy(hand).sub(Wb.pts.grip); Wb.g.position.z -= .12 * rc; Wb.g.rotation.set(-.1 * rc, 0, 0); Wb.g.updateMatrixWorld(true); aim(P.armL, Wb.g.localToWorld(Wb.pts.fore.clone())); P.spin.rotation.x = -.06 * rc; }
+pose(0);
+const MUZ = Wb.g.localToWorld(Wb.pts.muzzle.clone()), BACK = Wb.g.localToWorld(Wb.pts.back.clone()), R0 = Wb.roquette.g.getWorldPosition(new THREE.Vector3());
+// ---- cible : pile de caisses à 26 m (3 + 2 + 1)
+const TZ = 26, crates = [], CR = new THREE.MeshStandardMaterial({ color: '#b07f45', roughness: .8 }), CRd = new THREE.MeshStandardMaterial({ color: '#7b5428', roughness: .8 });
+[[-1, 0], [0, 0], [1, 0], [-.5, 1], [.5, 1], [0, 2]].forEach(([x, y], i) => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(.96, .96, .96), CR); b.castShadow = b.receiveShadow = true; g.add(b);
+  [-1, 1].forEach(s => { const pl = new THREE.Mesh(new THREE.BoxGeometry(.98, .1, .98), CRd); pl.position.y = s * .38; g.add(pl); }); const x0 = new THREE.Vector3(MUZ.x + x * 1.0, .5 + y * .98, TZ);
+  g.position.copy(x0); g.rotation.y = (i * .37) % .3; sc.add(g); crates.push({ g, x0, r0: g.rotation.y }); });
+const HIT = new THREE.Vector3(MUZ.x, MUZ.y, TZ - .55);
+const planks = []; const PR = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(9);
+for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.5 + PR() * .3, .05, .12), i % 2 ? CR : CRd); m.castShadow = true; m.visible = false; sc.add(m); planks.push({ m, v: new THREE.Vector3((PR() - .5) * 9, 4 + PR() * 7, (PR() - .3) * 8), w: new THREE.Vector3(PR() * 12, PR() * 12, PR() * 12) }); }
+// ---- effets
+const FL = makeFlamme(sc, { taille: 1.6 }), FU = makeFumee(sc, { taille: 1.8 }), SA = makeSouffleArriere(sc), RV = makeRoquetteEnVol(sc, makeRoquette), EX = makeExplosion(sc, { taille: 1.4 });
+const cam = new THREE.PerspectiveCamera(40, W / H, .02, 400);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, sm = x => { x = clamp(x); return x * x * (3 - 2 * x); }, ez = x => 1 - Math.pow(1 - clamp(x), 3);
+// temps clés
+const SIDE = 1.0, FIRE = 1.55, RCAM = 2.1, IMPACT = 3.5, BACKSHOT = 5.2, DUR = 6.4; window.DUR = DUR;
+const DIR = HIT.clone().sub(R0).normalize(), LEN = HIT.distanceTo(R0) - .75, U = IMPACT - FIRE - .5, ACC = (LEN - 2 - 7 * U) / (U * U);
+function dist(t) { const τ = t - FIRE; if (τ <= 0) return 0; if (τ < .5) return 1.0 * τ + 6 * τ * τ; const u = τ - .5; return 2 + 7 * u + ACC * u * u; }
+const posAt = t => R0.clone().addScaledVector(DIR, dist(t));
+window.renderFrame = t => {
+  const rc = t > FIRE ? Math.exp(-(t - FIRE) * 7) * Math.sin(clamp((t - FIRE) / .07) * Math.PI / 2) : 0; pose(rc);
+  P.setFace(t > BACKSHOT ? 'happy' : 'angry', t > BACKSHOT ? .6 : (t > FIRE && t < FIRE + .5 ? .7 : 0));
+  Wb.roquette.g.visible = t < FIRE;
+  const dir = new THREE.Vector3(0, 0, 1).applyQuaternion(Wb.g.quaternion), muz = Wb.g.localToWorld(Wb.pts.muzzle.clone()), back = Wb.g.localToWorld(Wb.pts.back.clone());
+  FL.update(t - FIRE, muz, dir); FU.update(t - FIRE, muz, dir); SA.update(t - FIRE, back, dir.clone().negate());
+  RV.update(t, posAt, FIRE, IMPACT);
+  const ia = t - IMPACT, C = HIT.clone().setY(1.3); EX.update(ia, C);
+  // caisses : volent, tournent, retombent et rebondissent un peu
+  crates.forEach((c, i) => { if (ia <= 0) { c.g.position.copy(c.x0); c.g.rotation.set(0, c.r0, 0); return; }
+    const off = c.x0.clone().sub(C); off.y = Math.max(.2, off.y); off.normalize(); const v = off.multiplyScalar(5 + i * .6); v.y += 4 + (i % 3) * 1.5; v.z += 2.5;
+    const tl = (v.y + Math.sqrt(v.y * v.y + 2 * 9.8 * (c.x0.y - .48))) / 9.8, tt = Math.min(ia, tl);
+    c.g.position.set(c.x0.x + v.x * tt * (1 + .25 * clamp(ia - tl)), c.x0.y + v.y * tt - 4.9 * tt * tt, c.x0.z + v.z * tt * (1 + .25 * clamp(ia - tl)));
+    if (ia > tl) c.g.position.y = .48 + .35 * Math.abs(Math.sin(Math.min(ia - tl, .35) / .35 * Math.PI)) * Math.exp(-(ia - tl) * 3);
+    const sp = Math.min(ia, tl + .3); c.g.rotation.set(sp * (3 + i), c.r0 + sp * (2 + i * .7), sp * (1.5 + i * .4)); });
+  planks.forEach(p => { p.m.visible = ia > 0; if (!p.m.visible) return; const tl = (p.v.y + Math.sqrt(p.v.y * p.v.y + 2 * 9.8 * 1.3)) / 9.8, tt = Math.min(ia, tl);
+    p.m.position.set(C.x + p.v.x * tt, Math.max(.03, C.y + p.v.y * tt - 4.9 * tt * tt), C.z + p.v.z * tt); p.m.rotation.set(p.w.x * tt, p.w.y * tt, p.w.z * tt); });
+  // ---------- caméras
+  R.clear(); const shake = (u, a) => u > 0 && u < .6 ? Math.sin(u * 70) * a * (1 - u / .6) : 0;
+  if (t < SIDE) {            // A : 3/4 face, il épaule
+    const k = sm(t / SIDE); cam.fov = 34; cam.position.set(lerp(2.6, 2.3, k), lerp(2.05, 2.0, k), lerp(6.2, 5.5, k)); cam.lookAt(.2, 1.4, .7);
+  } else if (t < RCAM) {     // B : de côté (le souffle part vers la droite, la roquette vers la gauche)
+    const k = sm((t - SIDE) / (RCAM - SIDE)), s = shake(t - FIRE, .05); cam.fov = 42; cam.position.set(MUZ.x + 5.4 + s, 1.95 + s, lerp(.2, .7, k)); cam.lookAt(MUZ.x, 1.5, lerp(.2, .7, k));
+  } else if (t < IMPACT) {   // C : caméra roquette, de côté puis derrière
+    const p = RV.obj.position, u = sm((t - RCAM) / (IMPACT - RCAM)), th = -1.25 * u * u, d = lerp(2.8, 3.2, u); cam.fov = 46;
+    cam.position.set(p.x + d * Math.cos(th), p.y + .15 + .3 * u, p.z + .1 + d * Math.sin(th)); cam.lookAt(p.x, p.y, p.z + .1 + .5 * u);
+  } else if (t < BACKSHOT) { // D : la pile de caisses explose
+    const k = sm(ia / 1.7), s = shake(ia, .14); cam.fov = 46; cam.position.set(MUZ.x + lerp(7.5, 8.3, k) + s, lerp(2.6, 3.4, k) + s, TZ - lerp(9, 10, k)); cam.lookAt(MUZ.x, lerp(1.6, 3.2, k), TZ);
+  } else {                   // E : derrière le perso, la fumée au loin
+    const k = sm((t - BACKSHOT) / (DUR - BACKSHOT)); cam.fov = 40; cam.position.set(lerp(-.55, -.65, k), lerp(2.75, 2.85, k), lerp(-4.6, -5.0, k)); cam.lookAt(MUZ.x - .3, 1.75, TZ);
+  }
+  cam.aspect = W / H; cam.updateProjectionMatrix(); R.render(sc, cam);
+};
+await document.fonts.ready; window.READY = true;
+</script></body></html>

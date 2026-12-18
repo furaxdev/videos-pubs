@@ -30,12 +30,17 @@ Pour un nouveau projet :
 | `effets-tir.js` | `makeEffetsTir(scene)` | Renvoie `flamme`, `fumee`, `douille`, `balle` (balle + traînée + ondes d'air) et `eclats`. Chaque effet se pilote avec `update(âge en s, position, direction…)`, ce qui rend le rendu déterministe. |
 | `effets-tir.js` | `makeLunette(W, H)` | Vue dans la lunette : cercle noir qui s'ouvre, réticule (croix, mil-dots, point rouge), reflet et éclair du tir. À appeler après le rendu 3D (`renderer.autoClear = false`) avec `lu.render(renderer, { open, flash, sway })`. |
 
+| `effets-explosion.js` | `makeSouffleArriere(scene)` | Souffle arrière du bazooka : flamme courte + gros nuage de poussière projeté vers l'arrière. `update(âge, sortieArrière, dirArrière)`. |
+| `effets-explosion.js` | `makeRoquetteEnVol(scene, makeRoquette)` | Roquette en vol avec flamme de propulsion et longue traînée de fumée. `update(t, posAt, tDépart, tFin)`, où `posAt(t)` donne la position de la roquette. |
+| `effets-explosion.js` | `makeExplosion(scene, { taille })` | Éclair, boule de feu, onde de choc au sol, colonne de fumée, lumière et trace noire au sol. `update(âge, centre)`. |
+
 ## Animations de démo (exemples à copier)
 
 | Fichier | Contenu |
 |---|---|
 | `rko.html` | RKO sur le serveur. |
 | `retourne.html` | Retourné acrobatique : lancer, salto arrière, le pied au contact, le serveur projeté sur un mur. |
+| `bazooka-tir.html` | Tir au bazooka : il épaule, départ avec souffle arrière, caméra qui suit la roquette, explosion d'une pile de caisses (caisses et planches projetées), plan final derrière le perso. |
 | `tir.html` | Tir au sniper : visée, zoom dans la lunette, tir (flamme, recul, douille), caméra qui suit la balle, impact. |
 
 ## Outils
