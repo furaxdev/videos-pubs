@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="900" height="1200"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeHero } from './hero.js';
+const cv = document.getElementById('c'), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1.5); R.setSize(900, 1200, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const S = new THREE.Scene(); S.background = new THREE.Color('#dfe6ee');
+S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const sun = new THREE.DirectionalLight('#fff3e2', 2.6); sun.position.set(3, 6, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); sun.shadow.radius = 4; S.add(sun);
+S.add(new THREE.HemisphereLight('#ffffff', '#9aa3ad', 1.2));
+const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.MeshStandardMaterial({ color: '#cfd7e0', roughness: .9 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
+const H = makeHero(); S.add(H.g);
+const cam = new THREE.PerspectiveCamera(30, 900 / 1200, .05, 50);
+window.shot = (view, face = 'neutral', open = 0, pose = '') => {
+  H.setFace(face, open); H.armL.rotation.set(0, 0, 0); H.armR.rotation.set(0, 0, 0); H.legL.rotation.set(0, 0, 0); H.legR.rotation.set(0, 0, 0);
+  if (pose === 'wave') { H.armR.rotation.set(0, 0, 2.6); }
+  if (pose === 'walk') { H.armL.rotation.x = .6; H.armR.rotation.x = -.6; H.legL.rotation.x = -.5; H.legR.rotation.x = .5; }
+  const a = { face: 0, q34: .65, side: Math.PI / 2, back: Math.PI }[view] ?? 0; const close = face !== 'neutral' || view === 'close';
+  const d = close ? 2.0 : 6.4, y = close ? 1.9 : 1.1, ly = close ? 1.88 : 1.05;
+  cam.position.set(Math.sin(a) * d, y, Math.cos(a) * d); cam.lookAt(0, ly, 0); cam.fov = close ? 22 : 30; cam.updateProjectionMatrix();
+  R.render(S, cam);
+};
+await document.fonts.ready; window.READY = true;
+</script></body></html>
