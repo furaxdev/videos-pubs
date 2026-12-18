@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { makeHero } from './hero.js';
 import { makeSniper } from './sniper.js';
-import { makeBalle, makeDouille } from './balle.js';
+import { makeEffetsTir, makeLunette } from './effets-tir.js';
 const W = 720, H = 1280, cv = document.getElementById('c'), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
 R.setPixelRatio(1); R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace; R.autoClear = false;
 const sc = new THREE.Scene(); sc.background = new THREE.Color('#bcd3ea'); sc.fog = new THREE.Fog('#bcd3ea', 30, 140);
@@ -47,39 +47,8 @@ pose(0);
 const MUZ = Wp.g.localToWorld(Wp.pts.muzzle.clone()), EYE = Wp.g.localToWorld(Wp.pts.eye.clone());
 target.position.set(MUZ.x, MUZ.y, TZ);   // la cible est pile dans l'axe du canon
 const AIM = new THREE.Vector3(MUZ.x, MUZ.y, TZ - .035);
-// ---- balle, douille, traînée, ondes d'air
-const B = makeBalle(); B.g.scale.setScalar(1.6); sc.add(B.g);
-const D = makeDouille(); D.g.scale.setScalar(1.4); sc.add(D.g);
-const trail = new THREE.Mesh(new THREE.CylinderGeometry(.004, .0005, 1, 10, 1, true), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .45, depthWrite: false })); trail.rotation.x = Math.PI / 2; sc.add(trail);
-const rings = []; for (let i = 0; i < 14; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.03, .0025, 6, 24), new THREE.MeshBasicMaterial({ color: '#eaf4ff', transparent: true, depthWrite: false })); sc.add(r); rings.push(r); }
-// ---- flamme de bouche (sprites étoilés) + lumière + fumée
-function starTex(n, rIn, col1, col2) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.translate(128, 128); const gg = x.createRadialGradient(0, 0, 4, 0, 0, 120); gg.addColorStop(0, col1); gg.addColorStop(.5, col2); gg.addColorStop(1, 'rgba(255,120,0,0)'); x.fillStyle = gg; x.beginPath(); for (let i = 0; i < n * 2; i++) { const r = i % 2 ? rIn : 124, a = i / (n * 2) * Math.PI * 2; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
-const flashFront = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex(7, 30, '#fffbe6', '#ffc040'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); sc.add(flashFront);
-const flashSide = []; for (let i = 0; i < 2; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex(5, 40, '#fff4cc', '#ff9a20'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); sc.add(s); flashSide.push(s); }
-const flashL = new THREE.PointLight('#ffb050', 0, 6, 2); sc.add(flashL);
-const smoke = []; for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.06, 12, 10), new THREE.MeshStandardMaterial({ color: '#bdbab3', roughness: 1, transparent: true, depthWrite: false })); sc.add(m); smoke.push(m); }
-const chips = []; for (let i = 0; i < 18; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.025, .012, .04), crateM); sc.add(m); chips.push(m); }
-// ---- surimpression lunette (scène 2D orthographique)
-const ov = new THREE.Scene(), ocam = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -1, 1);
-const oc = document.createElement('canvas'); oc.width = W; oc.height = H; const o2 = oc.getContext('2d'); const ot = new THREE.CanvasTexture(oc); ot.colorSpace = THREE.SRGBColorSpace;
-const ovMesh = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: ot, transparent: true, depthTest: false })); ov.add(ovMesh);
-function drawScope(open, sway, flash) {   // open 0..1 : ouverture du cercle ; flash 0..1 : éclair du tir
-  o2.clearRect(0, 0, W, H); const cx = W / 2 + sway.x, cy = H / 2 + sway.y, Rr = 330 * open;
-  o2.fillStyle = '#050607'; o2.fillRect(0, 0, W, H);
-  if (Rr > 1) {
-    o2.save(); o2.globalCompositeOperation = 'destination-out'; const gg = o2.createRadialGradient(cx, cy, Rr * .82, cx, cy, Rr); gg.addColorStop(0, 'rgba(0,0,0,1)'); gg.addColorStop(1, 'rgba(0,0,0,0)'); o2.fillStyle = gg; o2.beginPath(); o2.arc(cx, cy, Rr, 0, 7); o2.fill(); o2.restore();
-    // reflet bleuté sur le bord du verre
-    o2.strokeStyle = 'rgba(80,140,220,.25)'; o2.lineWidth = 10; o2.beginPath(); o2.arc(cx, cy, Rr * .9, Math.PI * 1.1, Math.PI * 1.45); o2.stroke();
-    // réticule : croix fine, montants épais vers l'extérieur, mil-dots, point central rouge
-    o2.fillStyle = '#0b0c0d'; const th = 2, thick = 7, gap = Rr * .5;
-    o2.fillRect(cx - Rr, cy - thick / 2, Rr - gap, thick); o2.fillRect(cx + gap, cy - thick / 2, Rr - gap, thick); o2.fillRect(cx - thick / 2, cy + gap, thick, Rr - gap); o2.fillRect(cx - thick / 2, cy - Rr, thick, Rr - gap);
-    o2.fillRect(cx - gap, cy - th / 2, gap * 2, th); o2.fillRect(cx - th / 2, cy - gap, th, gap * 2);
-    for (let i = 1; i <= 4; i++) { const d = gap * i / 5; [[d, 0], [-d, 0], [0, d], [0, -d]].forEach(([dx, dy]) => { o2.beginPath(); o2.arc(cx + dx, cy + dy, 3.2, 0, 7); o2.fill(); }); }
-    o2.fillStyle = '#ff2b3d'; o2.beginPath(); o2.arc(cx, cy, 3.6, 0, 7); o2.fill();
-    if (flash > 0) { o2.fillStyle = `rgba(255,236,190,${.85 * flash})`; o2.beginPath(); o2.arc(cx, cy, Rr, 0, 7); o2.fill(); }
-  }
-  ot.needsUpdate = true;
-}
+// ---- effets de tir (module réutilisable effets-tir.js)
+const FX = makeEffetsTir(sc, { eclats: { materiau: crateM } }), LU = makeLunette(W, H);
 const cam = new THREE.PerspectiveCamera(40, W / H, .01, 400);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, sm = x => { x = clamp(x); return x * x * (3 - 2 * x); }, ez = x => 1 - Math.pow(1 - clamp(x), 3);
 // temps clés
@@ -91,24 +60,14 @@ window.renderFrame = t => {
   const muz = Wp.g.localToWorld(Wp.pts.muzzle.clone()), dir = new THREE.Vector3(0, 0, 1).applyQuaternion(Wp.g.quaternion);
   // balle : sort du canon au tir, vol réel très rapide pendant le plan de côté, puis ralenti en caméra balle
   const path = AIM.clone().sub(MUZ), L = path.length(); path.normalize();
-  let bd = -1; if (t >= FIRE && t < SIDE + .25) bd = (t - FIRE) * 2.2; else if (t >= SIDE + .25 && t < IMPACT) bd = lerp(.5, L, (t - SIDE - .25) / (IMPACT - SIDE - .25)); else if (t >= IMPACT) bd = L;
-  B.g.visible = bd >= 0 && t < IMPACT; if (B.g.visible) { B.g.position.copy(MUZ).addScaledVector(path, bd); B.g.lookAt(B.g.position.clone().add(path)); B.g.rotateZ(t * 40); }
-  trail.visible = B.g.visible && bd > .3; if (trail.visible) { const tl = Math.min(bd, 2.2); trail.scale.set(1, tl, 1); trail.position.copy(MUZ).addScaledVector(path, bd - tl / 2 - .03); trail.material.opacity = .35; }
-  rings.forEach((r, i) => { const d0 = bd - .25 - i * .16, age = i * .16 / 2.4; r.visible = B.g.visible && d0 > .2; if (r.visible) { r.position.copy(MUZ).addScaledVector(path, d0); r.lookAt(r.position.clone().add(path)); r.scale.setScalar(1 + i * .35); r.material.opacity = .55 * (1 - i / rings.length); } });
-  // flamme de bouche
-  const fk = (t - FIRE) / .09, fl = fk > 0 && fk < 1 ? 1 - fk : 0;
-  flashFront.visible = fl > 0; flashSide.forEach(s => s.visible = fl > 0); flashL.intensity = 40 * fl;
-  if (fl > 0) { flashFront.position.copy(muz).addScaledVector(dir, .18); flashFront.scale.setScalar(.55 * (.6 + fl)); flashFront.material.rotation = fk * 2;
-    flashSide.forEach((s, i) => { s.position.copy(muz).add(new THREE.Vector3((i ? 1 : -1) * .14, 0, .02)); s.scale.setScalar(.3 * (.5 + fl)); }); flashL.position.copy(muz); }
-  smoke.forEach((m, i) => { const k = (t - FIRE - .02 - i * .006) / 1.6; m.visible = k > 0 && k < 1; if (m.visible) { const a = i * 2.39, sp = i < 6 ? 1 : .35;
-    m.position.copy(MUZ).add(new THREE.Vector3(Math.cos(a) * .25 * ez(k) * (i < 6 ? .4 : 1), .1 * ez(k) + .25 * k, sp * .9 * ez(k) + .1)); m.scale.setScalar(.6 + 2.6 * ez(k)); m.material.opacity = .3 * (1 - k); } });
-  // douille éjectée (après le réarmement, côté droit = +x)
-  const dk = (t - FIRE - .12) / .9; D.g.visible = dk > 0 && dk < 1 && t < BCAM;
-  if (D.g.visible) { const ej = Wp.g.localToWorld(new THREE.Vector3(.06, .06, .05)), u = dk * .9; D.g.position.set(ej.x + 1.3 * u, ej.y + 2.2 * u - 4.9 * u * u, ej.z - .4 * u); D.g.rotation.set(u * 25, u * 14, 0); }
+  let bd = -1; if (t >= FIRE && t < SIDE + .25) bd = (t - FIRE) * 2.2; else if (t >= SIDE + .25 && t < IMPACT) bd = lerp(.5, L, (t - SIDE - .25) / (IMPACT - SIDE - .25));
+  FX.balle.update(MUZ, path, bd, t); const B = { g: FX.balle.obj };
+  FX.flamme.update(t - FIRE, muz, dir); FX.fumee.update(t - FIRE, MUZ, dir);
+  FX.douille.update(T < BCAM ? t - FIRE : -1, Wp.g.localToWorld(new THREE.Vector3(.06, .06, .05)), new THREE.Vector3(1, 0, -.3));
   // impact : trou, planche qui bouge, éclats
   hole.visible = T >= IMPACT; const ik = T - IMPACT;
   target.rotation.x = ik > 0 ? -.25 * Math.exp(-ik * 3) * Math.sin(ik * 22) : 0;
-  chips.forEach((c, i) => { const k = ik / .9; c.visible = k > 0 && k < 1; if (c.visible) { const a = i * 2.4, sp = .6 + (i % 4) * .3; c.position.set(AIM.x + Math.cos(a) * sp * k, AIM.y + Math.sin(a) * sp * k + 1.2 * k - 2.5 * k * k, AIM.z - .9 * sp * k); c.rotation.set(k * 20 + i, k * 13, i); } });
+  FX.eclats.update(ik, AIM, new THREE.Vector3(0, 0, -1));
   // ---------- caméras
   t = T;
   let scope = false, open = 1, flash = 0, sway = { x: 0, y: 0 };
@@ -139,7 +98,7 @@ window.renderFrame = t => {
   P.g.visible = !(scope && t >= SCOPE); Wp.g.visible = !(scope && t >= SCOPE);
   window.__dbg = { vis: B.g.visible, b: B.g.position.toArray().map(x => +x.toFixed(2)), c: cam.position.toArray().map(x => +x.toFixed(2)) };
   R.render(sc, cam);
-  if (scope) { drawScope(open, sway, flash); R.render(ov, ocam); }
+  if (scope) LU.render(R, { open, flash, sway });
 };
 await document.fonts.ready; window.READY = true;
 </script></body></html>
