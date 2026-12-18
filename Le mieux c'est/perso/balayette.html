@@ -2,7 +2,9 @@
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
 <canvas id="c" width="720" height="1280"></canvas>
 <script type="module">
-// Balayette : le perso s'accroupit, tourne au ras du sol jambe tendue, fauche les chevilles du serveur qui décolle et retombe sur le dos.
+// Balayette (de profil) : le perso plonge en fente basse (jambe droite tendue derrière, mains au sol),
+// sa jambe gauche tendue au ras du sol balaie un arc de l'arrière vers l'avant et fauche les chevilles du serveur,
+// qui décolle, bascule en arrière et retombe sur le dos, K.O. Le perso se relève.
 import * as THREE from 'three';
 import { makeStudio, place, placeFree, clamp, lerp, sm, ez, ei, RIGHT, LEFT, worldOf } from './studio.js';
 import { makeHero } from './hero.js';
@@ -10,65 +12,64 @@ import { makeServeur } from './serveur.js';
 import { makeChoc, makePoussiere, makeEtoilesKO, makeTrainee } from './effets-coups.js';
 const { R, sc, cam } = makeStudio();
 const P = makeHero(), F = makeServeur(); sc.add(P.g, F.g);
-const choc = makeChoc(sc), pSweep = makePoussiere(sc, { n: 12, duree: .6 }), pFall = makePoussiere(sc, { n: 16, duree: .9 }), ko = makeEtoilesKO(sc), trail = makeTrainee(sc);
+const choc = makeChoc(sc), pDown = makePoussiere(sc, { n: 12, duree: .6 }), pFall = makePoussiere(sc, { n: 16, duree: .9 }), ko = makeEtoilesKO(sc), trail = makeTrainee(sc);
 
-// temps clés : DOWN (accroupi) → SWEEP (rotation) → HIT (jambe sur les chevilles) → FALL (le serveur touche le sol) → UP (le perso se relève)
-const DOWN = .45, SWEEP = .62, HIT = .86, FALL = 1.32, UP = 1.6, DUR = 3.6; window.DUR = DUR;
-const HX = -1.15;
-// angle du perso : petit armé en arrière, fauchage rapide, puis il se retourne face au serveur en se relevant
-function ryAt(t) {
-  if (t < DOWN) return RIGHT;
-  if (t < HIT) return lerp(RIGHT, Math.PI, ei((t - DOWN) / (HIT - DOWN)) * .45 + ((t - DOWN) / (HIT - DOWN)) * .55);
-  if (t < UP) return Math.PI + 1.3 * ez((t - HIT) / (UP - HIT));
-  return lerp(Math.PI + 1.3, RIGHT + 2 * Math.PI, sm((t - UP) / .5));
-}
+// temps clés
+const DOWN0 = .15, DOWN = .45, SW0 = .42, SW1 = .78, UP0 = 1.45, UP = 1.85, DUR = 3.6; window.DUR = DUR;
+const HX0 = -1.75, HX = -1.3;
+const A0 = -1.25, A1 = Math.PI / 2 + .45;          // angle de la jambe : derrière-côté → devant (π/2) → un peu au-delà
+const legAngle = t => lerp(A0, A1, ei((t - SW0) / (SW1 - SW0)) * .35 + ez((t - SW0) / (SW1 - SW0)) * .65);
 function heroAt(t) {
-  const p = { x: HX - .55 * (1 - ez((t - .05) / (DOWN - .05))), z: 0, ry: ryAt(t), face: 'angry', pose: {} };   // glisse vers le serveur en descendant
-  const d = sm((t - .1) / (DOWN - .1)) * (1 - sm((t - UP) / .45));   // 0 debout → 1 au ras du sol
-  const ext = sm((t - .3) / (SWEEP - .3)) * (1 - sm((t - UP + .1) / .3)); // jambe gauche tendue
-  // grand écart au ras du sol : jambe droite tendue derrière, jambe gauche tendue sur le côté (celle qui fauche), main droite au sol devant
-  p.rx = -.1 * d;
-  p.pose = { lr: 1.4 * d, ll: -.15 * ext, llz: -1.45 * ext, arx: .45 * d, arz: .25 * d, alz: -.25 * d, alx: 1.3 * d, hx: -.2 * d };
-  p.open = t > SWEEP && t < HIT + .2 ? .7 : 0;
-  if (t > UP + .3) { p.face = 'happy'; p.open = t < UP + 1.0 ? .5 : 0; const k = sm((t - UP - .5) / .3); p.pose.arz = -.0; p.pose.alz = 0; p.pose.arx = 0; p.pose.alx = 0;
-    // il s'époussette les mains : bras qui se croisent devant
-    const c = Math.sin((t - UP - .5) * 18) * k * (1 - sm((t - UP - 1.2) / .2)); p.pose.arx = -1.2 * k * (1 - sm((t - UP - 1.2) / .2)); p.pose.alx = p.pose.arx; p.pose.arz = .35 * c; p.pose.alz = -.35 * c; }
+  const d = sm((t - DOWN0) / (DOWN - DOWN0)) * (1 - sm((t - UP0) / (UP - UP0)));   // 0 debout → 1 fente basse
+  const ext = sm((t - DOWN0) / (DOWN - DOWN0)) * (1 - sm((t - UP0 + .05) / (UP - UP0 - .05)));
+  const p = { x: lerp(HX0, HX, ez((t - DOWN0) / (DOWN - DOWN0))), z: 0, ry: RIGHT, face: 'angry', pose: {} };
+  p.rx = .22 * d;                                 // penché EN AVANT, vers le serveur
+  const a = t < SW0 ? A0 : legAngle(t);
+  p.pose = {
+    lr: 1.5 * d,                                  // jambe droite tendue derrière, à plat
+    llz: -1.5 * ext, lly: a * ext,                // jambe gauche levée à l'horizontale puis pivote au ras du sol
+    arx: -.65 * d, arz: .15 * d, alx: -.65 * d, alz: -.15 * d,   // mains au sol DEVANT lui (appuis)
+    hx: -.15 * d };
+  p.open = t > SW0 && t < SW1 + .1 ? .7 : 0;
+  if (t > UP + .1) { p.face = 'happy'; p.open = t < UP + .8 ? .5 : 0;
+    const k = sm((t - UP - .3) / .25) * (1 - sm((t - UP - 1.1) / .25)), c = Math.sin((t - UP - .3) * 20) * k;   // s'époussette les mains
+    p.pose.arx = -1.0 * k; p.pose.alx = -1.0 * k; p.pose.arz = -.25 + .25 * c; p.pose.alz = .25 - .25 * c; }
   return p;
 }
-const footL = t => { place(P, heroAt(t)); return worldOf(P.legL, 0, -.74, 0); };
-const kneeL = t => { place(P, heroAt(t)); return worldOf(P.legL, 0, -.35, 0); };
-// le serveur est placé pour que la jambe fauche ses chevilles pile à HIT
-const HITP = footL(HIT), WX = HITP.x - .12, WZ = 0;
+const footL = t => { place(P, heroAt(t)); return worldOf(P.legL, 0, -.7, 0); };
+const kneeL = t => { place(P, heroAt(t)); return worldOf(P.legL, 0, -.3, 0); };
+// instant du contact : la jambe arrive pile devant (angle ≈ π/2 - 0,3), le serveur est placé au bout du pied
+let HIT = SW0; for (let t = SW0; t < SW1; t += .002) if (legAngle(t) >= Math.PI / 2 - .08) { HIT = t; break; }
+const HP = footL(HIT), WX = HP.x + .3, WZ = 0, FALL = HIT + .5, PUSH = 1.05;
 function waiterAt(t) {
   const f = { x: WX, z: WZ, ry: LEFT, face: 'neutral', pose: {} };
-  if (t < HIT - .25) return { mode: 'sol', s: f };
-  if (t < HIT) { f.face = 'surprised'; f.open = .4; return { mode: 'sol', s: f }; }
-  if (t < FALL) {   // décolle, pieds en l'air, bascule sur le dos
-    const u = (t - HIT) / (FALL - HIT), up = Math.sin(Math.PI * Math.min(1, u * 1.15)) * .55;
-    return { mode: 'air', s: { cx: WX + .9 * ez(u), cy: lerp(1.0, .27, ei(u)) + up, cz: WZ - .2 * u, ry: LEFT, rx: -Math.PI / 2 * ez(u * 1.4), rz: .15 * Math.sin(Math.PI * u), face: 'surprised', open: .9,
-      pose: { alz: -.9 * Math.sin(u * 3), arz: .9 * Math.sin(u * 3), alx: -1.5 * u, arx: -1.5 * u, ll: -.35 * Math.sin(Math.PI * u), lr: .3 * Math.sin(Math.PI * u) } } };
+  if (t < HIT - .3) return { mode: 'sol', s: f };
+  if (t < HIT) { f.face = 'surprised'; f.open = .5; f.pose = { alz: -.2, arz: .2 }; return { mode: 'sol', s: f }; }
+  if (t < FALL) {   // pieds fauchés : il décolle, bascule en arrière (à plat), recule
+    const u = (t - HIT) / (FALL - HIT);
+    return { mode: 'air', s: { cx: WX + PUSH * ez(u), cy: lerp(1.0, .27, ei(u)) + .55 * Math.sin(Math.PI * u), cz: WZ, ry: LEFT, rx: -Math.PI / 2 * ez(u * 1.3), face: 'surprised', open: .9,
+      pose: { alz: -.4 - .8 * Math.sin(u * Math.PI), arz: .4 + .8 * Math.sin(u * Math.PI), alx: -1.2 * u, arx: -1.2 * u, ll: -.3 * Math.sin(Math.PI * u), lr: .25 * Math.sin(Math.PI * u) } } };
   }
-  const k = t - FALL, b = k < .2 ? Math.sin(k / .2 * Math.PI) * .07 : 0;   // rebond puis K.O.
-  return { mode: 'air', s: { cx: WX + .9, cy: .27 + b, cz: WZ - .2, ry: LEFT, rx: -Math.PI / 2, face: k > .2 ? 'dizzy' : 'pain', open: .3,
-    pose: { alz: lerp(-.2, -1.2, sm(k / .3)), arz: lerp(.2, 1.2, sm(k / .3)), alx: -1.5 + 1.5 * sm(k / .3), arx: -1.5 + 1.5 * sm(k / .3) } } };
+  const k = t - FALL, b = k < .2 ? Math.sin(k / .2 * Math.PI) * .07 : 0;
+  return { mode: 'air', s: { cx: WX + PUSH, cy: .27 + b, cz: WZ, ry: LEFT, rx: -Math.PI / 2, face: k > .2 ? 'dizzy' : 'pain', open: .3,
+    pose: { alz: lerp(-.4, -1.2, sm(k / .3)), arz: lerp(.4, 1.2, sm(k / .3)), alx: lerp(-1.2, 0, sm(k / .3)), arx: lerp(-1.2, 0, sm(k / .3)) } } };
 }
 window.renderFrame = t => {
-  // traînée de la jambe (positions passées), puis pose courante
-  const tr = []; if (t > SWEEP - .05 && t < HIT + .18) for (let i = 8; i >= 0; i--) { const tt = t - i * .012; tr.push([kneeL(tt), footL(tt)]); }
+  const tr = []; if (t > SW0 && t < SW1 + .12) for (let i = 9; i >= 0; i--) { const tt = Math.max(SW0, t - i * .014); tr.push([kneeL(tt), footL(tt)]); }
   place(P, heroAt(t));
-  trail.update(tr, t > SWEEP && t < HIT + .18 ? 1 - sm((t - HIT) / .18) : 0);
+  trail.update(tr, t > SW0 + .04 && t < SW1 + .12 ? 1 - sm((t - SW1) / .12) : 0);
   const w = waiterAt(t); (w.mode === 'sol' ? place : placeFree)(F, w.s);
-  const head = worldOf(F.head, 0, 0, 0);
-  // caméra : 3/4 de côté, basse pour voir le fauchage, puis se rapproche du serveur au sol
-  const k = sm((t - FALL - .1) / .8);
-  const pos = new THREE.Vector3(lerp(-.6, .1, k), lerp(1.05, 2.0, k), lerp(8.2, 9.6, k)), look = new THREE.Vector3(lerp(-.6, .1, k), lerp(.95, .75, k), 0);
+  F.g.updateMatrixWorld(true); const head = worldOf(F.head, 0, 0, 0);
+  // caméra : de profil, un peu au-dessus (on voit l'arc de la jambe au sol), puis glisse vers le serveur K.O.
+  const k = sm((t - FALL - .1) / 1.0), MID = (HX + WX) / 2;
+  const pos = new THREE.Vector3(lerp(MID + .5, MID + 1.15, k), lerp(2.7, 2.6, k), lerp(7.0, 9.8, k)), look = new THREE.Vector3(lerp(MID + .05, MID + .95, k), lerp(1.15, 1.0, k), 0);
   const a = t - FALL, sh = a > 0 && a < .25 ? Math.sin(a * 90) * .05 * (1 - a / .25) : 0;
   cam.fov = 38; cam.updateProjectionMatrix(); cam.position.copy(pos); cam.position.x += sh; cam.lookAt(look); cam.updateMatrixWorld(true);
-  choc.update(t - HIT, new THREE.Vector3(WX, .3, WZ + .4), .5, cam);
-  pSweep.update(t - SWEEP, new THREE.Vector3(HX, 0, 0), .8);
-  pFall.update(t - FALL, new THREE.Vector3(WX + .9, 0, WZ - .2), 1.1);
+  choc.update(t - HIT, HP.clone().add(new THREE.Vector3(.1, .1, .25)), .45, cam);
+  pDown.update(t - DOWN + .05, new THREE.Vector3(HX, 0, 0), .8);
+  pFall.update(t - FALL, new THREE.Vector3(WX + PUSH, 0, WZ), 1.1);
   ko.update(t, head, t > FALL + .3);
-  window.__dbg = { hit: HITP.toArray().map(x => +x.toFixed(2)), foot: footL(t).toArray().map(x => +x.toFixed(2)) };
+  window.__dbg = { HIT: +HIT.toFixed(3), hp: HP.toArray().map(x => +x.toFixed(2)), WX: +WX.toFixed(2) };
   place(P, heroAt(t));
   R.render(sc, cam);
 };

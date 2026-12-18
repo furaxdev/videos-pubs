@@ -2,7 +2,7 @@
 //   const St = makeStudio();  St.R (renderer), St.sc (scène), St.cam, St.floor
 //   place(C, s)      : perso posé au sol (le point le plus bas touche y = lift)
 //   placeFree(C, s)  : centre du corps (pivot spin) à (cx, cy, cz), sans contact sol
-//   pose s = { x, z, ry, rx, rz, lift, face, open, pose: { alx, alz, arx, arz, ll, llz, lr, lrz, hx, hz } }
+//   pose s = { x, z, ry, rx, rz, lift, face, open, pose: { alx, alz, arx, arz, ll, lly, llz, lr, lry, lrz, hx, hz }  (jambe : Rx·Ry·Rz → llz lève la jambe sur le côté, lly la fait pivoter à l'horizontale) }
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
@@ -31,7 +31,7 @@ function pose(C, s) {
   C.g.rotation.y = s.ry || 0; C.spin.rotation.set(s.rx || 0, 0, s.rz || 0);
   const q = s.pose || {};
   C.armL.rotation.set(q.alx || 0, 0, q.alz || 0); C.armR.rotation.set(q.arx || 0, 0, q.arz || 0);
-  C.legL.rotation.set(q.ll || 0, 0, q.llz || 0); C.legR.rotation.set(q.lr || 0, 0, q.lrz || 0);
+  C.legL.rotation.set(q.ll || 0, q.lly || 0, q.llz || 0); C.legR.rotation.set(q.lr || 0, q.lry || 0, q.lrz || 0);
   C.head.rotation.set(q.hx || 0, 0, q.hz || 0);
   C.setFace(s.face || 'neutral', s.open || 0);
 }
