@@ -20,6 +20,7 @@ Pour un nouveau projet :
 | Fichier | Fonction | Ce que c'est |
 |---|---|---|
 | `sniper.js` | `makeSniper(couleurs?)` | Fusil à lunette kaki, échelle 0,9. Points d'accroche dans `W.pts` : `grip` (main droite), `fore` (main gauche), `butt` (crosse), `eye` (œil derrière la lunette), `muzzle` (bout du canon). |
+| `bazooka.js` | `makeBazooka(couleurs?)`, `makeRoquette()` | Lance-roquettes vert olive avec bande jaune, viseur optique à gauche et roquette chargée (l'ogive dépasse à l'avant, `W.roquette`). Points d'accroche dans `W.pts` : `grip`, `fore`, `shoulder`, `eye`, `muzzle` (sortie avant), `back` (souffle arrière). `W.bras = -1.57` : le bras droit est à l'horizontale et le tube repose sur l'épaule. |
 | `balle.js` | `makeBalle()`, `makeDouille()` | Balle cuivrée (pointe vers +z) et douille en laiton. |
 
 ## Effets

@@ -24,7 +24,7 @@ window.shot = (view) => {
   H.g.visible = held; floor.visible = true;
   H.armL.rotation.set(0, 0, 0); H.armR.rotation.set(0, 0, 0); H.setFace(held ? 'angry' : 'neutral', 0);
   if (held) {   // vise : crosse contre l'épaule, œil derrière la lunette
-    H.armR.rotation.set(-1.75, 0, 0); H.g.updateMatrixWorld(true); const hand = H.armR.localToWorld(new THREE.Vector3(0, -.68, 0));
+    H.armR.rotation.set(Wa.bras ?? -1.75, 0, 0); H.g.updateMatrixWorld(true); const hand = H.armR.localToWorld(new THREE.Vector3(0, -.68, 0));
     Wa.g.rotation.set(0, 0, 0); Wa.g.position.copy(hand).sub(Wa.pts.grip.clone().multiplyScalar(Wa.g.scale.x)); Wa.g.updateMatrixWorld(true);
     aim(H.armL, Wa.g.localToWorld(Wa.pts.fore.clone()));
   } else { Wa.g.position.set(0, .9, -.30); Wa.g.rotation.set(0, 0, 0); }
