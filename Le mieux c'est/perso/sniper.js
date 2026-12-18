@@ -36,8 +36,10 @@ export function makeSniper(o = {}) {
   add(g, rb(.055, .12, .09, .01), dark, 0, -.045, .17);                   // chargeur
   add(g, rb(.06, .015, .095, .005), metal, 0, -.105, .17);                // fond de chargeur
   // levier de culasse (côté droit = +x) : tige + boule
-  add(g, cyl(.008, .008, .07, 10), metal, .045, .055, .005, 0, 0, -1.2);
-  add(g, new THREE.SphereGeometry(.018, 16, 12), metal, .078, .04, .005);
+  W.bolt = new THREE.Group(); W.bolt.position.set(.035, .06, .005); g.add(W.bolt);      // groupe animable : rotation.z (lever) + position.z (tirer)
+  add(W.bolt, cyl(.008, .008, .07, 10), metal, .01, -.005, 0, 0, 0, -1.2);
+  add(W.bolt, new THREE.SphereGeometry(.018, 16, 12), metal, .043, -.02, 0);
+  W.port = new THREE.Vector3(.04, .07, .06);   // fenêtre d'éjection (douille)
   // --- garde-main (devant) avec fentes
   add(g, rb(.08, .08, .5, .02), body, 0, .04, .55);
   for (let i = 0; i < 5; i++) [-1, 1].forEach(s => add(g, rb(.004, .022, .055, .003), dark, s * .041, .04, .37 + i * .085));
