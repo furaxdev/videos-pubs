@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="720" height="1280"></canvas>
+<script type="module">
+// Animation 1 : le RKO. renderFrame(t) déterministe, t en secondes (0 → DUR).
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeHero } from './hero.js';
+import { makeServeur } from './serveur.js';
+const W = 720, H = 1280, cv = document.getElementById('c'), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#dfe6ee');
+sc.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const sun = new THREE.DirectionalLight('#fff3e2', 2.6); sun.position.set(3, 6, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); sun.shadow.radius = 4; sc.add(sun);
+sc.add(new THREE.HemisphereLight('#ffffff', '#9aa3ad', 1.2));
+// sol en planches (provisoire, juste pour lire le mouvement)
+const pc = document.createElement('canvas'); pc.width = pc.height = 512; const x2 = pc.getContext('2d');
+for (let i = 0; i < 8; i++) { x2.fillStyle = ['#b7895b', '#ad7f52', '#bf9163', '#a8794d'][i % 4]; x2.fillRect(0, i * 64, 512, 64); x2.fillStyle = 'rgba(0,0,0,.25)'; x2.fillRect(0, i * 64, 512, 3); }
+const ft = new THREE.CanvasTexture(pc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(4, 4); ft.colorSpace = THREE.SRGBColorSpace;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ map: ft, roughness: .8 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
+const P = makeHero(), F = makeServeur(); sc.add(P.g, F.g);
+// poussière à l'impact
+const dust = []; for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), new THREE.MeshStandardMaterial({ color: '#efe6da', roughness: 1, transparent: true })); sc.add(m); dust.push(m); }
+const cam = new THREE.PerspectiveCamera(34, W / H, .05, 60);
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); }, ez = x => 1 - Math.pow(1 - clamp(x), 3), ei = x => Math.pow(clamp(x), 2.2);
+const box = new THREE.Box3();
+// pose d'un perso : x,z au sol, ry (direction), rx (bascule autour du centre du corps), lift (hauteur du point le plus bas)
+function place(C, s) {
+  C.g.position.set(s.x, 0, s.z || 0); C.g.rotation.y = s.ry; C.spin.rotation.set(s.rx || 0, 0, s.rz || 0);
+  const q = s.pose || {}; C.armL.rotation.set(q.alx || 0, 0, q.alz || 0); C.armR.rotation.set(q.arx || 0, 0, q.arz || 0); C.legL.rotation.set(q.ll || 0, 0, 0); C.legR.rotation.set(q.lr || 0, 0, 0);
+  C.head.rotation.set(q.hx || 0, 0, 0);
+  C.g.updateMatrixWorld(true); box.setFromObject(C.inner); C.g.position.y = (s.lift || 0) - box.min.y;
+  C.setFace(s.face || 'neutral', s.open || 0);
+}
+const RIGHT = Math.PI / 2, LEFT = -Math.PI / 2;
+// temps clés
+const RUN = .15, JUMP = .5, GRAB = .72, LAND = 1.02, DUR = 2.4;
+window.DUR = DUR;
+window.renderFrame = t => {
+  // ---- perso : élan, saut, prise du cou, chute sur le dos
+  const p = { x: -1.45, z: 0, ry: RIGHT, rx: 0, lift: 0, face: 'angry', pose: {} };
+  if (t < RUN) { p.face = 'neutral'; }
+  else if (t < JUMP) { const k = (t - RUN) / (JUMP - RUN), st = Math.sin(k * Math.PI * 2);
+    p.x = lerp(-1.45, -1.0, sm(k)); p.rx = .18 * sm(k); p.lift = .03 * Math.abs(st); p.pose = { ll: .6 * st, lr: -.6 * st, alx: -.6 * st, arx: .6 * st }; p.open = .3; }
+  else if (t < GRAB) { const k = (t - JUMP) / (GRAB - JUMP);
+    p.x = lerp(-1.0, -.42, ez(k)); p.lift = .55 * Math.sin(Math.PI * ez(k) * .5 + .0) ; p.rx = lerp(.18, .35, k);
+    p.pose = { arx: lerp(0, -2.3, ez(k)), alx: lerp(0, -1.9, ez(k)), arz: -.25 * k, ll: lerp(0, -.9, ez(k)), lr: lerp(0, .5, ez(k)), hx: .15 }; p.open = .8; }
+  else if (t < LAND) { const k = (t - GRAB) / (LAND - GRAB), e = ei(k);
+    p.x = lerp(-.42, -.3, k); p.z = lerp(0, .5, e); p.rx = lerp(.35, -1.45, e); p.lift = lerp(.55, 0, e);
+    p.pose = { arx: lerp(-2.3, -2.6, k), alx: lerp(-1.9, -2.4, k), arz: -.25, ll: lerp(-.9, -.4, k), lr: lerp(.5, -.2, k), hx: -.2 * k }; p.open = .9; }
+  else { const k = clamp((t - LAND) / .25), b = Math.sin(k * Math.PI) * .04;
+    p.x = -.3; p.z = .5; p.rx = -1.45 - .12 * sm(k); p.lift = b; p.pose = { arx: lerp(-2.6, 0, sm(k)), alx: lerp(-2.4, 0, sm(k)), arz: lerp(-.25, -.5, sm(k)), alz: .5 * sm(k), ll: -.4 + .3 * sm(k), lr: -.2 + .2 * sm(k) }; p.face = t > LAND + .5 ? 'happy' : 'angry'; p.open = .4; }
+  // ---- serveur : debout, surpris, tête tirée vers le bas, tombe face contre le sol
+  const f = { x: .28, z: 0, ry: LEFT, rx: 0, lift: 0, face: 'neutral', pose: {} };
+  if (t >= JUMP - .1) { f.face = 'surprised'; f.pose = { alz: .25 * sm((t - JUMP + .1) / .2), arz: -.25 * sm((t - JUMP + .1) / .2) }; }
+  if (t >= GRAB && t < LAND) { const k = (t - GRAB) / (LAND - GRAB), e = ei(k);
+    f.rx = lerp(0, 1.52, e); f.x = lerp(.28, .38, k); f.z = lerp(0, -.48, e); f.face = 'surprised'; f.pose = { alx: lerp(0, -2.4, k), arx: lerp(0, -2.4, k), alz: .3, arz: -.3, ll: lerp(0, .5, k), lr: lerp(0, .3, k) }; }
+  if (t >= LAND) { const k = clamp((t - LAND) / .3), b = Math.sin(clamp((t - LAND) / .22) * Math.PI) * .07;
+    f.rx = 1.52 + .05 * sm(k); f.x = .38; f.z = -.48; f.lift = b; f.face = t > LAND + .12 ? 'dizzy' : 'pain'; f.open = .3; f.pose = { alx: lerp(-2.4, -.15, sm(k)), arx: lerp(-2.4, -.1, sm(k)), alz: .3, arz: -.3, ll: .5 - .4 * sm(k), lr: .3 - .3 * sm(k) }; }
+  place(P, p); place(F, f);
+  // ---- poussière
+  dust.forEach((d, i) => { const a = i / dust.length * Math.PI * 2, k = (t - LAND) / .7; d.visible = k > 0 && k < 1;
+    if (d.visible) { const r = .2 + .9 * ez(k); d.position.set(-.3 + Math.cos(a) * r * 1.3, .04 + .15 * Math.sin(Math.PI * k) * (.5 + (i % 3) * .3), Math.sin(a) * r * .6); d.scale.set(.6 + 1.6 * ez(k), .4 + .8 * ez(k), .6 + 1.6 * ez(k)); d.material.opacity = .8 * (1 - k); } });
+  // ---- caméra : 3/4 face, léger travelling + secousse à l'impact
+  const sh = t > LAND && t < LAND + .25 ? Math.sin((t - LAND) * 90) * .05 * (1 - (t - LAND) / .25) : 0;
+  const k = sm(t / DUR);
+  const e2 = sm((t - GRAB) / .7); cam.position.set(lerp(-1.8, -1.6, e2) + sh, lerp(1.5, 3.8, e2), lerp(8.6, 7.4, e2)); cam.lookAt(lerp(-.55, -.25, e2), lerp(1.0, .15, e2), 0);
+  R.render(sc, cam);
+};
+window.__P = P; window.__F = F;
+await document.fonts.ready; window.READY = true;
+</script></body></html>
