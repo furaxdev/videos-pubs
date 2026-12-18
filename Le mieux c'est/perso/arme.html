@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="900" height="1200"></canvas>
+<script type="module">
+// Aperçu d'une arme : arme.html?w=sniper → window.shot(vue)
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeHero } from './hero.js';
+const NAME = new URLSearchParams(location.search).get('w') || 'sniper';
+const mod = await import(`./${NAME}.js`), make = mod['make' + NAME[0].toUpperCase() + NAME.slice(1)];
+const cv = document.getElementById('c'), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1.5); R.setSize(900, 1200, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const S = new THREE.Scene(); S.background = new THREE.Color('#dfe6ee');
+S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const sun = new THREE.DirectionalLight('#fff3e2', 2.4); sun.position.set(3, 6, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); sun.shadow.radius = 4; S.add(sun);
+S.add(new THREE.HemisphereLight('#ffffff', '#9aa3ad', 1.1));
+const floor = new THREE.Mesh(new THREE.CircleGeometry(5, 64), new THREE.MeshStandardMaterial({ color: '#cfd7e0', roughness: .9 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
+const Wa = make(), H = makeHero(); S.add(Wa.g, H.g);
+const cam = new THREE.PerspectiveCamera(30, 900 / 1200, .02, 50);
+const down = new THREE.Vector3(0, -1, 0), v = new THREE.Vector3(), q = new THREE.Vector3();
+function aim(arm, target) { arm.parent.updateMatrixWorld(true); arm.getWorldPosition(q); arm.quaternion.setFromUnitVectors(down, v.copy(target).sub(q).normalize()); }
+window.shot = (view) => {
+  const held = view.startsWith('tenu');
+  H.g.visible = held; floor.visible = true;
+  H.armL.rotation.set(0, 0, 0); H.armR.rotation.set(0, 0, 0); H.setFace(held ? 'angry' : 'neutral', 0);
+  if (held) {   // vise : crosse contre l'épaule, œil derrière la lunette
+    H.armR.rotation.set(-1.75, 0, 0); H.g.updateMatrixWorld(true); const hand = H.armR.localToWorld(new THREE.Vector3(0, -.68, 0));
+    Wa.g.rotation.set(0, 0, 0); Wa.g.position.copy(hand).sub(Wa.pts.grip.clone().multiplyScalar(Wa.g.scale.x)); Wa.g.updateMatrixWorld(true);
+    aim(H.armL, Wa.g.localToWorld(Wa.pts.fore.clone()));
+  } else { Wa.g.position.set(0, .9, -.30); Wa.g.rotation.set(0, 0, 0); }
+  const c = {
+    cote: [[5.4, 1.0, .06], [0, .97, .06], 30], q34: [[3.0, 1.7, 2.9], [0, .95, .06], 30], dessus: [[.02, 5.4, .06], [0, .9, .06], 34],
+    lunette: [[.9, 1.3, .55], [0, 1.03, -.12], 30], arriere: [[.35, 1.12, -1.6], [0, 1.0, -.3], 28],
+    tenu: [[3.0, 2.0, 3.8], [.3, 1.3, .6], 30], tenu_cote: [[4.4, 1.7, .9], [0, 1.3, .7], 30], tenu_vise: [[2.4, 2.2, 2.8], [.5, 1.75, .8], 26] }[view];
+  cam.position.set(...c[0]); cam.fov = c[2]; cam.updateProjectionMatrix(); cam.lookAt(...c[1]);
+  R.render(S, cam);
+};
+await document.fonts.ready; window.READY = true;
+</script></body></html>
