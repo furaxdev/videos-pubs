@@ -1,0 +1,116 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="720" height="1280"></canvas>
+<script type="module">
+// Animation 2 : le retourné acrobatique. renderFrame(t) déterministe, t en secondes (0 → DUR).
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeHero } from './hero.js';
+import { makeServeur } from './serveur.js';
+const W = 720, H = 1280, cv = document.getElementById('c'), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#dfe6ee');
+sc.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const sun = new THREE.DirectionalLight('#fff3e2', 2.6); sun.position.set(3, 6, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); sun.shadow.radius = 4; sc.add(sun);
+sc.add(new THREE.HemisphereLight('#ffffff', '#9aa3ad', 1.2));
+// sol en planches (provisoire, juste pour lire le mouvement)
+const pc = document.createElement('canvas'); pc.width = pc.height = 512; const x2 = pc.getContext('2d');
+for (let i = 0; i < 8; i++) { x2.fillStyle = ['#b7895b', '#ad7f52', '#bf9163', '#a8794d'][i % 4]; x2.fillRect(0, i * 64, 512, 64); x2.fillStyle = 'rgba(0,0,0,.25)'; x2.fillRect(0, i * 64, 512, 3); }
+const ft = new THREE.CanvasTexture(pc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(4, 4); ft.colorSpace = THREE.SRGBColorSpace;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ map: ft, roughness: .8 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
+const P = makeHero(), F = makeServeur(); sc.add(P.g, F.g);
+// poussière à l'impact
+const dust = []; for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), new THREE.MeshStandardMaterial({ color: '#efe6da', roughness: 1, transparent: true })); sc.add(m); dust.push(m); }
+const cam = new THREE.PerspectiveCamera(34, W / H, .05, 60);
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); }, ez = x => 1 - Math.pow(1 - clamp(x), 3), ei = x => Math.pow(clamp(x), 2.2);
+const box = new THREE.Box3();
+// pose d'un perso : x,z au sol, ry (direction), rx (bascule autour du centre du corps), lift (hauteur du point le plus bas)
+function place(C, s) {
+  C.g.position.set(s.x, 0, s.z || 0); C.g.rotation.y = s.ry; C.spin.rotation.set(s.rx || 0, 0, s.rz || 0);
+  const q = s.pose || {}; C.armL.rotation.set(q.alx || 0, 0, q.alz || 0); C.armR.rotation.set(q.arx || 0, 0, q.arz || 0); C.legL.rotation.set(q.ll || 0, 0, 0); C.legR.rotation.set(q.lr || 0, 0, 0);
+  C.head.rotation.set(q.hx || 0, 0, 0);
+  C.g.updateMatrixWorld(true); box.setFromObject(C.inner); C.g.position.y = (s.lift || 0) - box.min.y;
+  C.setFace(s.face || 'neutral', s.open || 0);
+}
+const RIGHT = Math.PI / 2, LEFT = -Math.PI / 2;
+// ===== Animation 2 : le retourné acrobatique (ciseau retourné) puis le serveur s'écrase sur le mur =====
+const WALLX = 4.3;
+const wc = document.createElement('canvas'); wc.width = 512; wc.height = 512; const w2 = wc.getContext('2d'); w2.fillStyle = '#e9dcc6'; w2.fillRect(0, 0, 512, 512);
+for (let i = 0; i < 2500; i++) { w2.fillStyle = `rgba(120,95,60,${Math.random() * .06})`; w2.fillRect(Math.random() * 512, Math.random() * 512, 3, 3); }
+w2.fillStyle = '#7b4a2b'; w2.fillRect(0, 484, 512, 28); w2.fillStyle = '#5e3820'; w2.fillRect(0, 481, 512, 5);
+const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace;
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(10, 4.4), new THREE.MeshStandardMaterial({ map: wt, roughness: .9 })); wall.position.set(WALLX, 2.2, 0); wall.rotation.y = -Math.PI / 2; wall.receiveShadow = true; sc.add(wall);
+// fissures (canvas transparent posé sur le mur)
+const cc = document.createElement('canvas'); cc.width = cc.height = 512; const c2 = cc.getContext('2d'); c2.strokeStyle = '#3a2a1c'; c2.lineCap = 'round';
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 11; i++) { let x = 256, y = 256, a = i / 11 * Math.PI * 2; c2.lineWidth = 7; c2.beginPath(); c2.moveTo(x, y); for (let j = 0; j < 7; j++) { a += (rnd() - .5) * .9; x += Math.cos(a) * 32; y += Math.sin(a) * 32; c2.lineTo(x, y); c2.lineWidth = 7 - j; } c2.stroke(); }
+c2.fillStyle = 'rgba(60,40,25,.35)'; c2.beginPath(); c2.ellipse(256, 256, 90, 110, 0, 0, 7); c2.fill();
+const ct = new THREE.CanvasTexture(cc); ct.colorSpace = THREE.SRGBColorSpace;
+const crack = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshStandardMaterial({ map: ct, transparent: true, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 })); crack.rotation.y = -Math.PI / 2; crack.position.set(WALLX - .005, 1.95, 0); sc.add(crack);
+// étoile d'impact (au moment du coup de pied)
+const sCv = document.createElement('canvas'); sCv.width = sCv.height = 256; const s2 = sCv.getContext('2d'); s2.translate(128, 128); s2.fillStyle = '#fff6c2'; s2.strokeStyle = '#ffb020'; s2.lineWidth = 8; s2.beginPath();
+for (let i = 0; i < 16; i++) { const r = i % 2 ? 48 : 118, a = i / 16 * Math.PI * 2; s2.lineTo(Math.cos(a) * r, Math.sin(a) * r); } s2.closePath(); s2.fill(); s2.stroke();
+const star = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(sCv), transparent: true, depthTest: false })); sc.add(star);
+// placement libre : centre du corps (pivot spin) à un point du monde
+function placeFree(C, s) { C.g.position.set(s.cx, s.cy - 1.0, s.cz || 0); C.g.rotation.y = s.ry; C.spin.rotation.set(s.rx || 0, 0, s.rz || 0);
+  const q = s.pose || {}; C.armL.rotation.set(q.alx || 0, 0, q.alz || 0); C.armR.rotation.set(q.arx || 0, 0, q.arz || 0); C.legL.rotation.set(q.ll || 0, 0, 0); C.legR.rotation.set(q.lr || 0, 0, 0); C.head.rotation.set(0, 0, 0); C.setFace(s.face || 'neutral', s.open || 0); }
+const KICK = .3, PREP = .55, JUMP2 = .72, HIT = 1.1, LANDH = 1.55, SLAM = 1.5, DUR = 3.6; window.DUR = DUR;
+// état du perso au temps t (dos au mur : il regarde vers -x)
+function heroAt(t) {
+  const p = { x: 0, ry: LEFT, rx: 0, lift: 0, face: 'angry', pose: {} };
+  if (t < KICK + .15) { const k = clamp(t / (KICK + .15)), u = Math.sin(Math.PI * k); p.pose = { lr: -1.5 * u, alx: .5 * u, arx: -.3 * u }; p.rx = -.15 * u; }
+  else if (t < JUMP2) { const k = (t - KICK - .15) / (JUMP2 - KICK - .15); p.rx = .12 * sm(k); p.pose = { ll: -.3 * sm(k), lr: .2 * sm(k), alx: .4 * sm(k), arx: .4 * sm(k) }; p.lift = 0; p.face = 'angry'; }
+  else if (t < LANDH) { const k = (t - JUMP2) / (LANDH - JUMP2), h = (t - JUMP2) / (HIT - JUMP2);
+    p.rx = lerp(.12, -1.75, ez(clamp(h * .95))) + (t > HIT ? -.25 * sm((t - HIT) / .3) : 0);
+    p.lift = 1.05 * Math.sin(Math.PI * clamp(k * .92));
+    const sw = clamp(h); // ciseau : gauche monte d'abord, puis la droite fouette par-dessus
+    p.pose = { ll: lerp(0, -1.5, sm(sw / .6)) + (sw > .6 ? 1.3 * sm((sw - .6) / .4) : 0), lr: sw < .35 ? .3 * sm(sw / .35) : lerp(.3, -2.45, ez((sw - .35) / .65)), arz: -1.3 * sm(h * 2), alz: 1.3 * sm(h * 2), arx: -.3, alx: -.3 };
+    if (t > HIT) { const r = sm((t - HIT) / (LANDH - HIT)); p.pose.lr = lerp(-2.45, -.8, r); p.pose.ll = lerp(-.2, -.3, r); }
+    p.open = .9; }
+  else { const k = clamp((t - LANDH) / .2), b = Math.sin(k * Math.PI) * .05; const up = sm((t - 2.35) / .45);
+    p.rx = lerp(-1.95 + .4 * sm(k), 0, up); p.lift = b; p.pose = { lr: lerp(-.8, 0, sm(k * 2) * (1 - up) + up), ll: lerp(-.3, 0, up), arz: lerp(-1.1, 0, up), alz: lerp(1.1, 0, up), arx: up > 0 && up < 1 ? .6 * Math.sin(Math.PI * up) : 0 };
+    p.face = t > 2.0 ? 'happy' : 'angry'; p.open = t > 2.0 ? .5 : 0;
+    if (t > 2.9) { p.pose.arz = -2.6 * sm((t - 2.9) / .25); } }
+  return p;
+}
+const v3 = new THREE.Vector3();
+function footAt(t) { place(P, heroAt(t)); return P.legR.localToWorld(v3.set(0, -.72, 0)).clone(); }
+window.renderFrame = t => {
+  const hitPos = footAt(HIT), C0 = new THREE.Vector3(-1.15, 1.0, 0), C1 = hitPos.clone().add(new THREE.Vector3(-.12, .42, 0));
+  place(P, heroAt(t));
+  // ---- serveur
+  const f = { cx: -1.15, cy: 1.0, ry: RIGHT, rx: 0, face: 'dizzy', open: .2, pose: {} };
+  if (t >= KICK && t < HIT) { const k = (t - KICK) / (HIT - KICK);           // envolé par le petit coup de pied, arc au-dessus du perso
+    f.cx = lerp(C0.x, C1.x, sm(Math.min(1, k * 1.25))); f.cy = lerp(C0.y, C1.y, k) + 9.5 * k * (1 - k) * (1 - .25 * k); f.rx = -Math.PI * 1.5 * sm(k); f.face = 'surprised';
+    f.pose = { alz: .9 * sm(k * 3), arz: -.9 * sm(k * 3), ll: .4 * Math.sin(k * 9), lr: -.4 * Math.sin(k * 9) }; }
+  else if (t >= HIT && t < SLAM + .0) { const k = (t - HIT) / (SLAM - HIT);  // projeté vers le mur
+    f.cx = lerp(C1.x, WALLX - .24, ez(k * .9 + .1 * k)); f.cy = lerp(C1.y, 1.95, k); f.rx = -Math.PI * 1.5 - Math.PI * 2.5 * k; f.ry = RIGHT; f.face = 'pain'; f.open = .8;
+    f.pose = { alz: 1.2, arz: -1.2, ll: .3, lr: -.3 }; }
+  else if (t >= SLAM) { const k = clamp((t - SLAM) / .55), d = clamp((t - SLAM - .55) / .5), fl = sm((t - SLAM - 1.05) / .35);  // collé au mur, glisse, tombe en arrière
+    const sq = t - SLAM < .12 ? Math.sin((t - SLAM) / .12 * Math.PI) * .06 : 0;
+    f.cx = WALLX - .24 - sq - lerp(0, .55, fl); f.cy = lerp(1.95, 1.0, ei(d)) - lerp(0, .78, fl); f.rx = lerp(0, -1.55, fl); f.ry = RIGHT; f.face = t > SLAM + 1.2 ? 'dizzy' : 'pain'; f.open = .4;
+    f.pose = { alz: lerp(1.3, .4, d), arz: lerp(-1.3, -.4, d), alx: -.2 * fl, arx: -.2 * fl }; }
+  placeFree(F, f);
+  // ---- étoile d'impact + fissure
+  const ks = (t - HIT) / .22; star.visible = ks > 0 && ks < 1; if (star.visible) { star.position.copy(C1); star.position.z += .5; star.scale.setScalar(.6 + 1.2 * ez(ks)); star.material.opacity = 1 - ks; star.material.rotation = ks; }
+  crack.visible = t >= SLAM; crack.scale.setScalar(t >= SLAM ? .3 + .7 * ez((t - SLAM) / .1) : 1);
+  // ---- poussière : au mur puis à l'atterrissage du perso
+  dust.forEach((d, i) => { const a = i / dust.length * Math.PI * 2, wallD = i % 2 === 0, k = (t - (wallD ? SLAM : LANDH)) / .7; d.visible = k > 0 && k < 1;
+    if (d.visible) { const r = .2 + .8 * ez(k); if (wallD) d.position.set(WALLX - .06, 1.95 + Math.sin(a) * (.9 + .5 * ez(k)), Math.cos(a) * (.7 + .5 * ez(k))); else d.position.set(Math.cos(a) * r, .05 + .12 * Math.sin(Math.PI * k), Math.sin(a) * r * .6);
+      d.scale.setScalar(wallD ? .5 + .6 * ez(k) : .6 + 1.4 * ez(k)); d.material.opacity = .75 * (1 - k); } });
+  // ---- caméra : de côté sur le perso, puis panoramique rapide vers le mur, puis recadre les deux
+  const sh = (u => u > 0 && u < .25 ? Math.sin(u * 90) * .06 * (1 - u / .25) : 0)(t - SLAM) + (u => u > 0 && u < .15 ? Math.sin(u * 110) * .035 : 0)(t - HIT);
+  const pan = sm((t - HIT) / (SLAM - HIT + .05)), back = sm((t - 2.25) / .7);
+  const tA = new THREE.Vector3(-.45, lerp(1.5, 1.9, sm(t / .6)), 0), pA = new THREE.Vector3(-1.65, tA.y + .5, 8.0);
+  const tB = new THREE.Vector3(3.6, 1.5, 0), pB = new THREE.Vector3(2.4, 2.0, 6.4);
+  const tC = new THREE.Vector3(.9, 1.0, 0), pC = new THREE.Vector3(-4.6, 2.2, 4.8);
+  const tg = tA.lerp(tB, pan).lerp(tC, back), ps = pA.lerp(pB, pan).lerp(pC, back);
+  cam.fov = lerp(lerp(38, 34, pan), 40, back); cam.updateProjectionMatrix();
+  cam.position.set(ps.x + sh, ps.y, ps.z); cam.lookAt(tg);
+  R.render(sc, cam);
+};
+window.__P = P; window.__F = F;
+await document.fonts.ready; window.READY = true;
+</script></body></html>
