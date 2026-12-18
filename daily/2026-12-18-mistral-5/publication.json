@@ -1,0 +1,20 @@
+{
+  "titre": "Mistral 5 Nano et Flash : poids ouverts, prix et limites",
+  "description": "Mistral a annoncé le 17 décembre Nano (95 Md de paramètres, 7 Md actifs) et Flash (422 Md, 24 Md actifs), en préversion et aux poids ouverts. Selon Mistral, Flash résout 77 % de ses tâches de code internes contre 60 % pour Large 4. Prix : 0,21 $ et 0,105 $ le million de jetons en entrée. Limite : scores publiés par Mistral, sans test indépendant. Source : mistral.ai. Commente MISTRAL et je t'envoie la ressource en DM.",
+  "hashtags": [
+    "#IA",
+    "#Mistral",
+    "#OpenSource",
+    "#LLM",
+    "#Tech",
+    "#Dev",
+    "#Shorts"
+  ],
+  "mot_cta": "MISTRAL",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=MISTRAL",
+  "heure_publication": "12:30 Europe/Paris",
+  "sources": [
+    "https://mistral.ai/news/mistral-5/",
+    "https://docs.mistral.ai/models/mistral-5-flash"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "mistral-5-nano-flash",
+  "mot": "MISTRAL",
+  "titre": "Mistral 5 : Nano et Flash, deux modèles aux poids ouverts",
+  "resume": "Ce que Mistral a annoncé le 17 décembre 2026 : taille, prix, licence et limites de Nano et Flash (préversion).",
+  "points": [
+    "Annoncés le 17 décembre 2026 en préversion, développés avec NVIDIA, avec poids ouverts : Nano (95 Md de paramètres, 7 Md actifs) et Flash (422 Md, 24 Md actifs).",
+    "Architecture « mixture of experts » : seule une petite partie des paramètres est active à chaque jeton. Flash annonce un contexte de 1 M de jetons (doc Mistral).",
+    "Selon Mistral, sur un test interne de 200 PR de son monorepo, Flash résout 77 % des tâches contre 60 % pour Mistral Large 4 ; Nano tient sur un seul GPU NVIDIA Hopper.",
+    "Prix en préversion, par million de jetons : Flash 0,21 $ en entrée et 0,60 $ en sortie ; Nano 0,105 $ et 0,30 $.",
+    "Licence « Mistral Ecosystem Open-Weight 5 » (MIT modifiée) : gratuite sauf revenus importants, par exemple en hébergeant le modèle — à lire dans le texte. Limite : presque tous les scores viennent de Mistral et de ses partenaires, sans test indépendant."
+  ],
+  "sources": [
+    {
+      "titre": "Mistral — Mistral 5 Nano and Flash",
+      "url": "https://mistral.ai/news/mistral-5/"
+    },
+    {
+      "titre": "Documentation Mistral 5 Flash",
+      "url": "https://docs.mistral.ai/models/mistral-5-flash"
+    },
+    {
+      "titre": "Hacker News — fil de discussion",
+      "url": "https://news.ycombinator.com/item?id=50940325"
+    }
+  ],
+  "tags": [
+    "IA",
+    "Mistral",
+    "open weights",
+    "NVIDIA",
+    "LLM"
+  ],
+  "date": "2026-12-18",
+  "video": "mistral-5.mp4",
+  "note": "Préversion ; chiffres de performance publiés par Mistral, non reproduits indépendamment.",
+  "thumb_at": 7
+}

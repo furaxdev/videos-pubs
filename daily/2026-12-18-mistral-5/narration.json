@@ -1,0 +1,70 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 49.07,
+ "lines": [
+  {
+   "text": "Mistral sort deux modèles ouverts, Nano et Flash, et Hacker News s'emballe.",
+   "say": "Mistral sort deux modèles ouverts, Nano et Flash, et Hacker News s'emballe.",
+   "start": 0,
+   "end": 4.83,
+   "emo": "(serious tone)"
+  },
+  {
+   "text": "Flash a 422 milliards de paramètres, mais seulement 24 milliards actifs à la fois.",
+   "say": "Flash a quatre cent vingt-deux milliards de paramètres, mais seulement vingt-quatre milliards actifs à la fois.",
+   "start": 4.83,
+   "end": 9.49
+  },
+  {
+   "text": "Nano en a 95 milliards, dont 7 actifs, et tient sur une seule carte NVIDIA Hopper.",
+   "say": "Nano en a quatre-vingt-quinze milliards, dont sept actifs, et tient sur une seule carte Nvidia Hopper.",
+   "start": 9.49,
+   "end": 14.35
+  },
+  {
+   "text": "Selon Mistral, Flash résout 77 % de ses tâches de code internes, contre 60 % pour Large 4.",
+   "say": "Selon Mistral, Flash résout soixante-dix-sept pour cent de ses tâches de code internes, contre soixante pour cent pour Large quatre.",
+   "start": 14.35,
+   "end": 19.9
+  },
+  {
+   "text": "Côté prix : 0,21 $ le million de jetons en entrée pour Flash, 0,105 $ pour Nano.",
+   "say": "Côté prix : zéro virgule vingt-et-un dollar le million de jetons en entrée pour Flash, zéro virgule un zéro cinq dollar pour Nano.",
+   "start": 19.9,
+   "end": 26.86
+  },
+  {
+   "text": "Les poids sont ouverts, sous une licence maison à lire de près : gratuite, sauf gros revenus.",
+   "say": "Les poids sont ouverts, sous une licence maison à lire de près : gratuite, sauf gros revenus.",
+   "start": 26.86,
+   "end": 31.43
+  },
+  {
+   "text": "Limite : c'est une préversion, et la plupart des scores viennent de Mistral, pas de tests indépendants.",
+   "say": "Limite : c'est une préversion, et la plupart des scores viennent de Mistral, pas de tests indépendants.",
+   "start": 31.43,
+   "end": 36.75
+  },
+  {
+   "text": "Commente « MISTRAL », et je t'envoie la ressource en message privé.",
+   "say": "Commente Mistral, et je t'envoie la ressource en message privé.",
+   "start": 36.75,
+   "end": 40.1,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 40.1,
+   "end": 43.98,
+   "emo": "(joyful)"
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 43.98,
+   "end": 49.07
+  }
+ ]
+}

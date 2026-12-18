@@ -1,0 +1,112 @@
+[
+ {
+  "i": 0,
+  "text": "Mistral sort deux modèles ouverts, Nano et Flash, et Hacker News s'emballe.",
+  "start": 0.1,
+  "end": 4.392,
+  "speed": 1.22,
+  "window": [
+   0,
+   4.83
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Flash a 422 milliards de paramètres, mais seulement 24 milliards actifs à la fois.",
+  "start": 4.93,
+  "end": 8.701,
+  "speed": 1.22,
+  "window": [
+   4.83,
+   9.49
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Nano en a 95 milliards, dont 7 actifs, et tient sur une seule carte NVIDIA Hopper.",
+  "start": 9.59,
+  "end": 13.805,
+  "speed": 1.22,
+  "window": [
+   9.49,
+   14.35
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Selon Mistral, Flash résout 77 % de ses tâches de code internes, contre 60 % pour Large 4.",
+  "start": 14.45,
+  "end": 18.795,
+  "speed": 1.22,
+  "window": [
+   14.35,
+   19.9
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Côté prix : 0,21 $ le million de jetons en entrée pour Flash, 0,105 $ pour Nano.",
+  "start": 20.0,
+  "end": 26.043,
+  "speed": 1.22,
+  "window": [
+   19.9,
+   26.86
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Les poids sont ouverts, sous une licence maison à lire de près : gratuite, sauf gros revenus.",
+  "start": 26.96,
+  "end": 30.275,
+  "speed": 1.22,
+  "window": [
+   26.86,
+   31.43
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Limite : c'est une préversion, et la plupart des scores viennent de Mistral, pas de tests indépendants.",
+  "start": 31.53,
+  "end": 35.682,
+  "speed": 1.22,
+  "window": [
+   31.43,
+   36.75
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Commente « MISTRAL », et je t'envoie la ressource en message privé.",
+  "start": 36.85,
+  "end": 39.568,
+  "speed": 1.22,
+  "window": [
+   36.75,
+   40.1
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 40.2,
+  "end": 43.137,
+  "speed": 1.22,
+  "window": [
+   40.1,
+   43.98
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 44.08,
+  "end": 47.989,
+  "speed": 1.22,
+  "window": [
+   43.98,
+   49.07
+  ]
+ }
+]
