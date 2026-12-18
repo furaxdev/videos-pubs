@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="720" height="1280"></canvas>
+<script type="module">
+// Uppercut : le perso s'accroupit, se détend vers le haut, poing dans le menton du serveur qui décolle, fait un salto arrière et retombe K.O.
+import * as THREE from 'three';
+import { makeStudio, place, placeFree, clamp, lerp, sm, ez, ei, RIGHT, LEFT, worldOf } from './studio.js';
+import { makeHero } from './hero.js';
+import { makeServeur } from './serveur.js';
+import { makeChoc, makePoussiere, makeEtoilesKO, makeTrainee, makeDent } from './effets-coups.js';
+const { R, sc, cam } = makeStudio();
+const P = makeHero(), F = makeServeur(); sc.add(P.g, F.g);
+const choc = makeChoc(sc, { duree: .3 }), pFall = makePoussiere(sc, { n: 18, duree: .9 }), pHero = makePoussiere(sc, { n: 10, duree: .5 }), ko = makeEtoilesKO(sc), trail = makeTrainee(sc), dent = makeDent(sc);
+
+// temps clés : CROUCH (accroupi) → RISE (détente) → HIT (poing au menton) → retombée du perso, vol du serveur
+const CROUCH = .5, RISE = .62, DUR = 4.4; window.DUR = DUR;
+const HX = -.7;
+// le coup part du bras GAUCHE (côté caméra) : -x local du perso → +z monde quand il regarde vers +x
+function heroAt(t) {
+  const p = { x: HX, z: 0, ry: RIGHT, face: 'angry', pose: {} };
+  const c = sm(t / CROUCH), r = clamp((t - RISE) / .2), er = ez(r), land = sm((t - RISE - .42) / .15);
+  p.rx = lerp(0, .38, c) * (1 - er) + lerp(0, -.22, er) * (1 - land * .8);
+  p.lift = Math.max(0, .42 * Math.sin(Math.PI * clamp((t - RISE) / .45)));
+  const leg = c * (1 - er);
+  p.pose = { ll: -.55 * leg - .25 * er * (1 - land), lr: .45 * leg + .35 * er * (1 - land),
+    alx: lerp(lerp(0, .7, c), -2.95, er), alz: lerp(0, .45, c) * (1 - er) + .05,           // poing armé bas → envoyé vers le haut
+    arx: lerp(0, -.85, c) * (1 - land * .4), arz: -.1 * c, hx: lerp(0, .15, c) * (1 - er) };
+  p.open = t > RISE && t < RISE + .3 ? .8 : 0;
+  if (t > RISE + .7) { p.face = 'happy'; const k = sm((t - RISE - .7) / .3); p.pose.alx = lerp(-2.95, -3.0, k); p.pose.alz = lerp(.05, -.2, k); p.pose.arx = lerp(p.pose.arx, 0, k); p.rx = lerp(p.rx, 0, k); p.ry = lerp(RIGHT, .35, sm((t - RISE - .75) / .35)); p.open = t < RISE + 1.4 ? .5 : 0; }   // se tourne vers la caméra
+  return p;
+}
+const fistAt = t => { place(P, heroAt(t)); return worldOf(P.armL, 0, -.62, 0); };
+const elbowAt = t => { place(P, heroAt(t)); return worldOf(P.armL, 0, -.3, 0); };
+// instant du coup : le poing monte jusqu'à la hauteur du menton du serveur (≈ 1,62 m)
+const CHIN = 1.62; let HIT = RISE; for (let t = RISE; t < RISE + .3; t += .002) { if (fistAt(t).y >= CHIN) { HIT = t; break; } }
+const FH = fistAt(HIT), WX = FH.x + .38, WZ = FH.z;           // le serveur est placé pile devant le poing
+const VY = 6.2, VX = .75, G = 9.8, LAND = (VY + Math.sqrt(VY * VY + 4 * 4.9 * .73)) / (2 * 4.9);   // durée du vol (centre 1,0 → 0,27)
+window.DUR = DUR;
+function waiterAt(t) {
+  const f = { x: WX, z: WZ, ry: LEFT, face: 'neutral', pose: {} };
+  if (t < CROUCH) return { mode: 'sol', s: f };
+  if (t < HIT) { f.face = 'surprised'; f.open = .5; return { mode: 'sol', s: f }; }
+  const u = t - HIT;
+  if (u < LAND) {   // décolle, tête qui part en arrière, salto arrière complet, finit sur le dos
+    const k = u / LAND;
+    return { mode: 'air', s: { cx: WX + VX * u, cy: 1.0 + VY * u - 4.9 * u * u, cz: WZ, ry: LEFT, rx: -(2 * Math.PI + Math.PI / 2) * (k * .55 + sm(k) * .45), face: u < .15 ? 'pain' : 'dizzy', open: .9,
+      pose: { hx: -.5 * Math.sin(Math.PI * Math.min(1, u / .3)), alz: -.6 - .5 * Math.sin(u * 13), arz: .6 + .5 * Math.sin(u * 13 + 1), ll: .35 * Math.sin(u * 11), lr: -.35 * Math.sin(u * 11) } } };
+  }
+  const a = u - LAND, b = a < .2 ? Math.sin(a / .2 * Math.PI) * .09 : 0;
+  return { mode: 'air', s: { cx: WX + VX * LAND, cy: .27 + b, cz: WZ, ry: LEFT, rx: -Math.PI / 2, face: 'dizzy', open: .3,
+    pose: { alz: lerp(-1.1, -1.3, sm(a / .3)), arz: lerp(1.1, 1.3, sm(a / .3)), ll: .2 * (1 - sm(a / .3)), lr: -.2 * (1 - sm(a / .3)) } } };
+}
+window.renderFrame = t => {
+  const tr = []; if (t > RISE && t < HIT + .16) for (let i = 7; i >= 0; i--) { const tt = Math.max(RISE, t - i * .012); tr.push([elbowAt(tt), fistAt(tt)]); }
+  place(P, heroAt(t));
+  trail.update(tr, t > RISE + .03 && t < HIT + .16 ? 1 - sm((t - HIT) / .16) : 0);
+  const w = waiterAt(t); (w.mode === 'sol' ? place : placeFree)(F, w.s);
+  F.g.updateMatrixWorld(true); const head = worldOf(F.head, 0, 0, 0), body = worldOf(F.spin, 0, 0, 0);
+  // caméra : 3/4 côté → suit le serveur vers le haut → plan large de la chute
+  const u = t - HIT, up = sm(u / .35) * (1 - sm((u - LAND + .35) / .4));
+  let pos, look, fov = 36; const MID = (HX + WX) / 2, END = (HX + WX + VX * LAND) / 2 + .25;
+  if (u < 0) { const k = sm(t / HIT); pos = new THREE.Vector3(MID - .4, lerp(1.5, 1.35, k), lerp(8.8, 8.2, k)); look = new THREE.Vector3(MID, 1.2, .2); }
+  else { const fall = sm((u - LAND + .3) / .6), m = sm(u / 1.0);
+    pos = new THREE.Vector3(lerp(MID - .4, END - .2, m), lerp(1.35, 1.7, m) + up * (body.y - 1.2) * .6, lerp(8.2, 11.6, sm(u / .7)));
+    look = new THREE.Vector3(lerp(MID, END, m), lerp(1.2, .9, fall) + up * (body.y - 1.2) * .85, .2); fov = 36; }
+  const sh = (a => a > 0 && a < .18 ? Math.sin(a * 110) * .04 * (1 - a / .18) : 0)(u) + (a => a > 0 && a < .25 ? Math.sin(a * 90) * .05 * (1 - a / .25) : 0)(u - LAND);
+  cam.fov = fov; cam.updateProjectionMatrix(); cam.position.copy(pos); cam.position.x += sh; cam.lookAt(look); cam.updateMatrixWorld(true);
+  choc.update(u, new THREE.Vector3(FH.x + .2, FH.y + .05, FH.z + .3), .65, cam);
+  dent.update(u - .02, new THREE.Vector3(WX - .25, CHIN + .05, WZ + .1), new THREE.Vector3(1.6, 4.2, .9));
+  pHero.update(t - (RISE + .45), new THREE.Vector3(HX, 0, 0), .6);
+  pFall.update(u - LAND, new THREE.Vector3(WX + VX * LAND, 0, WZ), 1.2);
+  ko.update(t, head, u > LAND + .3);
+  window.__dbg = { HIT: +HIT.toFixed(3), fist: FH.toArray().map(x => +x.toFixed(2)), WX: +WX.toFixed(2), LAND: +LAND.toFixed(2) };
+  R.render(sc, cam);
+};
+await document.fonts.ready; window.READY = true;
+</script></body></html>

@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="720" height="1280"></canvas>
+<script type="module">
+// Lancer de couteau : armé par-dessus l'épaule, lâcher, couteau qui tourne en vol, planté dans une cible qui vibre.
+import * as THREE from 'three';
+import { makeStudio, place, clamp, lerp, sm, ez, LEFT } from './studio.js';
+import { makeHero } from './hero.js';
+import { makeCouteau, volCouteau, ECHELLE_COUTEAU } from './couteau.js';
+import { makeEclats } from './effets-tir.js';
+import { makeChoc } from './effets-coups.js';
+const St = makeStudio(), { R, sc, cam } = St;
+const P = makeHero(), K = makeCouteau(); sc.add(P.g);
+const choc = makeChoc(sc, { duree: .16 }), eclats = makeEclats(sc, { n: 16 });
+
+// ---- cible en bois (face vers +x, vers le perso)
+const HX = 3.0, TX = -3.6, TY = 1.62, TZ = .36;
+const tc = document.createElement('canvas'); tc.width = tc.height = 512; const t2 = tc.getContext('2d');
+t2.fillStyle = '#d9b27c'; t2.fillRect(0, 0, 512, 512);
+[[250, '#f4efe4'], [205, '#d33a3a'], [160, '#f4efe4'], [115, '#d33a3a'], [70, '#f4efe4'], [30, '#d33a3a']].forEach(([r, c]) => { t2.fillStyle = c; t2.beginPath(); t2.arc(256, 256, r, 0, 7); t2.fill(); });
+t2.strokeStyle = 'rgba(60,35,15,.35)'; t2.lineWidth = 3; for (let r = 40; r < 256; r += 45) { t2.beginPath(); t2.arc(256, 256, r + 20, 0, 7); t2.stroke(); }
+const tt = new THREE.CanvasTexture(tc); tt.colorSpace = THREE.SRGBColorSpace;
+const wood = new THREE.MeshStandardMaterial({ color: '#9b6a3c', roughness: .85 });
+const cible = new THREE.Group(); cible.position.set(TX, TY, TZ - .02); sc.add(cible);
+const disc = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .14, 48), [wood, new THREE.MeshStandardMaterial({ map: tt, roughness: .8 }), wood]);
+disc.rotation.z = -Math.PI / 2; disc.castShadow = disc.receiveShadow = true; cible.add(disc);   // face « haut » du cylindre → +x
+[-1, 1].forEach(s => { const leg = new THREE.Mesh(new THREE.BoxGeometry(.09, 1.9, .09), wood); leg.position.set(-.12, -.72, s * .42); leg.rotation.x = s * .12; leg.castShadow = true; cible.add(leg); });
+const strut = new THREE.Mesh(new THREE.BoxGeometry(.08, 1.4, .08), wood); strut.position.set(-.55, -.9, 0); strut.rotation.z = -.42; strut.castShadow = true; cible.add(strut);
+const FACE = TX + .07;
+
+// ---- temps clés
+const WIND = .5, THROW = 1.0, REL = 1.05, HIT = 1.48, DUR = 4.0; window.DUR = DUR;
+function armAngle(t) {   // bras droit : -0.45 (bas) → -3.4 (armé derrière la tête) → -0.9 (accompagnement)
+  if (t < WIND) return -.45;
+  if (t < THROW) return lerp(-.45, -3.4, sm((t - WIND) / (THROW - WIND)));
+  return lerp(-3.4, -.9, ez((t - THROW) / .32)) + (t > 1.9 ? .45 * sm((t - 1.9) / .4) : 0);
+}
+function heroAt(t) {
+  const p = { x: HX, z: 0, ry: LEFT, face: 'angry', pose: {} };
+  const w = sm((t - WIND) / (THROW - WIND)), f = ez((t - THROW) / .3), back = sm((t - 1.9) / .5);
+  p.rx = lerp(0, -.16, w) + .42 * f * (1 - back);                // penché en arrière à l'armé, puis vers l'avant au lancer
+  p.pose = { arx: armAngle(t), arz: .45 * w * (1 - f), alx: lerp(0, -1.45, w) * (1 - f) + lerp(0, .5, f) * (1 - back), alz: .15 * w,
+    ll: lerp(0, -.42, w) * (1 - back), lr: lerp(0, .3, w) * (1 - back), hx: -.12 * w * (1 - f) };
+  p.x = HX - .18 * f;                                          // petit pas en avant
+  if (t > HIT + .25) { p.face = 'happy'; p.open = t > HIT + .45 && t < HIT + 1.2 ? .6 : 0; p.pose.alz = -.0; }
+  if (t > HIT + .6) { const k = sm((t - HIT - .6) / .3) * (1 - sm((t - HIT - 1.6) / .3)); p.pose.arx = lerp(p.pose.arx, -3.05, k); p.pose.arz = .6 * k; }   // poing levé (bras droit, côté caméra)
+  return p;
+}
+// couteau dans la main : enfant du bras droit, lame vers l'avant du bras
+const kq = new THREE.Quaternion(), kp = new THREE.Vector3(), cen = new THREE.Vector3();
+function holdKnife() { P.armR.add(K.g); K.g.position.set(0, -.68, .02); K.g.rotation.set(0, 0, 0); }
+function knifeWorldAtRelease() { place(P, heroAt(REL)); holdKnife(); K.g.updateMatrixWorld(true); K.g.getWorldQuaternion(kq); const c = K.g.localToWorld(K.pts.centre.clone()); return { q: kq.clone(), c }; }
+const rel = knifeWorldAtRelease();
+const dirFin = new THREE.Vector3(-1, -.12, 0).normalize();
+const TIP = new THREE.Vector3(FACE - .11, TY + .05, TZ + .02);                                     // pointe enfoncée de 11 cm
+const B = TIP.clone().addScaledVector(dirFin, -(K.pts.pointe.z - K.pts.centre.z) * ECHELLE_COUTEAU);
+const axe = new THREE.Vector3(0, 0, -1);  // vers -x : angle négatif autour de -z = la lame passe du haut vers l’avant
+function knifeAt(t) {
+  if (t < REL) { holdKnife(); return; }
+  sc.add(K.g);
+  let q, c;
+  if (t < HIT) { const u = (t - REL) / (HIT - REL), v = volCouteau(u, rel.c, rel.q, B, { tours: 2, fleche: .18, axe, dirFin }); q = v.quat; c = v.pos; }
+  else { const end = volCouteau(1, rel.c, rel.q, B, { tours: 2, fleche: .18, axe, dirFin }); q = end.quat; c = end.pos;
+    const a = t - HIT, wob = .16 * Math.sin(a * 46) * Math.exp(-a * 5);                         // vibration autour de la pointe
+    const qw = new THREE.Quaternion().setFromAxisAngle(axe, wob); q = qw.multiply(q); c = TIP.clone().add(c.clone().sub(TIP).applyQuaternion(new THREE.Quaternion().setFromAxisAngle(axe, wob))); }
+  K.g.quaternion.copy(q); K.g.position.copy(c).sub(cen.copy(K.pts.centre).multiplyScalar(ECHELLE_COUTEAU).applyQuaternion(q));
+}
+window.renderFrame = t => {
+  place(P, heroAt(t)); knifeAt(t);
+  // cible : petite secousse à l'impact
+  const a = t - HIT; cible.rotation.z = a > 0 ? .03 * Math.sin(a * 30) * Math.exp(-a * 6) : 0; cible.position.x = TX - (a > 0 ? .03 * Math.exp(-a * 12) : 0);
+  eclats.update(a, TIP.clone().add(new THREE.Vector3(.08, 0, 0)), new THREE.Vector3(1, .2, 0));
+  // ---- caméras : A face au perso → B suit le couteau → C la cible de près → D par-dessus la cible vers le perso
+  let pos, look, fov = 34;
+  if (t < REL + .04) { const k = sm(t / (REL + .04)); pos = new THREE.Vector3(lerp(-.2, .1, k), lerp(1.9, 2.05, k), lerp(3.9, 3.5, k)); look = new THREE.Vector3(HX - .2, lerp(1.45, 1.7, k), .2); }
+  else if (t < HIT - .1) { K.g.updateMatrixWorld(true); const c = K.g.localToWorld(K.pts.centre.clone()); pos = new THREE.Vector3(c.x + .7, c.y + .28, c.z + 2.3); look = c; fov = 36; }
+  else if (t < HIT + 1.05) { const k = sm((t - HIT) / 1.0); pos = new THREE.Vector3(lerp(TX + 1.5, TX + 1.3, k), lerp(1.95, 1.85, k), lerp(2.7, 2.4, k)); look = new THREE.Vector3(TX + .3, TY - .05, TZ); fov = 34; }
+  else { const k = sm((t - HIT - 1.05) / 1.4); pos = new THREE.Vector3(lerp(HX - 3.6, HX - 3.9, k), 1.95, lerp(3.6, 3.9, k)); look = new THREE.Vector3(HX - .1, 1.45, .1); fov = 38; }
+  const sh = a > 0 && a < .2 ? Math.sin(a * 120) * .02 * (1 - a / .2) : 0;
+  cam.fov = fov; cam.updateProjectionMatrix(); cam.position.copy(pos); cam.position.y += sh; cam.lookAt(look); cam.updateMatrixWorld(true);
+  choc.update(a, TIP.clone().add(new THREE.Vector3(.12, 0, 0)), .3, cam);
+  window.__dbg = { rel: rel.c.toArray().map(x => +x.toFixed(2)), B: B.toArray().map(x => +x.toFixed(2)) };
+  R.render(sc, cam);
+};
+await document.fonts.ready; window.READY = true;
+</script></body></html>
