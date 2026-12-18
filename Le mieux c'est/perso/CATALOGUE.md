@@ -17,6 +17,12 @@ Pour un nouveau projet :
 | `hero.js` | `makeHero(couleurs?)` | Perso principal aux proportions R6 : bras et jambes de même largeur, peau beige `#F2CFA3`, t-shirt bleu. Rig : `g` (sol), `spin` (centre du corps), `inner`, `armL/armR`, `legL/legR`, `head`. Expressions avec `setFace('neutral'|'happy'|'angry'|'surprised'|'pain'|'dizzy', bouche 0–1)`. |
 | `serveur.js` | `makeServeur()` | Même corps que le perso, avec chemise blanche, gilet, nœud papillon rouge, tablier et moustache. |
 
+## Décors
+
+| Fichier | Fonction | Ce que c'est |
+|---|---|---|
+| `ville.js` | `makeVille(scene)`, `makeVoiture(type, couleur)` | Ville entière (≈ 210 × 210 m) : 25 pâtés, rues à 2 voies avec marquages, passages piétons, feux, lampadaires, arbres. Centre-ville en tours de verre, commerces avec enseignes et auvents, immeubles, quartier de maisons avec jardins, parc avec fontaine. Lieux spéciaux : resto « LE MIEUX C'EST » (terrasse), police, hôpital (héliport, ambulance), école, banque, station-service, pizzeria, café. Voitures qui roulent (berline, SUV, taxi, bus, camion), voitures garées, passants qui marchent. `V.update(t)` anime tout. `V.lieux.resto` (et `police`, `hopital`, `ecole`, `banque`, `station`, `pizza`, `cafe`, `parc`) donne `{ pos, ry }` devant la porte pour placer les persos. |
+
 ## Armes
 
 | Fichier | Fonction | Ce que c'est |
@@ -42,6 +48,7 @@ Pour un nouveau projet :
 
 | Fichier | Contenu |
 |---|---|
+| `ville.html` | Survol de la ville : vue aérienne, descente entre les tours, derrière un taxi, arrivée devant le resto. `node ville-apercu.js` → planche de vues fixes. |
 | `rko.html` | RKO sur le serveur. |
 | `couteau-lancer.html` | Lancer de couteau : armé par-dessus l'épaule, couteau qui tourne en vol, planté dans une cible qui vibre (éclats de bois). |
 | `balayette.html` | Balayette : grand écart au ras du sol, jambe tendue qui fauche les chevilles, le serveur décolle et retombe sur le dos, K.O. |
@@ -52,7 +59,7 @@ Pour un nouveau projet :
 
 ## Outils
 
-- `node anim.js <page>` : rend `<page>.mp4` (vitesse réelle puis ralenti ×0,4) et `<page>-planche.png`.
+- `node anim.js <page> [--sans-ralenti]` : rend `<page>.mp4` (vitesse réelle puis ralenti ×0,4) et `<page>-planche.png`.
 - `node stills.js <page> t1 t2 …` : images fixes à des instants précis, pour vérifier un contact ou un cadrage. Sortie dans `/tmp/<page>-stills.png`.
 - `node arme.js <arme>` : planche d'aperçu d'une arme (vues + tenue par le perso). Sortie dans `<arme>-apercu.png`.
 - `node apercu.js` : planche du perso (vues + expressions).
