@@ -3,15 +3,15 @@
 usage : python3 headbop.py <original.mp4> <funk.wav> <sortie.mp4>
 Méthode (comme les edits CapCut / Alight Motion) : on découpe la tête du perso (image à 57,6 s de la vidéo : nuit, bonnet, bouche en « O »),
 le corps reste fixe (trou bouché par inpainting), la tête pivote au niveau du cou et pique vers le bas à chaque temps, en alternant gauche/droite.
- 0 → 2,28 s   vidéo originale (« In this town, everybody goes out partying except me »), calée avec l'intro du son.
- 2,28 s       1er « HUSS HUSS HUSS » de nuit → gros plan, la tête bop sur chaque « huss » puis sur chaque temps (139,6 BPM).
+ 0 → 3,22 s   vidéo originale telle quelle (« In this town… » + le 1er « HUSS HUSS HUSS » de nuit), calée avec l'intro du son.
+ 3,22 s       le phonk démarre → gros plan, la tête bop sur chaque temps (139,6 BPM).
  mesures 5-8  les « 4 têtes » sur fond noir, de la plus petite à la plus grande, qui bop chacune leur tour.
  fin          retour au gros plan, jusqu'à 17,45 s (avant la signature parlée du DJ)."""
 import sys,subprocess,numpy as np,math,cv2
 from PIL import Image,ImageDraw,ImageFilter
 SRC,AUD,OUT=sys.argv[1:4]; W,H,FPS=1080,1920,30
-START=2.28; P=0.4297; G0=3.225; END=17.45
-BOPS=[2.28,2.51,2.69]+[G0+k*P for k in range(40)]
+P=0.4297; G0=3.225; START=G0; END=17.45      # le headbop ne commence qu'avec le phonk (1er temps du beat)
+BOPS=[G0+k*P for k in range(40)]
 SEC_B=G0+16*P; SEC_C=G0+32*P                     # 4 têtes, puis retour gros plan
 def grab(t):
     raw=subprocess.run(['ffmpeg','-v','error','-ss',f'{t:.3f}','-i',SRC,'-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
@@ -51,7 +51,6 @@ for f in range(int(END*FPS)):
         fr=cv.convert('RGB')
     else:                                        # gros plan : corps fixe, la tête bop
         cv=bg.convert('RGBA'); a=11*e*s; dy=16*e
-        if t<G0: a=7*e*s; dy=12*e                # les 3 « huss » : petits coups de tête rapides
         draw_head(cv,hcrop,hpiv,PIV,1,a,dy,1-.06*e); fr=cv.convert('RGB')
     trans=min(abs(t-START),abs(t-SEC_B),abs(t-SEC_C))
     if trans<.12: fl=.45*(1-trans/.12); fr=Image.blend(fr,Image.new('RGB',(W,H),'white'),fl)
