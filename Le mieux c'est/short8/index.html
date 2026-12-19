@@ -1,0 +1,238 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../short4/node_modules/three/build/three.module.js","three/addons/":"../short4/node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="words.js"></script>
+<script type="module">
+// « Range ta chambre » — chambre en bordel : « Oui maman » (bonne réponse) puis combo : cahier de maths, plaquage au mur, bazooka.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { place, placeFree, clamp, lerp, sm, ez, ei, RIGHT, LEFT, worldOf } from '../perso/studio.js';
+import { makeHero } from '../perso/hero.js';
+import { makeMannequin } from '../perso/mannequin.js';
+import { makeChoc, makePoussiere, makeEtoilesKO, makeTrainee, makeDent } from '../perso/effets-coups.js';
+import { makeExplosion } from '../perso/effets-explosion.js';
+import { makeAtterrissage, makeDebris, makeEtincelles, tremblement } from '../perso/effets-roblox.js';
+import { makeBazooka, makeRoquette } from '../perso/bazooka.js';
+import { makeFlamme, makeFumee } from '../perso/effets-tir.js';
+import { makeSouffleArriere, makeRoquetteEnVol } from '../perso/effets-explosion.js';
+import { allure } from '../perso/mouvements.js';
+await document.fonts.load('900 40px Inter'); await document.fonts.load('700 20px Inter');
+
+const W_ = 1080, H_ = 1920, DUR = window.DURATION; window.DUR = DUR;
+const out = document.getElementById('c'), oc = out.getContext('2d'), gl = document.createElement('canvas');
+const R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W_, H_, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const skyT = tex(4, 512, (x) => { const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#4f93de'); g.addColorStop(.6, '#a6cdf0'); g.addColorStop(1, '#e2eff8'); x.fillStyle = g; x.fillRect(0, 0, 4, 512); });
+const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .55 }, o));
+const mesh = (g, m, x = 0, y = 0, z = 0, parent = S) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; parent.add(o); return o; };
+const rb = (w, h, d, r = .04) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001));
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// ---------------- lumière ----------------
+const sun = new THREE.DirectionalLight('#fff3e2', 2.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 }); sun.position.set(4, 14, 8); S.add(sun, sun.target);
+const hemi = new THREE.HemisphereLight('#ffffff', '#8d96a3', 1.25); S.add(hemi);
+
+// ---------------- la chambre ----------------
+const ROOM = new THREE.Group(); S.add(ROOM);
+const grass = mesh(new THREE.PlaneGeometry(300, 300), M('#5fa04a', { roughness: 1 }), 0, -.05, 0); grass.rotation.x = -Math.PI / 2;
+const planks = tex(512, 512, (x, w) => { for (let i = 0; i < 8; i++) { x.fillStyle = ['#c8955f', '#bd8a55', '#d19f69', '#b98450'][i % 4]; x.fillRect(0, i * 64, w, 64); x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0, i * 64, w, 3); x.fillRect((i * 173) % w, i * 64, 3, 64); } });
+planks.wrapS = planks.wrapT = THREE.RepeatWrapping; planks.repeat.set(3, 3);
+const floor = mesh(new THREE.PlaneGeometry(8, 7.5), new THREE.MeshStandardMaterial({ map: planks, roughness: .7 }), 0, 0, -.25, ROOM); floor.rotation.x = -Math.PI / 2;
+const wallM = M('#a9cbe8'), baseM = M('#f2f3f3');
+const wBack = mesh(new THREE.BoxGeometry(8.3, 3.8, .3), wallM, 0, 1.9, -4.15, ROOM); mesh(new THREE.BoxGeometry(8, .18, .06), baseM, 0, .09, -3.98, ROOM);
+const wLeft = mesh(new THREE.BoxGeometry(.3, 3.8, 7.5), wallM, -4.15, 1.9, -.25, ROOM); mesh(new THREE.BoxGeometry(.06, .18, 7.5), baseM, -3.98, .09, -.25, ROOM);
+const wRight = mesh(new THREE.BoxGeometry(.3, 3.8, 7.5), wallM, 4.15, 1.9, -.25, ROOM);
+const ceilR = mesh(new THREE.BoxGeometry(8.6, .2, 7.8), M('#f2f3f3', { emissive: '#8f949a', emissiveIntensity: .5 }), 0, 3.9, -.25, ROOM); ceilR.castShadow = false;
+S.background = skyT;
+// porte (pivot sur le gond) dans le mur de gauche
+const DOOR = V(-3.98, 0, .9);
+const doorG = new THREE.Group(); doorG.position.set(DOOR.x, 0, DOOR.z + .6); ROOM.add(doorG);
+mesh(rb(.08, 2.6, 1.2, .02), M('#f2f3f3'), 0, 1.3, -.6, doorG); mesh(new THREE.SphereGeometry(.05, 10, 8), M('#d9b45a', { metalness: .6 }), .08, 1.25, -1.05, doorG);
+mesh(new THREE.BoxGeometry(.05, 2.7, 1.4), M('#2a2d33'), -4.0, 1.35, DOOR.z, ROOM);   // couloir sombre derrière la porte
+// fenêtre + rideaux (mur du fond)
+mesh(new THREE.BoxGeometry(1.6, 1.2, .05), M('#9fd0ff', { emissive: '#bfe3ff', emissiveIntensity: .4 }), -1.6, 2.3, -3.98, ROOM); mesh(new THREE.BoxGeometry(1.75, .1, .1), baseM, -1.6, 1.68, -3.95, ROOM);
+[-1, 1].forEach(s => mesh(rb(.35, 1.6, .06, .03), M('#c4281c'), -1.6 + s * .95, 2.2, -3.92, ROOM));
+// affiches
+const poster = (txt, bg, fg, x, y, z, ry) => { const t = tex(256, 360, (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.fillStyle = fg; c.font = '900 54px Inter'; c.textAlign = 'center'; c.fillText(txt[0], w / 2, 120); c.font = '900 40px Inter'; c.fillText(txt[1], w / 2, 190); c.beginPath(); c.arc(w / 2, 280, 50, 0, 7); c.fill(); });
+  const m = mesh(new THREE.BoxGeometry(.75, 1.05, .02), new THREE.MeshStandardMaterial({ map: t, roughness: .6 }), x, y, z, ROOM); m.rotation.y = ry; };
+poster(['GAMER', 'MODE'], '#1d1d1f', '#3ddc84', 1.6, 2.6, -3.98, 0); poster(['NO', 'LIFE'], '#7a3cff', '#ffd23f', 2.6, 2.4, -3.98, 0); poster(['GG', 'EZ'], '#ff3b4e', '#fff', 3.98, 2.5, -2.4, -Math.PI / 2);
+// meuble TV + télé (écran animé)
+mesh(rb(2.2, .5, .6, .04), M('#3a3d42'), 1.2, .25, -3.6, ROOM);
+const scr = document.createElement('canvas'); scr.width = 384; scr.height = 216; const sx = scr.getContext('2d'); const scrT = new THREE.CanvasTexture(scr); scrT.colorSpace = THREE.SRGBColorSpace;
+function drawGame(t) { const x = sx, w = 384, h = 216; const g = x.createLinearGradient(0, 0, 0, h * .5); g.addColorStop(0, '#ff9a5c'); g.addColorStop(1, '#ffd29a'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 9; i++) { const bw = 30 + (i * 37) % 25, bh = 40 + (i * 53) % 60, bx = ((i * 47 - t * 30) % (w + 60) + w + 60) % (w + 60) - 40; x.fillStyle = i % 2 ? '#5a3f6b' : '#6b4f7b'; x.fillRect(bx, h * .5 - bh, bw, bh); }
+  x.fillStyle = '#3a3d42'; x.beginPath(); x.moveTo(w * .42, h * .5); x.lineTo(w * .58, h * .5); x.lineTo(w, h); x.lineTo(0, h); x.fill(); x.fillStyle = '#7ab84a'; x.beginPath(); x.moveTo(0, h * .5); x.lineTo(w * .42, h * .5); x.lineTo(0, h); x.fill(); x.beginPath(); x.moveTo(w, h * .5); x.lineTo(w * .58, h * .5); x.lineTo(w, h); x.fill();
+  x.fillStyle = '#ffd23f'; for (let i = 0; i < 6; i++) { const q = ((i / 6 + t * 1.5) % 1), y = h * .5 + q * q * h * .5, ww = 2 + q * 10; x.fillRect(w / 2 - ww / 2, y, ww, 4 + q * 16); }
+  x.fillStyle = '#e0303a'; x.fillRect(w / 2 - 34 + 6 * Math.sin(t * 3), h * .72, 68, 30); x.fillStyle = '#1d1d1f'; x.fillRect(w / 2 - 26 + 6 * Math.sin(t * 3), h * .69, 52, 14);
+  x.fillStyle = 'rgba(0,0,0,.55)'; x.beginPath(); x.arc(40, h - 40, 28, 0, 7); x.fill(); x.fillStyle = '#3ddc84'; x.beginPath(); x.arc(40, h - 40, 4, 0, 7); x.fill();
+  x.fillStyle = '#fff'; x.font = '900 20px Inter'; x.fillText('★ ★ ★ ☆ ☆', w - 120, 26); x.fillText('$ 1 337 000', w - 140, 50); scrT.needsUpdate = true; }
+const tv = new THREE.Group(); tv.position.set(1.2, .5, -3.7); ROOM.add(tv); mesh(rb(2.0, 1.15, .1, .03), M('#111214'), 0, .72, 0, tv); mesh(new THREE.PlaneGeometry(1.9, 1.06), new THREE.MeshBasicMaterial({ map: scrT, toneMapped: false }), 0, .72, .056, tv); mesh(rb(.5, .06, .25), M('#111214'), 0, .03, 0, tv);
+const tvLight = new THREE.PointLight('#ffb07a', 6, 6, 1.5); tvLight.position.set(1.2, 1.3, -3.0); S.add(tvLight);
+mesh(rb(.45, .1, .35, .03), M('#f2f3f3'), 2.1, .55, -3.55, ROOM);   // console
+// pouf de gamer
+const pouf = mesh(new THREE.SphereGeometry(.75, 24, 16), M('#2f5bff', { roughness: .8 }), 1.2, .28, -.8, ROOM); pouf.scale.set(1, .45, 1);
+// lit défait (mur de droite)
+mesh(rb(2.0, .45, 2.6, .05), M('#6b4a2a'), 3.0, .22, -2.4, ROOM); mesh(rb(1.9, .25, 2.5, .08), M('#f2f3f3'), 3.0, .55, -2.4, ROOM);
+const couette = mesh(rb(1.95, .14, 1.7, .07), M('#ff7a2f'), 2.9, .72, -1.95, ROOM); couette.rotation.set(.05, .25, -.08); mesh(rb(.8, .18, .45, .08), M('#f2f3f3'), 3.0, .76, -3.4, ROOM);
+mesh(rb(.3, 1.2, 2.6, .04), M('#6b4a2a'), 3.95, .6, -2.4, ROOM);
+// bureau
+mesh(rb(1.5, .08, .7, .02), M('#8a5a32'), -2.6, 1.05, -3.6, ROOM); [-1, 1].forEach(s => mesh(rb(.08, 1.05, .6, .02), M('#8a5a32'), -2.6 + s * .68, .52, -3.6, ROOM));
+// le bordel : fringues, chaussettes, pizza, canettes, livres
+let sd = 5; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+const clothCols = ['#c4281c', '#1d1d1f', '#f5cd30', '#4b974b', '#7a3cff', '#f2f3f3', '#0d69ac', '#ff9494'];
+for (let i = 0; i < 22; i++) { const x = -3.4 + r() * 6.6, z = -3.2 + r() * 5.2; if (Math.hypot(x - 1.2, z + .8) < 1.0) continue; const m = mesh(rb(.35 + r() * .45, .05, .25 + r() * .4, .02), M(clothCols[i % 8], { roughness: .9 }), x, .03, z, ROOM); m.rotation.y = r() * 3; }
+for (let i = 0; i < 6; i++) { const m = mesh(new THREE.CylinderGeometry(.045, .045, .14, 12), M(['#c4281c', '#3ddc84', '#0d69ac'][i % 3], { metalness: .5, roughness: .3 }), -2 + r() * 5, .07, -2.6 + r() * 4, ROOM); if (i % 2) { m.rotation.z = Math.PI / 2; m.position.y = .045; } }
+const pizzaT = tex(256, 256, (x) => { x.fillStyle = '#c8a06a'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#e0b35a'; x.beginPath(); x.arc(128, 128, 110, 0, 7); x.fill(); x.fillStyle = '#d9472b'; x.beginPath(); x.arc(128, 128, 95, .5, 5.6); x.lineTo(128, 128); x.fill(); x.fillStyle = '#ffe08a'; for (let i = 0; i < 9; i++) { x.beginPath(); x.arc(128 + Math.cos(i) * 60, 128 + Math.sin(i * 1.7) * 60, 14, 0, 7); x.fill(); } });
+mesh(new THREE.BoxGeometry(.75, .04, .75), new THREE.MeshStandardMaterial({ map: pizzaT, roughness: .8 }), -.6, .03, .7, ROOM); const lid = mesh(new THREE.BoxGeometry(.75, .02, .75), M('#c8a06a'), -.6, .4, .32, ROOM); lid.rotation.x = -1.2;
+for (let i = 0; i < 4; i++) mesh(rb(.5, .07, .36, .02), M(['#2f5bff', '#c4281c', '#f5cd30', '#4b974b'][i]), -2.6, 1.13 + i * .07, -3.6, ROOM).rotation.y = i * .2;
+// trou dans le mur (après le bazooka) + fissure (après le plaquage)
+const holeT = tex(256, 256, (x) => { x.translate(128, 128); x.fillStyle = '#5a5f66'; x.beginPath(); for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, rr = 112 + (i % 2 ? -20 : 8); x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fill();
+  const g = x.createLinearGradient(0, -90, 0, 90); g.addColorStop(0, '#6aa8e8'); g.addColorStop(.6, '#cfe6f8'); g.addColorStop(.61, '#6fae4f'); g.addColorStop(1, '#4b974b'); x.fillStyle = g; x.beginPath(); for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2 + .1, rr = 88 + (i % 2 ? -16 : 6); x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fill(); });
+const hole = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: holeT, transparent: true, polygonOffset: true, polygonOffsetFactor: -4 })); hole.rotation.y = Math.PI / 2; hole.position.set(-3.99, 1.4, -.5); hole.visible = false; S.add(hole);
+const crackT = tex(256, 256, (x) => { x.translate(128, 128); x.strokeStyle = 'rgba(40,40,48,.85)'; x.lineCap = 'round'; let s2 = 3; const rr = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 10; i++) { let a = i / 10 * Math.PI * 2, d = 10; x.lineWidth = 7; x.beginPath(); x.moveTo(0, 0); while (d < 115) { d += 15 + rr() * 15; a += (rr() - .5) * .6; x.lineTo(Math.cos(a) * d, Math.sin(a) * d); x.lineWidth = Math.max(2, x.lineWidth - 1); } x.stroke(); } });
+const crack = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshBasicMaterial({ map: crackT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 })); crack.rotation.y = Math.PI / 2; crack.position.set(-3.98, 1.35, -.5); S.add(crack);
+const scorchW = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshBasicMaterial({ map: scorchT0(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); scorchW.rotation.y = Math.PI / 2; scorchW.position.set(-3.975, 1.4, -.5); S.add(scorchW);
+function scorchT0() { return tex(128, 128, (x) => { const g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(15,12,10,.9)'); g.addColorStop(.6, 'rgba(25,20,15,.5)'); g.addColorStop(1, 'rgba(25,20,15,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }); }
+
+// ---------------- persos ----------------
+const P = makeHero();
+const MOM = makeHero({ skin: '#e0ac7e', shirt: '#c94f8a', shirtDark: '#a33a6d', pants: '#3a3d42', hair: '#7a2f1e', shoe: '#c4281c', sole: '#7a1a12' });
+{ const hm = M('#7a2f1e', { roughness: .55 }); mesh(new THREE.SphereGeometry(.17, 16, 12), hm, 0, .26, -.2, MOM.head); mesh(rb(.56, .3, .1, .04), hm, 0, -.05, -.29, MOM.head);   // chignon
+  mesh(rb(.6, .5, .02, .02), M('#f7f7f5'), 0, .62, .205, MOM.body); mesh(rb(.6, .04, .44, .01), M('#f7f7f5'), 0, .87, 0, MOM.body);   // tablier
+  mesh(new THREE.TorusGeometry(.12, .012, 8, 20), M('#d9b45a', { metalness: .6, roughness: .3 }), 0, 1.33, .21, MOM.body); }
+S.add(P.g, MOM.g);
+// manette
+const pad = new THREE.Group(); { const pm = M('#1d1d1f', { roughness: .4 }); mesh(rb(.32, .06, .14, .03), pm, 0, 0, 0, pad); [-1, 1].forEach(s => mesh(rb(.09, .06, .16, .03), pm, s * .15, -.01, -.06, pad)); [['#3ddc84', .07], ['#ff3b4e', .1]].forEach(([c, x]) => mesh(new THREE.SphereGeometry(.018, 8, 6), M(c, { emissive: c, emissiveIntensity: .5 }), x, .035, .02, pad)); }
+S.add(pad);
+// cahier de maths
+const book = new THREE.Group(); { const ct = tex(256, 320, (x, w, h) => { x.fillStyle = '#2f5bff'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.fillRect(20, 30, w - 40, 90); x.fillStyle = '#1d1d1f'; x.font = '900 60px Inter'; x.textAlign = 'center'; x.fillText('MATHS', w / 2, 98); x.fillStyle = '#fff'; x.font = '900 46px Inter'; x.fillText('π  x²  ∑', w / 2, 220); });
+  mesh(new THREE.BoxGeometry(.42, .05, .55), [M('#f2f3f3'), M('#f2f3f3'), new THREE.MeshStandardMaterial({ map: ct }), M('#2f5bff'), M('#f2f3f3'), M('#f2f3f3')], 0, 0, 0, book); }
+S.add(book);
+const Wb = makeBazooka(); S.add(Wb.g);
+const star = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(128, 128, (x) => { x.translate(64, 64); x.fillStyle = '#fff'; x.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, rr = i % 2 ? 10 : 62; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.fill(); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); star.visible = false; S.add(star);
+
+// ---------------- effets ----------------
+const chocB = makeChoc(S, { duree: .3 }), pages = makeDebris(S, { n: 10, couleurs: ['#f7f7f5', '#ffffff'], taille: .12, seed: 61 }), ko = makeEtoilesKO(S);
+const chocW = makeChoc(S, { duree: .3 }), plaster = makeDebris(S, { n: 16, couleurs: ['#a9cbe8', '#f2f3f3', '#8fb3d4'], taille: .14, seed: 71 }), dustW = makePoussiere(S, { n: 20, duree: 1.0, couleur: '#e3e6ea' });
+const FL = makeFlamme(S, { taille: 1.4 }), FU = makeFumee(S, { taille: 1.6 }), SA = makeSouffleArriere(S), RV = makeRoquetteEnVol(S, makeRoquette), EX = makeExplosion(S, { taille: 1.5 });
+const bricks = makeDebris(S, { n: 22, couleurs: ['#a9cbe8', '#8fb3d4', '#f2f3f3', '#c4281c'], taille: .22, seed: 81 });
+
+// ---------------- ancres ----------------
+const WD = window.WORDS; const nrm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const wq = (t, n = 0) => { let c = 0; for (const w of WD) if (nrm(w[0]) === t) { if (c++ === n) return w[1]; } throw new Error('mot ' + t); };
+const A = { si: wq('si'), gta: wq('gta6'), et: wq('et'), mere: wq('mere'), range: wq('range'), fdp: wq('fdp'), tu2: wq('tu', 2), oui: wq('oui'), et2: wq('et', 1), bal: wq('balancer'), cahier: wq('cahier'), maths: wq('maths'),
+  la: wq('la'), plaquer: wq('plaquer'), mur: wq('mur'), puis: wq('puis'), atom: wq('latomiser'), race: wq('race'), baz: wq('bazooka'), car: wq('car'), sans: wq('sans'), daronne: wq('daronne'), avec: wq('avec'), bordel: wq('bordel') };
+A.door = A.et + .12; A.bookRel = A.bal + .2; A.bookHit = A.maths + .08; A.tackle = A.mur + .05; A.fire = A.atom + .22; A.boom = A.race + .12;
+window.__A = A;
+const SEG = [['intro', 0, A.si], ['jeu', A.si, A.et - .05], ['mere', A.et - .05, A.tu2 - .08], ['oui', A.tu2 - .08, A.et2 - .04], ['evil', A.et2 - .04, A.bal - .02], ['cahier', A.bal - .02, A.la - .06], ['plaquage', A.la - .06, A.puis - .06],
+  ['vise', A.puis - .06, A.fire + .08], ['boom', A.fire + .08, A.car - .2], ['apres', A.car - .2, A.avec - .08], ['bordel', A.avec - .08, 99]];
+const segAt = t => SEG.find(s => t >= s[1] && t < s[2]) || SEG[SEG.length - 1];
+
+// ---------------- mise en scène ----------------
+const cam = new THREE.PerspectiveCamera(40, W_ / H_, .05, 2000);
+const setCam = (pos, look, fov) => { cam.position.copy(pos); cam.lookAt(look); cam.fov = fov; cam.updateProjectionMatrix(); };
+const POUF = V(1.2, 0, -.8), MOMP = V(-3.0, 0, -.5);
+const sitting = (o = {}) => ({ x: POUF.x, z: POUF.z, ry: Math.PI, lift: .32, face: 'happy', pose: { ll: -1.45, lr: -1.45, alx: -1.15, arx: -1.15, alz: .25, arz: -.25, ...o.pose }, ...o, pose: { ll: -1.45, lr: -1.45, alx: -1.15, arx: -1.15, alz: .25, arz: -.25, ...(o.pose || {}) } });
+const holdPad = () => { P.g.updateMatrixWorld(true); const a = worldOf(P.armL, 0, -.74, 0), b = worldOf(P.armR, 0, -.74, 0); pad.position.copy(a).lerp(b, .5); pad.rotation.set(0, P.g.rotation.y, 0); };
+const talk = (t, a, b) => t >= a && t <= b ? .3 + .7 * Math.abs(Math.sin(t * 26)) : 0;
+const MOM_FLY = t => { const u = t - A.boom; return V(-3.75 - 6 * u, 1.3 + 7 * u - 2 * u * u, -.5 - 1.5 * u); };
+function scene(t) {
+  const [name, t0, t1] = segAt(t), u = t - t0, len = Math.min(t1, DUR) - t0, k = clamp(u / len);
+  drawGame(t);
+  P.g.visible = MOM.g.visible = true; pad.visible = true; book.visible = false; Wb.g.visible = false; star.visible = false; MOM.g.scale.set(1, 1, 1);
+  const boomed = t > A.boom; hole.visible = boomed; scorchW.visible = boomed; crack.visible = t > A.tackle && !boomed;
+  doorG.rotation.y = t < A.door ? 0 : -1.9 * ez((t - A.door) / .15) + .12 * Math.exp(-(t - A.door) * 6) * Math.sin((t - A.door) * 30);
+  const Z = V(0, -50, 0); [chocB, chocW].forEach(f => f.update(-1, Z, 1, cam)); [pages, plaster, dustW, bricks].forEach(f => f.update(-1, Z, 1)); FL.update(-1, Z, V(0, 0, 1)); FU.update(-1, Z, V(0, 0, 1)); SA.update(-1, Z, V(0, 0, 1)); EX.update(-1, Z);
+  let pos, look, fov = 40, kos = false, koHead = null;
+  // la mère : hors champ avant la porte, puis dans l'encadrement
+  const momIn = t > A.door; place(MOM, { x: momIn ? lerp(-4.6, MOMP.x, ez((t - A.door) / .35)) : -6, z: lerp(DOOR.z, MOMP.z, sm((t - A.door - .9) / .5)), ry: RIGHT, face: 'furious', open: talk(t, A.range, A.fdp + .35), pose: { arx: -1.3 - .25 * Math.sin(t * 12), arz: .1, alz: -.3, alx: -.2 } });
+  if (name === 'intro' || name === 'jeu' || name === 'mere') {
+    place(P, sitting({ face: 'happy', open: 0, pose: { alx: -1.15 + .05 * Math.sin(t * 17), arx: -1.15 + .05 * Math.sin(t * 19) } })); holdPad();
+    if (name === 'intro') { pos = V(lerp(3.4, 2.8, k), lerp(2.8, 2.4, k), lerp(5.2, 4.4, k)); look = V(.2, .9, -1.6); fov = 50; }
+    else if (name === 'jeu') { pos = V(lerp(2.5, 2.3, k), lerp(2.2, 2.1, k), lerp(.6, .3, k)); look = V(1.0, 1.0, -3.6); fov = 44; }
+    else { const h = worldOf(MOM.head, 0, 0, 0); pos = V(h.x + 3.3, 1.9, h.z + 2.6); look = h.clone().add(V(0, -.45, 0)); fov = 42; pos.add(tremblement(t - A.door, .1, .3)).add(tremblement(t - A.fdp, .06, .3)); }
+  } else if (name === 'oui') {
+    place(MOM, { x: MOMP.x, z: MOMP.z, ry: RIGHT, face: 'furious', pose: { alx: -.2, arx: -.2, alz: -.5, arz: .5 }, rz: .05 * Math.sin(t * 8) });   // poings sur les hanches
+    const ry = Math.PI + 1.1 * sm(u / .3); place(P, sitting({ ry, face: 'innocent', open: talk(t, A.oui, A.oui + .6) * .6 })); holdPad();
+    const h = worldOf(P.head, 0, 0, 0), fd = V(Math.sin(Math.PI + 1.1), 0, Math.cos(Math.PI + 1.1)); pos = h.clone().addScaledVector(fd, 3.6).add(V(0, .35, 1.8)); look = h.clone().add(V(0, -.3, 0)); fov = 40;
+  } else if (name === 'evil') {
+    place(MOM, { x: MOMP.x, z: MOMP.z, ry: RIGHT, face: 'furious', pose: { alz: -.5, arz: .5 } }); place(P, sitting({ ry: Math.PI + 1.1, face: 'evil' })); holdPad();
+    const h = worldOf(P.head, 0, 0, 0), fd = V(Math.sin(Math.PI + 1.1), 0, Math.cos(Math.PI + 1.1)); pos = h.clone().addScaledVector(fd, 3.0).add(V(0, .3, 1.5)); look = h.clone().add(V(0, -.2, 0)); fov = 38;
+  } else if (name === 'cahier') {   // il se lève et lance le cahier de maths en pleine tête
+    const up = sm(u / .25), thr = ez(clamp((t - A.bookRel + .1) / .12)), HP = V(.9, 0, -.6);
+    place(P, { x: HP.x, z: HP.z, ry: LEFT + .1, face: 'evil', open: t > A.bookRel ? .6 : 0, pose: { arx: lerp(lerp(0, -2.9, sm((t - t0) / .3)), -1.2, thr), arz: .15, alx: -.4, ll: -.3 * thr, lr: .25 * thr }, rx: .15 * thr }); pad.visible = false;
+    const hit = t - A.bookHit, head = worldOf(MOM.head, 0, 0, 0);
+    place(MOM, { x: MOMP.x, z: MOMP.z, ry: RIGHT, face: hit > 0 ? 'pain' : 'furious', open: hit > 0 ? .8 : .4, rx: hit > 0 ? -.35 * Math.exp(-hit * 4) : 0, pose: { hx: hit > 0 ? -.6 * Math.exp(-hit * 5) : 0, alz: -.5, arz: .5 } });
+    book.visible = t < A.bookHit + .02;
+    if (t < A.bookRel) { P.g.updateMatrixWorld(true); book.position.copy(worldOf(P.armR, 0, -.8, 0)); book.rotation.set(0, 0, 0); }
+    else { const q = clamp((t - A.bookRel) / (A.bookHit - A.bookRel)), a = worldOf(P.armR, 0, -.8, 0); book.position.copy(V(lerp(HP.x - .3, head.x + .15, q), lerp(2.2, head.y, q) + .5 * Math.sin(Math.PI * q), lerp(HP.z, head.z, q))); book.rotation.set(q * 9, q * 4, 0); }
+    chocB.update(hit, head.clone().add(V(.25, 0, .1)), .7, cam); pages.update(hit, V(head.x + .3, 0, head.z), .9); kos = hit > .2; koHead = head;
+    pos = V(lerp(2.3, 2.0, k), lerp(2.1, 2.0, k), lerp(3.4, 3.0, k)); look = V(-2.0, 1.5, -.6); fov = 46; pos.add(tremblement(hit, .08, .25));
+  } else if (name === 'plaquage') {   // il court et la plaque contre le mur
+    const run = clamp((t - t0) / (A.tackle - t0)), xr = lerp(.6, MOMP.x + .8, ei(run)), A2 = allure(t * 3.4, run < 1 ? 5.5 : 0), hit = t - A.tackle;
+    if (hit < 0) place(P, { x: xr, z: MOMP.z, ry: LEFT, face: 'evil', ...A2, rx: .35, pose: { ...A2.pose, alx: -.9, arx: .3 } });
+    else place(P, { x: MOMP.x + .45 + .05 * Math.exp(-hit * 6), z: MOMP.z, ry: LEFT, face: 'evil', open: .6, rx: .3, pose: { alx: -1.4, arx: -1.4, alz: .2, arz: -.2, ll: -.4, lr: .4 } });
+    pad.visible = false;
+    if (hit < 0) place(MOM, { x: MOMP.x, z: MOMP.z, ry: RIGHT, face: 'shocked', open: .9, pose: { alz: -.7, arz: .7 } });
+    else { const sq = 1 - .5 * ez(hit / .06); MOM.g.scale.set(1.15, 1, sq); const slide = sm((hit - .25) / .5); place(MOM, { x: -3.95 + .2 * sq, z: MOMP.z, ry: RIGHT, lift: 0, face: hit < .3 ? 'pain' : 'dizzy', open: .5, pose: { alz: -1.3, arz: 1.3, alx: -.3, arx: -.3 }, rx: -.05 }); MOM.g.position.y -= .0 * slide; }
+    chocW.update(hit, V(-3.85, 1.6, MOMP.z + .3), 1.1, cam); plaster.update(hit, V(-3.7, 0, MOMP.z), 1.0); dustW.update(hit, V(-3.6, 0, MOMP.z), 1.3); kos = hit > .2; koHead = worldOf(MOM.head, 0, 0, 0);
+    pos = V(lerp(1.6, 1.2, k), 1.9, lerp(3.6, 3.2, k)); look = V(-2.4, 1.3, -.5); fov = 46; pos.add(tremblement(hit, .2, .4));
+  } else if (name === 'vise' || name === 'boom') {   // bazooka sur l'épaule, roquette, explosion, la daronne part par le mur
+    const HP = V(1.5, 0, .3), ry = Math.atan2(-3.8 - HP.x, MOMP.z - HP.z);
+    place(P, { x: HP.x, z: HP.z, ry, face: 'evil', open: t > A.fire && t < A.fire + .5 ? .7 : 0, pose: { arx: Wb.bras, alx: -1.3, alz: .45 } }); pad.visible = false;
+    P.g.updateMatrixWorld(true); const hand = P.armR.localToWorld(V(0, -.68, 0)); Wb.g.visible = true; Wb.g.rotation.set(0, ry, 0); Wb.g.position.copy(hand).sub(Wb.pts.grip.clone().applyQuaternion(Wb.g.quaternion)); Wb.g.updateMatrixWorld(true);
+    Wb.roquette.g.visible = t < A.fire;
+    const muz = Wb.g.localToWorld(Wb.pts.muzzle.clone()), back = Wb.g.localToWorld(Wb.pts.back.clone()), dir = V(0, 0, 1).applyQuaternion(Wb.g.quaternion), TG = V(-3.7, 1.35, MOMP.z);
+    const posAt = tt => muz.clone().lerp(TG, clamp((tt - A.fire) / (A.boom - A.fire)) ** 1.4);
+    FL.update(t - A.fire, muz, dir); FU.update(t - A.fire, muz, dir); SA.update(t - A.fire, back, dir.clone().negate()); RV.update(t, posAt, A.fire, A.boom); EX.update(t - A.boom, TG.clone().add(V(.2, 0, 0))); bricks.update(t - A.boom, V(-3.6, .3, MOMP.z), 1.6);
+    if (t < A.boom) place(MOM, { x: -3.9 + .2 * .5, z: MOMP.z, ry: RIGHT, face: 'shocked', open: 1, pose: { alz: -1.3, arz: 1.3, alx: -2.6, arx: -2.6 } }), MOM.g.scale.set(1.15, 1, .5);
+    else { const f = MOM_FLY(t); placeFree(MOM, { cx: f.x, cy: f.y, cz: f.z, ry: RIGHT, rx: (t - A.boom) * 9, rz: (t - A.boom) * 4, face: 'shocked', open: 1, pose: { alx: -2.9, arx: -2.9, alz: -.6, arz: .6, ll: .5, lr: -.5 } }); MOM.g.visible = f.x > -4.3; }
+    if (name === 'vise') { const h = worldOf(P.head, 0, 0, 0), fd = V(Math.sin(ry), 0, Math.cos(ry)); pos = h.clone().addScaledVector(fd, 3.3).add(V(0, .25, 2.0)); look = h.clone().add(V(0, -.3, 0)); fov = 44; }
+    else { pos = V(lerp(2.6, 3.0, k), lerp(2.3, 2.5, k), lerp(5.4, 6.2, k)); look = V(-1.3, 1.4, -.6); fov = 48; pos.add(tremblement(t - A.boom, .35, .8)); }
+    const sk = t - A.boom - .55; star.visible = sk > 0 && sk < .5; if (star.visible) { star.position.set(-3.98 + .02, 2.25, -.2); star.scale.setScalar(.35 * Math.sin(Math.PI * sk / .5)); star.material.rotation = sk * 6; }
+  } else {   // après : trou dans le mur, il se remet à jouer
+    MOM.g.visible = false; EX.update(t - A.boom, V(-3.5, 1.35, MOMP.z)); bricks.update(t - A.boom, V(-3.6, .3, MOMP.z), 1.6);
+    place(P, sitting({ ry: name === 'apres' ? .35 : Math.PI, face: name === 'apres' ? 'innocent' : 'happy', pose: { alx: -1.15 + .05 * Math.sin(t * 17), arx: -1.15 + .05 * Math.sin(t * 19) } })); holdPad();
+    if (name === 'apres') { pos = V(lerp(1.9, 1.7, k), lerp(1.9, 1.8, k), lerp(3.4, 3.0, k)); look = V(1.0, 1.0, -.8); fov = 44; }
+    else { pos = V(lerp(2.2, 2.6, k), lerp(2.6, 5.0, k), lerp(4.0, 6.6, k)); look = V(.2, .4, -1.1); fov = 52; }
+  }
+  ko.update(t, koHead || V(0, -9, 0), kos);
+  setCam(pos, look, fov); sun.target.position.set(0, 0, -1); sun.position.set(3, 12, 6);
+}
+
+// ---------------- habillage 2D (bandeaux + sous-titres) ----------------
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function banner(g, kind, title, sub, t, t0, icon, yc) {
+  const col = { black: '#14161a', green: '#169a4c', orange: '#e8631b', red: '#d6372b', blue: '#2F5BFF' }[kind]; const k = clamp((t - t0) / .18); if (k <= 0) return; const s = .82 + .18 * ez(k) * (1 + .12 * Math.sin(k * 3.14));
+  g.save(); g.globalAlpha = k; g.translate(540, yc); g.scale(s, s); g.font = '900 46px Inter'; const tw = g.measureText(title).width; const w = Math.max(tw + (icon ? 76 : 0) + 64, 240), h = sub ? 96 : 80;
+  g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 14; g.shadowOffsetY = 6; rr(g, -w / 2, -h / 2, w, h, 22); g.fillStyle = col; g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.stroke();
+  const off = icon ? 26 : 0; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(title, off, sub ? -9 : 2);
+  if (sub) { g.font = '700 17px Inter'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(sub, off, 28); }
+  if (icon) { const x = -tw / 2 + off - 30; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, sub ? -9 : 2, 17, 0, 7); g.fill(); g.fillStyle = col; g.font = '900 24px Inter'; g.fillText(icon, x, sub ? -8 : 3); }
+  g.restore();
+}
+function overlay(g, t) {
+  if (t >= A.et2 - .04 && t < A.bal - .02) { const k = sm(clamp((t - (A.et2 - .04)) / .15)); g.fillStyle = `rgba(210,40,30,${.26 * k})`; g.fillRect(0, 0, W_, H_); }
+  if (t >= A.boom && t < A.boom + .25) { const k = (t - A.boom) / .25; g.fillStyle = `rgba(255,236,200,${.8 * (1 - k)})`; g.fillRect(0, 0, W_, H_); }
+  const BY = 285, bn = (a, z, kind, title, sub, icon, y = BY) => { if (t >= a && t < z) banner(g, kind, title, sub, t, a, icon, y); };
+  bn(0, A.si - .05, 'black', 'TU SAVAIS QUE…', 'DANS TA CHAMBRE');
+  bn(A.si - .05, A.et - .05, 'blue', 'EN PLEINE GAME', 'NE PAS DÉRANGER');
+  bn(A.et - .05, A.tu2 - .1, 'black', '« RANGE TA CHAMBRE FDP ! »', 'TA MÈRE');
+  bn(A.tu2 - .1, A.et2 - .04, 'green', '« OUI MAMAN. »', 'RÉPONSE RECOMMANDÉE', '✓');
+  bn(A.et2 - .04, A.bal - .02, 'orange', 'MAUVAISE RÉPONSE', 'COMBO EN CHARGEMENT…', '!');
+  bn(A.bal - .02, A.la - .06, 'red', 'CAHIER DE MATHS', 'COMBO ×1');
+  bn(A.la - .06, A.puis - .06, 'red', 'PLAQUAGE AU MUR', 'COMBO ×2');
+  bn(A.puis - .06, A.car - .2, 'red', 'ATOMISÉE AU BAZOOKA', 'SA RACE · COMBO ×3');
+  bn(A.sans - .1, 99, 'red', 'SANS DARONNE', 0, '×');
+  bn(A.avec - .08, 99, 'blue', 'CHAMBRE TOUJOURS EN BORDEL', 0, 0, BY + 104);
+  // sous-titres mot par mot
+  let cur = null; for (let i = 0; i < WD.length; i++) { const w = WD[i], nx = WD[i + 1]; const end = nx ? Math.min(Math.max(w[2], w[1] + .2), nx[1]) : w[2] + .5; if (t >= w[1] && t < end) cur = w; }
+  if (cur) { g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 66px Inter'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = '#000'; g.strokeText(cur[0], 540, 1215); g.fillStyle = cur[3] || '#fff'; g.fillText(cur[0], 540, 1215); g.restore(); }
+}
+window.renderFrame = t => { scene(t); R.render(S, cam); oc.globalAlpha = 1; oc.drawImage(gl, 0, 0, W_, H_); overlay(oc, t); };
+window.DURATION = DUR; window.READY = true;
+</script></body></html>
