@@ -1,0 +1,304 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../short4/node_modules/three/build/three.module.js","three/addons/":"../short4/node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="words.js"></script>
+<script type="module">
+// « Le mannequin » — salle de boxe : pichenette (bonne réponse) puis combo absurde : saut du plafond, balayette, uppercut (dent),
+// baril de TNT → orbite → salle détruite. Modules réutilisables de ../perso.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { place, placeFree, clamp, lerp, sm, ez, ei, RIGHT, LEFT, worldOf } from '../perso/studio.js';
+import { makeHero } from '../perso/hero.js';
+import { makeMannequin } from '../perso/mannequin.js';
+import { makeChoc, makePoussiere, makeEtoilesKO, makeTrainee, makeDent } from '../perso/effets-coups.js';
+import { makeExplosion } from '../perso/effets-explosion.js';
+import { makeAtterrissage, makeDebris, makeEtincelles, tremblement } from '../perso/effets-roblox.js';
+import { allure } from '../perso/mouvements.js';
+await document.fonts.load('900 40px Inter'); await document.fonts.load('700 20px Inter');
+
+const W_ = 1080, H_ = 1920, DUR = window.DURATION; window.DUR = DUR;
+const out = document.getElementById('c'), oc = out.getContext('2d'), gl = document.createElement('canvas');
+const R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W_, H_, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const skyT = tex(4, 512, (x) => { const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#4f93de'); g.addColorStop(.6, '#a6cdf0'); g.addColorStop(1, '#e2eff8'); x.fillStyle = g; x.fillRect(0, 0, 4, 512); });
+const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .55 }, o));
+const mesh = (g, m, x = 0, y = 0, z = 0, parent = S) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; parent.add(o); return o; };
+const rb = (w, h, d, r = .04) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001));
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// ---------------- lumière ----------------
+const sun = new THREE.DirectionalLight('#fff3e2', 2.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 }); sun.position.set(4, 14, 8); S.add(sun, sun.target);
+const hemi = new THREE.HemisphereLight('#ffffff', '#8d96a3', 1.25); S.add(hemi);
+
+// ---------------- salle de boxe ----------------
+const GYM = new THREE.Group(); S.add(GYM);
+const grass = mesh(new THREE.PlaneGeometry(400, 400), M('#5fa04a', { roughness: 1 }), 0, -.02, 0); grass.rotation.x = -Math.PI / 2;
+const floorT = tex(512, 512, (x, w) => { x.fillStyle = '#7a8088'; x.fillRect(0, 0, w, w); x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = 3; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * 128, 0); x.lineTo(i * 128, w); x.moveTo(0, i * 128); x.lineTo(w, i * 128); x.stroke(); } });
+floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(10, 7);
+const floor = mesh(new THREE.PlaneGeometry(20, 14), new THREE.MeshStandardMaterial({ map: floorT, roughness: .8 }), 0, 0, 0, GYM); floor.rotation.x = -Math.PI / 2;
+// ring : tapis bleu à bord blanc, poteaux et cordes (côtés gauche/droite/fond seulement : la caméra est devant)
+const matT = tex(512, 512, (x, w) => { x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, w); x.fillStyle = '#1f5fc8'; x.fillRect(22, 22, w - 44, w - 44); x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 6; x.beginPath(); x.arc(w / 2, w / 2, 70, 0, 7); x.stroke(); });
+const mat = mesh(new THREE.BoxGeometry(7.4, .02, 7.4), new THREE.MeshStandardMaterial({ map: matT, roughness: .7 }), 0, .01, -.6, GYM);
+const posts = [[-3.7, -4.3, '#c4281c'], [3.7, -4.3, '#0d69ac'], [-3.7, 3.1, '#f2f3f3'], [3.7, 3.1, '#f2f3f3']];
+posts.forEach(([x, z, c]) => { mesh(new THREE.CylinderGeometry(.12, .12, 1.6, 16), M(c), x, .8, z, GYM); mesh(rb(.34, .34, .34, .06), M(c), x, 1.55, z, GYM); });
+const rope = (a, b, y, c) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); const m = mesh(new THREE.CylinderGeometry(.03, .03, d, 8), M(c), (a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2, GYM); m.rotation.z = Math.PI / 2; m.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]); };
+[[.5, '#f2f3f3'], [.9, '#c4281c'], [1.3, '#f2f3f3']].forEach(([y, c]) => { rope([-3.7, -4.3], [3.7, -4.3], y, c); rope([-3.7, -4.3], [-3.7, 3.1], y, c); rope([3.7, -4.3], [3.7, 3.1], y, c); });
+// murs (pivot à la base pour qu'ils puissent tomber vers l'extérieur) + plafond
+const wallM = M('#e9e4da'), wainM = M('#3f4a5c');
+function wall(w, h, axis) { const g = new THREE.Group(); GYM.add(g); const inner = new THREE.Group(); g.add(inner);
+  if (axis === 'z') { mesh(new THREE.BoxGeometry(w, h, .3), wallM, 0, h / 2, 0, inner); mesh(new THREE.BoxGeometry(w, 1.2, .34), wainM, 0, .6, 0, inner); }
+  else { mesh(new THREE.BoxGeometry(.3, h, w), wallM, 0, h / 2, 0, inner); mesh(new THREE.BoxGeometry(.34, 1.2, w), wainM, 0, .6, 0, inner); }
+  return g; }
+const wB = wall(20, 6, 'z'); wB.position.set(0, 0, -7); const wL = wall(14, 6, 'x'); wL.position.set(-10, 0, 0); const wR = wall(14, 6, 'x'); wR.position.set(10, 0, 0);
+// fenêtres + enseigne + affiches sur le mur du fond
+const winM = M('#9fd0ff', { roughness: .15, emissive: '#bfe3ff', emissiveIntensity: .25 });
+[-7, -4.5, 4.5, 7].forEach(x => { mesh(new THREE.BoxGeometry(1.8, 1.3, .06), winM, x, 3.6, .17, wB.children[0]); mesh(new THREE.BoxGeometry(2.0, .12, .12), M('#f2f3f3'), x, 2.9, .2, wB.children[0]); });
+const signT = tex(1024, 256, (x, w, h) => { x.fillStyle = '#c4281c'; x.fillRect(0, 0, w, h); x.strokeStyle = '#fff'; x.lineWidth = 14; x.strokeRect(12, 12, w - 24, h - 24); x.fillStyle = '#fff'; x.font = '900 128px Inter'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SALLE DE BOXE', w / 2, h / 2 + 6); });
+mesh(new THREE.BoxGeometry(5.2, 1.3, .1), new THREE.MeshStandardMaterial({ map: signT, roughness: .5 }), 0, 4.3, .2, wB.children[0]);
+const gantT = tex(256, 340, (x, w, h) => { x.fillStyle = '#1d1d1f'; x.fillRect(0, 0, w, h); x.fillStyle = '#f5cd30'; x.font = '900 46px Inter'; x.textAlign = 'center'; x.fillText('BOXE', w / 2, 70); x.fillStyle = '#c4281c'; x.beginPath(); x.ellipse(w / 2, 190, 70, 85, 0, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '700 30px Inter'; x.fillText('MARDI 19H', w / 2, 315); });
+[-2.4, 2.4].forEach(x => mesh(new THREE.BoxGeometry(.9, 1.2, .04), new THREE.MeshStandardMaterial({ map: gantT, roughness: .6 }), x * 3.3, 2.3, .17, wB.children[0]));
+// sacs de frappe suspendus
+const bags = [[-7.5, -5], [7.5, -5], [-7.5, 2], [7.5, 2]].map(([x, z]) => { const g = new THREE.Group(); g.position.set(x, 6, z); GYM.add(g); mesh(new THREE.CylinderGeometry(.03, .03, 1.6, 6), M('#555'), 0, -.8, 0, g); mesh(new THREE.CylinderGeometry(.4, .4, 1.5, 20), M('#c4281c'), 0, -2.35, 0, g); mesh(new THREE.CylinderGeometry(.41, .41, .12, 20), M('#1d1d1f'), 0, -1.65, 0, g); return g; });
+// banc
+mesh(rb(2.4, .12, .6), M('#8a5a32'), -6.5, .5, 4.5, GYM); [-1, 1].forEach(s => mesh(rb(.1, .45, .5), M('#635f62'), -6.5 + s * 1.0, .23, 4.5, GYM));
+// plafond + lampes + trou (après l'explosion)
+const ceil = new THREE.Group(); GYM.add(ceil);
+const ceilM = mesh(new THREE.BoxGeometry(20, .3, 14), M('#d9d6cf', { emissive: '#8f8c86', emissiveIntensity: .6 }), 0, 6.15, 0, ceil);
+const lampM = M('#fffbe8', { emissive: '#fff4cf', emissiveIntensity: 1.2 });
+for (const x of [-5, 0, 5]) for (const z of [-4, 1]) mesh(new THREE.BoxGeometry(2.2, .12, .5), lampM, x, 5.94, z, ceil);
+const holeT = tex(256, 256, (x) => { x.translate(128, 128); x.fillStyle = '#1a1612'; x.beginPath(); for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, r = 92 + (i % 2 ? -22 : 14) + (i % 3) * 6; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); x.fillStyle = '#7fb5ea'; x.beginPath(); x.arc(0, 0, 58, 0, 7); x.fill(); });
+const hole = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshBasicMaterial({ map: holeT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); hole.rotation.x = Math.PI / 2; hole.visible = false; S.add(hole);
+const beam = new THREE.Mesh(new THREE.CylinderGeometry(.75, 1.2, 6, 24, 1, true), new THREE.MeshBasicMaterial({ color: '#fff3c8', transparent: true, opacity: .18, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); beam.visible = false; S.add(beam);
+const scorchT = tex(128, 128, (x) => { const g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(15,12,10,.9)'); g.addColorStop(.6, 'rgba(25,20,15,.55)'); g.addColorStop(1, 'rgba(25,20,15,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
+
+// ---------------- persos ----------------
+const P = makeHero(), F = makeMannequin();
+const CO = makeHero({ skin: '#c68a5c', shirt: '#c4281c', shirtDark: '#9a1e15', pants: '#1d1d1f', hair: '#22201e' });   // le coach
+{ const cap = M('#0d69ac'); mesh(rb(.54, .14, .54, .05), cap, 0, .27, -.01, CO.head); mesh(rb(.5, .04, .28, .02), cap, 0, .21, .32, CO.head); CO.hair.children.slice(3).forEach(m => m.visible = false);
+  const cord = M('#f2f3f3'); [-1, 1].forEach(s => { const c = mesh(new THREE.BoxGeometry(.025, .42, .012), cord, s * .1, 1.42, .205, CO.body); c.rotation.z = s * .38; });
+  const wh = mesh(rb(.12, .07, .06, .02), M('#c9cdd2', { metalness: .6, roughness: .3 }), 0, 1.24, .23, CO.body); }
+S.add(P.g, F.g, CO.g);
+const tooth = new THREE.Mesh(new RoundedBoxGeometry(.08, .1, .06, 2, .02), M('#fbfaf3', { roughness: .3 })); tooth.castShadow = true; S.add(tooth);
+const barrel = new THREE.Group(); S.add(barrel);
+{ const rouge = M('#c4281c', { roughness: .45 }), noir = M('#1d1d1f'); mesh(new THREE.CylinderGeometry(.42, .42, 1.1, 24), rouge, 0, .55, 0, barrel); [.12, .98].forEach(y => mesh(new THREE.CylinderGeometry(.44, .44, .08, 24), noir, 0, y, 0, barrel));
+  const t = tex(256, 128, (x) => { x.fillStyle = '#f2f3f3'; x.fillRect(0, 0, 256, 128); x.fillStyle = '#1d1d1f'; x.font = '900 92px Inter'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TNT', 128, 68); });
+  const lab = new THREE.Mesh(new THREE.CylinderGeometry(.425, .425, .42, 24, 1, true, -.9, 1.8), new THREE.MeshStandardMaterial({ map: t, roughness: .5 })); lab.position.y = .55; barrel.add(lab);
+  mesh(new THREE.CylinderGeometry(.02, .02, .25, 6), M('#e8d9b0'), .1, 1.2, 0, barrel); }
+const fuse = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(64, 64, (x) => { const g = x.createRadialGradient(32, 32, 1, 32, 32, 30); g.addColorStop(0, 'rgba(255,255,230,1)'); g.addColorStop(.4, 'rgba(255,170,40,.9)'); g.addColorStop(1, 'rgba(255,90,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }), blending: THREE.AdditiveBlending, depthWrite: false })); S.add(fuse);
+
+// ---------------- espace ----------------
+const SP = V(0, 3000, 0);
+const stars = (() => { const n = 2200, p = new Float32Array(n * 3); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < n; i++) { const v = V(r() - .5, r() - .5, r() - .5).normalize().multiplyScalar(400).add(SP); p.set([v.x, v.y, v.z], i * 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); return new THREE.Points(g, new THREE.PointsMaterial({ color: '#fff', size: 2.2, sizeAttenuation: false })); })(); S.add(stars);
+const earthT = tex(1024, 512, (x, w, h) => { x.fillStyle = '#1f6fd0'; x.fillRect(0, 0, w, h); let s = 3; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 26; i++) { x.fillStyle = ['#4b974b', '#6aa84f', '#a4bd47', '#c7a76b'][i % 4]; x.beginPath(); const cx = r() * w, cy = h * .15 + r() * h * .7; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, rr = 30 + r() * 60; x.lineTo(cx + Math.cos(a) * rr * 1.4, cy + Math.sin(a) * rr); } x.fill(); }
+  x.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < 40; i++) { x.beginPath(); x.ellipse(r() * w, r() * h, 30 + r() * 50, 8 + r() * 10, 0, 0, 7); x.fill(); } x.fillStyle = '#f2f3f3'; x.fillRect(0, 0, w, 26); x.fillRect(0, h - 26, w, 26); });
+const earth = mesh(new THREE.SphereGeometry(60, 96, 64), new THREE.MeshStandardMaterial({ map: earthT, roughness: .8 }), SP.x, SP.y - 66, SP.z - 30);
+const sat = new THREE.Group(); S.add(sat); mesh(rb(.8, .8, 1.2, .06), M('#d9b45a', { metalness: .5, roughness: .35 }), 0, 0, 0, sat); [-1, 1].forEach(s => { mesh(new THREE.BoxGeometry(1.8, .04, .9), M('#1f3f8f', { metalness: .3, roughness: .3 }), s * 1.4, 0, 0, sat); mesh(new THREE.CylinderGeometry(.03, .03, .5), M('#aaa'), s * .55, 0, 0, sat).rotation.z = Math.PI / 2; }); mesh(new THREE.CylinderGeometry(.25, .05, .3, 16), M('#e6e6e6'), 0, .5, 0, sat);
+const spaceSun = new THREE.DirectionalLight('#fff4e6', 3); spaceSun.position.copy(SP).add(V(40, 30, 40)); spaceSun.target.position.copy(SP); S.add(spaceSun, spaceSun.target); spaceSun.visible = false;
+
+// ---------------- effets ----------------
+const choc0 = makeChoc(S, { duree: .2 }), landFx = makeAtterrissage(S), choc5 = makeChoc(S), trail5 = makeTrainee(S), pDown5 = makePoussiere(S, { n: 12, duree: .6 }), pFall5 = makePoussiere(S, { n: 16, duree: .9 });
+const choc6 = makeChoc(S, { duree: .3 }), trail6 = makeTrainee(S), dent6 = makeDent(S), pFall6 = makePoussiere(S, { n: 18, duree: .9 }), ko = makeEtoilesKO(S);
+const expl = makeExplosion(S, { taille: 1.25 }), blocs = makeDebris(S, { n: 16, couleurs: ['#c4281c', '#1d1d1f', '#f2f3f3', '#d9d6cf'], taille: .2, seed: 23 }), etin = makeEtincelles(S, { n: 8 }), pWall = makePoussiere(S, { n: 30, duree: 1.4, couleur: '#e3ddd0' }), pWall2 = makePoussiere(S, { n: 30, duree: 1.4, couleur: '#e3ddd0' });
+const scorch = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshBasicMaterial({ map: scorchT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 })); scorch.rotation.x = -Math.PI / 2; S.add(scorch);
+
+// ---------------- ancres (mots de la voix) ----------------
+const WD = window.WORDS; const nrm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const wq = (t, n = 0) => { let c = 0; for (const w of WD) if (nrm(w[0]) === t) { if (c++ === n) return w[1]; } throw new Error('mot ' + t); };
+const A = { si: wq('si'), tu: wq('tu', 1), pich: wq('pichenette'), et: wq('et'), saut: wq('sauter'), plaf: wq('plafond'), lui4: wq('lui', 2), bal: wq('balayette'), un: wq('un'), upp: wq('uppercut'), dent: wq('dent'), alors: wq('alors'),
+  et2: wq('et', 1), baril: wq('baril'), tnt: wq('tnt'), orb: wq('orbite'), sinon: wq('sinon'), sans: wq('sans'), sans2: wq('sans', 1) };
+A.flick = A.pich + .12; A.fall = A.saut + .22; A.boom = A.tnt + .42;
+window.__A = A;
+// découpage en plans
+const SEG = [['intro', 0, A.si], ['coach', A.si, A.tu - .08], ['pich', A.tu - .08, A.et - .04], ['evil', A.et - .04, A.saut - .02], ['plafond', A.saut - .02, A.lui4 - .06], ['bal', A.lui4 - .06, A.un - .05],
+  ['upp', A.un - .05, A.alors - .06], ['dent', A.alors - .06, A.et2 - .06], ['tnt', A.et2 - .06, A.orb - .12], ['espace', A.orb - .12, A.sinon - .25], ['apres', A.sinon - .25, A.sans2 - .08], ['ruine', A.sans2 - .08, 99]];
+const segAt = t => SEG.find(s => t >= s[1] && t < s[2]) || SEG[SEG.length - 1];
+
+// ---------------- animations réutilisées : balayette ----------------
+const B = { DOWN0: .15, DOWN: .45, SW0: .42, SW1: .78, UP0: 1.45, UP: 1.85, HX0: -1.75, HX: -1.3, A0: -1.25, A1: Math.PI / 2 + .45 };
+const legAngle = l => lerp(B.A0, B.A1, ei((l - B.SW0) / (B.SW1 - B.SW0)) * .35 + ez((l - B.SW0) / (B.SW1 - B.SW0)) * .65);
+function balHero(l) { const d = sm((l - B.DOWN0) / (B.DOWN - B.DOWN0)) * (1 - sm((l - B.UP0) / (B.UP - B.UP0))), ext = sm((l - B.DOWN0) / (B.DOWN - B.DOWN0)) * (1 - sm((l - B.UP0 + .05) / (B.UP - B.UP0 - .05)));
+  const a = l < B.SW0 ? B.A0 : legAngle(l);
+  return { x: lerp(B.HX0, B.HX, ez((l - B.DOWN0) / (B.DOWN - B.DOWN0))), z: 0, ry: RIGHT, face: 'angry', rx: .22 * d, open: l > B.SW0 && l < B.SW1 + .1 ? .7 : 0,
+    pose: { lr: 1.5 * d, llz: -1.5 * ext, lly: a * ext, arx: -.65 * d, arz: .15 * d, alx: -.65 * d, alz: -.15 * d, hx: -.15 * d } }; }
+const balFoot = l => { place(P, balHero(l)); return worldOf(P.legL, 0, -.7, 0); }, balKnee = l => { place(P, balHero(l)); return worldOf(P.legL, 0, -.3, 0); };
+let B_HIT = B.SW0; for (let l = B.SW0; l < B.SW1; l += .002) if (legAngle(l) >= Math.PI / 2 - .08) { B_HIT = l; break; }
+const B_HP = balFoot(B_HIT), B_WX = B_HP.x + .3, B_FALL = B_HIT + .5, B_PUSH = 1.05, B_OFF = A.bal + .05 - B_HIT;
+function balDummy(l) { const f = { x: B_WX, z: 0, ry: LEFT, face: 'neutral', pose: {} };
+  if (l < B_HIT - .3) return ['sol', f]; if (l < B_HIT) return ['sol', { ...f, face: 'scared' }];
+  if (l < B_FALL) { const u = (l - B_HIT) / (B_FALL - B_HIT); return ['air', { cx: B_WX + B_PUSH * ez(u), cy: lerp(1.0, .27, ei(u)) + .55 * Math.sin(Math.PI * u), cz: 0, ry: LEFT, rx: -Math.PI / 2 * ez(u * 1.3), face: 'shocked', open: .9, pose: { alz: -.4 - .8 * Math.sin(u * Math.PI), arz: .4 + .8 * Math.sin(u * Math.PI), alx: -1.2 * u, arx: -1.2 * u } }]; }
+  const k = l - B_FALL, b = k < .2 ? Math.sin(k / .2 * Math.PI) * .07 : 0; return ['air', { cx: B_WX + B_PUSH, cy: .27 + b, cz: 0, ry: LEFT, rx: -Math.PI / 2, face: 'dizzy', open: .3, pose: { alz: -1.2, arz: 1.2 } }]; }
+
+// ---------------- animations réutilisées : uppercut ----------------
+const U = { CROUCH: .5, RISE: .62, HX: -.7 };
+function uppHero(l) { const p = { x: U.HX, z: 0, ry: RIGHT, face: 'angry', pose: {} };
+  const c = sm(l / U.CROUCH), r = clamp((l - U.RISE) / .2), er = ez(r), land = sm((l - U.RISE - .42) / .15);
+  p.rx = lerp(0, .38, c) * (1 - er) + lerp(0, -.22, er) * (1 - land * .8); p.lift = Math.max(0, .42 * Math.sin(Math.PI * clamp((l - U.RISE) / .45)));
+  const leg = c * (1 - er);
+  p.pose = { ll: -.55 * leg - .25 * er * (1 - land), lr: .45 * leg + .35 * er * (1 - land), alx: lerp(lerp(0, .7, c), -2.95, er), alz: lerp(0, .45, c) * (1 - er) + .05, arx: lerp(0, -.85, c) * (1 - land * .4), arz: -.1 * c, hx: lerp(0, .15, c) * (1 - er) };
+  p.open = l > U.RISE && l < U.RISE + .3 ? .8 : 0;
+  if (l > U.RISE + .7) { p.face = 'evil'; const k = sm((l - U.RISE - .7) / .3); p.pose.alx = lerp(-2.95, -3.0, k); p.pose.alz = lerp(.05, -.2, k); p.pose.arx = lerp(p.pose.arx, 0, k); p.rx = lerp(p.rx, 0, k); p.ry = lerp(RIGHT, .35, sm((l - U.RISE - .75) / .35)); p.open = 0; }
+  return p; }
+const uFist = l => { place(P, uppHero(l)); return worldOf(P.armL, 0, -.62, 0); }, uElbow = l => { place(P, uppHero(l)); return worldOf(P.armL, 0, -.3, 0); };
+const CHIN = 1.62; let U_HIT = U.RISE; for (let l = U.RISE; l < U.RISE + .3; l += .002) if (uFist(l).y >= CHIN) { U_HIT = l; break; }
+const U_FH = uFist(U_HIT), U_WX = U_FH.x + .38, U_WZ = U_FH.z, VY = 6.2, VX = .75, U_LAND = (VY + Math.sqrt(VY * VY + 4 * 4.9 * .73)) / (2 * 4.9), U_OFF = A.upp + .2 - U_HIT;
+function uppDummy(l) { const f = { x: U_WX, z: U_WZ, ry: LEFT, face: 'nervous', pose: {} };
+  if (l < U_HIT) return ['sol', { ...f, face: l > U.CROUCH ? 'scared' : 'nervous' }];
+  const u = l - U_HIT;
+  if (u < U_LAND) { const k = u / U_LAND; return ['air', { cx: U_WX + VX * u, cy: 1.0 + VY * u - 4.9 * u * u, cz: U_WZ, ry: LEFT, rx: -(2 * Math.PI + Math.PI / 2) * (k * .55 + sm(k) * .45), face: u < .15 ? 'pain' : 'dizzy', open: .9,
+    pose: { hx: -.5 * Math.sin(Math.PI * Math.min(1, u / .3)), alz: -.6 - .5 * Math.sin(u * 13), arz: .6 + .5 * Math.sin(u * 13 + 1), ll: .35 * Math.sin(u * 11), lr: -.35 * Math.sin(u * 11) } }]; }
+  const a = u - U_LAND, b = a < .2 ? Math.sin(a / .2 * Math.PI) * .09 : 0;
+  return ['air', { cx: U_WX + VX * U_LAND, cy: .27 + b, cz: U_WZ, ry: LEFT, rx: -Math.PI / 2, face: 'dizzy', open: .3, pose: { alz: -1.3, arz: 1.3 } }]; }
+
+// ---------------- mise en scène par plan ----------------
+const setCam = (cam, pos, look, fov) => { cam.position.copy(pos); if (!cam.__keepUp) {} cam.lookAt(look); cam.fov = fov; cam.updateProjectionMatrix(); };
+const cam = new THREE.PerspectiveCamera(40, W_ / H_, .05, 2000);
+const COACH = { x: -4.7, z: .6 };
+const coachIdle = (t, face = 'neutral', extra = {}) => place(CO, { x: COACH.x, z: COACH.z, ry: .9, face, pose: { alx: -.9, alz: .55, arx: -.9, arz: -.55, ...extra } });   // bras croisés
+const talk = (t, a, b) => t >= a && t <= b ? .25 + .75 * Math.abs(Math.sin(t * 24)) : 0;
+const BAR = V(1.25, 0, -.35);
+const DUMMY_FLY = t => { const u = t - A.boom; return V(.45 + .3 * u, 1.0 + 15 * u - 4.9 * u * u, 0); };
+
+function scene(t) {
+  const [name, t0, t1] = segAt(t), u = t - t0, len = Math.min(t1, DUR) - t0, k = clamp(u / len);
+  // défauts
+  GYM.visible = true; S.background = skyT; stars.visible = earth.visible = sat.visible = false; spaceSun.visible = false; sun.visible = hemi.visible = true; S.environment.mapping = S.environment.mapping;
+  P.g.visible = F.g.visible = CO.g.visible = true; F.g.scale.set(1, 1, 1); tooth.visible = false; barrel.visible = false; fuse.visible = false; hole.visible = beam.visible = false; scorch.visible = false;
+  wB.rotation.set(0, 0, 0); wL.rotation.set(0, 0, 0); wR.rotation.set(0, 0, 0); ceil.visible = true;
+  const Z = V(0, -50, 0); [choc0, choc5, choc6].forEach(f => f.update(-1, Z, 1, cam)); [landFx, pDown5, pFall5, pFall6, pWall, pWall2, blocs, etin].forEach(f => f.update(-1, Z, 1)); trail5.update([], 0); trail6.update([], 0); dent6.update(-1, Z, Z); expl.update(-1, Z);
+  cam.up.set(0, 1, 0); let pos, look, fov = 40, kos = false, koHead = null;
+  coachIdle(t);
+  if (name === 'intro') {
+    place(P, { x: -1.0, z: 0, ry: RIGHT - .25, face: 'happy', pose: { alx: -.5, alz: -.2, arx: -.5, arz: .2 } });   // garde
+    place(F, { x: .7, z: 0, ry: LEFT + .25, face: 'neutral' });
+    pos = V(lerp(2.0, 1.2, sm(k)), lerp(2.8, 2.0, sm(k)), lerp(8.6, 6.0, sm(k))); look = V(-.15, 1.25, -.3); fov = 42;
+  } else if (name === 'coach') {
+    place(P, { x: -1.0, z: 0, ry: RIGHT - .25, face: 'neutral' }); place(F, { x: .7, z: 0, ry: LEFT + .25, face: 'neutral' });
+    const o = talk(t, A.si, A.tu - .3); place(CO, { x: COACH.x, z: COACH.z, ry: RIGHT - .35, face: 'happy', open: o, pose: { arx: -2.75 - .12 * Math.sin(t * 9), arz: -.1, alx: .1, alz: .08 } });   // doigt levé, il donne la consigne
+    const h = worldOf(CO.head, 0, 0, 0); pos = h.clone().add(V(lerp(2.5, 2.2, k), lerp(.05, .08, k), lerp(1.5, 1.3, k))); look = h.clone().add(V(0, -.3, 0)); fov = 40;
+  } else if (name === 'pich') {
+    const fl = clamp((t - (A.flick - .25)) / .25), back = sm((t - A.flick - .35) / .3), hit = t - A.flick;
+    place(P, { x: -.62, z: 0, ry: RIGHT, face: hit > 0 ? 'proud' : 'smirk', pose: { alx: lerp(0, -1.95, ez(fl)) * (1 - back), alz: -.08 } });
+    const spring = hit > 0 ? Math.exp(-hit * 6) * Math.sin(hit * 22) : 0;
+    place(F, { x: .3, z: 0, ry: LEFT, face: hit > 0 && hit < .5 ? 'surprised' : 'neutral', open: .3, pose: { hx: -.35 * spring }, rx: -.05 * spring });
+    choc0.update(hit, worldOf(F.head, 0, -.05, .2), .22, cam);
+    const m = V(-.15, 1.35, 0); pos = m.clone().add(V(lerp(1.0, .8, k), lerp(.35, .3, k), lerp(5.0, 4.4, k))); look = m; fov = 40;
+  } else if (name === 'evil') {
+    place(P, { x: -.62, z: 0, ry: RIGHT, face: 'evil', pose: { arx: .15, alx: .15, alz: -.1, arz: .1 } }); place(F, { x: .3, z: 0, ry: LEFT, face: 'nervous' });
+    const h = worldOf(P.head, 0, 0, 0); F.g.visible = false; pos = h.clone().add(V(lerp(2.2, 1.9, k), .1, lerp(2.4, 2.1, k))); look = h.clone().add(V(0, -.2, 0)); fov = 38;
+  } else if (name === 'plafond') {
+    const FX = .3, top = 2.12; const tl = t - A.fall, H0 = 3.85, T_F = Math.sqrt(2 * (H0 - top) / 9.8), landed = tl >= T_F, a = tl - T_F;
+    const sq = landed ? 1 - .45 * ez(a / .08) + .08 * Math.exp(-a * 5) * Math.sin(a * 30) : 1;
+    F.g.scale.set(1 + (1 - sq) * .35, sq, 1 + (1 - sq) * .35);
+    place(F, { x: FX, z: 0, ry: LEFT + .5, face: landed ? 'pain' : (tl > -.15 ? 'scared' : 'nervous'), open: .6 });
+    const feetY = landed ? top * sq : (tl < 0 ? H0 : H0 - 4.9 * tl * tl);
+    place(P, { x: FX, z: 0, ry: RIGHT + .3, lift: feetY, face: landed ? 'evil' : 'evil', pose: landed ? { alx: -2.9, alz: -.3, arx: -2.9, arz: .3, ll: -.2, lr: .15 } : { alx: -3.0, arx: -3.0, alz: -.15, arz: .15, ll: -.15 * Math.sin(t * 20), lr: .15 * Math.sin(t * 20) } });
+    landFx.update(a, V(FX, 0, 0), 1.3);
+    pos = V(2.6, 1.5, 6.0); look = V(FX - .2, landed ? lerp(3.3, 2.4, clamp(a / .4)) : 3.6, 0); fov = 54;
+    pos.add(tremblement(a, .14, .4));
+  } else if (name === 'bal') {
+    const l = t - B_OFF, hb = balHero(l), tr = []; if (l > B.SW0 && l < B.SW1 + .12) for (let i = 9; i >= 0; i--) { const tt = Math.max(B.SW0, l - i * .014); tr.push([balKnee(tt), balFoot(tt)]); }
+    place(P, hb); trail5.update(tr, l > B.SW0 + .04 && l < B.SW1 + .12 ? 1 - sm((l - B.SW1) / .12) : 0);
+    const [m, s] = balDummy(l); (m === 'sol' ? place : placeFree)(F, s);
+    const kk = sm((l - B_FALL - .1) / 1.0), MID = (B.HX + B_WX) / 2;
+    pos = V(lerp(MID + .5, MID + 1.15, kk), lerp(2.5, 2.4, kk), lerp(6.4, 8.6, kk)); look = V(lerp(MID + .05, MID + .95, kk), lerp(1.1, 1.0, kk), 0); fov = 40;
+    pos.add(tremblement(l - B_FALL, .06, .25));
+    choc5.update(l - B_HIT, B_HP.clone().add(V(.1, .1, .25)), .45, cam); pDown5.update(l - B.DOWN + .05, V(B.HX, 0, 0), .8); pFall5.update(l - B_FALL, V(B_WX + B_PUSH, 0, 0), 1.1);
+  } else if (name === 'upp') {
+    const l = t - U_OFF, tr = []; if (l > U.RISE && l < U_HIT + .16) for (let i = 7; i >= 0; i--) { const tt = Math.max(U.RISE, l - i * .012); tr.push([uElbow(tt), uFist(tt)]); }
+    place(P, uppHero(l)); trail6.update(tr, l > U.RISE + .03 && l < U_HIT + .16 ? 1 - sm((l - U_HIT) / .16) : 0);
+    const [m, s] = uppDummy(l); (m === 'sol' ? place : placeFree)(F, s); F.g.updateMatrixWorld(true); const body = worldOf(F.spin, 0, 0, 0);
+    const uu = l - U_HIT, up = sm(uu / .35) * (1 - sm((uu - U_LAND + .35) / .4)), MID = (U.HX + U_WX) / 2, END = (U.HX + U_WX + VX * U_LAND) / 2 + .25;
+    if (uu < 0) { pos = V(MID - .4, 1.45, lerp(8.4, 7.8, sm(l / U_HIT))); look = V(MID, 1.2, .2); }
+    else { const fall = sm((uu - U_LAND + .3) / .6), mm = sm(uu / 1.0); pos = V(lerp(MID - .4, END - .2, mm), lerp(1.35, 1.7, mm) + up * (body.y - 1.2) * .6, lerp(7.8, 10.6, sm(uu / .7))); look = V(lerp(MID, END, mm), lerp(1.2, .9, fall) + up * (body.y - 1.2) * .85, .2); }
+    pos.add(tremblement(uu, .05, .2)).add(tremblement(uu - U_LAND, .06, .25)); fov = 38;
+    choc6.update(uu, V(U_FH.x + .2, U_FH.y + .05, U_FH.z + .3), .65, cam); dent6.update(uu - .02, V(U_WX - .25, CHIN + .05, U_WZ + .1), V(1.6, 4.2, .9)); pFall6.update(uu - U_LAND, V(U_WX + VX * U_LAND, 0, U_WZ), 1.2);
+    kos = uu > U_LAND + .2; koHead = worldOf(F.head, 0, 0, 0);
+  } else if (name === 'dent') {
+    // gros plan : le mannequin K.O. sur le dos, perplexe ; la dent par terre devant la caméra
+    placeFree(F, { cx: .6, cy: .27, cz: 0, ry: LEFT, rx: -Math.PI / 2, face: 'confused', pose: { alz: -1.3, arz: 1.3, hx: -.25 * sm(u / .4) } });
+    place(P, { x: -2.0, z: .3, ry: .6, face: 'innocent', pose: {} });
+    const h = worldOf(F.head, 0, 0, 0); tooth.visible = true; tooth.position.set(h.x - .1, .05, h.z + .55); tooth.rotation.set(0, 1.1, 0);
+    pos = h.clone().add(V(lerp(-1.5, -1.3, k), lerp(3.0, 2.7, k), .3)); look = h.clone().add(V(-.15, 0, .2)); fov = 40; cam.up.set(1, 0, 0);
+  } else if (name === 'tnt') {
+    const tb = t - A.boom; barrel.visible = tb < 0; barrel.position.copy(BAR);
+    fuse.visible = tb < 0 && t > A.baril - .2; fuse.position.copy(BAR).add(V(.1, 1.36, 0)); fuse.scale.setScalar(.22 + .08 * Math.sin(t * 50)); etin.update(((t * 4) % 1) * .3, fuse.position, V(0, .4, 0));
+    if (tb < 0) place(F, { x: .45, z: 0, ry: LEFT + .4, face: 'dizzy', open: .3, pose: { alz: -.25 + .1 * Math.sin(t * 6), arz: .25 }, rz: .08 * Math.sin(t * 4) });
+    else { const d = DUMMY_FLY(t); placeFree(F, { cx: d.x, cy: d.y, cz: d.z, ry: LEFT, rx: tb * 7, rz: tb * 3, face: 'shocked', open: 1, pose: { alx: -2.9, arx: -2.9, alz: -.6, arz: .6, ll: .4 * Math.sin(tb * 20), lr: -.4 * Math.sin(tb * 20) } }); F.g.visible = d.y < 6.3; }
+    // le perso allume la mèche puis part en courant vers la gauche
+    const run = clamp((t - A.tnt) / .55), xr = lerp(-.4, -3.6, ez(run)), A2 = allure(t * 3.2, run > 0 && run < 1 ? 5.5 : 0);
+    if (t < A.tnt) place(P, { x: -.4, z: .2, ry: RIGHT, face: 'evil', pose: { arx: -1.4, arz: .2 } });
+    else if (tb < 0) place(P, { x: xr, z: .2, ry: LEFT, face: 'evil', ...A2 });
+    else place(P, { x: xr, z: .2, ry: lerp(LEFT, .3, sm(tb / .3)), face: 'surprised', open: .7, pose: { alx: -2.0, alz: .5, arx: -2.0, arz: -.5 }, rx: -.15 });
+    expl.update(tb, BAR.clone().add(V(0, .6, 0))); blocs.update(tb, BAR, 1.3); scorch.visible = tb > 0; scorch.position.set(BAR.x, .012, BAR.z);
+    const fl = tb > 0 ? Math.max(0, DUMMY_FLY(t).y) : 0;
+    pos = V(.2, 1.8 + Math.min(fl, 6) * .25, 8.2 + clamp(tb / .5) * 1.4); look = V(-.2, 1.3 + Math.min(fl, 6.4) * .75, 0); fov = 42;
+    pos.add(tremblement(tb, .3, .7));
+    if (tb > .38) { hole.visible = true; hole.position.set(.6, 5.99, 0); }
+  } else if (name === 'espace') {
+    GYM.visible = false; S.background = new THREE.Color('#03040a'); stars.visible = earth.visible = sat.visible = true; spaceSun.visible = true; sun.visible = false; hemi.visible = false; P.g.visible = CO.g.visible = false;
+    placeFree(F, { cx: SP.x, cy: SP.y, cz: SP.z, ry: u * .8, rx: u * 1.6, rz: .3, face: 'shocked', open: .8, pose: { alx: -2.9, arx: -2.9, alz: -.7, arz: .7, ll: -.3, lr: .3 } });
+    sat.position.copy(SP).add(V(lerp(-4, 3, k), 2.4, -6)); sat.rotation.set(.3, u * .5, .2); earth.rotation.y = u * .05;
+    pos = SP.clone().add(V(lerp(3.0, 2.5, k), lerp(1.2, .9, k), lerp(8.0, 7.0, k))); look = SP.clone().add(V(-.3, .2, 0)); fov = 46;
+    hemi.visible = true; hemi.intensity = .35;
+  } else if (name === 'apres') {
+    hemi.intensity = 1.25; hole.visible = beam.visible = true; hole.position.set(.6, 5.99, 0); beam.position.set(.6, 3, 0); scorch.visible = true; scorch.position.set(BAR.x, .012, BAR.z);
+    F.g.visible = false; expl.update(t - A.boom, BAR.clone().add(V(0, .6, 0))); blocs.update(t - A.boom, BAR, 1.3);
+    place(P, { x: -.6, z: .5, ry: .25, face: 'innocent', pose: { arx: .25, alx: .25, arz: -.15, alz: .15 }, rz: .03 * Math.sin(t * 3) });
+    place(CO, { x: -2.0, z: -.2, ry: .55, face: t > A.sans - .1 ? 'shocked' : 'surprised', open: .6, pose: { alx: -2.4, alz: .4, arx: -2.4, arz: -.4 } });   // mains sur la tête
+    pos = V(lerp(.4, .2, k), lerp(1.9, 1.8, k), lerp(7.0, 6.2, k)); look = V(-1.0, 1.4, 0); fov = 44;
+  } else {   // ruine : les murs tombent vers l'extérieur, le plafond est parti
+    hemi.intensity = 1.25; ceil.visible = false; scorch.visible = true; scorch.position.set(BAR.x, .012, BAR.z); F.g.visible = false;
+    const fk = t - A.sans2 - .05, fallW = c => { const x = clamp(c / .7); return Math.PI / 2 * (x * x) - (x >= 1 ? 0 : 0); };
+    const bounce = c => c > .7 ? .05 * Math.exp(-(c - .7) * 8) * Math.abs(Math.sin((c - .7) * 18)) : 0;
+    wB.rotation.x = -(fallW(fk) - bounce(fk)); wL.rotation.z = fallW(fk - .08) - bounce(fk - .08); wR.rotation.z = -(fallW(fk - .14) - bounce(fk - .14));
+    pWall.update(fk - .7, V(0, 0, -7.5), 3.2); pWall2.update(fk - .78, V(-9, 0, 0), 3.2);
+    place(P, { x: -.6, z: .5, ry: .2, face: 'innocent', pose: { arx: .25, alx: .25, arz: -.15, alz: .15 } });
+    place(CO, { x: -2.0, z: -.2, ry: .55, face: 'sob', pose: { alx: -.3, alz: .2, arx: -.3, arz: -.2 } });
+    const kk = sm(clamp((t - t0) / 2.0)); pos = V(lerp(.2, 1.5, kk), lerp(1.8, 7.5, kk), lerp(6.2, 17, kk)); look = V(lerp(-1.0, -.6, kk), lerp(1.6, 1.2, kk), lerp(0, -1.5, kk)); fov = 44;
+    pos.add(tremblement(fk - .7, .12, .5));
+  }
+  ko.update(t, koHead || V(0, -9, 0), kos);
+  setCam(cam, pos, look, fov);
+  const tgt = name === 'espace' ? SP : look; sun.target.position.set(tgt.x, 0, tgt.z); sun.position.set(tgt.x + 4, 14, tgt.z + 8);
+}
+
+// ---------------- habillage 2D (bandeaux + sous-titres) ----------------
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function banner(g, kind, title, sub, t, t0, icon, yc) {
+  const col = { black: '#14161a', green: '#169a4c', orange: '#e8631b', red: '#d6372b', blue: '#2F5BFF' }[kind]; const k = clamp((t - t0) / .18); if (k <= 0) return; const s = .82 + .18 * ez(k) * (1 + .12 * Math.sin(k * 3.14));
+  g.save(); g.globalAlpha = k; g.translate(540, yc); g.scale(s, s); g.font = '900 46px Inter'; const tw = g.measureText(title).width; const w = Math.max(tw + (icon ? 76 : 0) + 64, 240), h = sub ? 96 : 80;
+  g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 14; g.shadowOffsetY = 6; rr(g, -w / 2, -h / 2, w, h, 22); g.fillStyle = col; g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.stroke();
+  const off = icon ? 26 : 0; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(title, off, sub ? -9 : 2);
+  if (sub) { g.font = '700 17px Inter'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(sub, off, 28); }
+  if (icon) { const x = -tw / 2 + off - 30; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, sub ? -9 : 2, 17, 0, 7); g.fill(); g.fillStyle = col; g.font = '900 24px Inter'; g.fillText(icon, x, sub ? -8 : 3); }
+  g.restore();
+}
+function overlay(g, t) {
+  if (t >= A.et - .04 && t < A.saut - .02) { const k = sm(clamp((t - (A.et - .04)) / .15)); g.fillStyle = `rgba(210,40,30,${.26 * k})`; g.fillRect(0, 0, W_, H_); }
+  if (t >= A.boom && t < A.boom + .25) { const k = (t - A.boom) / .25; g.fillStyle = `rgba(255,236,200,${.75 * (1 - k)})`; g.fillRect(0, 0, W_, H_); }
+  const BY = 285, b = (a, z, ...r) => { if (t >= a && t < z) banner(g, ...r, t, a, r[3] ?? 0, BY); };
+  const bn = (a, z, kind, title, sub, icon) => { if (t >= a && t < z) banner(g, kind, title, sub, t, a, icon, BY); };
+  bn(0, A.si - .05, 'black', 'TU SAVAIS QUE…', 'À LA BOXE');
+  bn(A.si - .05, A.tu - .1, 'black', '« TAPE LE MANNEQUIN »', 'LE COACH');
+  bn(A.tu - .1, A.et - .04, 'green', 'PETITE PICHENETTE', 'RÉPONSE RECOMMANDÉE', '✓');
+  bn(A.et - .04, A.saut - .02, 'orange', 'MAUVAISE RÉPONSE', 'COMBO EN CHARGEMENT…', '!');
+  bn(A.saut - .02, A.lui4 - .06, 'red', 'SAUT DU PLAFOND', 'COMBO ×1');
+  bn(A.lui4 - .06, A.un - .05, 'red', 'BALAYETTE', 'COMBO ×2');
+  bn(A.un - .05, A.alors - .06, 'red', 'UPPERCUT', 'COMBO ×3');
+  bn(A.alors - .06, A.et2 - .06, 'black', 'IL AVAIT PAS DE DENTS', 'MYSTÈRE TOTAL', '?');
+  bn(A.et2 - .06, A.orb - .12, 'red', 'BARIL DE TNT', 'COMBO ×4');
+  bn(A.orb - .12, A.sinon - .25, 'blue', "DIRECTION : L'ORBITE", 'COMBO ×5');
+  bn(A.sans - .1, 99, 'red', 'SANS MANNEQUIN', 0, '×');
+  if (t >= A.sans2 - .05) banner(g, 'red', 'SANS SALLE DE BOXE', 0, t, A.sans2 - .05, '×', BY + 104);
+  // sous-titres mot par mot
+  let cur = null; for (let i = 0; i < WD.length; i++) { const w = WD[i], nx = WD[i + 1]; const end = nx ? Math.min(Math.max(w[2], w[1] + .2), nx[1]) : w[2] + .5; if (t >= w[1] && t < end) cur = w; }
+  if (cur) { g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 66px Inter'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = '#000'; g.strokeText(cur[0], 540, 1215); g.fillStyle = cur[3] || '#fff'; g.fillText(cur[0], 540, 1215); g.restore(); }
+}
+window.renderFrame = t => { scene(t); R.render(S, cam); oc.globalAlpha = 1; oc.drawImage(gl, 0, 0, W_, H_); overlay(oc, t); };
+window.DURATION = DUR; window.READY = true;
+</script></body></html>
