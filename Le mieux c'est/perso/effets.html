@@ -8,12 +8,12 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { makeStudio, place, placeFree, clamp, lerp, sm, ez, RIGHT, LEFT, worldOf } from './studio.js';
 import { makeHero } from './hero.js';
-import { makeServeur } from './serveur.js';
+import { makeMannequin } from './mannequin.js';
 import { makeChoc, makePoussiere, makeEtoilesKO, makeTrainee } from './effets-coups.js';
 import { makeExplosion } from './effets-explosion.js';
 import { makeDecollage, makeAtterrissage, makeEtincelles, makeDebris, makeLignesVitesse, tremblement } from './effets-roblox.js';
 const { R, sc, cam, sun } = makeStudio({ ombre: 7 });
-const P = makeHero(), F = makeServeur(); sc.add(P.g, F.g);
+const P = makeHero(), F = makeMannequin(); sc.add(P.g, F.g);
 
 // baril TNT
 const baril = new THREE.Group(); sc.add(baril);

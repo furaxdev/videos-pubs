@@ -6,10 +6,10 @@
 import * as THREE from 'three';
 import { makeStudio, place, placeFree, clamp, lerp, sm, ez, ei, RIGHT, LEFT, worldOf } from './studio.js';
 import { makeHero } from './hero.js';
-import { makeServeur } from './serveur.js';
+import { makeMannequin } from './mannequin.js';
 import { makeChoc, makePoussiere, makeEtoilesKO, makeTrainee, makeDent } from './effets-coups.js';
 const { R, sc, cam } = makeStudio();
-const P = makeHero(), F = makeServeur(); sc.add(P.g, F.g);
+const P = makeHero(), F = makeMannequin(); sc.add(P.g, F.g);
 const choc = makeChoc(sc, { duree: .3 }), pFall = makePoussiere(sc, { n: 18, duree: .9 }), pHero = makePoussiere(sc, { n: 10, duree: .5 }), ko = makeEtoilesKO(sc), trail = makeTrainee(sc), dent = makeDent(sc);
 
 // temps clés : CROUCH (accroupi) → RISE (détente) → HIT (poing au menton) → retombée du perso, vol du serveur

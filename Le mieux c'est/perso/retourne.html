@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { makeHero } from './hero.js';
-import { makeServeur } from './serveur.js';
+import { makeMannequin } from './mannequin.js';
 const W = 720, H = 1280, cv = document.getElementById('c'), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
 R.setPixelRatio(1); R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
 const sc = new THREE.Scene(); sc.background = new THREE.Color('#dfe6ee');
@@ -18,7 +18,7 @@ const pc = document.createElement('canvas'); pc.width = pc.height = 512; const x
 for (let i = 0; i < 8; i++) { x2.fillStyle = ['#b7895b', '#ad7f52', '#bf9163', '#a8794d'][i % 4]; x2.fillRect(0, i * 64, 512, 64); x2.fillStyle = 'rgba(0,0,0,.25)'; x2.fillRect(0, i * 64, 512, 3); }
 const ft = new THREE.CanvasTexture(pc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(4, 4); ft.colorSpace = THREE.SRGBColorSpace;
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ map: ft, roughness: .8 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
-const P = makeHero(), F = makeServeur(); sc.add(P.g, F.g);
+const P = makeHero(), F = makeMannequin(); sc.add(P.g, F.g);
 // poussière à l'impact
 const dust = []; for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), new THREE.MeshStandardMaterial({ color: '#efe6da', roughness: 1, transparent: true })); sc.add(m); dust.push(m); }
 const cam = new THREE.PerspectiveCamera(34, W / H, .05, 60);

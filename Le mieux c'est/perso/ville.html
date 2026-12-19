@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { makeVille, VILLE } from './ville.js';
 import { makeHero } from './hero.js';
-import { makeServeur } from './serveur.js';
+import { makeMannequin } from './mannequin.js';
 import { place, clamp, lerp, sm } from './studio.js';
 const W = 720, H = 1280, R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
 R.setPixelRatio(1); R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
@@ -21,7 +21,7 @@ sc.add(new THREE.HemisphereLight('#dceeff', '#8a9a7a', 1.15));
 const V = makeVille(sc); const E = V.E, roadC = V.roadC, blockC = V.blockC, LL = VILLE.L;   // coordonnées monde (ville agrandie ×E)
 const cw = c => c.g.position.clone().multiplyScalar(E);
 // persos devant le resto
-const P = makeHero(), F = makeServeur(); sc.add(P.g, F.g);
+const P = makeHero(), F = makeMannequin(); sc.add(P.g, F.g);
 const RS = V.lieux.resto; const fwd = new THREE.Vector3(Math.sin(RS.ry + Math.PI), 0, Math.cos(RS.ry + Math.PI));   // vers la rue
 const side = new THREE.Vector3(fwd.z, 0, -fwd.x);
 const cam = new THREE.PerspectiveCamera(40, W / H, .5, 5000);

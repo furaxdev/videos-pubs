@@ -8,10 +8,10 @@
 import * as THREE from 'three';
 import { makeStudio, place, placeFree, clamp, lerp, sm, ez, ei, RIGHT, LEFT, worldOf } from './studio.js';
 import { makeHero } from './hero.js';
-import { makeServeur } from './serveur.js';
+import { makeMannequin } from './mannequin.js';
 import { makeChoc, makePoussiere, makeEtoilesKO, makeTrainee } from './effets-coups.js';
 const { R, sc, cam } = makeStudio();
-const P = makeHero(), F = makeServeur(); sc.add(P.g, F.g);
+const P = makeHero(), F = makeMannequin(); sc.add(P.g, F.g);
 const choc = makeChoc(sc), pDown = makePoussiere(sc, { n: 12, duree: .6 }), pFall = makePoussiere(sc, { n: 16, duree: .9 }), ko = makeEtoilesKO(sc), trail = makeTrainee(sc);
 
 // temps clés
