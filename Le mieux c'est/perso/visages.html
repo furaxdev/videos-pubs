@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// Planche des 40 visages (têtes du perso, légèrement de 3/4) — node visages-planche.js → visages.png
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeHero, VISAGES } from './hero.js';
+const W = 1080, H = 1920, R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W, H, false); R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#eef2f7');
+sc.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const sun = new THREE.DirectionalLight('#fff3e2', 2.4); sun.position.set(2, 3, 5); sc.add(sun); sc.add(new THREE.HemisphereLight('#ffffff', '#9aa3ad', 1.1));
+const COLS = 5, ROWS = 8, DX = 1.08, DY = 1.17, VW = COLS * DX, VH = VW * H / W;
+const cam = new THREE.OrthographicCamera(-VW / 2, VW / 2, VH / 2, -VH / 2, .1, 50); cam.position.set(0, 0, 10);
+function label(t) { const c = document.createElement('canvas'); c.width = 512; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#1d1d1f'; x.font = '700 58px Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, 256, 50);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true })); s.scale.set(1.0, .1875, 1); return s; }
+const shirts = ['#2F5BFF', '#2F5BFF', '#2F5BFF'];
+VISAGES.forEach((v, i) => {
+  const P = makeHero(); P.g.traverse(o => { if (o.isMesh) { let k = o, inHead = false; while (k) { if (k === P.head) inHead = true; k = k.parent; } o.visible = inHead; } }); P.head.scale.setScalar(1.38);
+  const col = i % COLS, row = Math.floor(i / COLS), x = (col - (COLS - 1) / 2) * DX, y = ((ROWS - 1) / 2 - row) * DY + .05;
+  P.head.updateMatrixWorld(true); const hp = new THREE.Vector3(); P.head.getWorldPosition(hp);
+  P.g.position.set(x - hp.x, y - hp.y + .1, 0); P.head.rotation.y = -.18; P.head.rotation.x = .06; P.setFace(v.id, .6); sc.add(P.g);
+  const l = label(v.nom); l.position.set(x, y - .43, 1); sc.add(l);
+});
+window.renderFrame = () => R.render(sc, cam); window.DUR = 1;
+await document.fonts.ready; renderFrame(); window.READY = true;
+</script></body></html>

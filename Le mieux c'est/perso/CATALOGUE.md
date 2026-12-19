@@ -16,6 +16,7 @@ Pour un nouveau projet :
 |---|---|---|
 | `hero.js` | `makeHero(couleurs?)` | Perso principal aux proportions R6 : bras et jambes de même largeur, peau beige `#F2CFA3`, t-shirt bleu. Rig : `g` (sol), `spin` (centre du corps), `inner`, `armL/armR`, `legL/legR`, `head`. Expressions avec `setFace('neutral'|'happy'|'angry'|'surprised'|'pain'|'dizzy', bouche 0–1)`. |
 | `serveur.js` | `makeServeur()` | Même corps que le perso, avec chemise blanche, gilet, nœud papillon rouge, tablier et moustache. |
+| `visages.js` | `drawFace(ctx, id, bouche)`, `VISAGES` | **40 expressions** pour tous les persos via `P.setFace(id, bouche 0–1)` : neutral, happy, grin, laugh, proud, relieved, wink, love, star, money, cool, smirk, tongue, kiss, blush, nervous, surprised, shocked, scared, angry, furious, scream, evil, determined, sad, cry, sob, pain, dizzy, dead, sick, disgusted, suspicious, skeptical, bored, sleepy, thinking, confused, crazy, innocent. Planche : `node visages-planche.js` → `visages.png`. |
 
 ## Décors
 
