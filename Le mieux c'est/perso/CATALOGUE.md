@@ -18,6 +18,12 @@ Pour un nouveau projet :
 | `serveur.js` | `makeServeur()` | Même corps que le perso, avec chemise blanche, gilet, nœud papillon rouge, tablier et moustache. |
 | `visages.js` | `drawFace(ctx, id, bouche)`, `VISAGES` | **40 expressions** pour tous les persos via `P.setFace(id, bouche 0–1)` : neutral, happy, grin, laugh, proud, relieved, wink, love, star, money, cool, smirk, tongue, kiss, blush, nervous, surprised, shocked, scared, angry, furious, scream, evil, determined, sad, cry, sob, pain, dizzy, dead, sick, disgusted, suspicious, skeptical, bored, sleepy, thinking, confused, crazy, innocent. Planche : `node visages-planche.js` → `visages.png`. |
 
+## Mouvements
+
+| Fichier | Fonction | Ce que c'est |
+|---|---|---|
+| `mouvements.js` | `allure(phase, vitesse)`, `parcours(vitesseAt, t)` | Marche et course style Roblox R6 : jambes et bras qui balancent en opposition, buste penché, balancement, petite phase de vol en course. On passe progressivement de l'arrêt (0 m/s) à la marche (≈ 1,5 m/s) puis à la course (≥ 4,5 m/s). `parcours` intègre une vitesse qui varie et donne la distance et la phase du pas : la phase suit la distance, donc les pieds ne glissent pas. Usage : `const D = parcours(vAt, t), A = allure(D.phase, D.v); place(P, { x: x0 + D.dist, ry: RIGHT, ...A });`. |
+
 ## Décors
 
 | Fichier | Fonction | Ce que c'est |
@@ -61,6 +67,7 @@ Pour un nouveau projet :
 | `balayette.html` | Balayette : grand écart au ras du sol, jambe tendue qui fauche les chevilles, le serveur décolle et retombe sur le dos, K.O. |
 | `uppercut.html` | Uppercut : accroupi puis détente, poing au menton (calculé), dent qui s'envole, salto arrière du serveur, K.O. |
 | `effets.html` | Démo des effets : saut (décollage, traits de vitesse), atterrissage (onde, fissures), coup de poing (choc, étincelles), baril TNT qui explose (blocs qui volent, écran qui tremble), le serveur part en l'air. Pas de textes BD (POW, BAM…) : Furax n'aime pas. |
+| `marche-course.html` | Le perso démarre, marche, accélère, court (poussière à chaque pas), freine en dérapant puis se tourne vers la caméra et fait coucou. |
 | `retourne.html` | Retourné acrobatique : lancer, salto arrière, le pied au contact, le serveur projeté sur un mur. |
 | `bazooka-tir.html` | Tir au bazooka : il épaule, départ avec souffle arrière, caméra qui suit la roquette, explosion d'une pile de caisses (caisses et planches projetées), plan final derrière le perso. |
 | `tir.html` | Tir au sniper : visée, zoom dans la lunette, tir (flamme, recul, douille), caméra qui suit la balle, impact. |

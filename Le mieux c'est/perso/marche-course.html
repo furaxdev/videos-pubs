@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="720" height="1280"></canvas>
+<script type="module">
+// Marche → course → freinage : le perso démarre, marche, accélère, court, freine en dérapant et se tourne vers la caméra.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { makeStudio, place, clamp, lerp, sm, RIGHT } from './studio.js';
+import { makeHero } from './hero.js';
+import { allure, parcours } from './mouvements.js';
+import { makePoussiere } from './effets-coups.js';
+const { R, sc, cam, sun, floor } = makeStudio({ ombre: 6 });
+floor.scale.set(4, 1, 1); floor.material.map.repeat.set(24, 6); floor.position.x = 14;
+const P = makeHero(); sc.add(P.g);
+// repères le long du chemin (caisses, plots) pour voir la vitesse
+const props = new THREE.Group(); sc.add(props);
+const cols = ['#c4281c', '#f5cd30', '#0d69ac', '#4b974b', '#a3a2a5'];
+for (let i = 0; i < 16; i++) { const x = -8 + i * 3.1, s = .5 + (i % 3) * .25; const m = new THREE.Mesh(new RoundedBoxGeometry(s, s, s, 2, .06), new THREE.MeshStandardMaterial({ color: cols[i % 5], roughness: .5 }));
+  m.position.set(x, s / 2, -2.2 - (i % 2) * 1.2); m.rotation.y = i * .7; m.castShadow = true; m.receiveShadow = true; props.add(m); }
+for (let i = 0; i < 14; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(.18, .5, 16), new THREE.MeshStandardMaterial({ color: '#ff7a2f', roughness: .5 })); c.position.set(-6.5 + i * 3.1, .25, -1.1); c.castShadow = true; props.add(c); }
+const skid = makePoussiere(sc, { n: 16, duree: .9 }), pas = [0, 1, 2, 3, 4, 5].map(() => makePoussiere(sc, { n: 6, duree: .45 }));
+
+// profil de vitesse (m/s) : immobile → marche → course → freinage
+const X0 = -7, DUR = 8.6; window.DUR = DUR;
+const T_W = .3, T_ACC = 2.9, T_RUN = 3.7, T_BRK = 6.2, T_STOP = 6.75;
+const vAt = t => t < T_W ? 0 : t < T_W + .5 ? 1.55 * sm((t - T_W) / .5) : t < T_ACC ? 1.55 : t < T_RUN ? lerp(1.55, 6.0, sm((t - T_ACC) / (T_RUN - T_ACC))) : t < T_BRK ? 6.0 : t < T_STOP ? 6.0 * (1 - sm((t - T_BRK) / (T_STOP - T_BRK))) : 0;
+// pas de course : instants où une jambe passe à la verticale côté arrière (phase .25 / .75), pour un petit nuage à chaque pas
+const steps = []; { let last = 0; for (let t = 0; t < DUR; t += 1 / 120) { const D = parcours(vAt, t), q = Math.floor(D.phase * 2 + .5); if (q > last) { last = q; if (D.v > 4) steps.push({ t, x: X0 + D.dist }); } } }
+window.renderFrame = t => {
+  const D = parcours(vAt, t), x = X0 + D.dist, A = allure(D.phase, D.v);
+  const brk = sm((t - T_BRK) / .15) * (1 - sm((t - T_STOP - .1) / .35));           // freinage : se penche en arrière, jambe devant
+  const turn = sm((t - T_STOP - .35) / .5);
+  const s = { x, z: 0, ry: lerp(RIGHT, .2, turn), face: A.face, rx: A.rx * (1 - brk) - .32 * brk, rz: A.rz * (1 - brk), lift: A.lift * (1 - brk), pose: { ...A.pose } };
+  if (brk > 0) { const q = s.pose; q.ll = lerp(q.ll, -.75, brk); q.lr = lerp(q.lr, .25, brk); q.alx = lerp(q.alx, -1.3, brk); q.arx = lerp(q.arx, -1.1, brk); q.alz = lerp(q.alz, -.6, brk); q.arz = lerp(q.arz, .6, brk); s.face = 'surprised'; s.open = .5; }
+  if (turn > 0) { const w = sm((t - T_STOP - .7) / .3); s.face = 'grin'; s.open = 0; s.pose.arx = lerp(s.pose.arx, -2.9, w); s.pose.arz = lerp(s.pose.arz, .25 + .25 * Math.sin((t - T_STOP) * 12), w); }   // coucou de la main
+  place(P, s);
+  // caméra : de 3/4 face, suit le perso avec un léger retard, recule pendant la course
+  const run = sm((D.v - 1.6) / 4);
+  cam.position.set(x + lerp(4.2, 5.2, run) * (1 - turn) + .5 * turn, lerp(1.6, 1.5, run), lerp(5.4, 6.8, run) * (1 - turn) + 7.6 * turn);
+  cam.lookAt(x + lerp(.2, .45, run) * (1 - turn) + .15 * turn, lerp(1.05, 1.0, run) + .15 * turn, 0); cam.fov = 36; cam.updateProjectionMatrix();
+  sun.position.set(x + 3, 6, 4); sun.target.position.set(x, 0, 0);
+  skid.update(t - T_BRK - .05, new THREE.Vector3(x - .3, 0, 0), 1.1);
+  const recent = steps.filter(p => p.t <= t && t - p.t < .45).slice(-6); pas.forEach((p, i) => { const e = recent[i]; p.update(e ? t - e.t : -1, new THREE.Vector3(e ? e.x - .35 : 0, 0, 0), .45); });
+  window.__dbg = { v: +D.v.toFixed(2), x: +x.toFixed(2) };
+  R.render(sc, cam);
+};
+await document.fonts.ready; window.READY = true;
+</script></body></html>
