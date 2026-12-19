@@ -43,6 +43,12 @@ Pour un nouveau projet :
 | `effets-explosion.js` | `makeSouffleArriere(scene)` | Souffle arrière du bazooka : flamme courte + gros nuage de poussière projeté vers l'arrière. `update(âge, sortieArrière, dirArrière)`. |
 | `effets-explosion.js` | `makeRoquetteEnVol(scene, makeRoquette)` | Roquette en vol avec flamme de propulsion et longue traînée de fumée. `update(t, posAt, tDépart, tFin)`, où `posAt(t)` donne la position de la roquette. |
 | `effets-explosion.js` | `makeExplosion(scene, { taille })` | Éclair, boule de feu, onde de choc au sol, colonne de fumée, lumière et trace noire au sol. `update(âge, centre)`. |
+| `effets-roblox.js` | `makeDecollage(scene)` | Impulsion de saut : anneau de poussière + traits blancs qui montent sous les pieds. `update(âge, pied)`. |
+| `effets-roblox.js` | `makeAtterrissage(scene)` | Atterrissage lourd : double onde au sol, fissures, poussière et petits cailloux qui rebondissent. `update(âge, point, taille)`. |
+| `effets-roblox.js` | `makeEtincelles(scene)` | Gerbe d'étincelles (coup, métal). `update(âge, point, dir?)`. |
+| `effets-roblox.js` | `makeDebris(scene, { couleurs, n, taille })` | Petits blocs en plastique arrondis qui volent et rebondissent (simulation déterministe). `update(âge, point, force)`. |
+| `effets-roblox.js` | `makeLignesVitesse(scene)` | Traits de vitesse autour d'un perso en mouvement. `update(t, point, dir, opacité)`. |
+| `effets-roblox.js` | `tremblement(âge, amp, durée)` | Décalage caméra pour secouer l'écran à un impact (à ajouter à `cam.position`). |
 
 ## Animations de démo (exemples à copier)
 
@@ -53,6 +59,7 @@ Pour un nouveau projet :
 | `couteau-lancer.html` | Lancer de couteau : armé par-dessus l'épaule, couteau qui tourne en vol, planté dans une cible qui vibre (éclats de bois). |
 | `balayette.html` | Balayette : grand écart au ras du sol, jambe tendue qui fauche les chevilles, le serveur décolle et retombe sur le dos, K.O. |
 | `uppercut.html` | Uppercut : accroupi puis détente, poing au menton (calculé), dent qui s'envole, salto arrière du serveur, K.O. |
+| `effets.html` | Démo des effets : saut (décollage, traits de vitesse), atterrissage (onde, fissures), coup de poing (choc, étincelles), baril TNT qui explose (blocs qui volent, écran qui tremble), le serveur part en l'air. Pas de textes BD (POW, BAM…) : Furax n'aime pas. |
 | `retourne.html` | Retourné acrobatique : lancer, salto arrière, le pied au contact, le serveur projeté sur un mur. |
 | `bazooka-tir.html` | Tir au bazooka : il épaule, départ avec souffle arrière, caméra qui suit la roquette, explosion d'une pile de caisses (caisses et planches projetées), plan final derrière le perso. |
 | `tir.html` | Tir au sniper : visée, zoom dans la lunette, tir (flamme, recul, douille), caméra qui suit la balle, impact. |

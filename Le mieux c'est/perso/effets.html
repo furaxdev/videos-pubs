@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="720" height="1280"></canvas>
+<script type="module">
+// Démo des effets : saut (décollage, traits de vitesse) → atterrissage (onde, fissures, cailloux) → coup de poing (choc, étincelles)
+//   → baril TNT qui explose (boule de feu, blocs qui volent, écran qui tremble), le serveur part en l'air.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { makeStudio, place, placeFree, clamp, lerp, sm, ez, RIGHT, LEFT, worldOf } from './studio.js';
+import { makeHero } from './hero.js';
+import { makeServeur } from './serveur.js';
+import { makeChoc, makePoussiere, makeEtoilesKO, makeTrainee } from './effets-coups.js';
+import { makeExplosion } from './effets-explosion.js';
+import { makeDecollage, makeAtterrissage, makeEtincelles, makeDebris, makeLignesVitesse, tremblement } from './effets-roblox.js';
+const { R, sc, cam, sun } = makeStudio({ ombre: 7 });
+const P = makeHero(), F = makeServeur(); sc.add(P.g, F.g);
+
+// baril TNT
+const baril = new THREE.Group(); sc.add(baril);
+{ const rouge = new THREE.MeshStandardMaterial({ color: '#c4281c', roughness: .5 }), noir = new THREE.MeshStandardMaterial({ color: '#1d1d1f', roughness: .5 });
+  const corps = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 1.1, 24), rouge); corps.position.y = .55; corps.castShadow = true; baril.add(corps);
+  [.12, .98].forEach(y => { const b = new THREE.Mesh(new THREE.CylinderGeometry(.44, .44, .08, 24), noir); b.position.y = y; baril.add(b); });
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#f2f3f3'; x.fillRect(0, 0, 256, 128); x.fillStyle = '#1d1d1f'; x.font = '900 92px Arial Black, Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TNT', 128, 68);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const lab = new THREE.Mesh(new THREE.CylinderGeometry(.425, .425, .42, 24, 1, true, -.9, 1.8), new THREE.MeshStandardMaterial({ map: t, roughness: .5 })); lab.position.y = .55; baril.add(lab); }
+
+const decol = makeDecollage(sc), lignes = makeLignesVitesse(sc), atterr = makeAtterrissage(sc);
+const choc = makeChoc(sc, { duree: .3 }), etin = makeEtincelles(sc), trail = makeTrainee(sc), glisse = makePoussiere(sc, { n: 14, duree: .7 }), ko = makeEtoilesKO(sc);
+const expl = makeExplosion(sc, { taille: 1.0 }), blocs = makeDebris(sc, { n: 18, couleurs: ['#c4281c', '#1d1d1f', '#f2f3f3', '#c4281c'], taille: .2, seed: 23 });
+
+// temps clés
+const TO = .45, LAND = 1.2, HX0 = -3.6, HX1 = -2.0, APEX = 1.5;
+const COCK = 2.0, STRIKE = 2.32, DUR = 7.4; window.DUR = DUR;
+function heroAt(t) {
+  const p = { x: HX0, z: 0, ry: RIGHT, face: 'angry', pose: {} };
+  const c = sm(t / TO);                                          // accroupi avant le saut
+  if (t < TO) { p.rx = .35 * c; p.pose = { ll: -.6 * c, lr: .5 * c, alx: .8 * c, arx: .8 * c, hx: -.2 * c }; return p; }
+  if (t < LAND) { const k = (t - TO) / (LAND - TO); p.x = lerp(HX0, HX1, k); p.lift = 4 * APEX * k * (1 - k);
+    const up = Math.sin(Math.PI * k); p.rx = .1; p.open = .6;
+    p.pose = { ll: -.9 * up, lr: -.3 * up, alx: lerp(-2.7, -1.2, k), alz: -.35, arx: lerp(-2.7, -1.2, k), arz: .35 }; return p; }
+  const a = t - LAND, cr = Math.exp(-a * 7) * (a < .05 ? a / .05 : 1);       // réception amortie
+  p.x = HX1; p.rx = .4 * cr; p.pose = { ll: -.7 * cr, lr: .55 * cr, alx: .6 * cr, alz: -.5 * cr, arx: .6 * cr, arz: .5 * cr };
+  if (t > COCK) {                                                 // coup de poing du bras gauche (côté caméra)
+    const ck = sm((t - COCK) / .3), st = ez((t - STRIKE) / .1), back = sm((t - STRIKE - .5) / .35);
+    p.pose.alx = lerp(lerp(0, .6, ck), -1.57, st) * (1 - back) + -.3 * back; p.pose.alz = -.15 * (1 - back);
+    p.pose.arx = lerp(0, -1.2, ck) * (1 - back); p.pose.arz = .25 * ck * (1 - back);
+    p.rx = lerp(0, -.05, ck) + .12 * st * (1 - back); p.ry = RIGHT + lerp(0, .35, ck) * (1 - st) - .25 * st * (1 - back);
+    p.pose.ll = -.35 * ck * (1 - back); p.pose.lr = .3 * ck * (1 - back); p.open = t > STRIKE && t < STRIKE + .3 ? .7 : 0;
+  }
+  if (t > EX) { const k = sm((t - EX) / .2), r = sm((t - EX - 1.4) / .5);                    // se protège du souffle
+    p.x = HX1 - .35 * ez((t - EX) / .4); p.face = 'surprised'; p.open = .8 * (1 - r);
+    p.pose = { alx: lerp(-1.9, 0, r) * k, alz: .5 * k * (1 - r), arx: lerp(-2.1, 0, r) * k, arz: -.5 * k * (1 - r), ll: .25 * k * (1 - r), lr: -.2 * k * (1 - r) }; p.rx = -.15 * k * (1 - r); }
+  return p;
+}
+const fistAt = t => { place(P, heroAt(t)); return worldOf(P.armL, 0, -.62, 0); };
+const elbowAt = t => { place(P, heroAt(t)); return worldOf(P.armL, 0, -.3, 0); };
+const EX = 4.3;
+const HIT = STRIKE + .1, FH = fistAt(HIT), WX = FH.x + .24, WZ = FH.z;
+const SLIDE = 1.5, BX = WX + SLIDE + .75;
+baril.position.set(BX, 0, 0);
+const FLY_VY = 9.5, FLY_VX = 2.4;
+function waiterAt(t) {
+  const f = { x: WX, z: WZ, ry: LEFT, face: 'neutral', pose: {} };
+  if (t < LAND) { f.face = 'surprised'; f.open = .4 * sm((t - .7) / .3); return { mode: 'sol', s: f }; }
+  if (t < HIT) { f.face = 'surprised'; f.open = .5; f.pose = { alz: -.3, arz: .3 }; return { mode: 'sol', s: f }; }
+  const u = t - HIT;
+  if (t < EX) { const k = ez(u / .55); f.x = WX + SLIDE * k; f.rx = -.35 * Math.sin(Math.PI * clamp(u / .7)) ; f.face = u < .5 ? 'pain' : 'dizzy'; f.open = .6;
+    f.pose = { alx: -.5 * (1 - k), alz: -.9 * (1 - k) - .2, arx: -.5 * (1 - k), arz: .9 * (1 - k) + .2, hx: -.4 * Math.sin(Math.PI * clamp(u / .4)) }; return { mode: 'sol', s: f }; }
+  const v = t - EX, x0 = WX + SLIDE;                               // soufflé par l'explosion
+  return { mode: 'air', s: { cx: x0 - FLY_VX * v * .15 + FLY_VX * v, cy: 1.0 + FLY_VY * v - 4.9 * v * v, cz: WZ, ry: LEFT, rx: -v * 9, rz: v * 2, face: 'pain', open: 1,
+    pose: { alx: -2.8, alz: -.6 + .4 * Math.sin(v * 20), arx: -2.8, arz: .6 + .4 * Math.sin(v * 20 + 1), ll: .5 * Math.sin(v * 16), lr: -.5 * Math.sin(v * 16) } } };
+}
+window.renderFrame = t => {
+  place(P, heroAt(t));
+  const tr = []; if (t > STRIKE - .02 && t < HIT + .18) for (let i = 7; i >= 0; i--) { const tt = Math.max(STRIKE - .02, t - i * .012); tr.push([elbowAt(tt), fistAt(tt)]); }
+  place(P, heroAt(t)); trail.update(tr, t > STRIKE && t < HIT + .18 ? 1 - sm((t - HIT) / .18) : 0);
+  const w = waiterAt(t); (w.mode === 'sol' ? place : placeFree)(F, w.s); F.g.updateMatrixWorld(true);
+  baril.visible = t < EX;
+  // caméra : suit l'action, recule pour l'explosion
+  const fly = t > EX ? Math.max(0, worldOf(F.spin, 0, 0, 0).y - 2) : 0, back = sm((t - EX) / .6), m = sm((t - 1.7) / .7);
+  let cx = t < 1.7 ? -2.45 : lerp(-2.45, (HX1 + BX) / 2, m);
+  cx = lerp(cx, BX - .8, back);
+  const pos = new THREE.Vector3(cx - .25, lerp(1.9, 3.0, back) + fly * .35, lerp(12.3, 17.5, back));
+  const look = new THREE.Vector3(cx, lerp(1.2, 2.3, back) + fly * .55, 0);
+  pos.add(tremblement(t - LAND, .09, .35)).add(tremblement(t - HIT, .06, .25)).add(tremblement(t - EX, .28, .8));
+  cam.fov = 34; cam.updateProjectionMatrix(); cam.position.copy(pos); cam.lookAt(look); cam.updateMatrixWorld(true);
+  sun.target.position.set(cx, 0, 0); sun.position.set(cx + 3, 6, 4);
+  // effets
+  decol.update(t - TO, new THREE.Vector3(HX0, 0, 0));
+  const kAir = (t - TO) / (LAND - TO), body = worldOf(P.spin, 0, 0, 0);
+  lignes.update(t, body, new THREE.Vector3(HX1 - HX0, 4 * APEX * (1 - 2 * clamp(kAir)) * (LAND - TO), 0).multiplyScalar(-1), kAir > 0 && kAir < 1 ? Math.sin(Math.PI * kAir) : 0);
+  atterr.update(t - LAND, new THREE.Vector3(HX1, 0, 0), 1.1);
+  const hp = new THREE.Vector3(FH.x + .15, FH.y, FH.z + .3);
+  choc.update(t - HIT, hp, .7, cam); etin.update(t - HIT, hp, new THREE.Vector3(1, .3, 0));
+  glisse.update(t - HIT - .05, new THREE.Vector3(WX + .8, 0, WZ), .9);
+  ko.update(t, worldOf(F.head, 0, 0, 0), t > HIT + .5 && t < EX);
+  const ec = new THREE.Vector3(BX, .6, 0);
+  expl.update(t - EX, ec); blocs.update(t - EX, new THREE.Vector3(BX, 0, 0), 1.3);
+  window.__dbg = { HIT: +HIT.toFixed(2), WX: +WX.toFixed(2), BX: +BX.toFixed(2) };
+  R.render(sc, cam);
+};
+await document.fonts.ready; window.READY = true;
+</script></body></html>
