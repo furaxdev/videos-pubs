@@ -1,0 +1,73 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 42.03,
+ "lines": [
+  {
+   "text": "Mistral vient de sortir deux modèles à poids ouverts, Nano et Flash, et ça buzze sur Hacker News.",
+   "say": "Mistral vient de sortir deux modèles à poids ouverts, Nano et Flash, et ça buzze sur Hacker News.",
+   "start": 0,
+   "end": 3.64
+  },
+  {
+   "text": "Annoncés le 17 décembre en préversion, ils ont été développés avec Nvidia.",
+   "say": "Annoncés le 17 décembre en préversion, ils ont été développés avec Nvidia.",
+   "start": 3.64,
+   "end": 7.97
+  },
+  {
+   "text": "Nano a 95 milliards de paramètres, dont 7 actifs, et tient sur une seule carte Nvidia Hopper, selon Mistral.",
+   "say": "Nano a quatre-vingt-quinze milliards de paramètres, dont sept actifs, et tient sur une seule carte Nvidia Hopper, selon Mistral.",
+   "start": 7.97,
+   "end": 13.19
+  },
+  {
+   "text": "Flash est plus gros : 422 milliards de paramètres, dont 24 actifs.",
+   "say": "Flash est plus gros : quatre cent vingt-deux milliards de paramètres, dont vingt-quatre actifs.",
+   "start": 13.19,
+   "end": 16.52
+  },
+  {
+   "text": "Tous deux lisent texte et images, avec un million de jetons de contexte.",
+   "say": "Tous deux lisent texte et images, avec un million de jetons de contexte.",
+   "start": 16.52,
+   "end": 19.31
+  },
+  {
+   "text": "Flash coûte 0,21 $ le million de jetons en entrée, et Nano moitié moins.",
+   "say": "Flash coûte zéro virgule vingt et un dollar le million de jetons en entrée, et Nano moitié moins.",
+   "start": 19.31,
+   "end": 24.6
+  },
+  {
+   "text": "Sur un test interne de code, Flash résout 77 % des tâches, contre 60 % pour Mistral Large 4.",
+   "say": "Sur un test interne de code, Flash résout soixante-dix-sept pour cent des tâches, contre soixante pour Mistral Large quatre.",
+   "start": 24.6,
+   "end": 28.78
+  },
+  {
+   "text": "Mais ces chiffres viennent surtout de Mistral, et ce ne sont que des préversions.",
+   "say": "Mais ces chiffres viennent surtout de Mistral, et ce ne sont que des préversions.",
+   "start": 28.78,
+   "end": 31.61
+  },
+  {
+   "text": "Commente « NANO », et je t'envoie la ressource en message privé.",
+   "say": "Commente « NANO », et je t'envoie la ressource en message privé.",
+   "start": 31.61,
+   "end": 34.27
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 34.27,
+   "end": 37.42
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 37.42,
+   "end": 42.03
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+YOUTUBE
+Titre : Mistral 5 Nano et Flash : deux modèles à poids ouverts
+Mistral a publié le 17 décembre, en préversion, Nano (95 Md de paramètres, ~7 Md actifs, une seule carte Nvidia Hopper selon Mistral) et Flash (422 Md, ~24 Md actifs). 1 M de jetons de contexte ; Flash à 0,21 $ le million de jetons en entrée. Limite : la plupart des résultats viennent de tests internes de Mistral.
+Source : https://mistral.ai/news/mistral-5/
+Commente NANO et je t'envoie la ressource en DM.
+#IA #Mistral #OpenSource #LLM #Nvidia #Tech #Shorts
+
+TIKTOK
+Mistral 5 Nano et Flash : poids ouverts, en préversion. Commente NANO 👇 #IA #Mistral #OpenSource #Tech
+
+INSTAGRAM
+Mistral 5 Nano et Flash : deux modèles à poids ouverts (préversion, 17 déc.). Limite : surtout des tests internes. Commente NANO et je t'envoie la ressource en DM.
+#IA #Mistral #OpenSource #LLM #Nvidia #Tech

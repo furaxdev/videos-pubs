@@ -1,0 +1,22 @@
+{
+  "slug": "mistral-5",
+  "mot": "NANO",
+  "titre": "Mistral 5 Nano et Flash : deux modèles à poids ouverts, en préversion",
+  "resume": "Le 17 décembre 2026, Mistral a publié en préversion Mistral 5 Nano et Flash, deux modèles à poids ouverts développés avec Nvidia. Nano tient sur une seule carte Nvidia Hopper, selon Mistral. La plupart des résultats annoncés viennent de tests internes de Mistral.",
+  "points": [
+    "Annoncés le 17 décembre 2026, Nano et Flash sont en préversion sur l'API de Mistral, sur Hugging Face (poids ouverts) et sur OpenRouter.",
+    "Nano : 95 milliards de paramètres au total, environ 7 milliards actifs (architecture mixture-of-experts) ; Flash : 422 milliards au total, environ 24 milliards actifs.",
+    "Les deux modèles acceptent texte et images, avec 1 million de jetons de contexte, selon la documentation de Mistral. Mistral indique que Nano tient sur une seule carte Nvidia Hopper.",
+    "Prix par million de jetons : Flash 0,21 $ en entrée et 0,60 $ en sortie ; Nano 0,105 $ en entrée et 0,30 $ en sortie.",
+    "Selon Mistral, Flash résout 77 % des tâches d'un test interne de code (200 modifications de son dépôt), contre 60 % pour Mistral Large 4, et obtient 40,4 sur l'indice d'Artificial Analysis. Limite : la plupart des tests viennent de Mistral et les modèles sont des préversions ; licence « Mistral Ecosystem Open-Weight 5 » (MIT modifiée, avec restrictions pour les gros hébergeurs et grandes entreprises)."
+  ],
+  "sources": [
+    {"titre": "Mistral — Mistral 5 Nano et Flash (17 déc. 2026)", "url": "https://mistral.ai/news/mistral-5/"},
+    {"titre": "Documentation Mistral — notes de version", "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"},
+    {"titre": "SiliconANGLE — Mistral announces Nano and Flash", "url": "https://siliconangle.com/2026/12/17/mistral-announces-nano-and-flash-the-first-two-mistral-5-ai-family-models/"}
+  ],
+  "tags": ["Mistral", "poids ouverts", "Nvidia", "modèles IA", "IA"],
+  "date": "2026-12-20",
+  "video": "mistral-5.mp4",
+  "thumb_at": 2.0
+}
