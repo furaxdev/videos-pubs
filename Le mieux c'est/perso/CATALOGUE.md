@@ -80,7 +80,8 @@ Pour un nouveau projet :
 
 | Fichier | Contenu |
 |---|---|
-| `chat.js` | `makeChat({pelage, ventre, rayures})` : chat Roblox (corps, tête, queue en 2 parties, 4 pattes). `C.setFace('normal'|'content'|'dort'|'amour'|'sonne'|'choque'|'fache'|'lunettes', bouche)`, `C.pose({assis, couche, tete, teteY, queue, queueY, t})`. Aperçu : `chat.html`, `chat-apercu.png`. |
+| `chat.js` | `makeChat({pelage, ventre, rayures})` : chat Roblox (corps, tête, queue en 2 parties, 4 pattes). `C.setFace('normal'|'content'|'dort'|'amour'|'sonne'|'choque'|'fache'|'lunettes'|'rire'|'triste'|'peur', bouche)` ; chat noir : `encre: '#ececf2'`, `C.pose({assis, couche, tete, teteY, queue, queueY, t})`. Aperçu : `chat.html`, `chat-apercu.png`. |
+| `souris.js` | `makeSouris({pelage})` : souris (grandes oreilles, incisives, queue en 8 segments). `M.setFace('normal'|'peur'|'mechant'|'sonne', bouche)`, `M.pose({course, t, debout, queue})`. Géante : `M.g.scale.setScalar(17)` (short11). |
 
 ## Outils
 

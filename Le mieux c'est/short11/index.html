@@ -1,0 +1,311 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../short4/node_modules/three/build/three.module.js","three/addons/":"../short4/node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="words.js"></script>
+<script type="module">
+// « Meow » — dans cette ville, dire « Meow » transforme tout le monde autour de toi en chat pendant 1 min. Timéo, Dylan la brute, la souris géante.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { place, placeFree, clamp, lerp, sm, ez, ei, RIGHT, LEFT, worldOf } from '../perso/studio.js';
+import { makeHero } from '../perso/hero.js';
+import { makeMannequin } from '../perso/mannequin.js';
+import { makeChoc, makePoussiere, makeEtoilesKO, makeTrainee, makeDent } from '../perso/effets-coups.js';
+import { makeExplosion } from '../perso/effets-explosion.js';
+import { makeAtterrissage, makeDebris, makeEtincelles, tremblement } from '../perso/effets-roblox.js';
+import { makeChat } from '../perso/chat.js';
+import { makeSouris } from '../perso/souris.js';
+import { makeVille } from '../perso/ville.js';
+import { makeFlamme, makeFumee } from '../perso/effets-tir.js';
+import { drawFace } from '../perso/visages.js';
+import { allure } from '../perso/mouvements.js';
+await document.fonts.load('900 40px Inter'); await document.fonts.load('700 20px Inter');
+
+const W_ = 1080, H_ = 1920, DUR = window.DURATION; window.DUR = DUR;
+const out = document.getElementById('c'), oc = out.getContext('2d'), gl = document.createElement('canvas');
+const R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W_, H_, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const skyT = tex(4, 512, (x) => { const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#4f93de'); g.addColorStop(.6, '#a6cdf0'); g.addColorStop(1, '#e2eff8'); x.fillStyle = g; x.fillRect(0, 0, 4, 512); });
+const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .55 }, o));
+const mesh = (g, m, x = 0, y = 0, z = 0, parent = S) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; parent.add(o); return o; };
+const rb = (w, h, d, r = .04) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001));
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// ---------------- lumière + ville ----------------
+S.background = skyT; S.fog = new THREE.Fog('#d8e9f5', 160, 560);
+const sun = new THREE.DirectionalLight('#fff1dc', 2.6); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04; S.add(sun, sun.target);
+S.add(new THREE.HemisphereLight('#dceeff', '#8a9a7a', 1.15));
+function shadowAt(target, ext) { sun.position.copy(target).add(V(60, 110, 45)); sun.target.position.copy(target); const c = sun.shadow.camera; c.left = c.bottom = -ext; c.right = c.top = ext; c.near = 1; c.far = 600; c.updateProjectionMatrix(); }
+const VL = makeVille(S, { passants: 10 }); const E = VL.E;
+const GP = .45;                                   // sol du parc (allées)
+const ECO = V(VL.lieux.ecole.pos.x + 3, .39, VL.lieux.ecole.pos.z - 6.5);   // cour de l'école (devant la façade)
+// ---------------- la maison de Dylan (décor à part, hors de la ville) ----------------
+const HOUSE = V(420, 0, 0);
+{ const g = new THREE.Group(); g.position.copy(HOUSE); S.add(g);
+  mesh(new THREE.PlaneGeometry(80, 80), M('#5aa64f', { roughness: 1 }), 0, .01, 0, g).rotation.x = -Math.PI / 2;
+  mesh(rb(12, 6.5, .5, .1), M('#f1e3c6'), 0, 3.25, -3, g); const toit = mesh(rb(13.4, .5, 5, .1), M('#c4281c'), 0, 6.9, -1.6, g); toit.rotation.x = -.35;
+  mesh(rb(2.0, 3.2, .2, .06), M('#7a4a2a'), 0, 1.6 + .3, -2.7, g); mesh(new THREE.SphereGeometry(.09, 12, 10), M('#f5cd30', { metalness: .6, roughness: .3 }), .7, 1.9, -2.55, g);
+  mesh(rb(3.2, .3, 1.6, .05), M('#b9b4ac'), 0, .15, -2.0, g);
+  [[-3.8], [3.8]].forEach(([x]) => { mesh(rb(2.2, 1.8, .12, .05), M('#9fd0ff', { emissive: '#bfe3ff', emissiveIntensity: .25 }), x, 3.6, -2.72, g); mesh(rb(2.5, .2, .3, .05), M('#ffffff'), x, 2.6, -2.62, g); });
+  const plT = tex(256, 96, (x) => { x.fillStyle = '#2f5bff'; x.fillRect(0, 0, 256, 96); x.fillStyle = '#fff'; x.font = '900 54px Inter'; x.textAlign = 'center'; x.fillText('DYLAN', 128, 68); });
+  mesh(new THREE.PlaneGeometry(1.4, .52), new THREE.MeshStandardMaterial({ map: plT }), 0, 3.85, -2.58, g);
+  for (let i = -5; i <= 5; i++) if (Math.abs(i) > 1) mesh(rb(.25, 1.2, .1, .04), M('#ffffff'), i * 1.1, .6, 2.6, g);
+  mesh(rb(9.2, .12, .08, .03), M('#ffffff'), -3.9 + 0, .9, 2.6, g).position.x = -3.9; mesh(rb(4.6, .12, .08, .03), M('#ffffff'), 3.9, .9, 2.6, g);
+  [[-7.5, -1], [7.5, -1.5]].forEach(([x, z]) => { mesh(new THREE.CylinderGeometry(.3, .4, 3, 10), M('#7a4a2a'), x, 1.5, z, g); mesh(rb(3, 2.6, 3, .8), M('#3e9a4a'), x, 4.2, z, g); }); }
+// ---------------- persos ----------------
+const H = (o = {}, sc = 1) => { const h = makeHero(o); h.g.scale.setScalar(sc); S.add(h.g); return h; };
+const CS = 1.85, KS = 1.3;                         // taille des chats (persos transformés), du chaton
+const C = (pel, o = {}) => { const c = makeChat(Object.assign({ pelage: pel[0], ventre: pel[1], rayures: pel[2] }, o)); S.add(c.g); return c; };
+const NOIR = ['#26262c', '#3c3c45', '#18181d'], ENC = { encre: '#ececf2' };
+const PELS = [['#f29a3a', '#fde6c8', '#d9772a'], ['#9aa0a8', '#e6e8eb', '#6f757d'], ['#f4f1ea', '#ffffff', '#d9d2c2'], ['#c98b4f', '#f2dcc0', '#8a5a32'], ['#e8c27a', '#fff1d6', '#c99a4a'], ['#7a7f88', '#c9ccd1', '#545860'], ['#f7d9a8', '#fff6e6', '#e2b06a'], ['#b0703a', '#f0d2b0', '#7a4a22']];
+const TIM = H(), TIMC = C(NOIR, ENC), KIT = C(['#f6b25a', '#fff1d6', '#e08a2a']);
+const DYL = H({ shirt: '#d6372b', shirtDark: '#a82828', pants: '#1f2228', hair: '#1b1b1b', skin: '#e9c49a' }, 1.18), DYLC = C(NOIR, ENC);
+mesh(rb(.48, .1, .2, .04), M('#d6372b'), 0, .16, .3, DYLC.corps); mesh(new THREE.SphereGeometry(.05, 12, 10), M('#f5cd30', { metalness: .6, roughness: .3 }), 0, .1, .41, DYLC.corps);
+const SHIRTS = ['#f5cd30', '#12b76a', '#ff5d8f', '#8b5cf6', '#ff8a3d', '#4cc3ff', '#e2e2e2', '#a3d65c', '#d6372b', '#2f5bff', '#ffb020', '#16a3a3'];
+const SKINS = ['#F2CFA3', '#e0ac7e', '#c68a5c', '#8d5a3b', '#f5d7b5'], HAIRS = ['#22201e', '#5a3a22', '#c99a4a', '#7a2f1e', '#e8e0d0'];
+const FOULE = Array.from({ length: 14 }, (_, i) => H({ shirt: SHIRTS[i % 12], shirtDark: '#333', skin: SKINS[i % 5], hair: HAIRS[(i * 3) % 5], pants: ['#2c3e5f', '#1f2228', '#6b4a2a', '#4a5a3a', '#8a8f96'][(i * 7) % 5] }, i < 6 ? .92 : 1));
+const CATS = FOULE.map((_, i) => C(PELS[i % PELS.length]));
+const RAT = makeSouris(); S.add(RAT.g); const RS_ = 17;
+const ALL_H = [TIM, DYL, ...FOULE], ALL_C = [TIMC, KIT, DYLC, ...CATS];
+// assiette du festin
+const FEST = new THREE.Group(); S.add(FEST);
+{ mesh(new THREE.CylinderGeometry(3.4, 3.0, .25, 40), M('#ffffff', { roughness: .3 }), 0, .9, 0, FEST); mesh(new THREE.CylinderGeometry(.5, .9, .8, 20), M('#e2e2e2'), 0, .4, 0, FEST);
+  for (let i = 0; i < 9; i++) { const q = mesh(rb(.18, .18, .55, .08), M('#ff9eb0'), -1.2 + i * .28, 1.12, .3 + .25 * Math.sin(i * .9), FEST); q.rotation.y = .4 * Math.sin(i * 1.3); }
+  mesh(rb(.5, .14, .14, .07), M('#f4efe2'), .6, 1.12, -.6, FEST).rotation.y = .5; [[-1, .2], [1, -.4]].forEach(([s, a]) => mesh(new THREE.SphereGeometry(.13, 12, 10), M('#f4efe2'), .6 + s * .27 * Math.cos(.5), 1.12, -.6 - s * .27 * Math.sin(.5), FEST)); }
+// lunettes de soleil de Timéo
+const SUN = new THREE.Group(); { const m = M('#111318', { roughness: .2, metalness: .4 }); mesh(rb(.2, .13, .03, .03), m, -.12, 0, 0, SUN); mesh(rb(.2, .13, .03, .03), m, .12, 0, 0, SUN); mesh(rb(.1, .03, .02, .01), m, 0, .03, 0, SUN); }
+// ---------------- effets ----------------
+const PUFFS = Array.from({ length: 34 }, () => makePoussiere(S, { n: 14, duree: .75, couleur: '#f4f2ff' }));
+const ondes = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, .08, 8, 64), new THREE.MeshBasicMaterial({ color: '#fff7c2', transparent: true, depthWrite: false })); m.rotation.x = Math.PI / 2; m.visible = false; S.add(m); return m; });
+const stomp = makePoussiere(S, { n: 22, duree: 1.0, couleur: '#d9d3c7' });
+// ---------------- ancres ----------------
+const WD = window.WORDS; const nrm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const wq = (t, n = 0) => { let c = 0; for (const w of WD) if (nrm(w[0]) === t) { if (c++ === n) return w[1]; } throw new Error('mot ' + t + n); };
+const A = { meow0: wq('meow'), tout: wq('tout'), minute: wq('minute'), moi: wq('moi'), et: wq('et'), meow1: wq('meow', 1), un: wq('un'), dylan: wq('dylan'), meow2: wq('meow', 2), juste: wq('juste'),
+  puis0: wq('puis'), oh: wq('oh'), toute: wq('toute'), pour2: wq('pour', 2), cri: wq('meeeeeow'), dylan2: wq('dylan', 1), je1: wq('je', 1), ce: wq('ce'), puis2: wq('puis', 2), souris: wq('souris'),
+  tout3: wq('tout', 3), mais: wq('mais'), jai2: wq('jai', 2), meow3: wq('meow', 3), puis3: wq('puis', 3), jai3: wq('jai', 3), tout4: wq('tout', 4), on: wq('on'), like: wq('like'), abo: wq('abonnetoi'),
+  chaton: wq('chaton'), au: wq('au') };
+window.__A = A;
+const SEG = [['ville', 0, A.tout - .05], ['transfo', A.tout - .05, A.moi - .1], ['timeo', A.moi - .1, A.et - .05], ['gag', A.et - .05, A.un - .1], ['ecole', A.un - .1, A.meow2 + .25],
+  ['transTim', A.meow2 + .25, A.puis0 - .05], ['noir', A.puis0 - .05, A.toute - .05], ['rire', A.toute - .05, A.pour2 - .1], ['venger', A.pour2 - .1, A.cri - .08], ['cri', A.cri - .08, A.dylan2 - .05],
+  ['moque', A.dylan2 - .05, A.je1 - .1], ['maison', A.je1 - .1, A.puis2 - .08], ['souris', A.puis2 - .08, A.tout3 - .05], ['panique', A.tout3 - .05, A.mais - .05], ['pasmoi', A.mais - .05, A.jai2 - .05],
+  ['meow3', A.jai2 - .05, A.puis3 - .05], ['ville2', A.puis3 - .05, A.jai3 - .08], ['attaque', A.jai3 - .08, A.tout4 - .08], ['chasse', A.tout4 - .08, A.on - .08], ['festin', A.on - .08, A.like - .12],
+  ['like', A.like - .12, A.au - .1], ['revoir', A.au - .1, 99]];
+const segAt = t => SEG.find(s => t >= s[1] && t < s[2]) || SEG[SEG.length - 1];
+window.__SEG = SEG;
+// ---------------- outils de mise en scène ----------------
+const cam = new THREE.PerspectiveCamera(40, W_ / H_, .2, 3000);
+let puffQ = [], ondeQ = [];
+const showH = (h, x, z, ry, o = {}, gy = GP) => { h.g.visible = true; const p = Object.assign({ x, z, ry }, o); place(h, p); h.g.position.y += gy; if (h.g.scale.x !== 1) { h.g.updateMatrixWorld(true); } };
+function showC(c, x, z, ry, o = {}, gy = GP) {
+  c.g.visible = true; c.g.position.set(x, gy + (o.lift || 0), z); c.g.rotation.set(o.rx || 0, ry, o.rz || 0); c.g.scale.setScalar((o.sc ?? CS) * (o.pop ?? 1));
+  c.corps.scale.set(1, 1, 1); c.pose({ assis: o.assis || 0, couche: o.couche || 0, tete: o.tete || 0, teteY: o.teteY || 0, queue: o.queue ?? .3 * Math.sin((o.t ?? 0) * 3), t: (o.t ?? 0) * 4 });
+  if (o.run) { const ph = o.run * Math.PI * 2; c.pattes.forEach((p, i) => p.rotation.x = .95 * Math.sin(ph + (i === 0 || i === 3 ? 0 : Math.PI))); c.corps.position.y += .05 * Math.abs(Math.sin(ph)); c.corps.rotation.x = -.08; }
+  if (o.wave) { c.pattes[1].rotation.x = -2.4 + .45 * Math.sin(o.wave); c.pattes[0].rotation.x = o.wave2 ? -2.4 + .45 * Math.sin(o.wave + 1.5) : c.pattes[0].rotation.x; }
+  if (o.ventre) c.corps.scale.set(1.3, 1.25, 1.08);
+  c.setFace(o.face || 'normal', o.open || 0);
+}
+const popK = u => u < 0 ? 0 : u > .3 ? 1 : 1 + .35 * Math.sin(u / .3 * Math.PI) * (1 - u / .3) + (ez(u / .12) - 1) * (u < .12);
+// un perso qui se transforme en chat à l'instant tT (nuage + « pop »)
+function person(h, c, t, tT, x, z, ry, ho = {}, co = {}, gy = GP) {
+  if (t < tT) { showH(h, x, z, ry, ho, gy); }
+  else { const u = t - tT; showC(c, x, z, ry, Object.assign({ pop: popK(u), t }, co), gy); }
+  if (t > tT - .05 && t < tT + .8) puffQ.push([tT - .03, V(x, gy + .9, z), 1.6]);
+}
+const onde = (t0, p, rmax = 14, dur = .7) => ondeQ.push([t0, p, rmax, dur]);
+function setCam(pos, look, fov = 42, ext = 40) { cam.position.copy(pos); cam.lookAt(look); cam.fov = fov; cam.updateProjectionMatrix(); shadowAt(look, ext); }
+const headW = h => worldOf(h.head, 0, .32, 0);
+let BUBBLES = [], TAG = null;
+// cercle de positions autour d'un point
+const ring = (c, r, n, a0 = 0, span = Math.PI * 2) => Array.from({ length: n }, (_, i) => { const a = a0 + span * (n === 1 ? .5 : i / (span >= 6.28 ? n : n - 1)); return [c.x + Math.sin(a) * r, c.z + Math.cos(a) * r, a + Math.PI]; });
+const face2 = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
+function scene(t) {
+  const [name, t0, t1] = segAt(t), u = t - t0, len = Math.min(t1, DUR) - t0, k = clamp(u / len);
+  ALL_H.forEach(h => h.g.visible = false); ALL_C.forEach(c => c.g.visible = false); RAT.g.visible = false; FEST.visible = false; SUN.parent && SUN.parent.remove(SUN);
+  puffQ = []; ondeQ = []; BUBBLES = []; TAG = null; VL.gp.visible = true; VL.update(t);
+  let pos, look, fov = 42, ext = 40, shake = 0;
+  const PK = V(0, 0, 11);   // coin du parc (allée sud)
+  if (name === 'ville' || name === 'transfo') {
+    const sp = V(0, 0, 12), pts = ring(sp, 3.0, 4, Math.PI - 1.1, 2.2);
+    showH(FOULE[0], sp.x, sp.z, 0, { face: t > A.meow0 + .3 ? 'smirk' : 'neutral', open: t > A.meow0 && t < A.meow0 + .4 ? .8 : 0 });
+    if (t > A.meow0 - .05 && t < A.tout + .6) BUBBLES.push([headW(FOULE[0]), 'Meow !', A.meow0 - .05]);
+    pts.forEach(([x, z, ry], i) => person(FOULE[i + 1], CATS[i + 1], t, A.tout + .15 + i * .22, x, z, face2(x, z, sp.x, sp.z), { face: 'neutral', pose: {} }, { face: t > A.tout + 1.4 + i * .1 ? 'choque' : 'normal', assis: 1, tete: .2 }));
+    if (name === 'ville') { const kk = sm(t / A.tout); pos = V(lerp(70, 6, kk), lerp(90, 5.2, kk), lerp(150, 26, kk)); look = V(0, lerp(0, 1.6, kk), lerp(0, 11, kk)); fov = lerp(48, 40, kk); ext = lerp(160, 30, kk); }
+    else { const a = lerp(.3, -.2, k); pos = V(sp.x + Math.sin(a) * 7.6, 3.4, sp.z + Math.cos(a) * 7.6); look = V(0, 1.1, sp.z - 1.4); fov = 44; ext = 20; }
+  } else if (name === 'timeo') {
+    showH(TIM, 0, 12, 0, { face: 'happy', open: .3, pose: { arx: -2.7 + .3 * Math.sin(u * 14), arz: -.3 } });
+    TAG = [headW(TIM), 'TIMÉO', t0];
+    pos = V(1.2, 2.6, 17.5 - .8 * k); look = V(0, 1.7, 12); fov = 40; ext = 20;
+  } else if (name === 'gag') {
+    // il se glisse derrière les gens, dit « Meow » → tout le monde autour devient chat
+    const tm = A.meow1, walk = clamp((t - t0) / (tm - t0 - .15)), tx = lerp(-4, -.5, sm(walk));
+    const tp = [[1.2, 10.2, 2.6], [2.4, 12.4, 3.0], [-2.6, 9.4, .6], [3.4, 10.6, 2.1]];
+    showH(TIM, tx, 11.8, walk < 1 ? RIGHT : RIGHT - .6, { face: t > tm ? (t > tm + .5 ? 'laugh' : 'evil') : 'smirk', open: t > tm && t < tm + .35 ? .9 : (t > tm + .5 ? .6 : 0), rz: t > tm + .5 ? .08 * Math.sin(u * 30) : 0, pose: walk < 1 ? { ll: .4 * Math.sin(u * 9), lr: -.4 * Math.sin(u * 9), alx: -.3 * Math.sin(u * 9), arx: .3 * Math.sin(u * 9) } : { arx: -.4, alx: -.4 } });
+    if (t > tm - .05 && t < tm + .7) BUBBLES.push([headW(TIM), 'Meow !', tm - .05]);
+    tp.forEach(([x, z, ry], i) => person(FOULE[6 + i], CATS[6 + i], t, tm + .22 + i * .14, x, z, ry, { face: 'neutral', pose: { arx: -.2 } }, { face: t > tm + 1.0 ? 'fache' : 'choque', assis: 1 }));
+    pos = V(-1.0, 2.9, 19.5 - 1.0 * k); look = V(lerp(tx, .8, sm((t - tm + .1) / .4)), 1.3, 11.8); fov = 44; ext = 22;
+  } else if (['ecole', 'transTim', 'noir', 'rire', 'venger', 'cri', 'moque'].includes(name)) {
+    const c0 = ECO.clone(), gy = ECO.y, tim = V(c0.x, 0, c0.z + 1.2), dyl = V(c0.x + 2.6, 0, c0.z - .2);
+    const kids = ring(V(c0.x + .6, 0, c0.z + .4), 4.4, 5, Math.PI - 1.5, 3.0);
+    const tTim = A.meow2 + .4, tDyl = A.cri + .3, laughing = (t > A.toute - .05 && t < A.pour2) || t > A.dylan2 + .3;
+    // Timéo : humain puis chat noir
+    const tFace = t < A.meow2 ? 'neutral' : t < tTim ? 'shocked' : null;
+    if (t < tTim) showH(TIM, tim.x, tim.z, face2(tim.x, tim.z, dyl.x, dyl.z), { face: tFace, pose: {} }, gy);
+    else { const fc = t < A.pour2 - .1 ? (t < A.puis0 ? 'choque' : 'triste') : t < A.cri ? 'fache' : (t < A.dylan2 ? 'fache' : 'content'); showC(TIMC, tim.x, tim.z, face2(tim.x, tim.z, dyl.x, dyl.z) - .75, { pop: popK(t - tTim), assis: 1, tete: t > A.cri - .08 && t < A.cri + 1 ? -.25 : .15, face: fc, open: t > A.cri - .08 && t < A.dylan2 - .2 ? 1 : 0, t }, gy); }
+    if (t > tTim - .05 && t < tTim + .8) puffQ.push([tTim - .03, V(tim.x, gy + .9, tim.z), 1.6]);
+    // Dylan : la brute (humain), puis chat noir après le cri
+    const dWalk = clamp((t - (A.un - .1)) / 1.1), dx = lerp(dyl.x + 5, dyl.x, sm(dWalk)), dRy = dWalk < 1 ? LEFT : face2(dyl.x, dyl.z, tim.x, tim.z) + .45;
+    const point = t > A.oh - .1 && t < A.toute + 1.2;
+    const dFace = t < A.dylan ? 'smirk' : t < A.meow2 + .5 ? 'evil' : point ? 'laugh' : t < A.cri ? 'smirk' : 'shocked';
+    const lean = t > A.cri - .08 ? -.25 * sm((t - A.cri + .08) / .2) : 0;
+    if (t < tDyl) showH(DYL, dx, dyl.z, dRy, { face: dFace, open: (t > A.meow2 - .05 && t < A.meow2 + .4) || point ? .8 : 0, rx: lean + (point ? .1 * Math.sin(u * 22) : 0), pose: point ? { arx: -1.55, arz: .15, alx: .4 } : dWalk < 1 ? { ll: .5 * Math.sin(u * 8), lr: -.5 * Math.sin(u * 8), alx: -.3 * Math.sin(u * 8), arx: .3 * Math.sin(u * 8) } : { arz: -.25, alz: .25 } }, gy);
+    else showC(DYLC, dyl.x, dyl.z, dRy, { pop: popK(t - tDyl), sc: CS * 1.12, assis: 1, face: t < A.dylan2 + .4 ? 'choque' : 'triste', open: t < A.dylan2 + .4 ? .6 : 0, t }, gy);
+    if (t > tDyl - .05 && t < tDyl + .8) puffQ.push([tDyl - .03, V(dyl.x, gy + 1, dyl.z), 2.0]);
+    if (t > A.meow2 - .05 && t < A.meow2 + .55) BUBBLES.push([headW(DYL), 'Meow !', A.meow2 - .05]);
+    if (t > A.cri - .1 && t < A.cri + .9) onde(A.cri - .05, V(tim.x, gy + .6, tim.z), 9, .55), onde(A.cri + .2, V(tim.x, gy + .6, tim.z), 9, .55);
+    // les élèves autour
+    const tgt = t > A.cri ? dyl : tim;
+    kids.forEach(([x, z], i) => { const h = FOULE[i], ry = face2(x, z, tgt.x, tgt.z), lg = laughing ? Math.sin(u * 20 + i) : 0, blow = t > A.cri && t < A.cri + .6 ? -.35 * Math.sin(Math.PI * (t - A.cri) / .6) : 0;
+      showH(h, x, z, ry, { face: laughing ? 'laugh' : t > A.cri && t < A.dylan2 ? 'shocked' : (t > A.puis0 ? 'smirk' : 'neutral'), open: laughing ? .7 + .3 * lg : 0, rx: blow + (laughing ? .12 + .06 * lg : 0), pose: laughing ? { arx: i % 2 ? -1.4 : .3, alx: -.2 + .2 * lg, arz: .1, hx: .1 } : {} }, gy); });
+    // caméras
+    if (name === 'ecole') { pos = V(c0.x + 1, 4.2 - 1.2 * k, c0.z + 16 - 4 * k); look = V(c0.x + 1.2, 2.2, c0.z - 1); fov = 42; ext = 25; }
+    else {
+      const cf = face2(tim.x, tim.z, dyl.x, dyl.z) - .75, fw = V(Math.sin(cf), 0, Math.cos(cf)), mid = tim.clone().lerp(dyl, .5);
+      if (name === 'transTim') { pos = mid.clone().add(V(-.6, 2.4, 7.4 - .8 * k)); look = mid.clone().add(V(-.3, 1.3, 0)); fov = 42; ext = 14; }
+      else if (name === 'noir') { if (t < A.oh - .25) { pos = tim.clone().add(fw.clone().multiplyScalar(4.4 - .5 * k)).add(V(0, 1.5, 0)); look = V(tim.x, 1.35, tim.z); } else { pos = mid.clone().add(V(.5, 2.6, 8.6)); look = mid.clone().add(V(.5, 1.5, 0)); } fov = 42; ext = 14; }
+      else if (name === 'rire') { const a = lerp(-.4, .3, k); pos = V(tim.x + Math.sin(a) * 9.5, 4.6, tim.z + Math.cos(a) * 9.5); look = V(tim.x, 1.2, tim.z - .6); fov = 44; ext = 18; }
+      else if (name === 'venger') { pos = tim.clone().add(fw.clone().multiplyScalar(lerp(5.2, 3.6, ei(k)))).add(V(0, 1.4, 0)); look = V(tim.x, 1.3, tim.z); fov = 40; ext = 10; }
+      else if (name === 'cri') { pos = mid.clone().add(V(-.5, 2.5, 7.6)); look = mid.clone().add(V(0, 1.3, 0)); fov = 46; ext = 20; shake = t > A.cri ? clamp(1 - (t - A.cri) / .8) : 0; }
+      else { pos = mid.clone().add(V(lerp(1.4, .6, k), 3.0, lerp(9.6, 8.6, k))); look = mid.clone().add(V(.6, 1.3, -1.2)); fov = 44; ext = 18; }
+    }
+  } else if (name === 'maison') {
+    const g0 = HOUSE, d = V(g0.x + .6, 0, g0.z - 1.6), tx = lerp(g0.x - 6, g0.x - .75, sm(clamp(u / 1.1))), cpat = t > A.ce - .1;
+    showC(DYLC, d.x, d.z, -.35, { sc: CS * 1.12, assis: 1, face: t > A.ce + .45 ? 'amour' : 'triste', tete: .25, t }, .3);
+    const wk = clamp(u / 1.1); showH(TIM, tx, d.z + .5, wk < 1 ? RIGHT : RIGHT - .3, { face: cpat ? 'happy' : 'neutral', pose: wk < 1 ? { ll: .5 * Math.sin(u * 9), lr: -.5 * Math.sin(u * 9), alx: -.3 * Math.sin(u * 9), arx: .3 * Math.sin(u * 9) } : cpat ? { alx: -1.05 + .12 * Math.sin(u * 9), alz: -.25 } : {} }, .3);
+    pos = V(g0.x + 1.2, 2.2, g0.z + 6.5 - .8 * k); look = V(g0.x - .2, 1.3, g0.z - 1.6); fov = 42; ext = 16;
+  } else if (['souris', 'panique', 'pasmoi', 'meow3', 'ville2', 'attaque', 'chasse'].includes(name)) {
+    const rz = -30, rx0 = name === 'chasse' ? lerp(-6, 40, k) : -4;   // la souris sur la route derrière le parc
+    const rUp = sm(clamp((t - A.puis2 + .08) / .9)), stompT = (t - A.puis2) % .62;
+    RAT.g.visible = true; RAT.g.scale.setScalar(RS_);
+    const ratFace = t < A.jai3 ? 'mechant' : 'peur';
+    RAT.g.position.set(rx0, name === 'souris' ? -12 * (1 - rUp) : 0, rz); RAT.g.rotation.y = name === 'chasse' ? RIGHT : .15;
+    RAT.pose({ debout: name === 'chasse' ? 0 : .55, course: name === 'chasse' ? 1 : 0, t: name === 'chasse' ? t * 2.4 : t * .6 }); RAT.setFace(ratFace, t < A.jai3 ? .5 + .3 * Math.sin(t * 9) : .8);
+    if (name === 'souris') { pos = V(0, 1.7, 24); look = V(-1, lerp(6, 15, rUp), rz); fov = 50; ext = 60; shake = .5 * (rUp > .95 ? clamp(1 - stompT / .3) : rUp * .6); if (rUp > .95 && stompT < .2) stomp.update(stompT * 3, V(rx0, 0, rz + 3), 6); }
+    // les gens (foule) : courent en panique vers la caméra, puis deviennent des chats
+    const tCity = A.meow3 + .25;
+    const runners = FOULE.slice(0, 12);
+    runners.forEach((h, i) => { const lane = [-6.5, -5, -3.4, 3.4, 5, 6.5][i % 6] + (i > 5 ? .7 : 0), z0 = 9 + (i > 5 ? -3 : 0) - (i * 1.7) % 3, sp = 5.2 + (i % 3) * .5;
+      if (name === 'souris') return;
+      if (name === 'panique' || name === 'pasmoi' || name === 'meow3' || name === 'ville2') {
+        const tt = t - (A.tout3 - .05), zz = z0 + sp * Math.min(tt, tCity - (A.tout3 - .05)) * (t < tCity ? 1 : 1), ph = zz / 2.7;
+        if (t < tCity + i * .05) { const al = allure(ph, 5); showH(h, lane, zz, 0, Object.assign({}, al, { face: i % 2 ? 'scared' : 'scream', open: .8, pose: Object.assign({}, al.pose, { alx: -2.8 + .3 * Math.sin(ph * 6), arx: -2.8 - .3 * Math.sin(ph * 6) }) })); }
+        else { const uu = t - tCity - i * .05; showC(CATS[i], lane, zz, (i % 2 ? .4 : -.4) + .3 * Math.sin(uu * 3), { pop: popK(uu), assis: 1, face: uu > .7 ? 'fache' : 'choque', t }); }
+        if (t > tCity + i * .05 - .05 && t < tCity + i * .05 + .8) puffQ.push([tCity + i * .05 - .03, V(lane, 1.4, zz), 1.8]);
+      } else if (name === 'attaque') {
+        const row = Math.floor(i / 4), col = i % 4; showC(CATS[i], -3 + col * 2.0 + (row % 2) * .9, 15 + row * 2.3, Math.PI - .35 + .15 * Math.sin(i), { assis: 1, face: 'fache', open: t > A.jai3 + .5 ? .7 : 0, t, wave: t > A.jai3 + .45 ? u * 12 + i : 0 });
+      } else if (name === 'chasse') {
+        const lag = (i % 6) * 1.6 + Math.floor(i / 6) * .9, cx = rx0 - 9 - lag + .3 * Math.sin(i * 7), cz = rz + 6 - (i % 4) * 2.6;
+        showC(CATS[i], cx, cz, RIGHT, { run: t * 3.2 + i * .37, face: 'fache', open: .6, t }, 0);
+      } });
+    if (name === 'panique') { pos = V(1.2, 2.0, 24.5 - k); look = V(0, 4.2, 0); fov = 48; ext = 40; }
+    else if (name === 'pasmoi') { showH(TIM, 0, 17.5, Math.PI + .0, { face: 'cool', pose: { arx: -1.45, alx: -1.3, arz: -.75, alz: .75 } }); SUN.position.set(0, .2, .28); TIM.head.add(SUN); pos = V(.5, 2.2, 13.4); look = V(0, 2.0, 17.5); fov = 44; ext = 25; }
+    else if (name === 'meow3') { const sh = t > A.meow3 - .1; showH(TIM, 0, 17.5, Math.PI, { face: sh ? 'scream' : 'cool', open: sh ? 1 : 0, rx: sh ? -.2 : 0, pose: sh ? { arx: -.3, alx: -.3, arz: .8, alz: -.8 } : { arx: -1.45, alx: -1.3, arz: -.75, alz: .75 } }); SUN.position.set(0, .2, .28); TIM.head.add(SUN);
+      if (sh) BUBBLES.push([headW(TIM), 'MEOW !', A.meow3 - .1]); onde(A.meow3, V(0, 1.2, 17.5), 40, .9); onde(A.meow3 + .25, V(0, 1.2, 17.5), 40, .9);
+      pos = V(1.8, 3.0, 11.2); look = V(-.2, 2.2, 17.5); fov = 46; ext = 30; shake = t > A.meow3 ? .6 : 0; }
+    else if (name === 'ville2') { const kk = sm(k); pos = V(lerp(18, 26, kk), lerp(16, 34, kk), lerp(30, 46, kk)); look = V(-1, 2, 2); fov = 46; ext = 60;
+      showH(TIM, 0, 17.5, Math.PI, { face: 'grin', pose: { arx: -2.8, alx: -2.8 } }); }
+    else if (name === 'attaque') { showH(TIM, 0, 12.5, Math.PI - .4, { face: 'angry', open: t > A.jai3 + .35 ? .9 : 0, pose: { arx: t > A.jai3 + .3 ? -2.6 - .2 * Math.sin(u * 10) : -.3, arz: .1, alx: -.2 } }, GP + 1.8);
+      mesh0.visible = true; mesh0.position.set(0, GP + .7, 12.5); pos = V(6.2 - k, 2.4, 6.0); look = V(-.6, 2.4, 14); fov = 44; ext = 25; }
+    else if (name === 'chasse') { pos = V(rx0 - 30, 3.6, rz + 13); look = V(rx0 - 7, 5, rz); fov = 50; ext = 40; }
+  } else if (name === 'festin') {
+    FEST.visible = true; FEST.position.set(0, GP, 11);
+    ring(V(0, 0, 11), 4.6, 9, Math.PI - 1.7, 3.4).forEach(([x, z, ry], i) => i !== 4 && showC(CATS[i], x, z, ry, { assis: 1, ventre: 1, face: i % 3 ? 'content' : 'amour', t, open: i === 4 ? .4 : 0 }));
+    showC(TIMC, 0, 6.4, 0, { assis: 1, ventre: 1, face: 'content', t, sc: CS * 1.05 }); if (TIMC.g.visible) { TIMC.pattes[1].rotation.x = -1.3 + .2 * Math.sin(u * 6); }
+    pos = V(3.2, 6.2 - k, 22.5 - k); look = V(0, 1.4, 12.5); fov = 44; ext = 18;
+  } else {   // like / revoir : tous les chats face caméra
+    const bye = name === 'revoir';
+    const spots = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) spots.push([-4.8 + c * 2.4 + (r % 2) * 1.2, 14.0 - r * 2.2]);
+    spots.slice(0, 13).forEach(([x, z], i) => showC(CATS[i], x, z, .1 * Math.sin(i * 3), { assis: 1, face: bye ? 'rire' : (i % 4 ? 'content' : 'amour'), open: bye ? .9 : 0, lift: bye ? .5 * Math.abs(Math.sin(u * 7 + i)) : 0, wave: bye || t > A.like + .2 ? u * 12 + i : 0, wave2: bye, t }));
+    const tk = A.chaton + .05;
+    if (t < tk) showC(TIMC, 0, 17.0, 0, { assis: 1, face: 'content', t, sc: CS * 1.05, wave: u * 10 });
+    else showC(KIT, 0, 17.3, 0, { assis: 1, sc: KS * (bye ? 1 : 1), pop: popK(t - tk), face: bye ? 'rire' : 'amour', open: bye ? .9 : 0, lift: bye ? .4 * Math.abs(Math.sin(u * 7)) : 0, wave: bye ? u * 12 : 0, wave2: bye, t });
+    if (t > tk - .05 && t < tk + .8) puffQ.push([tk - .03, V(0, GP + .8, 17.2), 1.4]);
+    pos = V(0, 2.7, 25.5 - (bye ? 0 : 1.2 * k)); look = V(0, 1.4, 13.5); fov = bye ? 50 : 46; ext = 22;
+  }
+  // nuages de transformation
+  const act = puffQ.filter(p => t - p[0] >= 0 && t - p[0] < .75).slice(0, PUFFS.length); PUFFS.forEach((P, i) => act[i] ? P.update(t - act[i][0], act[i][1], act[i][2]) : P.update(-1, V(0, -50, 0), 1));
+  ondes.forEach((m, i) => { const o = ondeQ.filter(q => t - q[0] >= 0 && t - q[0] < q[3])[i]; m.visible = !!o; if (!o) return; const kk = (t - o[0]) / o[3]; m.position.copy(o[1]); m.scale.setScalar(.5 + o[2] * ez(kk)); m.material.opacity = .85 * (1 - kk); });
+  if (name !== 'souris') stomp.update(-1, V(0, -50, 0), 1);
+  if (shake) pos.add(V(Math.sin(t * 61) * .12 * shake, Math.sin(t * 47) * .1 * shake, 0));
+  setCam(pos, look, fov, ext);
+  if (name !== 'attaque') mesh0.visible = false;
+}
+// voiture sur laquelle monte Timéo (« À l'attaque ! »)
+const mesh0 = new THREE.Group(); S.add(mesh0); { const c = M('#d6372b'); mesh(rb(3.6, .9, 1.9, .25), c, 0, 0, 0, mesh0); mesh(rb(2.0, .7, 1.7, .25), M('#9fd0ff', { roughness: .15 }), -.2, .75, 0, mesh0); mesh0.rotation.y = RIGHT;
+  [[-1.2, -.95], [1.2, -.95], [-1.2, .95], [1.2, .95]].forEach(([x, z]) => mesh(new THREE.CylinderGeometry(.38, .38, .3, 18), M('#1b1d21'), x, -.45, z, mesh0).rotation.x = Math.PI / 2); }
+
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function banner(g, kind, title, sub, t, t0, icon, yc) {
+  const col = { black: '#14161a', green: '#169a4c', orange: '#e8631b', red: '#d6372b', blue: '#2F5BFF' }[kind]; const k = clamp((t - t0) / .18); if (k <= 0) return; const s = .82 + .18 * ez(k) * (1 + .12 * Math.sin(k * 3.14));
+  g.save(); g.globalAlpha = k; g.translate(540, yc); g.scale(s, s); g.font = '900 46px Inter'; const tw = g.measureText(title).width; const w = Math.max(tw + (icon ? 76 : 0) + 64, 240), h = sub ? 96 : 80;
+  g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 14; g.shadowOffsetY = 6; rr(g, -w / 2, -h / 2, w, h, 22); g.fillStyle = col; g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.stroke();
+  const off = icon ? 26 : 0; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(title, off, sub ? -9 : 2);
+  if (sub) { g.font = '700 17px Inter'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(sub, off, 28); }
+  if (icon) { const x = -tw / 2 + off - 30; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, sub ? -9 : 2, 17, 0, 7); g.fill(); g.fillStyle = col; g.font = '900 24px Inter'; g.fillText(icon, x, sub ? -8 : 3); }
+  g.restore();
+}
+const proj = p => { const v = p.clone().project(cam); return [(v.x * .5 + .5) * W_, (-v.y * .5 + .5) * H_, v.z]; };
+function bubble(g, p, txt, t0, t) {
+  const [x0, y0, z] = proj(p); if (z > 1) return; const k = clamp((t - t0) / .14), s = .6 + .4 * ez(k) + .08 * Math.sin(Math.min(1, k) * Math.PI);
+  g.save(); g.font = '900 56px Inter'; const w = g.measureText(txt).width + 64, h = 92; const bx = clamp(x0 + 60, 140 + w / 2, 940 - w / 2), by = Math.max(470, y0 - 150);
+  g.translate(bx, by); g.scale(s, s); g.globalAlpha = Math.min(1, k * 2);
+  g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 7; g.lineJoin = 'round';
+  rr(g, -w / 2, -h / 2, w, h, 40); g.fill(); g.stroke();
+  const tx = clamp((x0 - bx) / s, -w / 2 + 40, w / 2 - 40); g.beginPath(); g.moveTo(tx - 22, h / 2 - 4); g.lineTo((x0 - bx) / s * .55, Math.min(h / 2 + 60, (y0 - by) / s - 30)); g.lineTo(tx + 22, h / 2 - 4); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#fff'; g.fillRect(tx - 18, h / 2 - 12, 36, 10);
+  g.fillStyle = '#111'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 0, 3); g.restore();
+}
+function badge(g, x, y, txt, col, t, t0, sz = 44) { const k = clamp((t - t0) / .15); if (k <= 0) return; g.save(); g.globalAlpha = k; g.font = `900 ${sz}px Inter`; const w = g.measureText(txt).width + 50, h = sz + 36; g.translate(x, y); g.scale(.8 + .2 * ez(k), .8 + .2 * ez(k));
+  g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12; g.shadowOffsetY = 5; rr(g, -w / 2, -h / 2, w, h, h / 2); g.fillStyle = col; g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.stroke();
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 0, 2); g.restore(); }
+function likeUI(g, t) {
+  const t0 = A.like - .1, k = clamp((t - t0) / .25); if (k <= 0) return; const y = 1480 + 60 * (1 - ez(k));
+  g.save(); g.globalAlpha = k; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 16; g.shadowOffsetY = 6;
+  rr(g, 180, y - 70, 720, 140, 36); g.fillStyle = '#ffffff'; g.fill(); g.shadowColor = 'transparent';
+  const liked = t > A.like + .15, lp = liked ? 1 + .25 * Math.sin(clamp((t - A.like - .15) / .3) * Math.PI) : 1;
+  g.save(); g.translate(290, y); g.scale(lp, lp); g.fillStyle = liked ? '#ff3b4e' : '#c9ccd1'; g.beginPath(); g.moveTo(0, 30); g.bezierCurveTo(-56, -6, -26, -52, 0, -22); g.bezierCurveTo(26, -52, 56, -6, 0, 30); g.fill(); g.restore();
+  const sub = t > A.abo + .2, sp = sub ? 1 + .12 * Math.sin(clamp((t - A.abo - .2) / .3) * Math.PI) : 1;
+  g.save(); g.translate(610, y); g.scale(sp, sp); rr(g, -230, -46, 460, 92, 46); g.fillStyle = sub ? '#2a2d33' : '#ff0033'; g.fill(); g.fillStyle = '#fff'; g.font = '900 40px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(sub ? 'ABONNÉ ✓' : "S'ABONNER", 0, 2); g.restore();
+  g.restore();
+}
+function overlay(g, t) {
+  const [name] = segAt(t);
+  if (name === 'venger') { const kk = sm(clamp((t - (A.pour2 - .1)) / .2)); g.fillStyle = `rgba(210,40,30,${.22 * kk})`; g.fillRect(0, 0, W_, H_); }
+  [[A.cri, .2], [A.meow3, .2]].forEach(([a, d]) => { if (t >= a && t < a + d) { g.fillStyle = `rgba(255,255,255,${.65 * (1 - (t - a) / d)})`; g.fillRect(0, 0, W_, H_); } });
+  const BY = 285, bn = (a, z, kind, title, sub, icon, y = BY) => { if (t >= a && t < z) banner(g, kind, title, sub, t, a, icon, y); };
+  bn(0, A.tout - .05, 'black', 'DANS CETTE VILLE…', 'RÈGLE N°1');
+  bn(A.tout - .05, A.moi - .1, 'blue', '« MEOW » = CHAT', 'TOUT LE MONDE AUTOUR DE TOI');
+  bn(A.et - .05, A.un - .1, 'black', 'TIMÉO', 'PASSE-TEMPS : DIRE « MEOW »');
+  bn(A.dylan - .05, A.puis0 - .05, 'red', 'DYLAN', 'LA BRUTE DE L’ÉCOLE', '!');
+  bn(A.pour2 - .1, A.cri - .08, 'orange', 'VENGEANCE', 'CHARGEMENT…');
+  bn(A.je1 - .1, A.puis2 - .08, 'black', 'CHEZ DYLAN', 'PLUS TARD');
+  bn(A.puis2 - .08, A.mais - .05, 'red', 'ALERTE : SOURIS GÉANTE', 'NIVEAU DE DANGER : MAX', '!');
+  bn(A.mais - .05, A.puis3 - .05, 'black', 'TIMÉO', 'AUCUNE PEUR');
+  bn(A.puis3 - .05, A.jai3 - .08, 'blue', 'TOUTE LA VILLE', '+12 CHATS');
+  bn(A.jai3 - .08, A.on - .08, 'red', 'À L’ATTAQUE', 'ARMÉE DE CHATS');
+  bn(A.on - .08, A.like - .12, 'green', 'BON APPÉTIT', 'FESTIN', '✓');
+  // minuteur 1 min (transformation)
+  if (name === 'transfo') { const tt = Math.max(0, t - A.tout - .15), s = 60 - Math.floor(tt * 6); badge(g, 540, 430, `🐱 0:${String(Math.max(0, s)).padStart(2, '0')}`, '#14161a', t, A.tout + .1, 42); }
+  if (name === 'gag') { const n = t < A.meow1 ? 1 : Math.min(247, Math.round(1 + 246 * ez((t - A.meow1) / 1.0))); badge(g, 540, 430, `MEOW ×${n}`, '#e8631b', t, A.et, 42); }
+  BUBBLES.forEach(([p, txt, a]) => bubble(g, p, txt, a, t));
+  if (TAG) { const [x, y] = proj(TAG[0]); const k = clamp((t - TAG[2]) / .15); g.save(); g.globalAlpha = k; g.strokeStyle = '#fff'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(Math.min(800, x + 150), Math.max(510, y - 210)); g.lineTo(x + 30, y - 60); g.stroke(); g.restore(); badge(g, Math.min(820, x + 170), Math.max(470, y - 250), TAG[1], '#2F5BFF', t, TAG[2], 50); }
+  if (name === 'like' || name === 'revoir') likeUI(g, t);
+
+  // sous-titres mot par mot
+  let cur = null; for (let i = 0; i < WD.length; i++) { const w = WD[i], nx = WD[i + 1]; const end = nx ? Math.min(Math.max(w[2], w[1] + .2), nx[1]) : w[2] + .5; if (t >= w[1] && t < end) cur = w; }
+  if (cur) { g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 66px Inter'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = '#000'; g.strokeText(cur[0], 540, 1215); g.fillStyle = cur[3] || '#fff'; g.fillText(cur[0], 540, 1215); g.restore(); }
+}
+window.renderFrame = t => { scene(t); R.render(S, cam); oc.globalAlpha = 1; oc.drawImage(gl, 0, 0, W_, H_); overlay(oc, t); };
+window.DURATION = DUR; window.READY = true;
+</script></body></html>
