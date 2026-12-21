@@ -1,0 +1,9 @@
+{
+  "titre": "Gemini : les titres de chats d'inconnus visibles en direct",
+  "description": "Selon le chercheur Paul Koeck, un client déconnecté pouvait recevoir, via un flux de mises à jour de Gemini, les titres de conversations d'autres comptes (titres et identifiants, pas les messages). Signalé le 7 septembre, marqué corrigé le 19 novembre, récompense de 31 337 $. Limite : son retest ne prouve pas le correctif. Source : paul.koeck.dev. Commente TITRES et je t'envoie la ressource en DM.",
+  "hashtags": ["#IA", "#Gemini", "#Google", "#Cybersécurité", "#ViePrivée", "#Tech", "#Shorts"],
+  "mot_cta": "TITRES",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=TITRES",
+  "heure_publication": "12:30 Europe/Paris",
+  "sources": ["https://paul.koeck.dev/writeups/gemini-chat-titles", "https://news.ycombinator.com/item?id=50980867", "https://freenode.net/article/gemini-chat-titles-streamed-to-anyone-google-paid-31-337"]
+}

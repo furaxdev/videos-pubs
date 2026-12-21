@@ -1,0 +1,134 @@
+[
+ {
+  "i": 0,
+  "text": "Un chercheur a pu lire en direct les titres de chats Gemini d'inconnus, et ça buzze sur Hacker News.",
+  "start": 0.1,
+  "end": 4.046,
+  "speed": 1.22,
+  "window": [
+   0,
+   4.49
+  ]
+ },
+ {
+  "i": 1,
+  "text": "C'est Paul Koeck, qui a publié son récit le 19 décembre.",
+  "start": 4.59,
+  "end": 7.114,
+  "speed": 1.22,
+  "window": [
+   4.49,
+   7.56
+  ]
+ },
+ {
+  "i": 2,
+  "text": "En testant Gemini, il a retiré son identifiant d'une requête, et le flux s'est ouvert quand même.",
+  "start": 7.66,
+  "end": 11.546,
+  "speed": 1.22,
+  "window": [
+   7.56,
+   11.99
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Même déconnecté, sans cookie ni jeton, quatre requêtes suffisaient.",
+  "start": 12.09,
+  "end": 15.33,
+  "speed": 1.22,
+  "window": [
+   11.99,
+   15.77
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Il recevait les titres des conversations d'autres comptes, avec leurs identifiants.",
+  "start": 15.87,
+  "end": 18.815,
+  "speed": 1.22,
+  "window": [
+   15.77,
+   19.26
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Mais pas les messages ni les réponses, et il dit n'avoir lu aucun chat.",
+  "start": 19.36,
+  "end": 22.047,
+  "speed": 1.22,
+  "window": [
+   19.26,
+   22.5
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Signalé à Google le 7 septembre, corrigé le 19 novembre, selon lui.",
+  "start": 22.6,
+  "end": 25.765,
+  "speed": 1.22,
+  "window": [
+   22.5,
+   26.21
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Google lui a versé 31 337 dollars de récompense.",
+  "start": 26.31,
+  "end": 29.307,
+  "speed": 1.22,
+  "window": [
+   26.21,
+   29.74
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Mais il ne sait pas comment Google a corrigé, et son test ne le prouve pas.",
+  "start": 29.84,
+  "end": 32.118,
+  "speed": 1.22,
+  "window": [
+   29.74,
+   32.56
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Commente « TITRES », et je t'envoie la ressource en message privé.",
+  "start": 32.66,
+  "end": 35.14,
+  "speed": 1.22,
+  "window": [
+   32.56,
+   35.58
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 35.68,
+  "end": 38.244,
+  "speed": 1.22,
+  "window": [
+   35.58,
+   38.68
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 38.78,
+  "end": 42.152,
+  "speed": 1.22,
+  "window": [
+   38.68,
+   42.6
+  ]
+ }
+]

@@ -1,0 +1,24 @@
+{
+  "slug": "gemini-titres-de-chats",
+  "mot": "TITRES",
+  "titre": "Gemini : des titres de chats d'inconnus visibles en direct",
+  "resume": "Un chercheur a montré qu'un client déconnecté pouvait recevoir, via un flux de mises à jour de Gemini, les titres de conversations d'autres comptes. Ce qui fuitait, ce qui ne fuitait pas, et où en est la correction.",
+  "points": [
+    "Selon le chercheur Paul Koeck (récit du 19 décembre 2026), un client sans cookie ni jeton pouvait s'abonner à un flux de mises à jour de Gemini et recevoir des titres de chats d'autres comptes : quatre requêtes suffisaient.",
+    "Dans le flux : le titre du chat, des identifiants de conversation, le statut de la tâche et un identifiant anonyme stable par utilisateur. Pas les messages, ni les réponses de Gemini, ni les noms des comptes.",
+    "L'auteur dit avoir seulement compté les événements, sans lire les titres des autres ni ouvrir leurs chats. Un titre peut quand même révéler un sujet.",
+    "Chronologie selon l'auteur : signalé le 7 septembre, rapport accepté le 10, marqué corrigé le 19 novembre, récompense de 31 337 $ confirmée le 3 décembre par le programme de récompenses de Google.",
+    "Limite : l'auteur écrit que son retest ne prouve pas qu'un contrôle d'accès existe désormais et qu'il ignore comment Google a corrigé. Le nombre d'utilisateurs touchés n'est pas connu, et je n'ai pas trouvé de déclaration de Google."
+  ],
+  "sources": [
+    { "titre": "Paul Koeck — I got a live feed of everyone's Gemini chat titles", "url": "https://paul.koeck.dev/writeups/gemini-chat-titles" },
+    { "titre": "Hacker News — discussion (619 points)", "url": "https://news.ycombinator.com/item?id=50980867" },
+    { "titre": "freenode — Gemini chat titles streamed to anyone, Google paid $31,337", "url": "https://freenode.net/article/gemini-chat-titles-streamed-to-anyone-google-paid-31-337" },
+    { "titre": "MLQ — Gemini bug let signed-out users stream other people's chat titles", "url": "https://mlq.ai/news/gemini-bug-let-signed-out-users-stream-other-peoples-chat-titles-researcher-says/" }
+  ],
+  "tags": ["sécurité", "Gemini", "Google", "vie privée", "faille"],
+  "date": "2026-12-21",
+  "video": "gemini-titres.mp4",
+  "note": "Faits tirés du récit de l'auteur, recoupés par des sites tiers ; pas de communiqué de Google consulté.",
+  "thumb_at": 17.5
+}

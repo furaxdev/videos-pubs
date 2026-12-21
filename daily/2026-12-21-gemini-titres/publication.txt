@@ -1,0 +1,13 @@
+YOUTUBE
+Titre : Gemini : les titres de chats d'inconnus visibles en direct
+Selon le chercheur Paul Koeck, un client déconnecté pouvait recevoir, via un flux de mises à jour de Gemini, les titres de conversations d'autres comptes (titres et identifiants, pas les messages). Signalé le 7 septembre, marqué corrigé le 19 novembre, récompense de 31 337 $. Limite : son retest ne prouve pas le correctif.
+Source : https://paul.koeck.dev/writeups/gemini-chat-titles
+Commente TITRES et je t'envoie la ressource en DM.
+#IA #Gemini #Google #Cybersécurité #ViePrivée #Tech #Shorts
+
+TIKTOK
+Gemini : des titres de chats d'inconnus étaient visibles en direct (corrigé depuis). Commente TITRES 👇 #IA #Gemini #Cybersécurité #Tech
+
+INSTAGRAM
+Gemini : un chercheur recevait en direct les titres de chats d'autres comptes (pas les messages). Corrigé selon lui, mais le retest ne prouve pas le correctif. Commente TITRES et je t'envoie la ressource en DM.
+#IA #Gemini #Google #Cybersécurité #ViePrivée #Tech

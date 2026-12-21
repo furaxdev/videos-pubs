@@ -1,0 +1,79 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 42.6,
+ "lines": [
+  {
+   "text": "Un chercheur a pu lire en direct les titres de chats Gemini d'inconnus, et ça buzze sur Hacker News.",
+   "say": "Un chercheur a pu lire en direct les titres de chats Gemini d'inconnus, et ça buzze sur Hacker News.",
+   "start": 0,
+   "end": 4.49
+  },
+  {
+   "text": "C'est Paul Koeck, qui a publié son récit le 19 décembre.",
+   "say": "C'est Paul Koeck, qui a publié son récit le dix-neuf décembre.",
+   "start": 4.49,
+   "end": 7.56
+  },
+  {
+   "text": "En testant Gemini, il a retiré son identifiant d'une requête, et le flux s'est ouvert quand même.",
+   "say": "En testant Gemini, il a retiré son identifiant d'une requête, et le flux s'est ouvert quand même.",
+   "start": 7.56,
+   "end": 11.99
+  },
+  {
+   "text": "Même déconnecté, sans cookie ni jeton, quatre requêtes suffisaient.",
+   "say": "Même déconnecté, sans cookie ni jeton, quatre requêtes suffisaient.",
+   "start": 11.99,
+   "end": 15.77
+  },
+  {
+   "text": "Il recevait les titres des conversations d'autres comptes, avec leurs identifiants.",
+   "say": "Il recevait les titres des conversations d'autres comptes, avec leurs identifiants.",
+   "start": 15.77,
+   "end": 19.26
+  },
+  {
+   "text": "Mais pas les messages ni les réponses, et il dit n'avoir lu aucun chat.",
+   "say": "Mais pas les messages ni les réponses, et il dit n'avoir lu aucun chat.",
+   "start": 19.26,
+   "end": 22.5
+  },
+  {
+   "text": "Signalé à Google le 7 septembre, corrigé le 19 novembre, selon lui.",
+   "say": "Signalé à Google le sept septembre, corrigé le dix-neuf novembre, selon lui.",
+   "start": 22.5,
+   "end": 26.21
+  },
+  {
+   "text": "Google lui a versé 31 337 dollars de récompense.",
+   "say": "Google lui a versé trente et un mille trois cent trente-sept dollars de récompense.",
+   "start": 26.21,
+   "end": 29.74
+  },
+  {
+   "text": "Mais il ne sait pas comment Google a corrigé, et son test ne le prouve pas.",
+   "say": "Mais il ne sait pas comment Google a corrigé, et son test ne le prouve pas.",
+   "start": 29.74,
+   "end": 32.56
+  },
+  {
+   "text": "Commente « TITRES », et je t'envoie la ressource en message privé.",
+   "say": "Commente « TITRES », et je t'envoie la ressource en message privé.",
+   "start": 32.56,
+   "end": 35.58
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 35.58,
+   "end": 38.68
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 38.68,
+   "end": 42.6
+  }
+ ]
+}
