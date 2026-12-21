@@ -96,7 +96,7 @@ const shells = Array.from({ length: 18 }, () => { const m = mesh(new THREE.Cylin
 // ---------------- effets ----------------
 const FL = makeFlamme(S, { taille: 1.1 }), FU = makeFumee(S, { taille: 1.0 }), FL2 = makeFlamme(S, { taille: 1.6 }), FU2 = makeFumee(S, { taille: 1.4 });
 const chocG = makeChoc(S, { duree: .3 }), chocT = makeChoc(S, { duree: .3 }), hedgeLeaves = makeDebris(S, { n: 16, couleurs: ['#3f8a3a', '#4b974b'], taille: .12, seed: 13 });
-const leaves = [0, 1, 2, 3].map(i => makeDebris(S, { n: 14, couleurs: ['#3f8a3a', '#4b974b', '#6b4a2a'], taille: .14, seed: 31 + i })), ko = makeEtoilesKO(S), ko2 = makeEtoilesKO(S), dustS = makePoussiere(S, { n: 14, duree: .6 });
+const leaves = [0, 1, 2, 3].map(i => makeDebris(S, { n: 12, couleurs: ['#f5cd30', '#e0b35a', '#c4281c', '#d9472b'], taille: .14, seed: 31 + i })), ko = makeEtoilesKO(S), ko2 = makeEtoilesKO(S), dustS = makePoussiere(S, { n: 14, duree: .6 });
 // ---------------- ancres ----------------
 const WD = window.WORDS; const nrm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 const wq = (t, n = 0) => { let c = 0; for (const w of WD) if (nrm(w[0]) === t) { if (c++ === n) return w[1]; } throw new Error('mot ' + t); };
@@ -127,34 +127,27 @@ function scene(t) {
   const Z = V(0, -50, 0); [chocG, chocT].forEach(f => f.update(-1, Z, 1, cam)); [hedgeLeaves, dustS, ...leaves].forEach(f => f.update(-1, Z, 1)); [FL, FU, FL2, FU2].forEach(f => f.update(-1, Z, V(0, 0, 1)));
   shells.forEach(s => s.position.y = -5);
   // état des victimes selon le temps (les plans se suivent)
-  const gmHit = t - A.fire1 - .06, tHit = t - A.fire2 - .04, mgOn = t > A.mg0 && t < A.mg1, mgK = clamp((t - A.mg0) / (A.mg1 - A.mg0));
+  const h1 = t - A.fire1 - .06, tHit = t - A.fire2 - .04, mgOn = t > A.mg0 && t < A.mg1, mgK = clamp((t - A.mg0) / (A.mg1 - A.mg0));
   doorP.rotation.y = -1.6 * sm(t / .5);
-  // grand-mère : sur le trottoir, tricote ; touchée → perruque qui s'envole, dentier, elle tourne et tombe sonnée
-  if (gmHit < 0) place(GM, { x: GP.x, z: GP.z, ry: -.9, lift: GP.y, face: t > A.pistolet ? 'shocked' : 'happy', open: t > A.pistolet ? .6 : 0, pose: { alx: -1.1 + .1 * Math.sin(t * 9), arx: -1.1 - .1 * Math.sin(t * 9), alz: .3, arz: -.3 } });
-  else { const f = clamp(gmHit / .5); placeFree(GM, { cx: GP.x + .8 * ez(f), cy: lerp(1.0, .3, ei(f)) + .5 * Math.sin(Math.PI * f), cz: GP.z, ry: -.9 + 6 * ez(f), rx: -Math.PI / 2 * ez(f), face: gmHit < .3 ? 'shocked' : 'dizzy', open: .9, pose: { alz: -1.2, arz: 1.2 } });
-    const hh = Math.min(gmHit, 1.2); GM.hair.position.set(0, 1.8 * hh - 2.2 * hh * hh + (gmHit > 1.2 ? -9 : 0), -.3 * hh); GM.hair.rotation.set(hh * 7, hh * 3, 0); }
-  // tante : à côté de la haie ; touchée → projetée tête la première dans la haie (jambes qui dépassent), chapeau qui s'envole
-  if (tHit < 0) { place(TANTE, { x: TP.x, z: TP.z, ry: -1.2, lift: TP.y, face: t > A.pompe ? 'scared' : 'smirk', open: t > A.pompe ? .5 : 0, pose: { alz: -.15, arx: -.4 } }); HAT.position.copy(worldOf(TANTE.head, 0, .32, 0)); HAT.rotation.set(0, -1.2, 0); }
-  else { const f = clamp(tHit / .45); placeFree(TANTE, { cx: lerp(TP.x, HEDGE.x + .1, ez(f)), cy: lerp(1.05, 1.0, f) + .7 * Math.sin(Math.PI * f), cz: lerp(TP.z, HEDGE.z + .1, ez(f)), ry: -1.2, rx: lerp(0, Math.PI * .92, ez(f)), face: 'shocked', open: 1, pose: { ll: .4 * Math.sin(t * 18), lr: -.4 * Math.sin(t * 18 + 1), alz: -.6, arz: .6 } });
-    const hh = tHit; HAT.position.set(TP.x + .3 * hh, 2.2 + 3.5 * hh - 4.9 * hh * hh * .55, TP.z + .4 * hh); HAT.position.y = Math.max(.05, HAT.position.y); HAT.rotation.set(hh * 5, hh * 3, hh * 2); }
-  // arbre généalogique : déchiqueté par la minigun
-  canopy.forEach((c, i) => { const s = 1 - .82 * sm((mgK - i * .12) / .55); c.scale.setScalar(Math.max(.05, s)); c.visible = s > .08; });
-  PORTRAITS.forEach((p, i) => { const tf = A.mg0 + .25 + i * .22, dd = t - tf; if (dd < 0) { p.position.copy(p.userData.p0); p.rotation.set(0, 0, 0); } else { const y = p.userData.p0.y - 4.9 * dd * dd; p.position.set(p.userData.p0.x + .2 * dd, Math.max(.25, y), p.userData.p0.z + .5 * dd); p.rotation.set(y <= .25 ? -1.4 : dd * 6, 0, dd * 3); } });
-  trunk.scale.y = 1 - .55 * sm((mgK - .5) / .4); trunk.position.y = 1.5 * trunk.scale.y;
+  GM.g.visible = TANTE.g.visible = HAT.visible = false;
+  canopy.forEach(c => { c.scale.setScalar(1); c.visible = true; }); PORTRAITS.forEach(p => { p.position.copy(p.userData.p0); p.rotation.set(0, 0, 0); }); trunk.scale.y = 1; trunk.position.y = 1.5;
   let pos, look, fov = 40, kos = [];
-  // le livreur
-  const livFace = name === 'livreur' ? 'happy' : name === 'merci' ? 'happy' : 'nervous';
+  // le livreur prend tout : pistolet (il tourne sur lui-même, les dents s'envolent), fusil à pompe (tête la première dans la haie),
+  // minigun (il ressort de la haie et danse sous les balles), puis il finit assis, sonné
+  const L1 = V(2.3, .12, .3), L2 = V(3.3, .12, .5), livFace = name === 'livreur' || name === 'merci' ? 'happy' : 'nervous', out2 = t - A.minigun;
   if (name === 'intro' || name === 'livreur' || name === 'merci' || name === 'evil') {
     place(LIV, { x: LP.x, z: LP.z, ry: LEFT + .3, lift: LP.y, face: livFace, open: talk(t, A.bon, A.bon + .6), pose: { alx: -1.3, arx: -1.3, alz: .25, arz: -.25 } });
     if (name !== 'evil') { LIV.g.updateMatrixWorld(true); const h = worldOf(LIV.armL, 0, -.7, 0).lerp(worldOf(LIV.armR, 0, -.7, 0), .5); PIZ.position.copy(h).add(V(0, .06, 0)); PIZ.rotation.set(0, LEFT + .3, 0); }
-  } else if (name === 'pistolet') { const duck = sm((t - (A.fire1 - .2)) / .15) * (1 - sm((t - A.fire1 - .5) / .3));   // il esquive façon Matrix
-    place(LIV, { x: LP.x + .6 * sm((t - A.fire1 - .6) / .3), z: LP.z - 1.0 * sm((t - A.fire1 - .6) / .3), ry: LEFT + .3, lift: LP.y, rx: -1.0 * duck, face: duck > .3 ? 'surprised' : 'nervous', open: .6, pose: { alx: -2.6 * duck, arx: -2.6 * duck, alz: .3, arz: -.3 } });
-  } else if (name === 'trott' || name === 'apres' || name === 'etoile') {
-    placeFree(LIV, { cx: LP.x + .4, cy: .55, cz: LP.z + .6, ry: -.3, rx: -.25, face: 'dizzy', open: .3, pose: { ll: -1.5, lr: -1.5, alz: -.5, arz: .5 } }); kos.push(worldOf(LIV.head, 0, 0, 0));
-  } else place(LIV, { x: LP.x + .6, z: LP.z - 1.0, ry: LEFT + .6, lift: .2, face: 'scared', open: .5, pose: { alx: -2.8, arx: -2.8, alz: .3, arz: -.3 } });   // mains en l'air, plaqué contre la façade
-  if (name === 'apres' || name === 'etoile') { PIZ.position.set(LP.x - .4, .26, LP.z + 1.0); PIZ.rotation.set(0, .4, 0); PIZ.material[2].map = pizTH; } else PIZ.material[2].map = pizT;
+  } else if (h1 < 0) place(LIV, { x: LP.x, z: LP.z, ry: LEFT + .3, lift: LP.y, face: 'scared', open: .6, pose: { alx: -2.8, arx: -2.8, alz: .3, arz: -.3 } });
+  else if (tHit < 0) { const f = ez(h1 / .6); place(LIV, { x: lerp(LP.x, L1.x, f), z: lerp(LP.z, L1.z, f), ry: LEFT + .3 + Math.PI * 4 * f, lift: lerp(LP.y, L1.y, f) + .35 * Math.sin(Math.PI * clamp(h1 / .6)), face: h1 < .3 ? 'pain' : 'dizzy', open: .8, rz: .15 * Math.sin(t * 9), pose: { alz: -.9, arz: .9, hx: -.3 * Math.exp(-h1 * 4) } }); if (h1 > .6) kos.push(worldOf(LIV.head, 0, 0, 0)); }
+  else if (out2 < 0) { const f = clamp(tHit / .45); placeFree(LIV, { cx: lerp(L1.x, HEDGE.x - .1, ez(f)), cy: lerp(1.05, 1.0, f) + .7 * Math.sin(Math.PI * f), cz: lerp(L1.z, HEDGE.z + .1, ez(f)), ry: RIGHT, rx: lerp(0, Math.PI * .92, ez(f)), face: 'shocked', open: 1, pose: { ll: .5 * Math.sin(t * 18), lr: -.5 * Math.sin(t * 18 + 1), alz: -.6, arz: .6 } }); }
+  else if (t < A.mg1) { const j = mgOn ? 1 : 0, f = ez(out2 / .35);   // il ressort de la haie… et danse sous la minigun
+    place(LIV, { x: lerp(HEDGE.x - .1, L2.x, f), z: lerp(HEDGE.z, L2.z, f), ry: LEFT + .4 + j * .5 * Math.sin(t * 47), lift: .12 + .25 * Math.sin(Math.PI * clamp(out2 / .35)) + j * .08 * Math.abs(Math.sin(t * 38)), face: mgOn ? 'pain' : 'dizzy', open: .9, rz: j * .25 * Math.sin(t * 41), rx: j * .15 * Math.sin(t * 29),
+      pose: { alx: j * -2.5 * Math.abs(Math.sin(t * 23)), arx: j * -2.5 * Math.abs(Math.cos(t * 19)), alz: -.6 * j, arz: .6 * j, ll: j * .7 * Math.sin(t * 31), lr: -j * .7 * Math.sin(t * 29), hx: j * .4 * Math.sin(t * 37) } }); }
+  else if (name === 'minigun') { const f = ez((t - A.mg1) / .3); placeFree(LIV, { cx: L2.x + .3 * f, cy: lerp(1.0, .3, f), cz: L2.z, ry: LEFT + .4, rx: -Math.PI / 2 * f, face: 'dizzy', open: .4, pose: { alz: -1.2, arz: 1.2 } }); kos.push(worldOf(LIV.head, 0, 0, 0)); }
+  else { placeFree(LIV, { cx: L2.x, cy: .55, cz: L2.z + .3, ry: -.3, rx: -.25, face: 'dizzy', open: .3, pose: { ll: -1.5, lr: -1.5, alz: -.5, arz: .5 } }); kos.push(worldOf(LIV.head, 0, 0, 0)); }
+  if (name === 'apres' || name === 'etoile') { PIZ.position.set(L2.x - .9, .26, L2.z + 1.0); PIZ.rotation.set(0, .4, 0); PIZ.material[2].map = pizTH; } else PIZ.material[2].map = pizT;
   SCOOT.position.set(1.9, .12, .55); SCOOT.rotation.set(0, -.2, 0);
-  if (gmHit > .6 && t < A.sinon - .25) kos.push(worldOf(GM.head, 0, 0, 0));
   // ---------- plans
   if (name === 'intro') {
     place(P, { x: HP.x, z: HP.z, ry: RIGHT - .3, lift: HP.y, face: 'happy', pose: { arx: -.2, alx: -.2 } });
@@ -168,28 +161,28 @@ function scene(t) {
   } else if (name === 'evil') {
     place(P, { x: HP.x, z: HP.z, ry: RIGHT - .3, lift: HP.y, face: 'evil' }); const h = worldOf(P.head, 0, 0, 0); pos = h.clone().add(V(1.6, .1, 2.4)); look = h.clone().add(V(0, -.3, 0)); fov = 38;
   } else if (name === 'pistolet') {
-    const tg = V(GP.x, 1.75, GP.z), ry = aimRy(HP, tg), rc = t > A.fire1 ? Math.exp(-(t - A.fire1) * 9) * Math.sin(clamp((t - A.fire1) / .05) * Math.PI / 2) : 0;
+    const tg = worldOf(LIV.head, 0, 0, 0), ry = aimRy(HP, tg), rc = t > A.fire1 ? Math.exp(-(t - A.fire1) * 9) * Math.sin(clamp((t - A.fire1) / .05) * Math.PI / 2) : 0;
     place(P, { x: HP.x, z: HP.z, ry, lift: HP.y, face: t > A.fire1 ? 'evil' : 'cool', pose: { alz: -.1 } }); const g = hold(PIS, ry, rc, PIS.bras - .25 * (1 - sm((t - A.pistolet) / .3)));
     FL.update(t - A.fire1, g.muz, g.dir); FU.update(t - A.fire1, g.muz, g.dir); tracer(0, g.muz, tg, t > A.fire1 && t < A.fire1 + .07);
-    chocG.update(gmHit, tg.clone().add(V(-.2, 0, .2)), .7, cam); if (gmHit > 0 && gmHit < 1.3) { DENT.visible = true; DENT.position.set(GP.x + .7 * gmHit, Math.max(.05, 1.6 + 2.5 * gmHit - 4.9 * gmHit * gmHit), GP.z + .6 * gmHit); DENT.rotation.set(gmHit * 15, gmHit * 9, 0); }
+    chocG.update(h1, V(LP.x, 1.8, LP.z + .3), .7, cam); if (h1 > 0 && h1 < 1.3) { DENT.visible = true; DENT.position.set(LP.x + 1.2 * h1, Math.max(.05, 1.6 + 2.5 * h1 - 4.9 * h1 * h1), LP.z + .8 * h1); DENT.rotation.set(h1 * 15, h1 * 9, 0); }
     if (t < A.fire1 + .05) { [pos, look, fov] = heroCam(clamp((t - t0) / (A.fire1 - t0))); }
-    else { pos = V(GP.x - 1.4, 2.0, GP.z + 5.2); look = V(GP.x + .3, 1.3, GP.z); fov = 44; pos.add(tremblement(gmHit, .12, .3)); }
+    else { pos = V(1.6, 2.0, 5.6); look = V(1.6, 1.3, -.2); fov = 44; pos.add(tremblement(h1, .12, .3)); }
   } else if (name === 'pompe') {
-    const tg = V(TP.x, 1.5, TP.z), ry = aimRy(HP, tg), pm = Math.sin(Math.PI * clamp((t - A.pump) / .3)), rc = t > A.fire2 ? Math.exp(-(t - A.fire2) * 7) * Math.sin(clamp((t - A.fire2) / .06) * Math.PI / 2) : 0;
+    const tg = V(L1.x, 1.4, L1.z), ry = aimRy(HP, tg), pm = Math.sin(Math.PI * clamp((t - A.pump) / .3)), rc = t > A.fire2 ? Math.exp(-(t - A.fire2) * 7) * Math.sin(clamp((t - A.fire2) / .06) * Math.PI / 2) : 0;
     place(P, { x: HP.x, z: HP.z, ry, lift: HP.y, face: 'evil', open: t > A.fire2 && t < A.fire2 + .4 ? .7 : 0, rx: -.1 * rc, pose: { alx: -1.45, alz: .55 } }); POM.pompe.position.z = -.12 * pm; const g = hold(POM, ry, rc);
     FL2.update(t - A.fire2, g.muz, g.dir); FU2.update(t - A.fire2, g.muz, g.dir);
     for (let i = 0; i < 8; i++) { const sp = V(Math.sin(i * 2.3) * .5, Math.cos(i * 1.7) * .4, Math.sin(i * 3.1) * .5); tracer(i, g.muz, tg.clone().add(sp), t > A.fire2 && t < A.fire2 + .07); }
     chocT.update(tHit, tg, .8, cam); hedgeLeaves.update(tHit - .4, V(HEDGE.x, .8, HEDGE.z), 1.0);
-    if (t < A.fire2 + .03) { [pos, look, fov] = heroCam(clamp((t - t0) / (A.fire2 - t0))); } else { pos = V(TP.x - 1.0, 2.0, TP.z + 5.0); look = V(HEDGE.x - .2, 1.0, HEDGE.z); fov = 46; pos.add(tremblement(tHit, .16, .35)); }
+    if (t < A.fire2 + .03) { [pos, look, fov] = heroCam(clamp((t - t0) / (A.fire2 - t0))); } else { pos = V((L1.x + HEDGE.x) / 2, 2.0, 6.2); look = V((L1.x + HEDGE.x) / 2, 1.0, -.3); fov = 46; pos.add(tremblement(tHit, .16, .35)); }
   } else if (name === 'minigun') {
-    const tg = V(TREE.x, 3.0, TREE.z), ry = aimRy(HP, tg), spin = t - A.minigun;
+    const tg = V(L2.x, 1.3, L2.z), ry = aimRy(HP, tg), spin = t - A.minigun;
     place(P, { x: HP.x, z: HP.z, ry, lift: HP.y, face: mgOn ? 'crazy' : 'evil', open: mgOn ? .9 : 0, rx: mgOn ? -.06 + .03 * Math.sin(t * 60) : 0, pose: { alx: -1.2, alz: .6, ll: -.25, lr: .2 } });
     MIN.canons.rotation.z = spin > 0 ? spin * spin * 40 : 0; const g = hold(MIN, ry, mgOn ? .4 + .3 * Math.sin(t * 70) : 0);
-    if (mgOn) { const ph = Math.floor(t * 30); FL2.update((t * 30 % 1) / 30, g.muz, g.dir); for (let i = 0; i < 4; i++) { const r = (ph * 7 + i * 13) % 17 / 17; tracer(i, g.muz, tg.clone().add(V(Math.sin(r * 20) * 1.2, Math.cos(r * 13) * 1.0, Math.sin(r * 7) * .6)), true); }
+    if (mgOn) { const ph = Math.floor(t * 30); FL2.update((t * 30 % 1) / 30, g.muz, g.dir); for (let i = 0; i < 4; i++) { const r = (ph * 7 + i * 13) % 17 / 17; tracer(i, g.muz, tg.clone().add(V(Math.sin(r * 20) * .4, Math.cos(r * 13) * .6, Math.sin(r * 7) * .3)), true); }
       shells.forEach((sh, i) => { const age = ((t * 12 + i / shells.length) % 1) * .6; const ej = g.muz.clone().addScaledVector(g.dir, -.9); sh.position.set(ej.x - .8 * age + .1, Math.max(.22, ej.y + 1.5 * age - 4.9 * age * age), ej.z + .6 * age); sh.rotation.set(age * 30, 0, age * 20); }); }
-    leaves.forEach((l, i) => l.update(t - A.mg0 - i * .3, V(TREE.x + (i - 1.5) * .4, 2.6, TREE.z + .4), 1.4));
+    leaves.forEach((l, i) => l.update(t - A.mg0 - i * .3, V(L2.x - .1, 1.6, L2.z - .3), 1.2));
     if (t < A.mg0 + .1) { [pos, look, fov] = heroCam(clamp((t - t0) / (A.mg0 - t0))); }
-    else { pos = V(TREE.x - 3.0, 2.6, TREE.z + 7.5); look = V(TREE.x - .8, 2.4, TREE.z); fov = 46; pos.add(tremblement(mgK > 0 && mgK < 1 ? .1 : -1, .05, .3)); pos.x += mgOn ? .03 * Math.sin(t * 90) : 0; }
+    else { pos = V(L2.x - .4, 2.0, L2.z + 5.6); look = V(L2.x, 1.2, L2.z); fov = 44; pos.add(tremblement(mgK > 0 && mgK < 1 ? .1 : -1, .05, .3)); pos.x += mgOn ? .03 * Math.sin(t * 90) : 0; }
   } else if (name === 'trott') {   // il part sur la trottinette avec la pizza sur la tête, lunettes de soleil, et fait le « Huss » à chaque huss
     const x = lerp(-1.0, 6.0, clamp((t - t0) / (A.sinon - .25 - t0))), huss = [A.h1, A.h2, A.h3].reduce((m, h) => Math.max(m, t > h ? Math.exp(-(t - h) * 9) * (t - h < .25 ? 1 : 0) : 0), 0);
     SCOOT.position.set(x, .02, 5.0); SCOOT.rotation.set(0, 0, 0);
@@ -224,7 +217,7 @@ function phone(g, t, t0) {   // écran de l'appli de livraison : le livreur t'a 
   rr(g, -300, -560, 600, 860, 60); g.fillStyle = '#14161a'; g.fill(); rr(g, -270, -520, 540, 780, 40); g.fillStyle = '#f7f7f5'; g.fill();
   rr(g, -270, -520, 540, 110, 40); g.fillStyle = '#c4281c'; g.fill(); g.fillStyle = '#fff'; g.font = '900 40px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PIZZA EXPRESS', 0, -462);
   g.fillStyle = '#14161a'; g.font = '800 34px Inter'; g.fillText('Ton livreur t’a noté', 0, -350); stars(g, 0, -260, 1, 34);
-  g.fillStyle = '#d6372b'; g.font = '900 30px Inter'; g.fillText('« Client toxique. »', 0, -170); g.fillStyle = '#5b6068'; g.font = '700 26px Inter'; g.fillText('A volé ma trottinette', 0, -120); g.fillText('et ma grand-mère n’a plus de perruque.', 0, -84);
+  g.fillStyle = '#d6372b'; g.font = '900 30px Inter'; g.fillText('« Client toxique. »', 0, -170); g.fillStyle = '#5b6068'; g.font = '700 26px Inter'; g.fillText('M’a volé ma trottinette', 0, -120); g.fillText('et m’a mis une minigun.', 0, -84);
   g.restore(); }
 function overlay(g, t) {
   if (t >= A.et - .04 && t < A.pistolet - .1) { const k = sm(clamp((t - (A.et - .04)) / .15)); g.fillStyle = `rgba(210,40,30,${.26 * k})`; g.fillRect(0, 0, W_, H_); }
