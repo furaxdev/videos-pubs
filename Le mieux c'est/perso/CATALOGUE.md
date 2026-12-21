@@ -38,6 +38,9 @@ Pour un nouveau projet :
 | `sniper.js` | `makeSniper(couleurs?)` | Fusil à lunette kaki, échelle 0,9. Points d'accroche dans `W.pts` : `grip` (main droite), `fore` (main gauche), `butt` (crosse), `eye` (œil derrière la lunette), `muzzle` (bout du canon). |
 | `bazooka.js` | `makeBazooka(couleurs?)`, `makeRoquette()` | Lance-roquettes vert olive avec bande jaune, viseur optique à gauche et roquette chargée (l'ogive dépasse à l'avant, `W.roquette`). Points d'accroche dans `W.pts` : `grip`, `fore`, `shoulder`, `eye`, `muzzle` (sortie avant), `back` (souffle arrière). `W.bras = -1.57` : le bras droit est à l'horizontale et le tube repose sur l'épaule. |
 | `couteau.js` | `makeCouteau(couleurs?)`, `volCouteau(u, A, qA, B, { tours, fleche, axe, dirFin })` | Couteau de combat (lame argentée, dents de scie, garde, manche strié), à l'échelle des persos (≈ 0,8 m). Points dans `W.pts` : `grip`, `pointe`, `centre` (axe de rotation en vol). `volCouteau` calcule la trajectoire d'un lancer : il tourne `tours` fois et arrive pointe la première. |
+| `pistolet.js` | `makePistolet(couleurs?)` | Pistolet semi-automatique noir, mires dorées, culasse animable (`W.culasse`). Tenu à une main (`W.bras = -1.62`). Points `grip`, `muzzle`, `port`. |
+| `pompe.js` | `makePompe(couleurs?)` | Fusil à pompe : crosse et pompe en bois, cartouches rouges sur la crosse. `W.pompe` recule puis revient (recharger). Points `grip`, `fore`, `butt`, `muzzle`, `port`. |
+| `minigun.js` | `makeMinigun(couleurs?)` | Minigun à 6 canons rotatifs (`W.canons.rotation.z`), poignée du dessus, caisse de munitions verte + bande de cartouches. Tenue à la hanche. Points `grip`, `fore`, `muzzle`, `port`. |
 | `balle.js` | `makeBalle()`, `makeDouille()` | Balle cuivrée (pointe vers +z) et douille en laiton. |
 
 ## Effets
