@@ -76,6 +76,12 @@ Pour un nouveau projet :
 | `bazooka-tir.html` | Tir au bazooka : il épaule, départ avec souffle arrière, caméra qui suit la roquette, explosion d'une pile de caisses (caisses et planches projetées), plan final derrière le perso. |
 | `tir.html` | Tir au sniper : visée, zoom dans la lunette, tir (flamme, recul, douille), caméra qui suit la balle, impact. |
 
+## Animaux
+
+| Fichier | Contenu |
+|---|---|
+| `chat.js` | `makeChat({pelage, ventre, rayures})` : chat Roblox (corps, tête, queue en 2 parties, 4 pattes). `C.setFace('normal'|'content'|'dort'|'amour'|'sonne'|'choque'|'fache'|'lunettes', bouche)`, `C.pose({assis, couche, tete, teteY, queue, queueY, t})`. Aperçu : `chat.html`, `chat-apercu.png`. |
+
 ## Outils
 
 - `node anim.js <page> [--sans-ralenti]` : rend `<page>.mp4` (vitesse réelle puis ralenti ×0,4) et `<page>-planche.png`.

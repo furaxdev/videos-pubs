@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="720" height="1280"></canvas>
+<script type="module">
+// Aperçu du chat : debout, assis, couché, et ses visages. renderFrame(i) = vue i
+import * as THREE from 'three';
+import { makeStudio, place } from './studio.js';
+import { makeHero } from './hero.js';
+import { makeChat } from './chat.js';
+const { R, sc, cam } = makeStudio(); const P = makeHero(); sc.add(P.g);
+const faces = ['normal', 'content', 'dort', 'amour', 'sonne', 'choque', 'fache', 'lunettes'];
+const cats = faces.map((f, i) => { const c = makeChat(); sc.add(c.g); c.g.position.set(-1.6 + (i % 4) * 1.05, 0, i < 4 ? .6 : -.6); c.g.rotation.y = .25; c.setFace(f, f === 'choque' ? .8 : 0); c.pose({ assis: i % 3 === 1 ? 1 : 0, couche: i % 3 === 2 ? 1 : 0 }); return c; });
+window.DUR = 1; window.renderFrame = () => { place(P, { x: 2.4, z: -1.6, ry: -.3 }); cam.position.set(.3, 2.4, 5.2); cam.lookAt(.2, .6, 0); R.render(sc, cam); };
+await document.fonts.ready; window.READY = true;
+</script></body></html>
