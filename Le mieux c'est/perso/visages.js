@@ -19,7 +19,6 @@ const INK = '#15110e', BROW = '#2b1d14', MOUTH = '#3b0d10', TONGUE = '#e06b75', 
 function flares(X, a = 1) {
   [[96, 110], [160, 110]].forEach(([x, y]) => {
     let g = X.createRadialGradient(x, y, 0, x, y, 66); g.addColorStop(0, `rgba(255,40,30,${.9 * a})`); g.addColorStop(.3, `rgba(220,0,0,${.5 * a})`); g.addColorStop(1, 'rgba(160,0,0,0)'); X.fillStyle = g; X.beginPath(); X.arc(x, y, 66, 0, 7); X.fill();
-    X.strokeStyle = `rgba(255,70,60,${.3 * a})`; X.lineWidth = 2.5; X.beginPath(); X.arc(x, y, 34, 0, 7); X.stroke();
     g = X.createLinearGradient(x - 90, 0, x + 90, 0); g.addColorStop(0, 'rgba(255,30,20,0)'); g.addColorStop(.5, `rgba(255,130,110,${a})`); g.addColorStop(1, 'rgba(255,30,20,0)'); X.fillStyle = g; X.beginPath(); X.ellipse(x, y, 90, 4, 0, 0, 7); X.fill();
     X.fillStyle = `rgba(255,90,80,${.6 * a})`; X.beginPath(); X.ellipse(x, y, 3.5, 20, 0, 0, 7); X.fill();
     g = X.createRadialGradient(x, y, 0, x, y, 17); g.addColorStop(0, '#ffffff'); g.addColorStop(.35, '#ffd9d2'); g.addColorStop(1, 'rgba(255,40,30,0)'); X.fillStyle = g; X.beginPath(); X.arc(x, y, 17, 0, 7); X.fill(); });

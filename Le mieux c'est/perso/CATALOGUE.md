@@ -80,7 +80,7 @@ Pour un nouveau projet :
 
 | Visage | Contenu |
 |---|---|
-| `redeyes` / `redeyes_dark` | Yeux rouges lumineux (reflets d'objectif : cœur blanc, halo rouge, traînée horizontale, anneau). `redeyes` = sourcils froncés + sourire en coin ; `redeyes_dark` = visage dans l'ombre. Les yeux sont émissifs (`drawGlow` dans `visages.js`, carte émissive dans `hero.js`) : ils brillent même dans le noir. Aperçu : `yeux-rouges.html`, `yeux-rouges-apercu.png`. |
+| `redeyes` / `redeyes_dark` | Yeux rouges lumineux (reflets d'objectif : cœur blanc, halo rouge, traînée horizontale). `redeyes` = sourcils froncés + sourire en coin ; `redeyes_dark` = visage dans l'ombre. Les yeux sont émissifs (`drawGlow` dans `visages.js`, carte émissive dans `hero.js`) : ils brillent même dans le noir. Aperçu : `yeux-rouges.html`, `yeux-rouges-apercu.png`. |
 
 ## Animaux
 
