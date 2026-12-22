@@ -1,7 +1,7 @@
 // Les persos récurrents de « Le mieux c'est » : Lisana, Lucas, Éden (même API que makeHero).
 //   makeLisana()  : 12 ans, blonde, cheveux mi-longs, pyjama de Noël   (échelle .9)
 //   makeLucas()   : son frère, 14 ans, cheveux bruns en bataille, pyjama vert avec un cerf   (échelle 1.12)
-//   makeEden({ casque })  : peau claire, cheveux noirs, pull bleu « Meow :3 »   (casque gaming en option)
+//   makeEden({ casque })  : peau claire, cheveux noirs, pull bleu « Meow :3 »   (casque gaming en option : P.casque, détachable)
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { makeHero } from './hero.js';
@@ -37,6 +37,6 @@ export function makeEden(o = {}) {
   const EDEN = makeHero({ skin: '#f5d7b5', hair: '#141414', shirt: '#3b6fe0', shirtDark: '#2c56b8', pants: '#2a2d33' });
   const t = tex(256, 256, (x) => { x.fillStyle = '#ffffff'; x.font = '900 70px Inter'; x.textAlign = 'center'; x.fillText('Meow', 128, 120); x.font = '900 64px Inter'; x.fillText(':3', 128, 196); });
   const d = new THREE.Mesh(new THREE.PlaneGeometry(.6, .6), new THREE.MeshStandardMaterial({ map: t, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 })); d.position.set(0, 1.2, .203); EDEN.body.add(d);
-  if (o.casque) { const m = M('#e2e2e2'); const arc = new THREE.Mesh(new THREE.TorusGeometry(.29, .03, 8, 24, Math.PI), m); arc.position.set(0, .05, 0); EDEN.head.add(arc); [-1, 1].forEach(s => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .07, 18), M('#2f5bff')); c.rotation.z = Math.PI / 2; c.position.set(s * .29, .0, 0); EDEN.head.add(c); }); }
+  if (o.casque) { EDEN.casque = new THREE.Group(); EDEN.head.add(EDEN.casque); const m = M('#e2e2e2'); const arc = new THREE.Mesh(new THREE.TorusGeometry(.29, .03, 8, 24, Math.PI), m); arc.position.set(0, .05, 0); EDEN.casque.add(arc); [-1, 1].forEach(s => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .07, 18), M('#2f5bff')); c.rotation.z = Math.PI / 2; c.position.set(s * .29, .0, 0); EDEN.casque.add(c); }); }
   EDEN.g.scale.setScalar(o.sc || 1); return EDEN;
 }
