@@ -27,7 +27,9 @@ export function drawGlow(ctx, e) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 512, 512); ctx.setTransform(2, 0, 0, 2, 0, 0);
   if (e.startsWith('redeyes')) flares(ctx, 1);
 }
-export function drawFace(ctx, e, open = 0) {
+// teinte de toute la tête (couleur, force) pour les expressions qui changent la couleur du visage : appliquée sur la tête entière par hero.js
+export const TEINTES = { furious: ['#e01818', .8], sick: ['#50b43c', .5], redeyes_dark: ['#060203', .95] };
+export function drawFace(ctx, e, open = 0, o = {}) {
   const W = 512; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, W); ctx.setTransform(2, 0, 0, 2, 0, 0);
   const X = ctx, L = 96, Rr = 160, EY = 110;
   const path = (w, c = INK) => { X.strokeStyle = c; X.lineWidth = w; X.lineCap = 'round'; X.lineJoin = 'round'; };
@@ -52,7 +54,7 @@ export function drawFace(ctx, e, open = 0) {
   const xEye = (x, y, s = 13) => { path(8); X.beginPath(); X.moveTo(x - s, y - s * .8); X.lineTo(x + s, y + s * .8); X.moveTo(x + s, y - s * .8); X.lineTo(x - s, y + s * .8); X.stroke(); };
   const spiral = (x, y) => { path(5); X.beginPath(); for (let a = 0; a < 13; a += .2) X.lineTo(x + Math.cos(a) * a * 1.3, y + Math.sin(a) * a * 1.3); X.stroke(); };
   const cheeks = (a = .22, big = 1) => { X.fillStyle = `rgba(235,120,110,${a})`; [[66, 150], [190, 150]].forEach(([x, y]) => { X.beginPath(); X.ellipse(x, y, 20 * big, 12 * big, 0, 0, 7); X.fill(); }); };
-  const tint = (c) => { X.save(); X.filter = 'blur(7px)'; X.fillStyle = c; X.beginPath(); X.roundRect(20, 20, 216, 216, 62); X.fill(); X.restore(); };
+  const tint = (c) => { if (o.teteTeinte) return; X.save(); X.filter = 'blur(7px)'; X.fillStyle = c; X.beginPath(); X.roundRect(20, 20, 216, 216, 62); X.fill(); X.restore(); };
   const vein = (x, y) => { path(5, '#d0202e'); [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => { X.beginPath(); X.moveTo(x + a * 3, y + b * 3); X.quadraticCurveTo(x + a * 12, y + b * 3, x + a * 12, y + b * 12); X.stroke(); }); };
 
   const normalCheeks = !['sick', 'furious', 'blush', 'dead', 'scared', 'redeyes', 'redeyes_dark'].includes(e); if (normalCheeks) cheeks();
@@ -102,7 +104,7 @@ export function drawFace(ctx, e, open = 0) {
     case 'confused': eye(L, 112, .9, .9); eye(Rr, 108, 1.05, 1.05); brow(L, 88, -5, 6); brow(Rr, 76, 6, 6); wavy(174, 22, 5, 2); txt('?', 204, 82, 44, '#2f5bff', .15); break;
     case 'crazy': eye(L, 108, 1.35, 1.3); eye(Rr, 114, .6, .6); brow(L, 70, 4, 6); brow(Rr, 90, 8, 6); bigOpen(148, 30, .05, .8); tongueOut(108, 168, .35); break;
     case 'redeyes': case 'redeyes_dark': {
-      if (e === 'redeyes_dark') { X.fillStyle = 'rgba(6,2,3,.94)'; X.beginPath(); X.roundRect(8, 8, 240, 240, 58); X.fill(); }
+      if (e === 'redeyes_dark') { if (!o.teteTeinte) { X.fillStyle = 'rgba(6,2,3,.94)'; X.beginPath(); X.roundRect(8, 8, 240, 240, 58); X.fill(); } }
       else { brow(L, 84, -12, 9); brow(Rr, 84, 12, 9); path(6); X.beginPath(); X.moveTo(104, 172); X.quadraticCurveTo(128, 184, 152, 168); X.stroke(); }
       flares(X, 1); break; }
     case 'innocent': eye(L + 4, 100, .9, .9); eye(Rr + 4, 100, .9, .9); brow(L, 74, 3, 6); brow(Rr, 74, -3, 6); X.fillStyle = MOUTH; X.beginPath(); X.ellipse(140, 172, 8, 9, 0, 0, 7); X.fill();   // sifflote

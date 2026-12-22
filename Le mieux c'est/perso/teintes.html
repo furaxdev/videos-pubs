@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="1080" height="1080"></canvas>
+<script type="module">
+// Aperçu des teintes de tête : furieux (rouge), malade (vert), yeux rouges dans l’ombre, neutre.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeHero } from './hero.js';
+import { place } from './studio.js';
+await document.fonts.load('900 40px Inter');
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1080, false); R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace; R.autoClear = false;
+const mk = (bright) => { const S = new THREE.Scene(); S.background = new THREE.Color(bright ? '#dfe6ee' : '#050508'); if (bright) { S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; S.add(new THREE.HemisphereLight('#fff', '#9aa3ad', 1.2)); const d = new THREE.DirectionalLight('#fff', 2); d.position.set(2, 4, 5); S.add(d); } else { const d = new THREE.DirectionalLight('#6a7aff', .25); d.position.set(2, 4, 5); S.add(d); } return S; };
+const views = [['furious', true], ['sick', true], ['redeyes_dark', true], ['neutral', true]];
+const cam = new THREE.PerspectiveCamera(30, 1, .05, 50); cam.position.set(.9, 2.05, 1.9); cam.lookAt(0, 1.92, 0);
+R.clear();
+views.forEach(([f, bright], i) => { const S = mk(bright), P = makeHero(i % 2 ? { hair: '#141414' } : {}); S.add(P.g); place(P, { x: 0, z: 0, ry: 0, face: f }); const x = (i % 2) * 540, y = (i < 2 ? 540 : 0); R.setViewport(x, y, 540, 540); R.setScissor(x, y, 540, 540); R.setScissorTest(true); R.render(S, cam); });
+R.setScissorTest(false);
+window.READY = true;
+</script></body></html>

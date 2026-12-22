@@ -4,7 +4,7 @@
 // inner, body, head, hair, armL/armR (pivot à l'épaule), legL/legR (pivot à la hanche), setFace(expression, bouche 0–1).
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { drawFace, drawGlow } from './visages.js';
+import { drawFace, drawGlow, TEINTES } from './visages.js';
 export { VISAGES } from './visages.js';
 
 export const S = 0.4;                      // 1 stud
@@ -30,12 +30,12 @@ export function makeHero(opt = {}) {
   P.body.add(mesh(new THREE.BoxGeometry(TORSO_W * .36, .05, .012), shirtD, 0, LEG_H + TORSO_H - .045, DEPTH / 2 + .001));
   // tête
   P.head = new THREE.Group(); P.head.position.set(0, LEG_H + TORSO_H + .01 + HEAD / 2, 0); P.body.add(P.head);
-  P.head.add(mesh(rbox(HEAD, HEAD, HEAD, .13), skin, 0, 0, 0));
+  const headM = skin.clone(), skinC = skin.color.clone(); P.head.add(mesh(rbox(HEAD, HEAD, HEAD, .13), headM, 0, 0, 0));   // matériau à part : la tête entière peut changer de couleur
   const fc = document.createElement('canvas'); fc.width = fc.height = 512; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace; ft.anisotropy = 8;
   const fp = new THREE.Mesh(new THREE.PlaneGeometry(HEAD * .96, HEAD * .96), new THREE.MeshStandardMaterial({ map: ft, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 }));
   fp.position.set(0, -.01, HEAD / 2 + .002); P.head.add(fp);
   const gc = document.createElement('canvas'); gc.width = gc.height = 512; const gt = new THREE.CanvasTexture(gc); gt.colorSpace = THREE.SRGBColorSpace; fp.material.emissiveMap = gt; fp.material.emissive = new THREE.Color('#000000');   // lueur des yeux rouges
-  let last = ''; P.setFace = (e, op = 0) => { const k = e + Math.round(op * 8); if (k === last) return; last = k; drawFace(fc.getContext('2d'), e, op); ft.needsUpdate = true; const glow = e.startsWith('redeyes'); if (glow) { drawGlow(gc.getContext('2d'), e); gt.needsUpdate = true; } fp.material.emissive.set(glow ? '#ffffff' : '#000000'); };
+  let last = ''; P.setFace = (e, op = 0) => { const k = e + Math.round(op * 8); if (k === last) return; last = k; drawFace(fc.getContext('2d'), e, op, { teteTeinte: true }); const T = TEINTES[e]; headM.color.copy(skinC); if (T) headM.color.lerp(new THREE.Color(T[0]), T[1]); ft.needsUpdate = true; const glow = e.startsWith('redeyes'); if (glow) { drawGlow(gc.getContext('2d'), e); gt.needsUpdate = true; } fp.material.emissive.set(glow ? '#ffffff' : '#000000'); };
   // cheveux (accessoire Roblox : calotte + mèche avant + arrière)
   P.hair = new THREE.Group(); P.head.add(P.hair); const h = HEAD / 2;
   P.hair.add(mesh(rbox(HEAD + .04, .12, HEAD + .04, .05), hairM, 0, h - .03, -.005));
