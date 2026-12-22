@@ -30,6 +30,7 @@ for i in range(12): ev.append((A['meow3']+.22+i*.05,'pop_high' if i%2 else 'pop'
 ev+=[(A['puis3']-.05,'sparkle_up',-18),(A['jai3']-.08,'slam',-14),(A['jai3']+.1,'rise_tension',-18),(A['tout4']-.08,'swoosh_up',-16)]
 t=A['tout4']
 while t<A['on']-.1: ev.append((t,'tap',-24)); t+=.11
+ev+=[(A['toute']-.05,'voix/rires.wav',-15),(A['dylan2']+.9,'voix/rires.wav',-17),(A['tout3']-.05,'voix/cris.wav',-14),(A['puis3']+.1,'voix/cris.wav',-20),(A['jai3']+.75,'voix/attaque.wav',-15)]
 ev+=[(A['on']-.08,'success',-18),(A['like']+.15,'heart',-14),(A['abo']+.2,'click',-14),(A['abo']+.25,'success',-18),(A['abo']+.55,'bell',-20),(A['chaton']+.05,'magic',-18),(A['chaton']+.05,'pop_high',-16),
  (A['au']-.1,'achievement',-18),(A['au']+.2,'clap',-18),(A['au']+.45,'clap',-18),(A['au']+.7,'clap',-18)]
 def rd(p):
@@ -37,7 +38,7 @@ def rd(p):
     return a if w.getnchannels()==1 else a.reshape(-1,w.getnchannels()).mean(1)
 v=rd('voix/voix.wav');mix=np.zeros(int(D*SR)+SR);mix[:len(v)]+=v[:len(mix)]
 for t,n,db in ev:
-    s=L.load(n).astype(np.float32)
+    s=rd(n) if n.startswith('voix/') else L.load(n).astype(np.float32)
     if s.ndim>1:s=s.mean(1)
     g=10**(db/20);i=int(max(0,t)*SR);mix[i:i+len(s)]+=s[:len(mix)-i]*g
 mix=mix[:int(D*SR)];pk=np.max(np.abs(mix));mix=mix/pk*.9 if pk>.95 else mix
