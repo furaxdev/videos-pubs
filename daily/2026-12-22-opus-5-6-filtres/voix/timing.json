@@ -1,0 +1,145 @@
+[
+ {
+  "i": 0,
+  "text": "Claude Opus 5.6 est sorti hier, et ses nouveaux filtres de sécurité font déjà polémique sur Hacker News.",
+  "start": 0.1,
+  "end": 4.534,
+  "speed": 1.22,
+  "window": [
+   0,
+   4.93
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Anthropic l'a publié le 21 décembre, avec Sonnet 5.6, aux mêmes prix qu'avant.",
+  "start": 5.03,
+  "end": 8.253,
+  "speed": 1.22,
+  "window": [
+   4.93,
+   8.63
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Nouveauté : quand un filtre se déclenche, ta demande part vers un modèle plus ancien.",
+  "start": 8.73,
+  "end": 11.638,
+  "speed": 1.22,
+  "window": [
+   8.63,
+   12.02
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Ça vise la cryptographie, la théorie des nombres, et certains travaux de biologie.",
+  "start": 12.12,
+  "end": 15.741,
+  "speed": 1.22,
+  "window": [
+   12.02,
+   16.13
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Et, pour Opus seulement, la recherche sur le pré-entraînement des modèles.",
+  "start": 16.23,
+  "end": 18.794,
+  "speed": 1.22,
+  "window": [
+   16.13,
+   19.18
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Un post à 360 points sur Hacker News dénonce un blocage en théorie des nombres.",
+  "start": 19.28,
+  "end": 22.589,
+  "speed": 1.22,
+  "window": [
+   19.18,
+   22.98
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Un autre dit qu'un simple arbre généalogique déclenche aussi le filtre.",
+  "start": 23.08,
+  "end": 25.741,
+  "speed": 1.22,
+  "window": [
+   22.98,
+   26.12
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Anthropic admet que ça peut bloquer du travail utile, et promet de réduire les faux positifs.",
+  "start": 26.22,
+  "end": 29.832,
+  "speed": 1.22,
+  "window": [
+   26.12,
+   30.23
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Selon l'entreprise, cyber et biologie touchent moins de 0,5 % des sessions.",
+  "start": 30.33,
+  "end": 34.239,
+  "speed": 1.22,
+  "window": [
+   30.23,
+   34.63
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Mais ce chiffre vient d'Anthropic, et je n'ai pas trouvé de mesure indépendante.",
+  "start": 34.73,
+  "end": 37.25,
+  "speed": 1.22,
+  "window": [
+   34.63,
+   37.64
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Commente « FILTRE », et je t'envoie la ressource en message privé.",
+  "start": 37.74,
+  "end": 41.287,
+  "speed": 1.22,
+  "window": [
+   37.64,
+   41.69
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 41.79,
+  "end": 44.018,
+  "speed": 1.22,
+  "window": [
+   41.69,
+   44.4
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 44.5,
+  "end": 48.338,
+  "speed": 1.22,
+  "window": [
+   44.4,
+   48.73
+  ]
+ }
+]
