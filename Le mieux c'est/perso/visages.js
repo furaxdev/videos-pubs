@@ -1,5 +1,6 @@
 // Visages façon Roblox — « Le mieux c'est ». 40 expressions, dessinées sur un canvas 512 × 512 (repère 256 × 256 à ×2).
 //   P.setFace('nom', bouche 0–1)   (hero.js / serveur.js)      VISAGES = liste { id, nom } pour les planches
+// Yeux rouges lumineux (redeyes, redeyes_dark) : le visage devient émissif (hero.js) → les yeux brillent même dans le noir.
 // Les 6 d'origine (neutral, happy, angry, surprised, pain, dizzy) sont inchangées ; `open` (0–1) ouvre la bouche quand c'est prévu.
 export const VISAGES = [
   ['neutral', 'Neutre'], ['happy', 'Content'], ['grin', 'Grand sourire'], ['laugh', 'Mort de rire'], ['proud', 'Fier'], ['relieved', 'Soulagé'],
@@ -9,10 +10,24 @@ export const VISAGES = [
   ['sad', 'Triste'], ['cry', 'Pleure'], ['sob', 'Fond en larmes'], ['pain', 'Aïe'], ['dizzy', 'Sonné'], ['dead', 'K.O.'],
   ['sick', 'Malade'], ['disgusted', 'Dégoûté'], ['suspicious', 'Méfiant'], ['skeptical', 'Pas convaincu'], ['bored', 'Blasé'], ['sleepy', 'Endormi'],
   ['thinking', 'Pensif'], ['confused', 'Perdu'], ['crazy', 'Fou'], ['innocent', 'Innocent'],
+  ['redeyes', 'Yeux rouges'], ['redeyes_dark', 'Yeux rouges (ombre)'],
 ].map(([id, nom]) => ({ id, nom }));
 
 const INK = '#15110e', BROW = '#2b1d14', MOUTH = '#3b0d10', TONGUE = '#e06b75', TEETH = '#f7f4ec', TEAR = '#5ab8ff';
 
+// les deux reflets rouges (yeux lumineux) ; a = opacité. Dessinés aussi seuls dans drawGlow → carte émissive (seuls les yeux brillent)
+function flares(X, a = 1) {
+  [[96, 110], [160, 110]].forEach(([x, y]) => {
+    let g = X.createRadialGradient(x, y, 0, x, y, 66); g.addColorStop(0, `rgba(255,40,30,${.9 * a})`); g.addColorStop(.3, `rgba(220,0,0,${.5 * a})`); g.addColorStop(1, 'rgba(160,0,0,0)'); X.fillStyle = g; X.beginPath(); X.arc(x, y, 66, 0, 7); X.fill();
+    X.strokeStyle = `rgba(255,70,60,${.3 * a})`; X.lineWidth = 2.5; X.beginPath(); X.arc(x, y, 34, 0, 7); X.stroke();
+    g = X.createLinearGradient(x - 90, 0, x + 90, 0); g.addColorStop(0, 'rgba(255,30,20,0)'); g.addColorStop(.5, `rgba(255,130,110,${a})`); g.addColorStop(1, 'rgba(255,30,20,0)'); X.fillStyle = g; X.beginPath(); X.ellipse(x, y, 90, 4, 0, 0, 7); X.fill();
+    X.fillStyle = `rgba(255,90,80,${.6 * a})`; X.beginPath(); X.ellipse(x, y, 3.5, 20, 0, 0, 7); X.fill();
+    g = X.createRadialGradient(x, y, 0, x, y, 17); g.addColorStop(0, '#ffffff'); g.addColorStop(.35, '#ffd9d2'); g.addColorStop(1, 'rgba(255,40,30,0)'); X.fillStyle = g; X.beginPath(); X.arc(x, y, 17, 0, 7); X.fill(); });
+}
+export function drawGlow(ctx, e) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 512, 512); ctx.setTransform(2, 0, 0, 2, 0, 0);
+  if (e.startsWith('redeyes')) flares(ctx, 1);
+}
 export function drawFace(ctx, e, open = 0) {
   const W = 512; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, W); ctx.setTransform(2, 0, 0, 2, 0, 0);
   const X = ctx, L = 96, Rr = 160, EY = 110;
@@ -41,7 +56,7 @@ export function drawFace(ctx, e, open = 0) {
   const tint = (c) => { X.save(); X.filter = 'blur(7px)'; X.fillStyle = c; X.beginPath(); X.roundRect(20, 20, 216, 216, 62); X.fill(); X.restore(); };
   const vein = (x, y) => { path(5, '#d0202e'); [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => { X.beginPath(); X.moveTo(x + a * 3, y + b * 3); X.quadraticCurveTo(x + a * 12, y + b * 3, x + a * 12, y + b * 12); X.stroke(); }); };
 
-  const normalCheeks = !['sick', 'furious', 'blush', 'dead', 'scared'].includes(e); if (normalCheeks) cheeks();
+  const normalCheeks = !['sick', 'furious', 'blush', 'dead', 'scared', 'redeyes', 'redeyes_dark'].includes(e); if (normalCheeks) cheeks();
 
   switch (e) {
     case 'angry': eye(L, 112, 1, .85); eye(Rr, 112, 1, .85); brow(L, 86, -9, 9); brow(Rr, 86, 9, 9); if (open > .05) mouthO(open * .8, 176); else frown(); break;
@@ -87,6 +102,10 @@ export function drawFace(ctx, e, open = 0) {
     case 'thinking': eye(L + 3, 102, .9, .9); eye(Rr + 3, 102, .9, .9); brow(L, 76, -2, 6); brow(Rr, 72, -5, 6); path(7); X.beginPath(); X.moveTo(118, 174); X.quadraticCurveTo(140, 168, 156, 176); X.stroke(); break;
     case 'confused': eye(L, 112, .9, .9); eye(Rr, 108, 1.05, 1.05); brow(L, 88, -5, 6); brow(Rr, 76, 6, 6); wavy(174, 22, 5, 2); txt('?', 204, 82, 44, '#2f5bff', .15); break;
     case 'crazy': eye(L, 108, 1.35, 1.3); eye(Rr, 114, .6, .6); brow(L, 70, 4, 6); brow(Rr, 90, 8, 6); bigOpen(148, 30, .05, .8); tongueOut(108, 168, .35); break;
+    case 'redeyes': case 'redeyes_dark': {
+      if (e === 'redeyes_dark') { X.fillStyle = 'rgba(6,2,3,.94)'; X.beginPath(); X.roundRect(8, 8, 240, 240, 58); X.fill(); }
+      else { brow(L, 84, -12, 9); brow(Rr, 84, 12, 9); path(6); X.beginPath(); X.moveTo(104, 172); X.quadraticCurveTo(128, 184, 152, 168); X.stroke(); }
+      flares(X, 1); break; }
     case 'innocent': eye(L + 4, 100, .9, .9); eye(Rr + 4, 100, .9, .9); brow(L, 74, 3, 6); brow(Rr, 74, -3, 6); X.fillStyle = MOUTH; X.beginPath(); X.ellipse(140, 172, 8, 9, 0, 0, 7); X.fill();   // sifflote
       X.fillStyle = '#2f5bff'; X.beginPath(); X.ellipse(186, 168, 7, 5.5, -.4, 0, 7); X.fill(); X.fillRect(191, 140, 4, 28); X.beginPath(); X.moveTo(191, 140); X.quadraticCurveTo(206, 146, 204, 158); X.lineTo(200, 157); X.quadraticCurveTo(200, 149, 191, 147); X.fill(); break;
     default: eye(L, 110); eye(Rr, 110); smile(28, 148, 6);      // neutre = petit sourire Roblox

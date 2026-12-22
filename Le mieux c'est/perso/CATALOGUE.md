@@ -76,6 +76,12 @@ Pour un nouveau projet :
 | `bazooka-tir.html` | Tir au bazooka : il épaule, départ avec souffle arrière, caméra qui suit la roquette, explosion d'une pile de caisses (caisses et planches projetées), plan final derrière le perso. |
 | `tir.html` | Tir au sniper : visée, zoom dans la lunette, tir (flamme, recul, douille), caméra qui suit la balle, impact. |
 
+## Visages spéciaux
+
+| Visage | Contenu |
+|---|---|
+| `redeyes` / `redeyes_dark` | Yeux rouges lumineux (reflets d'objectif : cœur blanc, halo rouge, traînée horizontale, anneau). `redeyes` = sourcils froncés + sourire en coin ; `redeyes_dark` = visage dans l'ombre. Les yeux sont émissifs (`drawGlow` dans `visages.js`, carte émissive dans `hero.js`) : ils brillent même dans le noir. Aperçu : `yeux-rouges.html`, `yeux-rouges-apercu.png`. |
+
 ## Animaux
 
 | Fichier | Contenu |
