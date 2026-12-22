@@ -365,7 +365,7 @@ function scene(t) {
 function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function banner(g, kind, title, sub, t, t0, icon, yc) {
   const col = { black: '#14161a', green: '#169a4c', orange: '#e8631b', red: '#d6372b', blue: '#2F5BFF' }[kind]; const k = clamp((t - t0) / .18); if (k <= 0) return; const s = .82 + .18 * ez(k) * (1 + .12 * Math.sin(k * 3.14));
-  g.save(); g.globalAlpha = k; g.translate(540, yc); g.scale(s, s); g.font = '900 46px Inter'; const tw = g.measureText(title).width; const w = Math.max(tw + (icon ? 76 : 0) + 64, 240), h = sub ? 96 : 80;
+  g.save(); g.globalAlpha = k; g.translate(540, yc); g.scale(s, s); g.font = '900 46px Inter'; const tw = g.measureText(title).width; g.font = '700 17px Inter'; const sw = sub ? g.measureText(sub).width : 0; g.font = '900 46px Inter'; const w = Math.max(tw + (icon ? 76 : 0) + 64, sw + 60, 240), h = sub ? 96 : 80;
   g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 14; g.shadowOffsetY = 6; rr(g, -w / 2, -h / 2, w, h, 22); g.fillStyle = col; g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.stroke();
   const off = icon ? 26 : 0; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(title, off, sub ? -9 : 2);
   if (sub) { g.font = '700 17px Inter'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(sub, off, 28); }
