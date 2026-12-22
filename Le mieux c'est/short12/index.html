@@ -65,7 +65,10 @@ pyjama(LUC, tex(64, 64, (x) => { x.fillStyle = '#2e8b57'; x.fillRect(0, 0, 64, 6
     x.fillStyle = '#f2e0c4'; x.beginPath(); x.ellipse(0, 34, 28, 24, 0, 0, 7); x.fill(); x.fillStyle = '#c4281c'; x.beginPath(); x.arc(0, 46, 13, 0, 7); x.fill(); x.fillStyle = '#1b1b1b'; [-1, 1].forEach(s => { x.beginPath(); x.arc(s * 20, -10, 7, 0, 7); x.fill(); }); });
   const d = new THREE.Mesh(new THREE.PlaneGeometry(.56, .56), new THREE.MeshStandardMaterial({ map: deer, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 })); d.position.set(0, 1.18, .203); LUC.body.add(d); }
 // Éden : chez lui, casque sur la tête (vu dans la caméra sur l'écran de Lisana)
-const EDEN = H({ skin: '#f5d7b5', hair: '#141414', shirt: '#2a2d33', shirtDark: '#1b1d21', pants: '#2a2d33' });
+const EDEN = H({ skin: '#f5d7b5', hair: '#141414', shirt: '#3b6fe0', shirtDark: '#2c56b8', pants: '#2a2d33' });
+const meowT = tex(256, 256, (x) => { x.fillStyle = '#ffffff'; x.font = '900 70px Inter'; x.textAlign = 'center'; x.fillText('Meow', 128, 120); x.font = '900 64px Inter'; x.fillText(':3', 128, 196); });
+const meowDecal = (P) => { const d = new THREE.Mesh(new THREE.PlaneGeometry(.6, .6), new THREE.MeshStandardMaterial({ map: meowT, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 })); d.position.set(0, 1.2, .203); P.body.add(d); };
+meowDecal(EDEN);
 { const m = M('#e2e2e2'); const arc = new THREE.Mesh(new THREE.TorusGeometry(.29, .03, 8, 24, Math.PI), m); arc.position.set(0, .05, 0); EDEN.head.add(arc); [-1, 1].forEach(s => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .07, 18), M('#2f5bff')); c.rotation.z = Math.PI / 2; c.position.set(s * .29, .0, 0); EDEN.head.add(c); }); }
 // Martiens
 const MARS_P = V(600, 0, 0), HOUSE = V(-600, 0, 0), EROOM = V(0, 0, -600);
@@ -141,9 +144,9 @@ const GAME = new THREE.Group(); GAME.position.copy(GAMEP); S.add(GAME);
   const gl1 = new THREE.PointLight('#fff0d0', 60, 30, 1.5); gl1.position.set(0, 7, 4); g.add(gl1); const gl2 = gl1.clone(); gl2.position.set(0, 7, -8); g.add(gl2); }
 const COINS = Array.from({ length: 8 }, (_, i) => mesh(new THREE.CylinderGeometry(.22, .22, .05, 20), M('#ffcf3a', { metalness: .7, roughness: .25, emissive: '#7a5a00', emissiveIntensity: .3 }), GAMEP.x + Math.sin(i * 2.7) * 3, .5, GAMEP.z - 12 + i * 3.4, GAME.parent));
 const BALL = mesh(new THREE.SphereGeometry(.35, 20, 16), new THREE.MeshStandardMaterial({ map: tex(128, 64, (x) => { ['#ffffff', '#e23b3b', '#ffffff', '#3dbb5a', '#ffffff', '#3b82e2'].forEach((c, i) => { x.fillStyle = c; x.fillRect(i * 22, 0, 22, 64); }); }), roughness: .4 }), GAMEP.x - 2.2, .35, GAMEP.z - 3);
-// avatars Roblox dans le jeu : Lisana (blonde, haut blanc, short en jean) avec le couteau, Éden (cheveux noirs, tout en noir) avec le pistolet
+// avatars Roblox dans le jeu : Lisana (blonde, haut blanc, short en jean) avec le couteau, Éden (cheveux noirs, pull bleu « Meow :3 ») avec le pistolet
 const AVL = H({ skin: '#f5d7b5', hair: '#f2cf63', shirt: '#f4f4f4', shirtDark: '#dcdcdc', pants: '#8fb8de', shoe: '#ffffff' }); { const hm = M('#f2cf63', { roughness: .5 }); const b = new THREE.Mesh(rb(.56, .7, .12, .05), hm); b.position.set(0, -.15, -.29); AVL.hair.add(b); }
-const AVE = H({ skin: '#f5d7b5', hair: '#141414', shirt: '#1b1d21', shirtDark: '#111', pants: '#1b1d21', shoe: '#2a2d33' });
+const AVE = H({ skin: '#f5d7b5', hair: '#141414', shirt: '#3b6fe0', shirtDark: '#2c56b8', pants: '#1b1d21', shoe: '#2a2d33' }); meowDecal(AVE);
 const KNIFE = new THREE.Group(); S.add(KNIFE); AVL.g.visible = AVE.g.visible = false; mesh(rb(.05, .1, .55, .02), M('#b06bff', { emissive: '#8b3dff', emissiveIntensity: 1.2, metalness: .5 }), 0, 0, .35, KNIFE); mesh(rb(.07, .12, .2, .02), M('#2a2d33'), 0, 0, 0, KNIFE);
 const GUN = new THREE.Group(); S.add(GUN); mesh(rb(.08, .1, .45, .02), M('#3a3d44', { metalness: .6 }), 0, .05, .2, GUN); mesh(rb(.07, .2, .1, .02), M('#5a3a22'), 0, -.06, 0, GUN);
 function renderGame(t, end, full = false) {
@@ -276,7 +279,7 @@ function scene(t) {
   const chok = t > A.car - .1;
   placeFree(EDEN, { cx: EROOM.x, cy: 1.15, cz: EROOM.z, ry: 0, face: chok ? 'shocked' : (t > A.car - .1 ? 'confused' : 'determined'), open: chok ? 1 : 0, pose: { ll: -1.45, lr: -1.45, arx: chok ? -2.6 : -1.2, alx: chok ? -2.6 : -1.2, arz: chok ? .5 : .1, alz: chok ? -.5 : -.1, hx: chok ? -.1 : .05 } }); EDEN.g.visible = true;
   if (['intro', 'lucas', 'pc', 'bon', 'chokbar', 'sans'].includes(name)) { renderGame(t, quit); drawHud(t, quit ? 'quit' : 'live'); }
-  if (['intro', 'lucas', 'pc', 'bon', 'chokbar'].includes(name)) { camE.position.set(EROOM.x, 2.15, EROOM.z + 1.5); camE.lookAt(EROOM.x, 2.05, EROOM.z); R.setRenderTarget(RT); R.render(S, camE); R.setRenderTarget(null); }
+  if (['intro', 'lucas', 'pc', 'bon', 'chokbar'].includes(name)) { camE.position.set(EROOM.x, 2.1, EROOM.z + 2.5); camE.lookAt(EROOM.x, 1.85, EROOM.z); R.setRenderTarget(RT); R.render(S, camE); R.setRenderTarget(null); }
   if (name === 'intro' || name === 'lucas' || name === 'pc' || name === 'bon') {
     const annoy = name === 'lucas' || name === 'pc', mad = t > A.chier, poke = Math.max(0, Math.sin(t * 9));
     sitPose(LIS, { face: name === 'bon' ? (t > A.ou ? 'angry' : 'neutral') : (mad ? 'angry' : 'determined'), open: 0, pose: name === 'bon' ? (t < A.ou ? { ll: -1.45, lr: -1.45, arx: -2.5, arz: -.6, alx: -1.2, alz: -.2 } : { ll: -1.45, lr: -1.45, arx: -1.6, arz: -.2, alx: -1.2, alz: -.2 }) : { ll: -1.45, lr: -1.45, arx: -1.2, alx: -1.2, arz: .2, alz: -.2, hx: mad ? .0 : .1 } }); LIS.g.visible = true;
