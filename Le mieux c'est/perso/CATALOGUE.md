@@ -83,6 +83,13 @@ Pour un nouveau projet :
 | `redeyes` / `redeyes_dark` | Yeux rouges lumineux (reflets d'objectif : cœur blanc, halo rouge, traînée horizontale). `redeyes` = sourcils froncés + sourire en coin ; `redeyes_dark` = visage dans l'ombre. Les yeux sont émissifs (`drawGlow` dans `visages.js`, carte émissive dans `hero.js`) : ils brillent même dans le noir. Aperçu : `yeux-rouges.html`, `yeux-rouges-apercu.png`. |
 | Teinte de tête | Quand une expression change la couleur du visage (`furious` rouge, `sick` vert, `redeyes_dark` ombre), c'est **toute la tête** qui change de couleur (`TEINTES` dans `visages.js`, matériau de tête à part dans `hero.js`). Aperçu : `teintes.html`, `teintes-apercu.png`. |
 
+## Persos récurrents et Spas 12
+
+| Fichier | Contenu |
+|---|---|
+| `famille.js` | `makeLisana()`, `makeLucas()`, `makeEden({ casque })` : même API que `makeHero`. |
+| `spas12.js` | `makeSpas12({ sc })` : Spas 12 noir, `W.pompe` animable, `W.pts` (grip, fore, butt, muzzle, port). |
+
 ## Animaux
 
 | Fichier | Contenu |

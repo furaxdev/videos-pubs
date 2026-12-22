@@ -1,0 +1,294 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../short4/node_modules/three/build/three.module.js","three/addons/":"../short4/node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="words.js"></script>
+<script type="module">
+// « La pizza de la mama » — Éden fait l'Italien devant Lisana : pardon (bonne réponse) ou sauce tomate, tabassage, RKO, spaghettis cassés, par les pieds, 350 km/h, Spas 12 → Jupiter.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { place, placeFree, clamp, lerp, sm, ez, ei, RIGHT, LEFT, worldOf } from '../perso/studio.js';
+import { makeHero } from '../perso/hero.js';
+import { makeLisana, makeEden } from '../perso/famille.js';
+import { makeSpas12 } from '../perso/spas12.js';
+import { makeChoc, makePoussiere, makeEtoilesKO } from '../perso/effets-coups.js';
+import { makeAtterrissage, makeDebris } from '../perso/effets-roblox.js';
+import { makeFlamme, makeFumee } from '../perso/effets-tir.js';
+await document.fonts.load('900 40px Inter'); await document.fonts.load('700 20px Inter');
+
+const W_ = 1080, H_ = 1920, DUR = window.DURATION; window.DUR = DUR;
+const out = document.getElementById('c'), oc = out.getContext('2d'), gl = document.createElement('canvas');
+const R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W_, H_, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const skyT = tex(4, 512, (x) => { const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#4f93de'); g.addColorStop(.6, '#a6cdf0'); g.addColorStop(1, '#e2eff8'); x.fillStyle = g; x.fillRect(0, 0, 4, 512); });
+const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .55 }, o));
+const mesh = (g, m, x = 0, y = 0, z = 0, parent = S) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; parent.add(o); return o; };
+const rb = (w, h, d, r = .04) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001));
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// ---------------- lumière (la cuisine passe dans le noir quand Lisana s'énerve) ----------------
+const ENV = S.environment;
+const sun = new THREE.DirectionalLight('#fff3e2', 2.0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 60 }); S.add(sun, sun.target);
+const hemi = new THREE.HemisphereLight('#ffffff', '#8d96a3', 1.2); S.add(hemi);
+const rouge = new THREE.PointLight('#ff2414', 0, 6, 1.6); S.add(rouge);
+const ambiance = k => { sun.intensity = 2 * k; hemi.intensity = 1.2 * k; S.environment = k > .5 ? ENV : null; };
+S.background = new THREE.Color('#0b1024');
+const dome = (pos, r, cols, stars) => { const t = tex(8, 1024, (x) => { const g = x.createLinearGradient(0, 0, 0, 1024); cols.forEach(([k, c]) => g.addColorStop(k, c)); x.fillStyle = g; x.fillRect(0, 0, 8, 1024); });
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false })); m.position.copy(pos); S.add(m);
+  if (stars) { const g = new THREE.BufferGeometry(), p = []; let s = 7; const R = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 900; i++) { const a = R() * 6.28, b = (R() - .5) * 3; p.push(pos.x + Math.cos(a) * Math.cos(b) * r * .95, pos.y + Math.sin(b) * r * .95, pos.z + Math.sin(a) * Math.cos(b) * r * .95); } g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); S.add(new THREE.Points(g, new THREE.PointsMaterial({ color: '#ffffff', size: 3, sizeAttenuation: false, fog: false }))); }
+  return m; };
+// ---------------- persos ----------------
+const LIS = makeLisana(.92), EDEN = makeEden({ sc: 1 }); S.add(LIS.g, EDEN.g);
+// moustache + toque de chef (Éden fait l'Italien)
+const CHEF = new THREE.Group(); { const n = M('#1b1410'); [-1, 1].forEach(s => { const a = mesh(rb(.15, .06, .05, .025), n, s * .07, -.055, .275, CHEF); a.rotation.z = -s * .18; const b = mesh(rb(.06, .05, .045, .02), n, s * .155, -.045, .27, CHEF); b.rotation.z = s * .7; });
+  const w = M('#ffffff', { roughness: .8 }); mesh(new THREE.CylinderGeometry(.24, .23, .16, 24), w, 0, .36, 0, CHEF); [[0, 0, .2], [.13, .08, .15], [-.13, .08, .15], [0, -.14, .15], [.05, .14, .14]].forEach(([x, z, r]) => mesh(new THREE.SphereGeometry(r, 18, 14), w, x, .5, z, CHEF)); }
+EDEN.head.add(CHEF);
+// Jupitériens : grands, rayés orange et crème, deux yeux sur des tiges
+const bandes = tex(64, 256, (x) => { ['#c98a4c', '#8f4319', '#e8c08a', '#7d3712', '#c07a38', '#efd3a6', '#8f4319', '#c98a4c'].forEach((c, i) => { x.fillStyle = c; x.fillRect(0, i * 32, 64, 33); }); });
+const JUP = [0, 1, 2].map(i => { const h = makeHero({ skin: '#d98a3e', shirt: '#c9793f', shirtDark: '#b5602c', pants: '#b5602c', shoe: '#8a4520', sole: '#6b3417' }); h.hair.visible = false; S.add(h.g); h.g.scale.setScalar([1.25, 1.45, 1.15][i]);
+  const bm = new THREE.MeshStandardMaterial({ map: bandes, roughness: .6 }); h.torso.material = bm; [h.armL, h.armR].forEach(a => a.children[0].material = bm); [h.legL, h.legR].forEach(l => l.children[0].material = bm);
+  [-1, 1].forEach(s => { const a = new THREE.Mesh(new THREE.CylinderGeometry(.025, .03, .34, 10), M('#c9793f')); a.position.set(s * .14, .4, 0); a.rotation.z = -s * .25; h.head.add(a); const e = new THREE.Mesh(new THREE.SphereGeometry(.1, 18, 14), M('#ffffff', { roughness: .2 })); e.position.set(s * .185, .6, 0); h.head.add(e); const p = new THREE.Mesh(new THREE.SphereGeometry(.05, 14, 10), M('#141414', { roughness: .2 })); p.position.set(s * .185, .6, .07); h.head.add(p); });
+  const an = new THREE.Mesh(new THREE.TorusGeometry(.62, .045, 8, 40), M('#f6e2c2')); an.rotation.x = Math.PI / 2 - .2; an.position.set(0, 1.0, 0); h.body.add(an); return h; });
+// ---------------- la cuisine italienne ----------------
+const K = new THREE.Group(); S.add(K);
+const carreaux = (a, b, n, rep) => { const t = tex(128, 128, (x) => { const s = 128 / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { x.fillStyle = (i + j) % 2 ? a : b; x.fillRect(i * s, j * s, s, s); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); return t; };
+mesh(new THREE.PlaneGeometry(12, 14), new THREE.MeshStandardMaterial({ map: carreaux('#f3ead8', '#c98a5e', 2, 6), roughness: .45 }), 0, 0, 3, K).rotation.x = -Math.PI / 2;
+const mur = M('#f6e3bd', { roughness: .95 }), bois = M('#a86b3c', { roughness: .7 }), marbre = M('#f4f1ec', { roughness: .25 }), inox = M('#c3c8ce', { metalness: .7, roughness: .3 });
+mesh(new THREE.BoxGeometry(12, 5, .2), mur, 0, 2.5, -2.7, K); [-1, 1].forEach(s => mesh(new THREE.BoxGeometry(.2, 5, 14), mur, s * 5.2, 2.5, 3, K));
+const PLAF = M('#fbf3e2', { roughness: 1, emissive: '#f1e6cc', emissiveIntensity: .55 }); mesh(new THREE.PlaneGeometry(12, 14), PLAF, 0, 5, 3, K).rotation.x = Math.PI / 2;
+{ const cr = tex(256, 64, (x) => { x.fillStyle = '#e9e2d2'; x.fillRect(0, 0, 256, 64); for (let i = 0; i < 8; i++) for (let j = 0; j < 2; j++) { x.fillStyle = ['#ffffff', '#dfeee2', '#fbe3da'][(i * 2 + j) % 3]; x.fillRect(i * 32 + 2, j * 32 + 2, 28, 28); } }); cr.wrapS = THREE.RepeatWrapping; cr.repeat.set(4, 1); mesh(new THREE.PlaneGeometry(10, 1.0), new THREE.MeshStandardMaterial({ map: cr, roughness: .3 }), 0, 1.75, -2.59, K); }
+mesh(rb(9.6, 1.1, .9, .04), bois, 0, .55, -2.15, K); mesh(rb(9.8, .12, 1.05, .03), marbre, 0, 1.17, -2.12, K); for (let i = 0; i < 8; i++) { mesh(rb(1.05, .8, .04, .03), M('#c08250', { roughness: .7 }), -4.2 + i * 1.2, .58, -1.69, K); mesh(new THREE.SphereGeometry(.045, 10, 8), inox, -3.8 + i * 1.2, .72, -1.65, K); }
+// plaques + marmite + hotte
+mesh(rb(1.6, .05, .8, .02), M('#22252a', { roughness: .3 }), -1.9, 1.25, -2.12, K); mesh(new THREE.CylinderGeometry(.36, .34, .5, 28), inox, -1.9, 1.53, -2.12, K); mesh(new THREE.CylinderGeometry(.33, .33, .02, 28), M('#d8472b', { roughness: .4 }), -1.9, 1.76, -2.12, K); mesh(rb(1.7, .5, .9, .05), inox, -1.9, 3.35, -2.2, K); mesh(rb(.7, 1.4, .6, .05), inox, -1.9, 4.2, -2.3, K);
+// étagère : bocaux de tomate, pâtes, basilic
+mesh(rb(3.2, .08, .4, .02), bois, 1.6, 2.75, -2.42, K); for (let i = 0; i < 6; i++) { mesh(new THREE.CylinderGeometry(.13, .13, .34, 18), M(['#d23a22', '#e8c46a', '#3f8f4a'][i % 3], { roughness: .3 }), .3 + i * .5, 2.97, -2.42, K); mesh(new THREE.CylinderGeometry(.14, .14, .06, 18), M('#e7d9b4'), .3 + i * .5, 3.17, -2.42, K); }
+mesh(new THREE.CylinderGeometry(.16, .12, .26, 16), M('#c4683c'), 3.4, 1.36, -2.1, K); for (let i = 0; i < 7; i++) mesh(new THREE.SphereGeometry(.11, 10, 8), M('#3ea34c'), 3.4 + Math.cos(i * 2.3) * .12, 1.58 + (i % 3) * .08, -2.1 + Math.sin(i * 2.3) * .12, K);
+// guirlande de fanions vert blanc rouge + cadre « Mamma »
+for (let i = 0; i < 19; i++) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-.2, 0, 0, .2, 0, 0, 0, -.42, 0], 3)); g.computeVertexNormals(); const m = mesh(g, new THREE.MeshStandardMaterial({ color: ['#159a4a', '#ffffff', '#d6372b'][i % 3], side: THREE.DoubleSide }), -4.5 + i * .5, 4.45 - .35 * Math.sin(((i % 6.4) / 6.4) * Math.PI), -2.45, K); m.castShadow = false; }
+{ const t = tex(256, 300, (x) => { x.fillStyle = '#7fae9a'; x.fillRect(0, 0, 256, 300); x.fillStyle = '#5a4636'; x.beginPath(); x.arc(128, 78, 34, 0, 7); x.fill(); x.beginPath(); x.roundRect(66, 70, 124, 110, 40); x.fill(); x.fillStyle = '#f2cfa3'; x.beginPath(); x.roundRect(82, 88, 92, 92, 26); x.fill(); x.fillStyle = '#1b1410'; x.beginPath(); x.ellipse(110, 128, 6, 9, 0, 0, 7); x.ellipse(146, 128, 6, 9, 0, 0, 7); x.fill(); x.strokeStyle = '#1b1410'; x.lineWidth = 4; x.beginPath(); x.arc(128, 146, 14, .2, 2.9); x.stroke(); x.fillStyle = '#b5302a'; x.beginPath(); x.roundRect(60, 184, 136, 120, 30); x.fill(); x.fillStyle = '#ffffff'; x.font = '900 34px Inter'; x.textAlign = 'center'; x.fillText('MAMMA', 128, 262); });
+  mesh(rb(.95, 1.1, .06, .03), M('#d9a441', { metalness: .4, roughness: .4 }), -.05, 3.35, -2.56, K); mesh(new THREE.PlaneGeometry(.78, .92), new THREE.MeshStandardMaterial({ map: t }), -.05, 3.35, -2.52, K); }
+// trou dans le plafond (après le Spas 12)
+const TROU = mesh(new THREE.CircleGeometry(.85, 14), new THREE.MeshBasicMaterial({ color: '#0b1024' }), 1.05, 4.98, .5, K); TROU.rotation.x = Math.PI / 2;
+// accessoires : pizza, bocal de sauce, spaghettis, Spas 12
+const PIZ = new THREE.Group(); S.add(PIZ); mesh(new THREE.CylinderGeometry(.42, .42, .05, 28), M('#d9a45c'), 0, 0, 0, PIZ); mesh(new THREE.CylinderGeometry(.36, .36, .02, 28), M('#d23a22'), 0, .03, 0, PIZ); mesh(new THREE.CylinderGeometry(.33, .33, .02, 28), M('#f6d978'), 0, .04, 0, PIZ);
+for (let i = 0; i < 7; i++) mesh(new THREE.CylinderGeometry(.06, .06, .02, 14), M('#b52a20'), Math.cos(i * .9) * (i ? .21 : 0), .055, Math.sin(i * .9) * (i ? .21 : 0), PIZ); for (let i = 0; i < 4; i++) mesh(rb(.07, .015, .04, .01), M('#2f8f43'), Math.cos(i * 1.7 + .5) * .13, .06, Math.sin(i * 1.7 + .5) * .13, PIZ);
+const JAR = new THREE.Group(); S.add(JAR); mesh(new THREE.CylinderGeometry(.13, .13, .32, 20), M('#d23a22', { roughness: .2 }), 0, 0, 0, JAR); mesh(new THREE.CylinderGeometry(.115, .115, .08, 20), M('#e7d9b4'), 0, .2, 0, JAR); mesh(new THREE.CylinderGeometry(.133, .133, .14, 20), M('#fff6e2'), 0, -.01, 0, JAR);
+const SPLAT = new THREE.Group(); { const sm_ = M('#c9210f', { roughness: .18 }); [[0, .02, .15], [.12, .09, .1], [-.13, .06, .11], [.05, -.11, .11], [-.08, -.13, .08], [.17, -.04, .07], [-.18, -.05, .07], [.02, .16, .08], [.1, -.2, .05]].forEach(([x, y, r]) => { const m = mesh(new THREE.SphereGeometry(r, 16, 12), sm_, x, y, .25, SPLAT); m.scale.z = .3; }); } LIS.head.add(SPLAT);
+const GOUT = Array.from({ length: 26 }, (_, i) => mesh(new THREE.SphereGeometry(.03 + (i % 4) * .015, 8, 6), M('#c9210f', { roughness: .2 }), 0, -50, 0));
+const SPA = [-1, 1].map(s => { const g = new THREE.Group(); S.add(g); for (let i = 0; i < 22; i++) mesh(new THREE.CylinderGeometry(.009, .009, .5, 5), M('#efd07a'), Math.cos(i * 2.4) * .055 * Math.sqrt(i / 22), s * .25, Math.sin(i * 2.4) * .055 * Math.sqrt(i / 22), g); return g; });
+const MIET = Array.from({ length: 24 }, (_, i) => mesh(new THREE.CylinderGeometry(.008, .008, .07 + (i % 3) * .05, 5), M('#efd07a'), 0, -50, 0));
+const SPAS = makeSpas12({ sc: 1.35 }); S.add(SPAS.g);
+const CART = mesh(new THREE.CylinderGeometry(.03, .03, .12, 12), M('#d6372b'), 0, -50, 0);
+// ---------------- espace + Jupiter ----------------
+const SPACE = V(700, 0, 0), JUPS = V(-700, 0, 0);
+dome(SPACE, 300, [[0, '#04050f'], [1, '#0a0d22']], true);
+const jupT = tex(1024, 512, (x) => { const c = ['#b9793f', '#dcae74', '#9c5426', '#e3bd88', '#8f4a20', '#d59a5c', '#a9622f', '#e6c594', '#94501f', '#cf9554', '#a86434', '#b9793f']; x.fillStyle = '#b9793f'; x.fillRect(0, 0, 1024, 512); c.forEach((k, i) => { x.fillStyle = k; x.beginPath(); const y = i * 43 - 3, h = 80; x.moveTo(0, y); for (let a = 0; a <= 1024; a += 16) x.lineTo(a, y + 5 * Math.sin(a * .0184 * (1 + i % 3) + i)); x.lineTo(1024, y + h); x.lineTo(0, y + h); x.fill(); });
+  x.fillStyle = '#b5301a'; x.beginPath(); x.ellipse(620, 175, 66, 36, 0, 0, 7); x.fill(); x.strokeStyle = '#f4e6cf'; x.lineWidth = 7; x.stroke(); x.fillStyle = '#d4512f'; x.beginPath(); x.ellipse(620, 175, 36, 18, 0, 0, 7); x.fill(); });
+const JP = mesh(new THREE.SphereGeometry(9, 64, 48), new THREE.MeshStandardMaterial({ map: jupT, roughness: .9, emissive: '#5a3a20', emissiveIntensity: .25 }), SPACE.x, 0, 0); JP.castShadow = JP.receiveShadow = false;
+const terreT = tex(256, 128, (x) => { x.fillStyle = '#2f6fd6'; x.fillRect(0, 0, 256, 128); x.fillStyle = '#3e9a4a'; [[40, 50, 26], [120, 66, 34], [200, 40, 24], [165, 92, 18]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }); x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 9); x.fillRect(0, 119, 256, 9); });
+const TERRE = mesh(new THREE.SphereGeometry(1, 32, 24), new THREE.MeshStandardMaterial({ map: terreT, emissive: '#1c3a70', emissiveIntensity: .5 }), 0, -50, 0);
+// sol de Jupiter : nuages rayés moelleux
+dome(JUPS, 200, [[0, '#4a1f0e'], [.25, '#8f4a20'], [.4, '#d0803c'], [.5, '#f0b56c'], [1, '#b5682f']], false);
+{ const g = new THREE.Group(); g.position.copy(JUPS); S.add(g); const t = tex(256, 256, (x) => { ['#c47f42', '#dda669', '#a45c2a', '#e2b57e', '#96501f', '#d49a58', '#b36c35', '#dfae74'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.moveTo(0, i * 32); for (let a = 0; a <= 256; a += 8) x.lineTo(a, i * 32 + 4 * Math.sin(a * .0245 * 2 + i)); x.lineTo(256, i * 32 + 40); x.lineTo(0, i * 32 + 40); x.fill(); }); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 14);
+  mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ map: t, roughness: 1 }), 0, 0, 0, g).rotation.x = -Math.PI / 2;
+  for (let i = 0; i < 34; i++) { const a = i * 2.39, r = 7 + (i % 9) * 4.2, s = 1 + (i % 4) * .7; const m = mesh(new THREE.SphereGeometry(s, 18, 14), M(['#dda669', '#c47f42', '#e9c394', '#b36c35'][i % 4], { roughness: 1 }), Math.cos(a) * r, -.1, -4 - Math.abs(Math.sin(a) * r), g); m.scale.y = .5; }
+  [[-14, 17, -60, 3.2, '#e9dfc8'], [16, 24, -80, 2.2, '#d8b23f'], [4, 31, -90, 1.4, '#b9c4cc']].forEach(([x, y, z, r, c]) => mesh(new THREE.SphereGeometry(r, 28, 20), M(c, { emissive: c, emissiveIntensity: .25 }), x, y, z, g)); }
+// ---------------- effets ----------------
+const ko = makeEtoilesKO(S), choc = makeChoc(S, { duree: .35 }), choc2 = makeChoc(S, { duree: .35 }), land = makeAtterrissage(S), dust = makePoussiere(S, { n: 18, duree: .9 }), dustJ = makePoussiere(S, { n: 26, duree: 1.3, couleur: '#f6e2c2' });
+const FL = makeFlamme(S, { taille: 1.8 }), FU = makeFumee(S), DEB = makeDebris(S, { n: 18, couleurs: ['#fbf3e2', '#f6e3bd', '#c98a5e', '#ffffff'], taille: .2 });
+// bagarre façon dessin animé : un nuage, des poings, des pieds, des étoiles
+const NUE = Array.from({ length: 26 }, (_, i) => mesh(new THREE.SphereGeometry(.27 + (i % 4) * .08, 16, 12), M(['#e6dac8', '#d3c4ae', '#c2b198'][i % 3], { roughness: 1 }), 0, -50, 0));
+const POING = Array.from({ length: 6 }, (_, i) => { const g = new THREE.Group(); S.add(g); const lis = i % 3 !== 2; mesh(rb(.34, .34, .5, .05), M(lis ? '#d6372b' : '#3b6fe0'), 0, 0, 0, g); mesh(rb(.35, .35, .2, .07), M('#f5d7b5'), 0, 0, .32, g); return g; });
+const ETO = Array.from({ length: 8 }, (_, i) => { const t = tex(64, 64, (x) => { x.translate(32, 32); x.fillStyle = ['#ffd23f', '#ffffff', '#ff8a3d'][i % 3]; x.strokeStyle = '#7a4a00'; x.lineWidth = 3; x.beginPath(); for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5 - Math.PI / 2, r = k % 2 ? 12 : 28; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); x.stroke(); }); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false })); S.add(s); return s; });
+// ---------------- ancres ----------------
+const WD = window.WORDS; const nrm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const wq = (t, n = 0) => { let c = 0; for (const w of WD) if (nrm(w[0]) === t) { if (c++ === n) return w[1]; } throw new Error('mot ' + t + n); };
+const A = { si: wq('si'), pizza0: wq('la'), mama: wq('mama'), devant: wq('devant'), elle: wq('elle'), degommer: wq('degommer'), donc: wq('donc'), pardon: wq('pardon'), et: wq('et'), sauce: wq('sauce'), tomate: wq('tomate'), puis: wq('puis'), pour: wq('pour'), rko: wq('rko'),
+  et2: wq('et', 1), casse: wq('casse'), jamais: wq('jamais'), spag: wq('spaghettis'), elle2: wq('elle', 1), car: wq('car'), pieds: wq('pieds'), te: wq('te', 4), kmh: wq('350kmh'), puis2: wq('puis', 1), terre: wq('terre'), et3: wq('et', 2), spas: wq('spas12'), dar: wq('daronne'), pour2: wq('pour', 1), jup: wq('jupiter'), car2: wq('car', 1), et4: wq('et', 3), glo: wq('glorbo') };
+A.splash = A.tomate + .12; A.grab = A.rko - .1; A.land = A.rko + .22; A.snap = A.casse + .12; A.slam = A.terre + .1; A.fire = A.dar + .12; A.landJ = A.jup + .2;
+window.__A = A;
+const SEG = [['intro', 0, A.si - .05], ['pizza', A.si - .05, A.devant - .06], ['rage', A.devant - .06, A.donc - .1], ['pardon', A.donc - .1, A.et - .06], ['sauce', A.et - .06, A.puis - .05], ['bagarre', A.puis - .05, A.pour - .05], ['rko', A.pour - .05, A.et2 - .06],
+  ['spag', A.et2 - .06, A.car - .08], ['pieds', A.car - .08, A.te - .02], ['spin', A.te - .02, A.puis2 - .06], ['sol', A.puis2 - .06, A.et3 - .06], ['spas', A.et3 - .06, A.pour2 - .02], ['vol', A.pour2 - .02, A.jup - .12], ['jup', A.jup - .12, A.car2 - .08], ['plusterre', A.car2 - .08, A.et4 - .06], ['parle', A.et4 - .06, 99]];
+const segAt = t => SEG.find(s => t >= s[1] && t < s[2]) || SEG[SEG.length - 1];
+window.__SEG = SEG;
+// ---------------- outils ----------------
+const cam = new THREE.PerspectiveCamera(40, W_ / H_, .05, 900);
+const setCam = (pos, look, fov) => { cam.position.copy(pos); cam.lookAt(look); cam.fov = fov; cam.updateProjectionMatrix(); sun.target.position.copy(look); sun.position.copy(look).add(V(3.5, 11, 8)); };
+const talk = (t, a, b) => t >= a && t <= b ? .25 + .75 * Math.abs(Math.sin(t * 22)) : 0;
+const popB = u => u <= 0 ? .01 : u > .25 ? 1 : Math.max(.01, ez(u / .18) * (1 + .25 * Math.sin(clamp(u / .25) * Math.PI)));
+const EX = -.85, LX = .85, Z0 = .5, YE = RIGHT - .55, YL = LEFT + .55;     // Éden à gauche, Lisana à droite, tournés l'un vers l'autre et un peu vers la caméra
+function hold(P, W, ry, tilt = 0, arm = W.bras, armL = -1.35) {
+  P.armR.rotation.set(arm, 0, 0); P.armL.rotation.set(armL, 0, .35); P.g.updateMatrixWorld(true); const hand = P.armR.localToWorld(V(0, -.68, 0));
+  W.g.visible = true; W.g.quaternion.setFromEuler(new THREE.Euler(-tilt, ry, 0, 'YXZ')); W.g.position.copy(hand).sub(W.pts.grip.clone().multiplyScalar(W.g.scale.x).applyQuaternion(W.g.quaternion)); W.g.updateMatrixWorld(true);
+  return { muz: W.g.localToWorld(W.pts.muzzle.clone()), dir: V(0, 0, 1).applyQuaternion(W.g.quaternion), port: W.g.localToWorld(W.pts.port.clone()) };
+}
+// Éden tenu par les pieds : chevilles en « h », corps qui part dans la direction horizontale (dx, dz), levé de phi au-dessus de l'horizontale
+function parLesPieds(h, dx, dz, phi, o = {}) { const u = V(dx * Math.cos(phi), Math.sin(phi), dz * Math.cos(phi)); placeFree(EDEN, Object.assign({ cx: h.x + u.x * .95, cy: h.y + u.y * .95, cz: h.z + u.z * .95, ry: Math.atan2(-dx, -dz), rx: -(Math.PI / 2 - phi) }, o)); }
+const mains = () => worldOf(LIS.armR, 0, -.72, 0).lerp(worldOf(LIS.armL, 0, -.72, 0), .5);
+// tour de plus en plus rapide : angle(t) ; vitesse affichée 0 → 350 km/h
+const SP0 = A.te - .02, SP1 = A.puis2 - .06, spinA = t => { const u = clamp((t - SP0) / (SP1 - SP0)); return Math.PI * 2 * 7 * Math.pow(u, 2.1); };
+function scene(t) {
+  const [name, t0, t1] = segAt(t), u = t - t0, len = Math.min(t1, DUR) - t0, k = clamp(u / len);
+  [LIS, EDEN, ...JUP].forEach(h => h.g.visible = false); [PIZ, JAR, SPAS.g, TERRE, JP].forEach(o => o.visible = false); SPA.forEach(s => s.visible = false); CART.visible = false; CHEF.visible = false; SPLAT.visible = false; TROU.visible = t > A.fire + .2;
+  [...GOUT, ...MIET, ...NUE].forEach(m => m.visible = false); [...POING, ...ETO].forEach(m => m.visible = false);
+  const Z = V(0, -80, 0); ko.update(t, Z, false); choc.update(-1, Z, 1, cam); choc2.update(-1, Z, 1, cam); land.update(-1, Z); dust.update(-1, Z); dustJ.update(-1, Z); FL.update(-1, Z, V(0, 0, 1)); FU.update(-1, Z, V(0, 0, 1)); DEB.update(-1, Z);
+  let pos, look, fov = 44, shake = 0, amb = 1; rouge.intensity = 0;
+  const yeux = (p = 5) => { const h = worldOf(LIS.head, 0, 0, .6); rouge.position.copy(h); rouge.intensity = p; };
+  if (name === 'intro' || name === 'pizza') {
+    // Éden arrive avec sa pizza, toque + moustache, et fait l'Italien devant Lisana
+    const w = clamp(t / .8), ph = Math.sin(t * 11), sp = t > A.pizza0 - .1, g = sp ? Math.sin((t - A.pizza0) * 15) : 0;
+    place(EDEN, { x: lerp(-2.6, EX, sm(w)), z: Z0, ry: sp ? .25 : YE, face: sp ? 'grin' : 'happy', open: talk(t, A.pizza0, A.devant - .25), rz: sp ? .05 * g : 0, lift: sp ? .05 * Math.abs(g) : 0, pose: { ll: w < 1 ? .5 * ph : 0, lr: w < 1 ? -.5 * ph : 0, arx: -1.45, arz: .25, alx: sp ? -2.2 - .25 * g : -.2, alz: sp ? .1 : -.1 } }); EDEN.g.visible = true;
+    PIZ.visible = true; PIZ.position.copy(worldOf(EDEN.armR, 0, -.78, .1)); PIZ.position.y += .12; PIZ.rotation.set(.35, t * 1.2, 0);
+    CHEF.visible = sp; CHEF.scale.setScalar(popB(t - A.pizza0 + .1));
+    place(LIS, { x: LX, z: Z0 - .3, ry: YL, face: sp ? (t > A.mama ? 'shocked' : 'suspicious') : 'happy', pose: { arx: -.1, alx: -.1 } }); LIS.g.visible = true;
+    if (name === 'intro') { pos = V(lerp(.9, .4, k), 2.5, lerp(8.8, 7.9, k)); look = V(0, 1.6, 0); fov = 46; } else { const c = sm((t - A.pizza0 + .15) / .3); pos = V(lerp(.4, EX + .55, c), lerp(2.5, 2.1, c), lerp(7.9, 5.0, c)); look = V(lerp(0, EX + .45, c), lerp(1.6, 1.7, c), 0); fov = 46; }
+  } else if (name === 'rage') {
+    // « devant Lisana » : elle le fixe. « dégommer » : la lumière saute, yeux rouges dans le noir
+    const noir = A.elle + .1, fl = t > noir && t < noir + .45, on = fl ? Math.sin((t - noir) * 42) > 0 : t < noir; amb = on ? 1 : .07; const dark = !on;
+    place(LIS, { x: LX, z: Z0 - .3, ry: lerp(YL, YL + .55, sm(u / .5)), face: dark || t > noir + .45 ? 'redeyes_dark' : 'suspicious', pose: { arx: -.05, alx: -.05, arz: .12, alz: -.12, hx: .12 } }); LIS.g.visible = true; if (dark) yeux(1.5 + .5 * Math.sin(t * 30));
+    place(EDEN, { x: EX - .4, z: Z0 + .2, ry: YE + .3, face: t > noir ? 'scared' : 'grin' }); EDEN.g.visible = true; CHEF.visible = true; CHEF.scale.setScalar(1);
+    const z = sm((t - noir) / (t1 - noir)); const h = V(LX, 1.75, Z0 - .3); pos = V(lerp(LX + .05, LX + .02, z), lerp(1.95, 1.8, z), Z0 + lerp(4.4, 2.0, z)); look = h; fov = 42;
+  } else if (name === 'pardon') {
+    // à genoux, il pleure ; elle se calme
+    const kn = sm((t - t0 - .1) / .35), sp = talk(t, A.pardon, A.et - .55), sob = Math.sin(t * 9), calme = t > A.pardon + 1.6;
+    place(EDEN, { x: EX + .1, z: Z0 + .1, ry: YE - .1, rx: .08 * kn, face: t > A.pardon - .1 ? 'sob' : 'scared', open: sp, pose: { ll: 0, lr: 0, arx: -1.35 + .08 * sob, alx: -1.35 + .08 * sob, arz: -.42, alz: .42, hx: -.2 } }); EDEN.g.visible = true;
+    EDEN.legL.rotation.x = EDEN.legR.rotation.x = 1.5 * kn; EDEN.g.position.y -= .42 * kn;
+    place(LIS, { x: LX, z: Z0 - .1, ry: YL, face: calme ? 'relieved' : 'suspicious', pose: { arx: -1.15, alx: -1.15, arz: -.55, alz: .55, hx: .2 } }); LIS.g.visible = true;
+    pos = V(lerp(.1, -.1, k), 2.2, lerp(7.4, 6.6, k)); look = V(0, 1.25, .2); fov = 44;
+  } else if (name === 'sauce') {
+    // il lui lance le bocal de sauce tomate en pleine tête
+    const jet = A.splash - .24, w = clamp((t - t0) / (jet - t0)), th = t > jet; const arm = th ? lerp(-3.0, -1.0, sm((t - jet) / .12)) : lerp(-.6, -3.0, sm(w * 1.6));
+    place(EDEN, { x: EX - .15, z: Z0, ry: YE, face: t > A.splash + .1 ? 'laugh' : 'smirk', open: t > A.splash + .1 ? .7 : 0, rx: th ? .15 : -.12 * sm(w), pose: { arx: arm, alx: th ? .3 : -.6 } }); EDEN.g.visible = true;
+    const hit = t > A.splash; place(LIS, { x: LX + .1 * sm((t - A.splash) / .1), z: Z0, ry: YL, face: hit ? (t > A.splash + .3 ? 'furious' : 'pain') : 'suspicious', rx: hit ? -.22 * Math.exp(-(t - A.splash) * 6) : 0, pose: { arx: hit ? -.4 : 0, alx: hit ? -.4 : 0, arz: .3, alz: -.3 } }); LIS.g.visible = true;
+    const a = worldOf(EDEN.armR, 0, -.78, 0), b = worldOf(LIS.head, 0, 0, .3); JAR.visible = !hit;
+    if (!th) { JAR.position.copy(a); JAR.rotation.set(0, 0, 0); } else { const q = clamp((t - jet) / (A.splash - jet)); JAR.position.copy(a.lerp(b, q)); JAR.position.y += .35 * Math.sin(Math.PI * q); JAR.rotation.set(t * 24, 0, t * 17); }
+    SPLAT.visible = hit; SPLAT.scale.setScalar(popB(t - A.splash)); if (hit) GOUT.forEach((m, i) => { const q = t - A.splash, an = i * 2.4, sp = 1.2 + (i % 5) * .5; m.visible = q < .7; m.position.set(b.x + (Math.cos(an) * sp - .4) * q, b.y + (Math.sin(an) * sp + 1.4) * q - 4.9 * q * q, b.z + (.4 + (i % 3) * .5) * q); });
+    choc.update(t - A.splash, b, .8, cam); shake = hit ? Math.max(0, .5 - (t - A.splash) * 2) : 0;
+    const c = sm((t - A.splash - .15) / .25); pos = V(lerp(0, LX - .3, c), 2.15, lerp(7.2, 4.6, c)); look = V(lerp(0, LX - .1, c), lerp(1.55, 1.75, c), .3); fov = 44;
+  } else if (name === 'bagarre') {
+    // elle lui saute dessus : nuage de bagarre façon dessin animé
+    const j = clamp(u / .2); SPLAT.visible = u < .2; SPLAT.scale.setScalar(1);
+    if (u < .2) { place(LIS, { x: lerp(LX, -.2, j), z: Z0, ry: LEFT + .3, rx: .5 * j, lift: .5 * Math.sin(Math.PI * j * .6), face: 'furious', open: 1, pose: { arx: -1.7, alx: -1.7, ll: .4, lr: -.5 } }); LIS.g.visible = true; place(EDEN, { x: EX, z: Z0, ry: YE, face: 'scared', pose: { arx: -2.2, alx: -2.2 } }); EDEN.g.visible = true; }
+    else { const q = popB(u - .18), T = Math.floor(t * 15); NUE.forEach((m, i) => { m.visible = true; const a = i * 2.4 + t * 5, r = .3 + (i % 5) * .19; m.position.set(-.15 + Math.cos(a) * r * .95, 1.05 + Math.sin(a * 1.3 + i) * .72, Z0 + Math.sin(a) * r * .45); m.scale.setScalar(q * (.9 + .25 * Math.sin(t * 25 + i))); });
+      POING.forEach((g, i) => { const a = ((T * 7 + i * 5) % 12) / 12 * Math.PI * 2 + i, r = .95 + .5 * Math.abs(Math.sin(t * 28 + i * 2)); g.visible = true; g.position.set(-.15 + Math.cos(a) * r, 1.1 + Math.sin(a) * r * .95, Z0 + .55); g.lookAt(g.position.x + Math.cos(a), g.position.y + Math.sin(a), g.position.z + .25); });
+      ETO.forEach((s, i) => { const f = (t * 3 + i / 8) % 1, a = i * 2.2 + Math.floor(t * 3 + i / 8) * 1.7; s.visible = true; s.position.set(-.15 + Math.cos(a) * (.8 + f * .9), 1.2 + Math.sin(a) * (.8 + f * .9), Z0 + .9); s.scale.setScalar(.45 * (1 - f)); s.material.rotation = t * 6 + i; }); shake = .55; }
+    pos = V(-.05, 2.1, 7.0); look = V(-.1, 1.35, .4); fov = 44;
+  } else if (name === 'rko') {
+    // il ressort sonné du nuage, elle prend son élan → RKO → elle se relève d'un bond
+    const JUMP = A.grab - .22, GR = A.grab, LD = A.land, X0 = .55; const p = { x: 1.45, z: Z0, ry: LEFT, face: 'angry', pose: {} }, f = { x: X0 - .7, z: Z0, ry: RIGHT - .5, face: 'dizzy', rz: .12 * Math.sin(t * 7), pose: { arx: -.25, alx: .2 } };
+    NUE.forEach((m, i) => { const q = u / .45; if (q >= 1) return; m.visible = true; const a = i * 2.4, r = .4 + (i % 5) * .2 + q * 1.3; m.position.set(-.15 + Math.cos(a) * r, 1.0 + Math.sin(a * 1.3 + i) * (.7 + q), Z0 + Math.sin(a) * r * .5); m.scale.setScalar((1 - q) * .95 + .001); });
+    if (t < JUMP) { const q = clamp((t - (JUMP - .4)) / .4), s = Math.sin(q * Math.PI * 3); p.x = lerp(1.45, X0 + .25, sm(q)); p.rx = .2 * sm(q); p.pose = { ll: .7 * s, lr: -.7 * s, alx: -.7 * s, arx: .7 * s }; }
+    else if (t < GR) { const q = ez((t - JUMP) / (GR - JUMP)); p.x = lerp(X0 + .25, X0 - .25, q); p.lift = .55 * Math.sin(Math.PI * q * .5); p.rx = lerp(.2, .35, q); p.open = .8; p.pose = { arx: -2.1 * q, alx: -2.1 * q, ll: -.9 * q, lr: .5 * q }; f.face = 'surprised'; f.rz = 0; }
+    else if (t < LD) { const q = (t - GR) / (LD - GR), e = ei(q); p.x = lerp(X0 - .25, X0 - .4, q); p.z = Z0 + .5 * e; p.rx = lerp(.35, -1.45, e); p.lift = .55 * (1 - e); p.open = .9; p.pose = { arx: lerp(-2.1, -2.6, q), alx: lerp(-2.1, -2.4, q), ll: lerp(-.9, -.3, q), lr: lerp(.5, -.2, q) };
+      Object.assign(f, { ry: RIGHT, rz: 0, rx: 1.52 * e, x: X0 - .7 - .1 * q, z: Z0 - .45 * e, face: 'surprised', pose: { alx: -2.4 * q, arx: -2.4 * q, arz: .3, alz: -.3 } }); }
+    else { const q = clamp((t - LD - .16) / .3); Object.assign(p, { x: X0 - .4, z: Z0 + .5 - .3 * ez(q), rx: lerp(-1.57, 0, ez(q)), lift: .5 * Math.sin(Math.PI * q), face: q < 1 ? 'determined' : 'cool', pose: { ll: -1.2 * Math.sin(Math.PI * q), lr: -.8 * Math.sin(Math.PI * q), arx: .4 * q, alx: .4 * q } });
+      Object.assign(f, { ry: RIGHT, rz: 0, rx: 1.57, x: X0 - .8, z: Z0 - .45, lift: .07 * Math.sin(clamp((t - LD) / .22) * Math.PI), face: 'dizzy', pose: { arz: .4, alz: -.4 } }); }
+    place(LIS, p); place(EDEN, f); LIS.g.visible = EDEN.g.visible = true; dust.update(t - LD, V(X0 - .6, .02, Z0), 1.3); shake = t > LD ? Math.max(0, 1 - (t - LD) * 3.2) : 0; if (t < JUMP) ko.update(t, worldOf(EDEN.head, 0, 0, 0), true);
+    pos = V(.15, 2.2, 7.6); look = V(.1, 1.15, .4); fov = 44;
+  } else if (name === 'spag') {
+    // il se relève derrière la table, sort des spaghettis… et les casse
+    const up = sm(u / .4), sn = t > A.snap, br = clamp((t - A.snap) / .1), rage = t > A.elle2 - .1; amb = rage ? (Math.sin(t * 40) > 0 && t < A.elle2 + .2 ? 1 : .07) : 1; const dark = amb < .5;
+    place(EDEN, { x: -.55, z: 1.0, ry: .12, lift: 0, rx: .5 * (1 - up), face: rage ? 'scared' : sn ? 'grin' : 'smirk', open: sn && !rage ? .5 : 0, pose: { arx: -1.25, alx: -1.25, arz: lerp(-.18, .12, br), alz: lerp(.18, -.12, br), hx: rage ? 0 : .18 } }); EDEN.g.position.y -= 1.3 * (1 - up); EDEN.g.visible = true;
+    EDEN.g.updateMatrixWorld(true); const a = worldOf(EDEN.armR, 0, -.78, 0), b = worldOf(EDEN.armL, 0, -.78, 0), c = a.clone().lerp(b, .5); c.y += .06;
+    SPA.forEach((s, i) => { s.visible = up > .3; const sd = i ? 1 : -1; s.position.copy(c).add(V(-sd * .02, 0, .05)); s.position.x += sd * .1 * br; s.rotation.set(0, 0, -Math.PI / 2 + (sn ? sd * (-.55) * br : 0) + 0); });
+    if (sn) MIET.forEach((m, i) => { const q = t - A.snap; m.visible = q < 1.1; m.position.set(c.x + Math.cos(i * 2.4) * (.5 + (i % 4) * .3) * q, Math.max(.02, c.y + (1.2 + (i % 5) * .35) * q - 4.9 * q * q), c.z + (.2 + (i % 3) * .25) * q); m.rotation.set(q * 9 + i, i, q * 7); });
+    place(LIS, { x: .95, z: -.55, ry: rage ? -.25 : YL + .3, face: rage || dark ? 'redeyes_dark' : sn ? 'scream' : 'neutral', open: sn ? 1 : 0, pose: sn && !rage ? { arx: -2.75, alx: -2.75, arz: -.25, alz: .25 } : { arz: .12, alz: -.12, hx: rage ? .12 : 0 } }); LIS.g.visible = true; if (dark) yeux(1.7);
+    const z = sm((t - A.snap + .35) / .3) * (1 - sm((t - A.jamais - .15) / .3)), r = sm((t - A.elle2 + .1) / .5); pos = V(lerp(lerp(.1, -.35, z), .75, r), lerp(lerp(2.2, 1.75, z), 1.95, r), lerp(lerp(7.4, 4.0, z), 4.4, r)); look = V(lerp(lerp(.1, -.5, z), .8, r), lerp(lerp(1.45, 1.35, z), 1.65, r), lerp(.3, -.2, r)); fov = 44;
+  } else if (name === 'pieds') {
+    // elle le fait tomber et l'attrape par les pieds (yeux rouges)
+    const fall = clamp((u - .1) / .35), gr = sm((u - .6) / .35), lv = sm((u - 1.05) / .45); LIS.g.visible = EDEN.g.visible = true;
+    place(LIS, { x: .85 - .1 * fall, z: Z0, ry: lerp(YL, LEFT, gr), rx: .5 * gr * (1 - lv), face: 'redeyes_dark', pose: { arx: lerp(-.2, -1.5, gr), alx: lerp(-.2, -1.5, gr), arz: -.12 * gr, alz: .12 * gr, ll: u < .45 ? -1.0 * Math.sin(Math.PI * clamp(u / .4)) : 0 } }); const h = mains();
+    if (u < 1.05) { const x = -.55; place(EDEN, { x: lerp(x, -1.0, ei(fall)), z: Z0, ry: RIGHT, rx: -1.5 * ei(fall), lift: .25 * Math.sin(Math.PI * fall), face: fall < 1 ? 'surprised' : 'scared', open: .7, pose: { arx: -2.2 * Math.sin(Math.PI * fall), alx: -2.2 * Math.sin(Math.PI * fall), arz: .3, alz: -.3, ll: -.5 * gr, lr: -.5 * gr } }); }
+    else parLesPieds(V(lerp(-.05, h.x, lv), lerp(.25, h.y, lv), h.z), -1, 0, lerp(.02, -.32, lv * (1 - .4 * lv)), { face: 'scream', open: 1, pose: { arx: -2.9, alx: -2.9, arz: .2, alz: -.2 } });
+    dust.update(u - .45, V(-1.2, .02, Z0), .9); pos = V(-.1, 2.15, 7.4); look = V(-.15, 1.15, .4); fov = 45; amb = .8;
+  } else if (name === 'spin' || name === 'sol') {
+    // toupie de plus en plus vite, puis elle l'écrase par terre
+    const a = spinA(Math.min(t, SP1)), v = clamp((t - SP0) / (SP1 - SP0)); LIS.g.visible = EDEN.g.visible = true;
+    if (name === 'spin') { place(LIS, { x: 0, z: .3, ry: LEFT - a, rx: -.18 * v, face: 'redeyes_dark', pose: { arx: -1.5, alx: -1.5, arz: -.12, alz: .12 } }); const h = mains(), d = h.clone().sub(LIS.g.position).setY(0).normalize(); parLesPieds(h, d.x, d.z, lerp(-.19, .12, v), { face: v > .6 ? 'sick' : 'scream', open: 1, pose: { arx: -3.0, alx: -3.0, arz: .15, alz: -.15 } });
+      dust.update((t * 2.2) % .8, V(0, .05, .3), 1.0 + v); shake = .5 * v; pos = V(0, lerp(2.4, 3.0, v), lerp(7.6, 9.2, sm(v * 2))); look = V(0, 1.25, .3); fov = 48; }
+    else { // au-dessus de la tête, puis au sol
+      const q = clamp((t - t0 - .12) / (A.slam - t0 - .12)), phi = lerp(.12, Math.PI - .03, q < .55 ? .5 * ez(q / .55) : .5 + .5 * ei((q - .55) / .45)), hit = t > A.slam; const armA = lerp(-1.5, -3.0, Math.sin(Math.PI * Math.min(q, .62) / 1.24)) * (q < .62 ? 1 : 1) + (q > .62 ? 1.9 * ei((q - .62) / .38) : 0);
+      place(LIS, { x: .15, z: .3, ry: RIGHT, rx: .45 * ei((q - .5) / .5) * (hit ? 1 - sm((t - A.slam - .15) / .3) : 1), face: 'redeyes', pose: { arx: armA, alx: armA, arz: -.12, alz: .12 } }); const h = mains();
+      if (!hit) parLesPieds(h, -1, 0, phi, { face: 'scream', open: 1, pose: { arx: -3.0, alx: -3.0 } }); else place(EDEN, { x: 1.55, z: .35, ry: RIGHT, rx: 1.57, lift: .22 * Math.sin(Math.PI * clamp((t - A.slam) / .25)), face: 'dead', pose: { arz: .7, alz: -.7, arx: -2.6, alx: -2.6 } });
+      land.update(t - A.slam, V(1.4, .02, .4), 1.5); choc.update(t - A.slam, V(1.4, .5, .9), 1.5, cam); shake = hit ? Math.max(0, 1.6 - (t - A.slam) * 4.5) : 0; pos = V(.5 * k, 2.6, 8.6); look = V(.55 * k, 1.5, .3); fov = 48; }
+  } else if (name === 'spas') {
+    // il se relève en titubant, elle recharge le Spas 12… et tire vers le haut
+    const up = sm((u - .05) / .45), dr = sm((u - .15) / .3), pump = t > A.spas - .02 && t < A.spas + .3, fd = t > A.fire, fa = t - A.fire; LIS.g.visible = EDEN.g.visible = true;
+    const bk = sm(u / .35), wk = Math.sin(bk * Math.PI * 2) * (bk < 1); place(LIS, { x: lerp(.15, -1.2, bk), z: lerp(.3, Z0, bk), ry: RIGHT - .22, face: 'redeyes', rx: fd ? -.25 * Math.exp(-fa * 6) : 0, pose: { ll: .5 * wk, lr: -.5 * wk } }); SPAS.g.scale.setScalar(1.35 * popB(u - .1)); const tilt = lerp(0, .32, sm((t - A.spas - .3) / .2)); const r = hold(LIS, SPAS, RIGHT - .22, tilt + (fd ? .35 * Math.exp(-fa * 8) : 0), lerp(-.4, SPAS.bras - tilt * .8, dr), lerp(-.2, -1.35 - tilt * .8, dr));
+    SPAS.pompe.position.z = pump ? -.16 * Math.sin(Math.PI * clamp((t - A.spas + .02) / .32)) : 0;
+    CART.visible = t > A.spas + .12 && t < A.spas + .8; if (CART.visible) { const q = t - A.spas - .12; CART.position.set(r.port.x - .3 * q, Math.max(.05, r.port.y + 2.2 * q - 4.9 * q * q), r.port.z + 1.3 * q); CART.rotation.set(q * 15, 0, q * 11); }
+    if (!fd) { place(EDEN, { x: lerp(1.55, 1.05, up), z: lerp(.35, .5, up), ry: lerp(RIGHT, LEFT + .5, up), rx: 1.57 * (1 - up), rz: up * .13 * Math.sin(t * 8), face: t > A.spas + .25 ? 'scared' : 'dizzy', open: t > A.spas + .25 ? .8 : 0, pose: { arx: t > A.spas + .25 ? -2.6 : -.3 * up, alx: t > A.spas + .25 ? -2.6 : .2 * up, arz: .25, alz: -.25 } }); if (up > .8 && t < A.spas + .25) ko.update(t, worldOf(EDEN.head, 0, 0, 0), true); }
+    else placeFree(EDEN, { cx: 1.05, cy: 1.05 + 15 * fa + 4 * fa * fa, cz: .5, ry: LEFT + .4, rx: -fa * 9, face: 'scream', open: 1, pose: { arx: -2.8, alx: -2.8, arz: .5, alz: -.5, ll: .4, lr: -.4 } });
+    if (fd) { FL.update(fa * .6, r.muz, r.dir); FU.update(fa, r.muz, r.dir); choc.update(fa - .02, V(.9, 1.3, .9), 1.3, cam); choc2.update(fa - .22, V(1.05, 4.7, .6), 1.1, cam); DEB.update(fa - .22, V(1.05, 0, .7), 1); shake = Math.max(0, 1.6 - fa * 4); }
+    const c = sm((t - A.fire) / .3); pos = V(-.05, 2.3, 8.0); look = V(-.05, lerp(1.45, 2.7, c), .3); fov = 47;
+  } else if (name === 'vol') {
+    // de la Terre à Jupiter en une seconde
+    const q = clamp(u / len); JP.visible = TERRE.visible = true; const P = V(SPACE.x, 30, 60); TERRE.position.copy(P).add(V(-3 - 9 * q, -4.5 - 5 * q, -9 - 40 * q)); TERRE.scale.setScalar(4.5); JP.position.copy(P).add(V(lerp(9, 1, sm(q)), lerp(12, 1, sm(q)), lerp(-75, -20, sm(q)))); JP.rotation.y = -2.3 + u * .3;
+    placeFree(EDEN, { cx: P.x + lerp(-1.2, .3, q), cy: P.y + lerp(-1.6, .6, q), cz: P.z - lerp(0, 5, ei(q)), ry: .3, rx: t * 8, rz: t * 3, face: 'scream', open: 1, pose: { arx: -2.8, alx: -2.8, arz: .5, alz: -.5, ll: .4, lr: -.4 } }); EDEN.g.visible = true;
+    ETO.forEach((s, i) => { const f = (t * 2.2 + i / 8) % 1, a = i * 2.4; s.visible = true; s.position.set(P.x + Math.cos(a) * (.6 + f * 2.6), P.y + Math.sin(a) * (.8 + f * 4.4), P.z + f * 3); s.scale.setScalar(.12 + .15 * f); s.material.rotation = 0; }); pos = P.clone().add(V(0, 0, 7)); look = P; fov = 50;
+  } else if (name === 'jup' || name === 'parle') {
+    // il s'écrase dans les nuages de Jupiter ; les Jupitériens arrivent
+    const L0 = JUPS, ld = A.landJ, tb = clamp((t - ld + .35) / .35), hit = t > ld, sit = name === 'parle' ? 1 : sm((t - ld - .45) / .3); EDEN.g.visible = true;
+    if (!hit) placeFree(EDEN, { cx: L0.x - 5 * (1 - tb), cy: 1 + 12 * (1 - tb), cz: L0.z, ry: RIGHT, rx: -1.6 - 7 * (1 - tb), face: 'scream', open: 1, pose: { arx: -2.8, alx: -2.8 } });
+    else { const n = name === 'parle', lookA = n ? (Math.floor((t - A.et4) * 1.7) % 2 ? .5 : -.5) : 0; placeFree(EDEN, { cx: L0.x, cy: lerp(.5, .78, sit) + .3 * Math.max(0, Math.sin((t - ld) * 9)) * Math.exp(-(t - ld) * 5), cz: L0.z, ry: .05 + lookA * .4, rx: lerp(-1.5, 0, sit), face: n ? (t > A.glo - .1 ? 'confused' : 'nervous') : sit > .5 ? 'confused' : 'dizzy', pose: { ll: -1.5 * sit, lr: -1.5 * sit, llz: -.15, lrz: .15, arx: lerp(-2.4, .25, sit), alx: lerp(-2.4, .25, sit), arz: .3, alz: -.3 } }); if (!n && hit) ko.update(t, worldOf(EDEN.head, 0, 0, 0), true); }
+    JUP.forEach((h, i) => { const T = name === 'parle', tx = [-1.5, .1, 1.6][i], tz = [-.9, -2.2, -1.0][i], w = T ? 1 : sm((t - ld - .1) / .6), ph = Math.sin(t * 9 + i * 2), sp = T ? (t > A.glo - .05 ? talk(t + i * .1, A.glo, DUR - 1.05 + .1) : .15 + .6 * Math.abs(Math.sin(t * 13 + i * 2.1)) * (Math.floor(t * 2 + i) % 3 !== 0)) : 0;
+      place(h, { x: L0.x + tx * lerp(2.6, 1, w), z: L0.z + tz * lerp(2.2, 1, w), ry: Math.atan2(-tx, -tz + (i === 1 ? 0 : .9)), rx: T ? .13 + .05 * Math.sin(t * 5 + i) : 0, face: T ? ['happy', 'surprised', 'happy'][i] : 'surprised', open: sp, pose: w < 1 ? { ll: .4 * ph, lr: -.4 * ph } : { arx: T ? -1.0 - .5 * Math.sin(t * 6 + i * 2) : 0, alx: T && i === 1 ? -1.1 + .5 * Math.sin(t * 5) : 0, arz: .2, alz: -.2, hx: .15 } }); h.g.visible = t > ld - .3 || T; });
+    if (name === 'parle') { PIZ.visible = true; PIZ.position.copy(worldOf(JUP[0].armR, 0, -.8, .1)); PIZ.position.y += .12; PIZ.rotation.set(.4, t, 0); }
+    dustJ.update(t - ld, V(L0.x, .1, L0.z), 2.4); shake = hit ? Math.max(0, 1.2 - (t - ld) * 4) : 0;
+    if (name === 'jup') { pos = V(L0.x + .6, 2.6, 9.2); look = V(L0.x, lerp(4.2, 1.5, tb), 0); fov = 48; } else { const g = sm((t - A.glo + .2) / .4); pos = V(L0.x + lerp(1.0, -.3, k), lerp(2.6, 2.4, g), lerp(8.6, 7.2, g)); look = V(L0.x + .05, lerp(2.0, 2.0, g), -.4); fov = 48; }
+  } else {   // plus sur Terre : Jupiter en entier, lui assis tout en haut, la Terre minuscule au loin
+    const P = V(SPACE.x, 0, 0); JP.visible = TERRE.visible = true; JP.position.copy(P); JP.rotation.y = -2.35 + u * .1; EDEN.g.visible = true;
+    placeFree(EDEN, { cx: P.x, cy: 9.72, cz: 0, ry: .25 * Math.sin(u * 3), face: u > .9 ? 'sad' : 'confused', pose: { ll: -1.5, lr: -1.5, arx: .2, alx: .2, arz: .3, alz: -.3, hx: -.12 } });
+    TERRE.position.set(P.x + 6.5, 19.5, -40); TERRE.scale.setScalar(1.1); TERRE.rotation.y = t * .5; const z = sm(u / 1.3); pos = V(P.x, lerp(10.8, 11.4, z), lerp(6.0, 25, z)); look = V(P.x, lerp(10.4, 8.2, z), 0); fov = 46;
+  }
+  ambiance(amb); PLAF.emissiveIntensity = .55 * amb; if (shake) { pos.x += Math.sin(t * 61) * .1 * shake; pos.y += Math.sin(t * 47) * .08 * shake; }
+  setCam(pos, look, fov);
+}
+
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function banner(g, kind, title, sub, t, t0, icon, yc) {
+  const col = { black: '#14161a', green: '#169a4c', orange: '#e8631b', red: '#d6372b', blue: '#2F5BFF' }[kind]; const k = clamp((t - t0) / .18); if (k <= 0) return; const s = .82 + .18 * ez(k) * (1 + .12 * Math.sin(k * 3.14));
+  g.save(); g.globalAlpha = k; g.translate(540, yc); g.scale(s, s); g.font = '900 46px Inter'; const tw = g.measureText(title).width; g.font = '700 17px Inter'; const sw = sub ? g.measureText(sub).width : 0; g.font = '900 46px Inter'; const w = Math.max(tw + (icon ? 76 : 0) + 64, sw + 60, 240), h = sub ? 96 : 80;
+  g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 14; g.shadowOffsetY = 6; rr(g, -w / 2, -h / 2, w, h, 22); g.fillStyle = col; g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.stroke();
+  const off = icon ? 26 : 0; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(title, off, sub ? -9 : 2);
+  if (sub) { g.font = '700 17px Inter'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(sub, off, 28); }
+  if (icon) { const x = -tw / 2 + off - 30; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, sub ? -9 : 2, 17, 0, 7); g.fill(); g.fillStyle = col; g.font = '900 24px Inter'; g.fillText(icon, x, sub ? -8 : 3); }
+  g.restore();
+}
+function overlay(g, t) {
+  const [name] = segAt(t);
+  if (t >= A.et - .04 && t < A.splash) { g.fillStyle = `rgba(210,40,30,${.16 * sm(clamp((t - A.et + .04) / .15))})`; g.fillRect(0, 0, W_, H_); }
+  [[A.splash, .1, '200,30,15'], [A.slam, .12, '255,255,255'], [A.fire, .14, '255,240,200'], [A.landJ, .15, '255,240,215']].forEach(([a, d, c]) => { if (t >= a && t < a + d) { g.fillStyle = `rgba(${c},${.65 * (1 - (t - a) / d)})`; g.fillRect(0, 0, W_, H_); } });
+  const BY = 285, bn = (a, z, kind, title, sub, icon, y = BY) => { if (t >= a && t < z) banner(g, kind, title, sub, t, a, icon, y); };
+  bn(0, A.si - .05, 'black', 'TU SAVAIS QUE…', 'DANS LA CUISINE');
+  bn(A.si - .05, A.devant - .06, 'green', 'LA PIZZA DE LA MAMA !', 'ÉDEN, FAUX ITALIEN');
+  bn(A.devant - .06, A.elle + .1, 'black', 'DEVANT LISANA', 'GROSSE ERREUR');
+  bn(A.degommer - .08, A.donc - .1, 'red', 'ELLE VA TE DÉGOMMER', 'NIVEAU DE DANGER : MAX', '!');
+  bn(A.donc - .1, A.et - .06, 'green', 'LUI DEMANDER PARDON', 'RÉPONSE RECOMMANDÉE', '✓');
+  bn(A.et - .06, A.sauce - .12, 'orange', 'MAUVAISE RÉPONSE', 'COMBO EN CHARGEMENT…', '!');
+  bn(A.sauce - .12, A.puis - .05, 'red', 'SAUCE TOMATE', 'COMBO ×1');
+  bn(A.puis - .05, A.pour - .05, 'red', 'TABASSAGE', 'COMBO ×2');
+  bn(A.pour - .05, A.et2 - .06, 'red', 'RKO', 'COMBO ×3');
+  bn(A.et2 - .06, A.car - .08, 'orange', 'PAS LES SPAGHETTIS', 'RÈGLE N°1 EN ITALIE', '!');
+  bn(A.car - .08, A.te - .02, 'red', 'PAR LES PIEDS', 'COMBO ×4');
+  bn(A.te - .02, A.puis2 - .06, 'red', 'LA TOUPIE', 'COMBO ×5');
+  bn(A.puis2 - .06, A.et3 - .06, 'red', 'PAR TERRE', 'COMBO ×6');
+  bn(A.et3 - .06, A.pour2 - .02, 'red', 'SPAS 12', 'COMBO ×7');
+  bn(A.pour2 - .02, A.car2 - .08, 'blue', 'DIRECTION JUPITER', 'COMBO ×8');
+  bn(A.car2 - .08, 99, 'red', 'PLUS SUR TERRE', 0, '×');
+  bn(A.et4 - .06, 99, 'orange', 'LES JUPITÉRIENS TE PARLENT', 0, '?', BY + 104);
+  // compteur de vitesse pendant la toupie
+  if (name === 'spin') { const v = clamp((t - SP0) / (A.kmh + 1.0 - SP0)), km = Math.round(350 * Math.pow(v, 1.5)), x = 540, y = 1560, r = 170, a0 = Math.PI * .8, a1 = Math.PI * 2.2; g.save(); g.globalAlpha = clamp((t - SP0) / .15); g.fillStyle = 'rgba(15,17,22,.82)'; g.beginPath(); g.arc(x, y, r + 34, 0, 7); g.fill(); g.lineCap = 'round'; g.lineWidth = 24; g.strokeStyle = '#3a3f49'; g.beginPath(); g.arc(x, y, r, a0, a1); g.stroke(); g.strokeStyle = km > 250 ? '#ff3b4e' : km > 120 ? '#ffb020' : '#3ddc84'; g.beginPath(); g.arc(x, y, r, a0, a0 + (a1 - a0) * km / 350 + .001); g.stroke(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 104px Inter'; g.fillText(km, x, y - 6); g.font = '700 38px Inter'; g.fillText('km/h', x, y + 72); g.restore(); }
+  if (name === 'plusterre' && t > A.car2 + .75) { const v = TERRE.position.clone().project(cam), x = (v.x * .5 + .5) * W_, y = (-v.y * .5 + .5) * H_, k = clamp((t - A.car2 - .75) / .2), bx = clamp(x, 330, 750), by = y + 120; g.save(); g.globalAlpha = k; g.strokeStyle = '#fff'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y + 36); g.lineTo(bx, by - 44); g.stroke(); g.fillStyle = '#2F5BFF'; rr(g, bx - 215, by - 44, 430, 88, 44); g.fill(); g.lineWidth = 5; g.stroke(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 38px Inter'; g.fillText('TA MAISON', bx, by + 2); g.restore(); }
+
+  // sous-titres mot par mot
+  let cur = null; for (let i = 0; i < WD.length; i++) { const w = WD[i], nx = WD[i + 1]; const end = nx ? Math.min(Math.max(w[2], w[1] + .2), nx[1]) : w[2] + .5; if (t >= w[1] && t < end) cur = w; }
+  if (cur) { g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 66px Inter'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = '#000'; g.strokeText(cur[0], 540, 1215); g.fillStyle = cur[3] || '#fff'; g.fillText(cur[0], 540, 1215); g.restore(); }
+}
+// flou de mouvement : plusieurs sous-images moyennées quand ça va très vite
+const nSub = t => { const n = segAt(t)[0]; return n === 'spin' ? (t - SP0 > .5 ? 5 : 2) : n === 'sol' ? (t < A.slam + .05 ? 4 : 1) : n === 'vol' ? 2 : 1; };
+window.renderFrame = t => { const n = window.NOBLUR ? 1 : nSub(t); for (let i = 0; i < n; i++) { scene(t + i / n / 30 * .7); R.render(S, cam); oc.globalAlpha = 1 / (i + 1); oc.drawImage(gl, 0, 0, W_, H_); } oc.globalAlpha = 1; overlay(oc, t); };
+window.DURATION = DUR; window.READY = true;
+</script></body></html>
