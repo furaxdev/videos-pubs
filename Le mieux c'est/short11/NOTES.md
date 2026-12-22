@@ -7,5 +7,5 @@
 - Nouveau perso réutilisable : `perso/souris.js` (souris géante, ×17).
 - Transformation : nuage (`makePoussiere`) + « pop » (échelle qui rebondit). Onde de choc (anneau) sur les cris.
 - Habillage : bulles « Meow ! » au-dessus des têtes, étiquette TIMÉO, minuteur 0:59, compteur MEOW ×247, boutons like / abonne-toi à la fin.
-- Voix : « Arnold » (Fish, s2.1-pro-free) ; « AU REVOIR » = la même voix superposée 6 fois à des hauteurs différentes (foule).
+- Voix (Fish, s2.1-pro-free) : Timéo = « voix enfant » (narration), Dylan = « voix 2 tom » (ses « Meow » et « Oh, regardez, un noir ! »), « AU REVOIR » = 5 voix d’enfants. Rires, cris et « Miaou ! » de la foule : `sfx_voix.py`.
 - Chaîne : `build_audio.py` → `align.py` (+ fusion des guillemets/ponctuation dans les mots) → `node render.js` → `python3 mux.py` → `meow.mp4`.
