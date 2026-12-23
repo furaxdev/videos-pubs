@@ -1,0 +1,85 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 48.7,
+ "lines": [
+  {
+   "text": "Claude Opus 5.6 est sorti hier, et ses nouveaux filtres de sécurité font déjà polémique sur Hacker News.",
+   "say": "Claude Opus cinq point six est sorti hier, et ses nouveaux filtres de sécurité font déjà polémique sur Hacker News.",
+   "start": 0,
+   "end": 4.93
+  },
+  {
+   "text": "Anthropic l'a publié le 21 décembre, avec Sonnet 5.6, aux mêmes prix qu'avant.",
+   "say": "Anthropic l'a publié le vingt et un décembre, avec Sonnet cinq point six, aux mêmes prix qu'avant.",
+   "start": 4.93,
+   "end": 8.63
+  },
+  {
+   "text": "Nouveauté : quand un filtre se déclenche, ta demande part vers un modèle plus ancien.",
+   "say": "Nouveauté : quand un filtre se déclenche, ta demande part vers un modèle plus ancien.",
+   "start": 8.63,
+   "end": 12.02
+  },
+  {
+   "text": "Ça vise la cryptographie, la théorie des nombres, et certains travaux de biologie.",
+   "say": "Ça vise la cryptographie, la théorie des nombres, et certains travaux de biologie.",
+   "start": 12.02,
+   "end": 16.13
+  },
+  {
+   "text": "Et, pour Opus seulement, la recherche sur le pré-entraînement des modèles.",
+   "say": "Et, pour Opus seulement, la recherche sur le pré-entraînement des modèles.",
+   "start": 16.13,
+   "end": 19.18
+  },
+  {
+   "text": "Un post à 360 points sur Hacker News dénonce un blocage en théorie des nombres.",
+   "say": "Un post à trois cent soixante points sur Hacker News dénonce un blocage en théorie des nombres.",
+   "start": 19.18,
+   "end": 22.98
+  },
+  {
+   "text": "Un autre dit qu'un simple arbre généalogique déclenche aussi le filtre.",
+   "say": "Un autre dit qu'un simple arbre généalogique déclenche aussi le filtre.",
+   "start": 22.98,
+   "end": 26.12
+  },
+  {
+   "text": "Anthropic admet que ça peut bloquer du travail utile, et promet de réduire les faux positifs.",
+   "say": "Anthropic admet que ça peut bloquer du travail utile, et promet de réduire les faux positifs.",
+   "start": 26.12,
+   "end": 30.23
+  },
+  {
+   "text": "Selon l'entreprise, cyber et biologie touchent moins de 0,5 % des sessions.",
+   "say": "Selon l'entreprise, la cybersécurité et la biologie touchent moins de zéro virgule cinq pour cent des sessions.",
+   "start": 30.23,
+   "end": 34.63
+  },
+  {
+   "text": "Mais ce chiffre vient d'Anthropic, et je n'ai pas trouvé de mesure indépendante.",
+   "say": "Mais ce chiffre vient d'Anthropic, et je n'ai pas trouvé de mesure indépendante.",
+   "start": 34.63,
+   "end": 37.64
+  },
+  {
+   "text": "Commente « FILTRE », et je t'envoie la ressource en message privé.",
+   "say": "Commente « FILTRE », et je t'envoie la ressource en message privé.",
+   "start": 37.64,
+   "end": 41.69
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 41.69,
+   "end": 44.4
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 44.4,
+   "end": 48.73
+  }
+ ]
+}

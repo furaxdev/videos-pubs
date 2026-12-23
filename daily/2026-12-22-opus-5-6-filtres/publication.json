@@ -1,0 +1,21 @@
+{
+ "titre": "Opus 5.6 : des filtres de sécurité qui bloquent aussi des recherches légitimes ?",
+ "description": "Anthropic a sorti Opus 5.6 et Sonnet 5.6 le 21 décembre avec de nouveaux filtres : cryptographie, théorie des nombres, biologie et (Opus) pré-entraînement sont redirigés vers un modèle plus ancien. Des utilisateurs dénoncent des blocages excessifs ; Anthropic reconnaît des faux positifs et annonce moins de 0,5 % des sessions touchées (chiffre de l'entreprise). Source : anthropic.com. Commente FILTRE et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#IA",
+  "#Claude",
+  "#Anthropic",
+  "#Opus",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "FILTRE",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=FILTRE",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+  "https://news.ycombinator.com/item?id=50999499",
+  "https://news.ycombinator.com/item?id=51000903",
+  "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+ ]
+}

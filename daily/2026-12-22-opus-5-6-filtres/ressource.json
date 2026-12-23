@@ -1,0 +1,42 @@
+{
+  "slug": "opus-5-6-filtres-securite",
+  "mot": "FILTRE",
+  "titre": "Opus 5.6 : des filtres de sécurité qui bloquent aussi des recherches légitimes",
+  "resume": "Anthropic a sorti Opus 5.6 et Sonnet 5.6 le 21 décembre avec de nouveaux classifieurs de sécurité qui renvoient certaines demandes vers un modèle plus ancien. Ce qui est visé, ce que des utilisateurs dénoncent, et ce qu'Anthropic reconnaît.",
+  "points": [
+    "Anthropic a publié Opus 5.6 et Sonnet 5.6 le 21 décembre 2026, aux mêmes prix que leurs prédécesseurs (Opus 4 $ / 20 $, Sonnet 2 $ / 10 $ par million de tokens).",
+    "Quand un classifieur se déclenche, la demande est généralement redirigée vers un modèle plus ancien (Opus 5.5, Sonnet 5.5…) et l'utilisateur est prévenu.",
+    "Domaines visés selon Anthropic : la plupart des recherches en cryptographie, théorie des nombres, théorie de la complexité et algorithmes quantiques, certains travaux de biologie, et — pour Opus 5.6 seulement — le pré-entraînement de modèles de langage.",
+    "Des utilisateurs dénoncent des blocages jugés excessifs : un post à 360 points sur Hacker News (théorie des nombres et géométrie algébrique) et un témoignage sur un arbre généalogique. Ce sont des témoignages, non vérifiés ici.",
+    "Anthropic écrit que les garde-fous sont volontairement stricts, qu'ils peuvent empêcher du travail utile et qu'elle veut réduire les faux positifs. Elle annonce moins de 0,5 % des sessions touchées en cybersécurité et biologie : chiffre de l'entreprise, sans mesure indépendante trouvée."
+  ],
+  "sources": [
+    {
+      "titre": "Anthropic — Claude Opus 5.6 and Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "titre": "Hacker News — « Opus 5.6 blocks any research in number theory… » (360 pts)",
+      "url": "https://news.ycombinator.com/item?id=50999499"
+    },
+    {
+      "titre": "Hacker News — safeguards et arbre généalogique",
+      "url": "https://news.ycombinator.com/item?id=51000903"
+    },
+    {
+      "titre": "Simon Willison — Claude 5.6 Sonnet and Opus",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+    }
+  ],
+  "tags": [
+    "IA",
+    "Claude",
+    "Anthropic",
+    "sécurité",
+    "modèles"
+  ],
+  "date": "2026-12-22",
+  "video": "opus-5-6-filtres.mp4",
+  "note": "Faits tirés de la page d'annonce d'Anthropic ; réactions = titres/témoignages Hacker News, non vérifiés.",
+  "thumb_at": 22.2
+}
