@@ -10,7 +10,7 @@ const std = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color:
 
 export function makeVFX(sc, N = {}) {
   const n = Object.assign({ ring: 14, sphere: 10, orb: 8, spark: 180, crack: 26, aura: 60, dust: 70, ghost: 10, beam: 4, decal: 6, bolt: 40 }, N);
-  const V = { live: [], shake: 0, flash: null, chroma: 0 };
+  const V = { live: [], shake: 0, flash: null, chroma: 0, now: 0 };
 
   const P = {
     ring: Array.from({ length: n.ring }, () => add(sc, new THREE.Mesh(new THREE.TorusGeometry(1, .035, 10, 64), addi('#8dff4a')))),
@@ -43,8 +43,8 @@ export function makeVFX(sc, N = {}) {
     else if (type === 'cracks') { const q = e.n || 12; for (let i = 0; i < q; i++) { const m = libre('crack'); m.__busy = 1; e.obj.push(m); const g = libre('crackG'); g.__busy = 1; g.material.color = C(e.col); e.glow = e.glow || []; e.glow.push(g); } e.seed = e.obj.map((_, i) => [i / q * 6.28 + Math.random() * .5, .45 + Math.random() * .9]); }
     else if (type === 'aura') { const q = e.n || 26; for (let i = 0; i < q; i++) { const m = libre('aura'); m.__busy = 1; m.material.color = C(e.col); e.obj.push(m); } e.seed = e.obj.map(() => [Math.random() * 6.28, Math.random(), .6 + Math.random() * .8]); }
     else if (type === 'dust') { const q = e.n || 20; for (let i = 0; i < q; i++) { const m = libre('dust'); m.__busy = 1; m.material.color = C(e.col === '#8dff4a' ? '#cfc6b0' : e.col); e.obj.push(m); } e.seed = e.obj.map(() => [Math.random() * 6.28, .5 + Math.random() * .9, .5 + Math.random()]); }
-    else if (type === 'flash') { V.flash = { t0: V.now, dur: e.dur, col: e.col, a: e.a || .9 }; return; }
-    else if (type === 'shake') { V.shakeE = { t0: V.now, dur: e.dur, amp: e.amp || 1 }; return; }
+    else if (type === 'flash') { V.flash = { t0: Number.isFinite(e.t0) ? e.t0 : V.now, dur: e.dur || .2, col: e.col, a: e.a || .9 }; return; }
+    else if (type === 'shake') { V.shakeE = { t0: Number.isFinite(e.t0) ? e.t0 : V.now, dur: e.dur || .2, amp: e.amp || 1 }; return; }
     V.live.push(e); return e;
   }
 
@@ -98,9 +98,9 @@ export function makeVFX(sc, N = {}) {
     // nettoyage
     V.live = V.live.filter(e => { const u = (now - e.t0) / e.dur; if (u > 1) { e.obj.forEach(m => { m.visible = false; m.__busy = 0; }); (e.glow || []).forEach(m => { m.visible = false; m.__busy = 0; }); return false; } return true; });
     // secousse de caméra
-    V.shake = 0; if (V.shakeE) { const u = (now - V.shakeE.t0) / V.shakeE.dur; V.shake = u >= 0 && u <= 1 ? V.shakeE.amp * Math.pow(1 - u, 2) : 0; if (u > 1) V.shakeE = null; }
+    V.shake = 0; if (V.shakeE) { const u = (now - V.shakeE.t0) / V.shakeE.dur; V.shake = Number.isFinite(u) && u >= 0 && u <= 1 ? V.shakeE.amp * Math.pow(1 - u, 2) : 0; if (!Number.isFinite(u) || u > 1) V.shakeE = null; }
   }
-  function flashAt(now) { if (!V.flash) return null; const u = (now - V.flash.t0) / V.flash.dur; if (u < 0 || u > 1) return null; return { col: V.flash.col, a: V.flash.a * (1 - u) }; }
+  function flashAt(now) { if (!V.flash) return null; const u = (now - V.flash.t0) / V.flash.dur; if (!Number.isFinite(u) || u < 0 || u > 1) { if (!Number.isFinite(u) || u > 1) V.flash = null; return null; } const a = V.flash.a * (1 - u); return Number.isFinite(a) ? { col: V.flash.col, a } : null; }
   function reset() { V.live.forEach(e => e.obj.forEach(m => { m.visible = false; m.__busy = 0; })); V.live = []; V.flash = null; V.shakeE = null; V.shake = 0; Object.values(P).forEach(l => l.forEach(m => { m.visible = false; m.__busy = 0; })); }
   return { emit, update, flashAt, reset, get shake() { return V.shake; }, pool: P };
 }

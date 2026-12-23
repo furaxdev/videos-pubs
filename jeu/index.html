@@ -78,11 +78,8 @@ function joue(s, t) {
   const u = t - s.t0, n = s.cycles || 1, tc = s.c.boucle ? (u % s.c.duree) : Math.min(u, s.c.duree);
   if (s !== dernier) {                                            // nouveau clip : on remet tout à zéro
     VFX.reset(); GH.reset(); dernier = s; dumHit = -9;
-    heroSkin = s.hero ? s.hero.skin : skinNeutre;
-    const k = s.hero ? s.hero.skin : skinNeutre; const re = makeHero(k);
-    HERO.g.traverse(o => { if (o.isMesh) o.visible = true; });
-    appliqueSkin(HERO, k); re.g.parent && re.g.parent.remove(re.g);
-    s.fxFait = new Set(); CLIPS.forEach(c => c.fxFait && c.fxFait.clear());
+    heroSkin = s.hero ? s.hero.skin : skinNeutre; appliqueSkin(HERO, heroSkin);
+    CLIPS.forEach(c => { c.fxFait = null; c.ghost = null; }); s.fxFait = new Set();
   }
   if (!s.fxFait) s.fxFait = new Set();
   applique(HERO, poseAt(s.c, tc), BASE);
@@ -132,7 +129,7 @@ function placeCam(s, t) {
 function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function overlay(g, t) {
   const s = segAt(t), fl = VFX.flashAt(t);
-  if (fl) { g.fillStyle = `rgba(${new THREE.Color(fl.col).r * 255 | 0},${new THREE.Color(fl.col).g * 255 | 0},${new THREE.Color(fl.col).b * 255 | 0},${fl.a})`; g.fillRect(0, 0, W_, H_); }
+  if (fl && Number.isFinite(fl.a) && fl.a > 0) { const c = new THREE.Color(fl.col); g.save(); g.globalAlpha = Math.min(1, fl.a); g.fillStyle = `rgb(${c.r * 255 | 0},${c.g * 255 | 0},${c.b * 255 | 0})`; g.fillRect(0, 0, W_, H_); g.restore(); }
   if (t < 1.6) {   // titre
     const k = clamp(t / .4) * clamp((1.6 - t) / .3);
     g.save(); g.globalAlpha = k; g.textAlign = 'center'; g.fillStyle = '#eaf2ff'; g.font = '900 72px Inter'; g.fillText('ANIMATIONS — JEU ROBLOX', W_ / 2, H_ / 2 - 8);
