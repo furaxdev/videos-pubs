@@ -251,7 +251,11 @@ function overlay(g, t) {
   bs('fin', 'blue', 'UNE ENCEINTE PAR CARREFOUR', 'DÉCISION DU MAIRE', '✓');
   if (name === 'tient') { const n = Math.max(0, 4 - Math.floor((t - sg('tient')[1]) / .5)); g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 96px Inter'; g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = '#000'; const tx = n > 0 ? String(n) : '0'; g.strokeText(tx, 540, 560); g.fillStyle = n > 1 ? '#ffd21f' : '#ff3b4e'; g.fillText(tx, 540, 560); g.restore(); }
   let sub = null; for (let i = 0; i < WD.length; i++) { const w = WD[i], nx = WD[i + 1]; const e = nx ? Math.min(Math.max(w[2], w[1] + .2), nx[1]) : w[2] + .5; if (t >= w[1] - .1 && t < e + .12) sub = w; }
-  const parle = !!sub; if (on && !parle) { const n = Math.floor(bat(t)) % 4; if (n < 3) { const s = 1 + .3 * h; g.save(); g.translate(540, 1215); g.rotate(.08 * (n - 1)); g.scale(s, s); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 18; g.strokeStyle = '#000'; const tx = ['BOUM', 'BOUM BOUM', 'ÇA PART'][n], f = n === 1 ? 82 : 92; g.font = `900 ${f}px Inter`; g.strokeText(tx, 0, 0); g.fillStyle = ['#FFD21F', '#FF9F43', '#FF4A3D'][n]; g.fillText(tx, 0, 0); g.restore(); } }
+  const parle = !!sub; if (on && !parle) {   // les paroles chantées, découpées sur le temps (boucle de 8 temps)
+    const lb = ((bat(t) % 8) + 8) % 8, n = lb < 2.3 ? 0 : lb < 4.5 ? 1 : 2, s2 = 1 + .3 * h;
+    g.save(); g.translate(540, 1215); g.rotate(.07 * (n - 1)); g.scale(s2, s2); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 18; g.strokeStyle = '#000';
+    const tx = ['VAI PEIDANDO', 'VAI CAGANDO', 'NÃO PEIDA A RAZÃO'][n], f = n === 2 ? 68 : 88; g.font = `900 ${f}px Inter`; g.strokeText(tx, 0, 0); g.fillStyle = ['#FFD21F', '#FF9F43', '#FF4A3D'][n]; g.fillText(tx, 0, 0); g.restore();
+  }
   let cur = null; for (let i = 0; i < WD.length; i++) { const w = WD[i], nx = WD[i + 1]; const end = nx ? Math.min(Math.max(w[2], w[1] + .2), nx[1]) : w[2] + .5; if (t >= w[1] && t < end) cur = w; }
   if (cur) { g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 66px Inter'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = '#000'; g.strokeText(cur[0], 540, 1215); g.fillStyle = cur[3] || '#fff'; g.fillText(cur[0], 540, 1215); g.restore(); }
 }
