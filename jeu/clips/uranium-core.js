@@ -1,0 +1,133 @@
+// 1. Uranium Core — tank radioactif, vert néon. Angles en degrés [X, Y, Z], P = [droite, haut, avant] en studs.
+import { clip } from '../anim.js';
+
+const V = '#6ff018', V2 = '#aef05a', V3 = '#2f9c08';
+
+export const HERO = {
+  id: 'uranium-core', nom: 'Uranium Core', sous: 'Tank radioactif', col: V, col2: V3,
+  skin: { skin: '#bfe3a8', shirt: '#2f6b1c', shirtDark: '#245416', pants: '#1d2a16', shoe: '#8dff4a', sole: '#2f6b1c', hair: '#1a2410' },
+  stance: clip({
+    id: 'uc-stance', nom: 'Stance — Uranium Core', windup: 0, duree: 1.8, boucle: true, note: 'lourd, poings serrés bas, épaules larges',
+    keys: [
+      { t: 0, Root: [4, 8, 0], N: [4, -6, 0], RS: [-16, -16, 34], LS: [-16, 16, -34], RH: [-8, 0, 7], LH: [6, 0, -7] },
+      { t: .45, Root: [6, 8, 0], P: [0, .1, 0], N: [2, -6, 0], RS: [-22, -16, 32], LS: [-22, 16, -32], e: 'ease' },
+      { t: .9, Root: [4, 8, 0], P: [0, 0, 0], N: [4, -6, 0], RS: [-16, -16, 34], LS: [-16, 16, -34], e: 'ease' },
+      { t: 1.35, Root: [5, 8, 0], P: [0, .08, 0], N: [6, -6, 0], RS: [-19, -16, 33], LS: [-19, 16, -33], e: 'ease' },
+      { t: 1.8, Root: [4, 8, 0], P: [0, 0, 0], N: [4, -6, 0], RS: [-16, -16, 34], LS: [-16, 16, -34], e: 'ease' },
+    ],
+    fx: [{ t: 0, type: 'aura', col: V, n: 14, r: 1.5, h: 5.2, dur: 1.8, p: [0, .2, 0] }],
+  }),
+  clips: [
+    clip({
+      id: 'uc-1', nom: 'Reactor Punch', windup: .32, duree: .8, note: 'gros crochet armé, onde de choc verte au poing',
+      keys: [
+        { t: 0, Root: [4, 8, 0], RS: [-16, -16, 34], LS: [-16, 16, -34], RH: [-8, 0, 7], LH: [6, 0, -7] },
+        { t: .32, Root: [-4, 48, -10], P: [0, .12, -.4], N: [-6, 34, 0], RS: [-58, -74, 62], LS: [-34, 30, -44], RH: [-16, 0, 10], LH: [14, 0, -8], e: 'inq' },
+        { t: .46, Root: [8, -46, 12], P: [0, 0, 1.1], N: [6, -26, 0], RS: [-96, 28, -44], LS: [-10, 44, -24], RH: [-28, 0, 8], LH: [20, 0, -8], e: 'outq' },
+        { t: .62, Root: [6, -30, 8], P: [0, 0, 1.0], RS: [-80, 16, -20], LS: [-16, 34, -30], e: 'out' },
+        { t: .8, Root: [4, 8, 0], P: [0, 0, .8], N: [4, -6, 0], RS: [-16, -16, 34], LS: [-16, 16, -34], RH: [-8, 0, 7], LH: [6, 0, -7], e: 'ease' },
+      ],
+      fx: [
+        { t: .18, type: 'aura', col: V, n: 16, r: 1.2, h: 3, dur: .3, p: [1.3, 3.6, -.6] },
+        { t: .46, type: 'ring', col: V, r: 9, from: 1, dur: .38, plat: false, p: [.9, 4.2, 2.3] },
+        { t: .46, type: 'sphere', col: V2, r: 3.6, from: .5, dur: .3, op: .5, p: [.9, 4.2, 2.3] },
+        { t: .46, type: 'sparks', col: V2, n: 22, r: 4.2, dur: .4, p: [.9, 4.2, 2.3] },
+        { t: .46, type: 'shake', amp: 1.0, dur: .26 },
+        { t: .46, type: 'flash', col: V, a: .22, dur: .14 },
+      ],
+    }),
+    clip({
+      id: 'uc-2', nom: 'Core Throw', windup: .35, duree: .8, note: 'lance un orbe radioactif, explosion verte de 12 studs',
+      keys: [
+        { t: 0, Root: [4, 8, 0], RS: [-16, -16, 34], LS: [-16, 16, -34] },
+        { t: .35, Root: [-6, 26, -8], P: [0, .1, -.3], N: [-14, 18, 0], RS: [-162, -40, 36], LS: [-54, 34, -40], RH: [-12, 0, 8], LH: [10, 0, -7], e: 'inq' },
+        { t: .48, Root: [10, -18, 6], P: [0, 0, .7], N: [10, -10, 0], RS: [-78, 10, 14], LS: [-24, 30, -32], RH: [-26, 0, 8], LH: [18, 0, -7], e: 'outq' },
+        { t: .64, Root: [6, -8, 2], P: [0, 0, .6], RS: [-46, 0, 24], LS: [-20, 22, -32], e: 'out' },
+        { t: .8, Root: [4, 8, 0], P: [0, 0, .5], N: [4, -6, 0], RS: [-16, -16, 34], LS: [-16, 16, -34], RH: [-8, 0, 7], LH: [6, 0, -7], e: 'ease' },
+      ],
+      fx: [
+        { t: .2, type: 'aura', col: V, n: 18, r: 1.1, h: 2.4, dur: .3, p: [1.1, 6.6, -.8] },
+        { t: .48, type: 'orb', col: V, col2: V2, r: 1.1, dur: .5, p: [1, 5, 1.6], vers: [0, 3.4, 15] },
+        { t: .48, type: 'sparks', col: V2, n: 10, r: 2, dur: .3, p: [1, 5, 1.6] },
+        { t: .98, type: 'sphere', col: V, r: 12, from: 1, dur: .45, op: .5, p: [0, 3.4, 15] },
+        { t: .98, type: 'ring', col: V2, r: 12, from: 1, dur: .5, p: [0, .1, 15] },
+        { t: .98, type: 'sparks', col: V2, n: 28, r: 9, dur: .55, p: [0, 2, 15] },
+        { t: .98, type: 'shake', amp: 1.1, dur: .35 },
+        { t: .98, type: 'flash', col: V, a: .25, dur: .18 },
+      ],
+      suite: 1.5,
+    }),
+    clip({
+      id: 'uc-3', nom: 'Seismic Stomp', windup: .5, duree: 1.0, note: 'saut poings levés puis frappe au sol, fissures et onde de 18 studs',
+      keys: [
+        { t: 0, Root: [4, 8, 0], RS: [-16, -16, 34], LS: [-16, 16, -34] },
+        { t: .22, Root: [16, 0, 0], P: [0, -.5, 0], N: [-10, 0, 0], RS: [-40, -30, 40], LS: [-40, 30, -40], RH: [-40, 0, 10], LH: [-40, 0, -10], e: 'in' },
+        { t: .5, Root: [-10, 0, 0], P: [0, 4.6, 0], N: [-26, 0, 0], RS: [-176, -16, 22], LS: [-176, 16, -22], RH: [-24, 0, 8], LH: [-24, 0, -8], e: 'out' },
+        { t: .62, Root: [-6, 0, 0], P: [0, 4.9, 0], RS: [-178, -14, 20], LS: [-178, 14, -20], e: 'ease' },
+        { t: .74, Root: [34, 0, 0], P: [0, -.15, .3], N: [34, 0, 0], RS: [-28, -10, 52], LS: [-28, 10, -52], RH: [-52, 0, 12], LH: [-52, 0, -12], e: 'inq' },
+        { t: .86, Root: [26, 0, 0], P: [0, 0, .3], N: [26, 0, 0], RS: [-20, -8, 56], LS: [-20, 8, -56], RH: [-30, 0, 12], LH: [-30, 0, -12], e: 'out' },
+        { t: 1.0, Root: [4, 8, 0], P: [0, 0, .3], N: [4, -6, 0], RS: [-16, -16, 34], LS: [-16, 16, -34], RH: [-8, 0, 7], LH: [6, 0, -7], e: 'ease' },
+      ],
+      fx: [
+        { t: .22, type: 'dust', n: 14, r: 2.4, dur: .5, p: [0, .1, 0] },
+        { t: .74, type: 'ring', col: V, r: 18, from: 1, dur: .55, p: [0, .06, .3] },
+        { t: .74, type: 'ring', col: V2, r: 11, from: .6, dur: .4, p: [0, .06, .3] },
+        { t: .74, type: 'cracks', col: V3, n: 16, r: 10, dur: .9, p: [0, 0, .3] },
+        { t: .74, type: 'dust', n: 26, r: 7, dur: .8, p: [0, .1, .3] },
+        { t: .74, type: 'sparks', col: V2, n: 24, r: 6, dur: .5, p: [0, .4, .3] },
+        { t: .74, type: 'shake', amp: 1.6, dur: .45 },
+        { t: .74, type: 'flash', col: V, a: .2, dur: .16 },
+      ],
+    }),
+    clip({
+      id: 'uc-4', nom: 'Fission Charge', windup: .28, duree: .8, note: 'charge d’épaule, traînée verte et poussière',
+      keys: [
+        { t: 0, Root: [4, 8, 0], RS: [-16, -16, 34], LS: [-16, 16, -34] },
+        { t: .28, Root: [-12, 26, 0], P: [0, 0, -.7], N: [-8, 20, 0], RS: [20, -34, 28], LS: [22, 34, -28], RH: [26, 0, 8], LH: [-18, 0, -8], e: 'inq' },
+        { t: .46, Root: [30, -16, -8], P: [0, .15, 5.2], N: [-16, -10, 0], RS: [34, -26, 46], LS: [38, 26, -46], RH: [-48, 0, 10], LH: [34, 0, -10], e: 'outq' },
+        { t: .62, Root: [22, -10, -4], P: [0, 0, 7.4], RS: [10, -22, 40], LS: [14, 22, -40], e: 'out' },
+        { t: .8, Root: [4, 8, 0], P: [0, 0, 7.6], N: [4, -6, 0], RS: [-16, -16, 34], LS: [-16, 16, -34], RH: [-8, 0, 7], LH: [6, 0, -7], e: 'ease' },
+      ],
+      fx: [
+        { t: .28, type: 'dust', n: 18, r: 2.6, dur: .5, p: [0, .1, -.6] },
+        { t: .3, type: 'ghosts', n: 6, dur: .3, col: V },
+        { t: .46, type: 'ring', col: V, r: 6, from: 1, dur: .32, plat: false, p: [0, 3.6, 2.2] },
+        { t: .46, type: 'sparks', col: V2, n: 16, r: 4, dur: .4, p: [0, 3.4, 2.2] },
+        { t: .46, type: 'dust', n: 20, r: 5, dur: .7, p: [0, .1, 1.6] },
+        { t: .46, type: 'shake', amp: .9, dur: .3 },
+      ],
+    }),
+  ],
+  ult: clip({
+    id: 'uc-ult', nom: 'ULT — Core Meltdown', windup: 1.5, duree: 2.2, note: 'charge en tremblant, aura qui grossit, explosion de 42 studs',
+    keys: [
+      { t: 0, Root: [4, 8, 0], RS: [-16, -16, 34], LS: [-16, 16, -34], RH: [-8, 0, 7], LH: [6, 0, -7] },
+      { t: .35, Root: [18, 0, 0], P: [0, -.35, 0], N: [-20, 0, 0], RS: [-24, -44, 60], LS: [-24, 44, -60], RH: [-34, 0, 14], LH: [-34, 0, -14], e: 'ease' },
+      { t: .8, Root: [22, 0, 0], P: [0, -.5, 0], N: [-26, 0, 0], RS: [-30, -52, 66], LS: [-30, 52, -66], e: 'ease' },
+      { t: 1.2, Root: [20, 0, 0], P: [0, -.45, 0], N: [-30, 0, 0], RS: [-28, -56, 70], LS: [-28, 56, -70], e: 'ease' },
+      { t: 1.5, Root: [-22, 0, 0], P: [0, .8, 0], N: [-46, 0, 0], RS: [-168, -22, 30], LS: [-168, 22, -30], RH: [-14, 0, 10], LH: [-14, 0, -10], e: 'outq' },
+      { t: 1.72, Root: [-16, 0, 0], P: [0, .5, 0], N: [-38, 0, 0], RS: [-150, -30, 38], LS: [-150, 30, -38], e: 'out' },
+      { t: 2.0, Root: [6, 8, 0], P: [0, 0, 0], N: [2, -6, 0], RS: [-20, -18, 34], LS: [-20, 18, -34], RH: [-8, 0, 7], LH: [6, 0, -7], e: 'ease' },
+      { t: 2.2, Root: [4, 8, 0], e: 'ease' },
+    ],
+    fx: [
+      { t: .1, type: 'aura', col: V, n: 40, r: 2.2, h: 7, dur: 1.5, p: [0, .2, 0] },
+      { t: .1, type: 'decal', col: V3, r: 7, dur: 1.5, op: .25, p: [0, 0, 0] },
+      { t: .1, type: 'shake', amp: .35, dur: 1.4 },
+      { t: .5, type: 'ring', col: V, r: 7, from: 7, dur: .5, p: [0, .06, 0], fade: .6 },
+      { t: .5, type: 'sparks', col: V2, n: 16, r: 4, dur: .5, p: [0, 1, 0] },
+      { t: .95, type: 'ring', col: V2, r: 9, from: 9, dur: .5, p: [0, .06, 0], fade: .6 },
+      { t: .95, type: 'sparks', col: V2, n: 20, r: 5, dur: .5, p: [0, 1, 0] },
+      { t: 1.3, type: 'sphere', col: V, r: 5, from: .5, dur: .25, op: .35, p: [0, 3.4, 0] },
+      { t: 1.5, type: 'flash', col: '#eaffd0', a: .85, dur: .3 },
+      { t: 1.5, type: 'sphere', col: V, r: 42, from: 2, dur: .7, op: .55, p: [0, 3.4, 0] },
+      { t: 1.5, type: 'sphere', col: V2, r: 26, from: 1, dur: .5, op: .6, p: [0, 3.4, 0] },
+      { t: 1.5, type: 'ring', col: V2, r: 42, from: 2, dur: .8, p: [0, .06, 0] },
+      { t: 1.56, type: 'ring', col: V, r: 34, from: 1, dur: .7, p: [0, .06, 0] },
+      { t: 1.5, type: 'cracks', col: V3, n: 24, r: 18, dur: 1.2, p: [0, 0, 0] },
+      { t: 1.5, type: 'sparks', col: V2, n: 40, r: 16, dur: .8, p: [0, 2, 0] },
+      { t: 1.5, type: 'dust', n: 40, r: 14, dur: 1.1, p: [0, .1, 0] },
+      { t: 1.5, type: 'shake', amp: 2.6, dur: .8 },
+    ],
+  }),
+};

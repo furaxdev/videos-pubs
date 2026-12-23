@@ -1,0 +1,176 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../Le mieux c'est/short4/node_modules/three/build/three.module.js","three/addons/":"../Le mieux c'est/short4/node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+// Prévisualisation des animations du jeu Roblox (R6). Chaque clip est joué sur un plateau, avec son nom, son windup et sa durée.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { makeHero } from '../Le mieux c\'est/perso/hero.js';
+import { S, poseAt, applique, clamp, lerp } from './anim.js';
+import { makeVFX, makeGhosts } from './vfx.js';
+import { COMMUN } from './clips/commun.js';
+import { HERO as URANIUM } from './clips/uranium-core.js';
+await document.fonts.load('900 40px Inter'); await document.fonts.load('700 20px Inter');
+
+const W_ = 1280, H_ = 720, FPS = 30;
+const out = document.getElementById('c'), oc = out.getContext('2d'), gl = document.createElement('canvas');
+const R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W_, H_, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .92; R.outputColorSpace = THREE.SRGBColorSpace;
+const sc = new THREE.Scene(); sc.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const tex = (w, h, d) => { const c = document.createElement('canvas'); c.width = w; c.height = h; d(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .55 }, o));
+const mesh = (g, m, x = 0, y = 0, z = 0, p = sc) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; p.add(o); return o; };
+const rb = (w, h, d, r = .04) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001));
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// ---- plateau ----
+sc.background = tex(4, 256, x => { const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#16233f'); g.addColorStop(.6, '#30466e'); g.addColorStop(1, '#6b7fa4'); x.fillStyle = g; x.fillRect(0, 0, 4, 256); });
+sc.fog = new THREE.Fog('#49608c', 70, 260);
+const sun = new THREE.DirectionalLight('#fff4e2', 2.1); sun.position.set(10, 22, -14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0005; sun.shadow.normalBias = .03;
+Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 70 }); sc.add(sun, sun.target);
+sc.add(new THREE.HemisphereLight('#cfe0ff', '#45506a', 1.0));
+const plaque = tex(512, 512, (x) => { x.fillStyle = '#7d8691'; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { x.fillStyle = (i + j) % 2 ? '#78818b' : '#828c97'; x.fillRect(i * 64, j * 64, 64, 64); x.fillStyle = 'rgba(255,255,255,.22)'; x.beginPath(); x.arc(i * 64 + 32, j * 64 + 32, 13, 0, 7); x.fill(); x.fillStyle = 'rgba(0,0,0,.14)'; x.beginPath(); x.arc(i * 64 + 32, j * 64 + 34, 13, 0, 7); x.fill(); } });
+plaque.wrapS = plaque.wrapT = THREE.RepeatWrapping; plaque.repeat.set(14, 14);
+plaque.repeat.set(34, 34);
+mesh(new THREE.PlaneGeometry(300 * S, 300 * S), new THREE.MeshStandardMaterial({ map: plaque, roughness: .85 }), 0, 0, 0).rotation.x = -Math.PI / 2;
+mesh(new THREE.BoxGeometry(300 * S, 2 * S, 300 * S), M('#6f7882', { roughness: .9 }), 0, -1 * S, 0);
+{ const a = mesh(new THREE.RingGeometry(26 * S, 26.6 * S, 96), new THREE.MeshBasicMaterial({ color: '#c3ccd8', transparent: true, opacity: .5, toneMapped: false }), 0, .02, 4 * S); a.rotation.x = -Math.PI / 2; a.castShadow = a.receiveShadow = false;
+  const b2 = mesh(new THREE.RingGeometry(13 * S, 13.4 * S, 96), new THREE.MeshBasicMaterial({ color: '#c3ccd8', transparent: true, opacity: .32, toneMapped: false }), 0, .02, 4 * S); b2.rotation.x = -Math.PI / 2; b2.castShadow = b2.receiveShadow = false; }
+// ---- persos ----
+const BASE = { x: 0, y: 0, z: 0, ry: Math.PI / 2 };           // le héros regarde +x, la caméra est côté -z
+const skinNeutre = { skin: '#F2CFA3', shirt: '#2F5BFF', shirtDark: '#2448c9', pants: '#2c3e5f', shoe: '#f4f4f4', sole: '#8e959c', hair: '#5a3a22' };
+let heroSkin = skinNeutre;
+const HERO = makeHero(skinNeutre); sc.add(HERO.g);
+const DUM = makeHero({ skin: '#c9c3b4', shirt: '#b9b2a2', shirtDark: '#a49d8d', pants: '#8e8878', shoe: '#6f6a5d', sole: '#5b574c', hair: '#8e8878' }); sc.add(DUM.g);
+DUM.setFace('neutral', 0); DUM.g.position.set(0, 0, 0);
+const DUMB = mesh(new THREE.CylinderGeometry(2.4 * S, 2.8 * S, .5 * S, 28), M('#7a6a52', { roughness: .8 }), 0, .25 * S, 0); DUMB.castShadow = false;
+const VFX = makeVFX(sc);
+const GH = makeGhosts(sc, () => makeHero(heroSkin), 8, '#8dff4a');
+// ---- séquence ----
+const CLIPS = [];
+const push = (sect, hero, c, cam, o = {}) => CLIPS.push(Object.assign({ sect, hero, c, cam }, o));
+COMMUN.forEach(c => push('ANIMATIONS COMMUNES', null, c, c.id === 'm1' ? 'duel' : c.id === 'course' || c.id === 'dash' ? 'large' : 'proche', { cycles: c.boucle ? (c.id === 'course' ? 3 : 2) : 1, dummy: c.id === 'm1' }));
+push('1. URANIUM CORE — tank radioactif', URANIUM, URANIUM.stance, 'proche', { cycles: 2 });
+URANIUM.clips.forEach(c => push('1. URANIUM CORE — tank radioactif', URANIUM, c, c.id === 'uc-2' ? 'large' : c.id === 'uc-3' ? 'saut' : 'duel', { dummy: true }));
+push('1. URANIUM CORE — tank radioactif', URANIUM, URANIUM.ult, 'ult', { dummy: true });
+const CAM = {
+  proche: [V(2.6, 4.8, -11.6), V(.6, 3.0, 0), 34],
+  duel: [V(5.2, 5.4, -14.6), V(4.2, 2.9, 0), 36],
+  large: [V(7.6, 7.0, -19.5), V(5.6, 3.1, 0), 40],
+  saut: [V(5.4, 7.0, -16.0), V(.8, 4.6, 0), 42],
+  ult: [V(9.0, 10.0, -24.5), V(3.0, 3.8, 0), 44],
+};
+// durée de chaque segment : carte + animation + temps de pose
+const CARTE = .85, QUEUE = .55;
+let T = 1.6; let sectPrec = '';                                    // 1,6 s de titre au début
+for (const s of CLIPS) {
+  s.carte = s.sect !== sectPrec; sectPrec = s.sect;
+  s.t0 = T + (s.carte ? CARTE : 0);
+  const n = s.cycles || 1; s.anim = s.c.duree * n + (s.c.suite || 0);
+  s.t1 = s.t0 + s.anim + QUEUE; T = s.t1;
+}
+const DUR = T + 1.4; window.DURATION = DUR;
+const segAt = t => { for (const s of CLIPS) if (t >= (s.carte ? s.t0 - CARTE : s.t0) && t < s.t1) return s; return t < 1.6 ? null : CLIPS[CLIPS.length - 1]; };
+// ---- lecture d'un clip ----
+let dernier = null, dumHit = -9;
+function local(p, base, pos) { const f = V(Math.sin(base.ry), 0, Math.cos(base.ry)), r = V(Math.cos(base.ry), 0, -Math.sin(base.ry)); return [pos.x / S + r.x * p[0] + f.x * p[2], pos.y / S + p[1], pos.z / S + r.z * p[0] + f.z * p[2]]; }
+function joue(s, t) {
+  const u = t - s.t0, n = s.cycles || 1, tc = s.c.boucle ? (u % s.c.duree) : Math.min(u, s.c.duree);
+  if (s !== dernier) {                                            // nouveau clip : on remet tout à zéro
+    VFX.reset(); GH.reset(); dernier = s; dumHit = -9;
+    heroSkin = s.hero ? s.hero.skin : skinNeutre;
+    const k = s.hero ? s.hero.skin : skinNeutre; const re = makeHero(k);
+    HERO.g.traverse(o => { if (o.isMesh) o.visible = true; });
+    appliqueSkin(HERO, k); re.g.parent && re.g.parent.remove(re.g);
+    s.fxFait = new Set(); CLIPS.forEach(c => c.fxFait && c.fxFait.clear());
+  }
+  if (!s.fxFait) s.fxFait = new Set();
+  applique(HERO, poseAt(s.c, tc), BASE);
+  HERO.setFace(s.c.boucle ? 'neutral' : (u > (s.c.windup || 0) - .02 && u < s.c.duree ? 'determined' : 'neutral'), 0);
+  // effets
+  for (let cyc = 0; cyc < n; cyc++) for (let i = 0; i < (s.c.fx || []).length; i++) {
+    const f = s.c.fx[i], key = cyc * 1000 + i, ft = s.t0 + cyc * s.c.duree + f.t;
+    if (t >= ft && !s.fxFait.has(key)) {
+      s.fxFait.add(key);
+      if (f.type === 'ghosts') { s.ghost = { t0: ft, n: f.n || 5, dur: f.dur || .3 }; continue; }
+      const o = Object.assign({}, f); delete o.t;
+      o.p = local(f.p || [0, 0, 0], BASE, HERO.g.position);
+      if (f.vers) { const a = o.p, b = local(f.vers, BASE, HERO.g.position); o.pos = (q) => [lerp(a[0], b[0], q), lerp(a[1], b[1], q), lerp(a[2], b[2], q)]; }
+      VFX.emit(f.type, Object.assign({ t0: ft }, o));
+      if ((f.type === 'shake' && (f.amp || 1) >= .8) || f.type === 'sphere') dumHit = ft;
+    }
+  }
+  if (s.ghost && t - s.ghost.t0 < s.ghost.dur) { if (!s.ghost.last || t - s.ghost.last > s.ghost.dur / s.ghost.n) { s.ghost.last = t; GH.pousse(t, .3, HERO); } }
+  // mannequin
+  DUM.g.visible = DUMB.visible = !!s.dummy;
+  if (s.dummy) {
+    const d = t - dumHit, r = d >= 0 && d < .5 ? Math.exp(-d * 6) * Math.sin(d * 34) : 0;
+    DUM.g.position.set(9.2 * S, 0, 0); DUM.g.rotation.y = -Math.PI / 2;
+    DUM.spin.rotation.set(.5 * r, 0, .2 * r); DUM.head.rotation.set(.7 * r, 0, .3 * r);
+    DUM.armR.rotation.set(-.3 + .6 * r, 0, .35); DUM.armL.rotation.set(-.3 + .5 * r, 0, -.35);
+    DUM.legR.rotation.set(0, 0, .06); DUM.legL.rotation.set(0, 0, -.06);
+    DUM.setFace(d >= 0 && d < .45 ? 'pain' : 'neutral', 0); DUMB.position.set(9.2 * S, .25 * S, 0);
+  }
+}
+function appliqueSkin(P, k) {
+  const c = (o, col) => { if (o && o.material && o.material.color) o.material.color.set(col); };
+  P.torso.material.color.set(k.shirt);
+  [P.armR, P.armL].forEach(a => { c(a.children[0], k.shirt); c(a.children[1], k.skin); });
+  [P.legR, P.legL].forEach(l => { c(l.children[0], k.pants); c(l.children[1], k.shoe); c(l.children[2], k.sole); });
+  P.hair.children.forEach(o => c(o, k.hair));
+}
+// ---- caméra ----
+const cam = new THREE.PerspectiveCamera(40, W_ / H_, .05, 400);
+function placeCam(s, t) {
+  const [p, l, f] = CAM[(s && s.cam) || 'duel'], u = s ? clamp((t - s.t0) / Math.max(.6, s.anim)) : 0;
+  const d = 1 + .045 * u, sh = VFX.shake;
+  cam.position.set(p.x * S * d + Math.sin(t * 57) * .035 * sh, p.y * S * (1 + .02 * u) + Math.sin(t * 43) * .03 * sh, p.z * S * d);
+  cam.lookAt(l.x * S, l.y * S, l.z * S); cam.fov = f; cam.updateProjectionMatrix();
+  sun.target.position.set(l.x * S, l.y * S, l.z * S); sun.position.set(l.x * S + 5, l.y * S + 9, l.z * S - 6);
+}
+// ---- habillage ----
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function overlay(g, t) {
+  const s = segAt(t), fl = VFX.flashAt(t);
+  if (fl) { g.fillStyle = `rgba(${new THREE.Color(fl.col).r * 255 | 0},${new THREE.Color(fl.col).g * 255 | 0},${new THREE.Color(fl.col).b * 255 | 0},${fl.a})`; g.fillRect(0, 0, W_, H_); }
+  if (t < 1.6) {   // titre
+    const k = clamp(t / .4) * clamp((1.6 - t) / .3);
+    g.save(); g.globalAlpha = k; g.textAlign = 'center'; g.fillStyle = '#eaf2ff'; g.font = '900 72px Inter'; g.fillText('ANIMATIONS — JEU ROBLOX', W_ / 2, H_ / 2 - 8);
+    g.fillStyle = '#8dff4a'; g.font = '900 30px Inter'; g.fillText('RIG R6 · PRÉVISUALISATION', W_ / 2, H_ / 2 + 40); g.restore(); return;
+  }
+  if (!s) return;
+  if (s.carte && t < s.t0) {   // carte de section
+    const k = clamp((t - (s.t0 - CARTE)) / .25) * clamp((s.t0 - t) / .25);
+    g.save(); g.globalAlpha = k; g.fillStyle = 'rgba(8,12,22,.82)'; g.fillRect(0, H_ / 2 - 70, W_, 140);
+    g.fillStyle = '#8dff4a'; g.fillRect(0, H_ / 2 - 70, W_, 4); g.fillRect(0, H_ / 2 + 66, W_, 4);
+    g.textAlign = 'center'; g.fillStyle = '#eaf2ff'; g.font = '900 46px Inter'; g.fillText(s.sect, W_ / 2, H_ / 2 + 16); g.restore(); return;
+  }
+  // étiquette du clip
+  const k = clamp((t - s.t0) / .2); g.save(); g.globalAlpha = k;
+  const col = s.hero ? s.hero.col : '#9fd8ff';
+  g.font = '900 36px Inter'; const wn = g.measureText(s.c.nom).width; g.font = '700 17px Inter';
+  const w = Math.max(wn, s.c.note ? g.measureText(s.c.note).width : 0, 300) + 54, hh = s.c.note ? 118 : 90;
+  g.fillStyle = 'rgba(8,12,22,.8)'; rr(g, 40, H_ - 32 - hh, w, hh, 14); g.fill();
+  g.fillStyle = col; rr(g, 40, H_ - 32 - hh, 6, hh, 3); g.fill();
+  g.textAlign = 'left'; g.fillStyle = '#ffffff'; g.font = '900 36px Inter'; g.fillText(s.c.nom, 66, H_ - 32 - hh + 42);
+  g.fillStyle = col; g.font = '700 19px Inter';
+  g.fillText(`windup ${s.c.windup.toFixed(2)}s · durée ${s.c.duree.toFixed(2)}s${s.c.boucle ? ' · boucle' : ''}`, 66, H_ - 32 - hh + 72);
+  if (s.c.note) { g.fillStyle = 'rgba(255,255,255,.55)'; g.font = '700 17px Inter'; g.fillText(s.c.note, 66, H_ - 32 - hh + 98); }
+  // minuteur du clip (barre windup / action)
+  const u = clamp((t - s.t0) / Math.max(.2, s.c.duree)), bw = 300, bx = W_ - bw - 44, by = H_ - 70;
+  g.fillStyle = 'rgba(255,255,255,.16)'; rr(g, bx, by, bw, 8, 4); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.4)'; rr(g, bx, by, bw * (s.c.windup / s.c.duree), 8, 4); g.fill();
+  g.fillStyle = col; rr(g, bx, by, bw * u, 8, 4); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.font = '700 15px Inter'; g.textAlign = 'right'; g.fillText('WINDUP', bx + bw * (s.c.windup / s.c.duree), by - 8);
+  g.restore();
+}
+// ---- boucle ----
+window.renderFrame = (t) => {
+  const s = segAt(t);
+  if (s && t >= s.t0) joue(s, t); else if (s) { applique(HERO, poseAt(s.c, 0), BASE); DUM.g.visible = DUMB.visible = !!s.dummy; if (s.dummy) { DUM.g.position.set(9.2 * S, 0, 0); DUM.g.rotation.y = -Math.PI / 2; DUMB.position.set(9.2 * S, .25 * S, 0); } }
+  else { applique(HERO, poseAt(COMMUN[0], t % COMMUN[0].duree), BASE); DUM.g.visible = DUMB.visible = false; }
+  VFX.update(t, cam); GH.update(t); placeCam(s, t);
+  R.render(sc, cam); oc.drawImage(gl, 0, 0, W_, H_); overlay(oc, t);
+};
+window.READY = true;
+</script></body></html>
