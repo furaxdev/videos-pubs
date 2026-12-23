@@ -24,7 +24,7 @@ ev=[(.05,'pop',-22),(M0,'boom',-8),(CE,'whoosh',-16),(A('vert')-.25,'notif_doubl
  (A('et')-.1,'whoosh',-18),(A('maire')-.14,'whoosh',-18),
  (A('sorti')+.1,'slam',-12),(A('enerve'),'alert',-21),
  (A('tenu')-.12,'rise_tension',-14),(A('quatre')+.58,'pop_high',-15),(A('quatre')+.6,'sparkle',-16),
- (A('depuis')-.14,'whoosh',-18),(A('et2')-.12,'whoosh',-18),(A('enceintes'),'chime',-16),(D-1.6,'sparkle_up',-20)]
+ (A('depuis')-.14,'whoosh',-18),(A('et',1)-.12,'whoosh',-18),(A('enceintes'),'chime',-16),(D-1.6,'sparkle_up',-20)]
 for i in range(18): ev.append((A('sur')-.05+i*P/2,'tap',-24))        # le marteau-piqueur sur le tempo
 for i in range(4): ev.append((A('tenu')-.05+i*.5,'tap',-20))          # le décompte
 def rd(p):
@@ -36,7 +36,7 @@ e=np.convolve(np.abs(v),np.ones(2205)/2205,'same');e=np.convolve(np.minimum(1,e/
 st=rd('voix/ela-funk.wav');L4=8*P;nl=int(L4*SR);x=int(.012*SR);a0=int(4.029*SR);bou=st[a0:a0+nl+x].copy();bou[:x]*=np.linspace(0,1,x);bou[-x:]*=np.linspace(1,0,x);bou/=np.abs(bou).max()
 mus=np.zeros(n+nl*3)
 for s0,s1 in SECT:
-    q=np.zeros(nl*8+x);i=0
+    q=np.zeros(nl*(int((s1-s0)/L4)+3)+x);i=0
     while i*L4<s1-s0: j=int(round(i*L4*SR));q[j:j+len(bou)]+=bou;i+=1
     m=int((s1-s0)*SR);q=q[:m];f=int(.03*SR);q[-f:]*=np.linspace(1,0,f);j=int(s0*SR);mus[j:j+m]+=q
 f=np.clip((D-tt)/.8,0,1);mus=mus[:n]*.62*(1-.72*np.clip(e,0,1))*f
