@@ -9,8 +9,17 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { makeHero } from '../Le mieux c\'est/perso/hero.js';
 import { S, poseAt, applique, clamp, lerp } from './anim.js';
 import { makeVFX, makeGhosts } from './vfx.js';
+import { makeProps } from './props.js';
 import { COMMUN } from './clips/commun.js';
-import { HERO as URANIUM } from './clips/uranium-core.js';
+import { HERO as H1 } from './clips/uranium-core.js';
+import { HERO as H2 } from './clips/gamma-striker.js';
+import { HERO as H3 } from './clips/atomic-blade.js';
+import { HERO as H4 } from './clips/fallout-queen.js';
+import { HERO as H5 } from './clips/neutron-hunter.js';
+import { HERO as H6 } from './clips/plasma-reactor.js';
+import { HERO as H7 } from './clips/critical-mass.js';
+import { HERO as H8 } from './clips/the-contaminated.js';
+const HEROS = [H1, H2, H3, H4, H5, H6, H7, H8];
 await document.fonts.load('900 40px Inter'); await document.fonts.load('700 20px Inter');
 
 const W_ = 1280, H_ = 720, FPS = 30;
@@ -44,15 +53,22 @@ const HERO = makeHero(skinNeutre); sc.add(HERO.g);
 const DUM = makeHero({ skin: '#c9c3b4', shirt: '#b9b2a2', shirtDark: '#a49d8d', pants: '#8e8878', shoe: '#6f6a5d', sole: '#5b574c', hair: '#8e8878' }); sc.add(DUM.g);
 DUM.setFace('neutral', 0); DUM.g.position.set(0, 0, 0);
 const DUMB = mesh(new THREE.CylinderGeometry(2.4 * S, 2.8 * S, .5 * S, 28), M('#7a6a52', { roughness: .8 }), 0, .25 * S, 0); DUMB.castShadow = false;
-const VFX = makeVFX(sc);
+const VFX = makeVFX(sc); const PR = makeProps(HERO);
 const GH = makeGhosts(sc, () => makeHero(heroSkin), 8, '#8dff4a');
 // ---- séquence ----
 const CLIPS = [];
 const push = (sect, hero, c, cam, o = {}) => CLIPS.push(Object.assign({ sect, hero, c, cam }, o));
-COMMUN.forEach(c => push('ANIMATIONS COMMUNES', null, c, c.id === 'm1' ? 'duel' : c.id === 'course' || c.id === 'dash' ? 'large' : 'proche', { cycles: c.boucle ? (c.id === 'course' ? 3 : 2) : 1, dummy: c.id === 'm1' }));
-push('1. URANIUM CORE — tank radioactif', URANIUM, URANIUM.stance, 'proche', { cycles: 2 });
-URANIUM.clips.forEach(c => push('1. URANIUM CORE — tank radioactif', URANIUM, c, c.id === 'uc-2' ? 'large' : c.id === 'uc-3' ? 'saut' : 'duel', { dummy: true }));
-push('1. URANIUM CORE — tank radioactif', URANIUM, URANIUM.ult, 'ult', { dummy: true });
+const choix = (new URLSearchParams(location.search).get('h') || 'commun,1,2,3,4,5,6,7,8').split(',');
+const camPour = (c) => c.cam || (c.suite >= .9 || (c.fx || []).some(f => (f.p && f.p[2] > 8) || f.len >= 30) ? 'large' : (c.fx || []).some(f => f.r >= 24) ? 'ult' : 'duel');
+if (choix.includes('commun')) COMMUN.forEach(c => push('ANIMATIONS COMMUNES', null, c, c.id === 'm1' ? 'duel' : c.id === 'course' || c.id === 'dash' ? 'large' : 'proche', { cycles: c.boucle ? (c.id === 'course' ? 3 : 2) : 1, dummy: c.id === 'm1' }));
+HEROS.forEach((H, i) => {
+  if (!choix.includes(String(i + 1))) return;
+  const sect = `${i + 1}. ${H.nom.toUpperCase()} — ${H.sous.toLowerCase()}`;
+  push(sect, H, H.stance, 'proche', { cycles: 2 });
+  H.clips.forEach(c => push(sect, H, c, c.id === 'uc-3' ? 'saut' : camPour(c), { dummy: true }));
+  push(sect, H, H.ult, 'ult', { dummy: true });
+  if (H.extra) push(sect, H, H.extra, 'proche', {});
+});
 const CAM = {
   proche: [V(2.6, 4.8, -11.6), V(.6, 3.0, 0), 34],
   duel: [V(5.2, 5.4, -14.6), V(4.2, 2.9, 0), 36],
@@ -78,11 +94,13 @@ function joue(s, t) {
   const u = t - s.t0, n = s.cycles || 1, tc = s.c.boucle ? (u % s.c.duree) : Math.min(u, s.c.duree);
   if (s !== dernier) {                                            // nouveau clip : on remet tout à zéro
     VFX.reset(); GH.reset(); dernier = s; dumHit = -9;
-    heroSkin = s.hero ? s.hero.skin : skinNeutre; appliqueSkin(HERO, heroSkin);
+    heroSkin = s.hero ? s.hero.skin : skinNeutre; appliqueSkin(HERO, heroSkin); PR.cache();
     CLIPS.forEach(c => { c.fxFait = null; c.ghost = null; }); s.fxFait = new Set();
   }
   if (!s.fxFait) s.fxFait = new Set();
   applique(HERO, poseAt(s.c, tc), BASE);
+  const quoi = s.c.prop || (s.hero && s.hero.prop) || null;
+  if (quoi) { if (u >= (s.c.prop ? (s.c.propA || 0) : 0)) PR.montre(quoi); else PR.cache(); } else PR.cache();
   HERO.setFace(s.c.boucle ? 'neutral' : (u > (s.c.windup || 0) - .02 && u < s.c.duree ? 'determined' : 'neutral'), 0);
   // effets
   for (let cyc = 0; cyc < n; cyc++) for (let i = 0; i < (s.c.fx || []).length; i++) {

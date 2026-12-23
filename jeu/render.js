@@ -8,7 +8,7 @@ srv.listen(0, '127.0.0.1', async () => {
   const port = srv.address().port;
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1280, height: 720 } });
   p.on('pageerror', e => { console.error('ERR', e.message); process.exit(1); }); p.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
-  await p.goto(`http://127.0.0.1:${port}/jeu/index.html`); await p.waitForFunction(() => window.READY === true, null, { timeout: 120000 });
+  await p.goto(`http://127.0.0.1:${port}/jeu/index.html${process.env.HEROS ? '?h=' + process.env.HEROS : ''}`); await p.waitForFunction(() => window.READY === true, null, { timeout: 120000 });
   if (process.argv[2] === 'stills') { for (const t of process.argv.slice(3)) { await p.evaluate(t => renderFrame(t), +t); await p.locator('#c').screenshot({ path: `/tmp/claude-0/j-${t}.png` }); } await b.close(); srv.close(); return; }
   const total = process.env.TO ? +process.env.TO : Math.ceil(await p.evaluate(() => window.DURATION) * FPS), out = path.join(__dirname, process.env.OUT || 'video-muette.mp4');
   const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-an', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '15', '-preset', 'slow', '-movflags', '+faststart', out], { stdio: ['pipe', 'ignore', 'ignore'] });

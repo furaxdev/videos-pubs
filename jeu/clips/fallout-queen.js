@@ -1,0 +1,126 @@
+// 4. Fallout Queen — poison, vert acide / violet.
+import { clip } from '../anim.js';
+const A = '#8ee02a', P2 = '#a86bff', A2 = '#a8f02a', P3 = '#5a2f9c';
+
+export const HERO = {
+  id: 'fallout-queen', nom: 'Fallout Queen', sous: 'Poison', col: A, col2: P2,
+  skin: { skin: '#dcc8e8', shirt: '#6b3fa0', shirtDark: '#4e2a79', pants: '#2a1838', shoe: '#8ee02a', sole: '#4e7a12', hair: '#8ee02a' },
+  stance: clip({
+    id: 'fq-stance', nom: 'Stance — Fallout Queen', windup: 0, duree: 2.0, boucle: true, note: 'port de reine, une main en avant, l’autre dans le dos',
+    keys: [
+      { t: 0, Root: [-4, 22, 0], N: [2, -18, 0], RS: [-56, -34, 30], LS: [26, 44, -18], RH: [-6, 0, 5], LH: [4, 0, -5] },
+      { t: .5, Root: [-2, 22, 1], P: [0, .11, 0], RS: [-64, -34, 28], LS: [22, 44, -20], e: 'ease' },
+      { t: 1.0, Root: [-4, 22, 0], P: [0, 0, 0], RS: [-56, -34, 30], LS: [26, 44, -18], e: 'ease' },
+      { t: 1.5, Root: [-3, 22, -1], P: [0, .08, 0], RS: [-52, -34, 32], LS: [30, 44, -16], e: 'ease' },
+      { t: 2.0, Root: [-4, 22, 0], P: [0, 0, 0], RS: [-56, -34, 30], LS: [26, 44, -18], e: 'ease' },
+    ],
+    fx: [{ t: 0, type: 'aura', col: A, n: 16, r: 1.6, h: 4.6, dur: 2.0, p: [0, .2, 0] }],
+  }),
+  clips: [
+    clip({
+      id: 'fq-1', nom: 'Toxic Orb', windup: .3, duree: .7, note: 'lance un orbe toxique, éclaboussure de gaz',
+      keys: [
+        { t: 0, Root: [-4, 22, 0], RS: [-56, -34, 30], LS: [26, 44, -18] },
+        { t: .3, Root: [-10, 40, -6], P: [0, .08, -.2], N: [-8, 28, 0], RS: [-150, -46, 38], LS: [10, 40, -22], e: 'inq' },
+        { t: .42, Root: [8, -14, 6], P: [0, 0, .6], N: [6, -10, 0], RS: [-70, 6, 16], LS: [-14, 34, -26], e: 'outq' },
+        { t: .56, Root: [2, -4, 2], P: [0, 0, .5], RS: [-48, -12, 24], LS: [8, 40, -22], e: 'out' },
+        { t: .7, Root: [-4, 22, 0], P: [0, 0, .4], N: [2, -18, 0], RS: [-56, -34, 30], LS: [26, 44, -18], e: 'ease' },
+      ],
+      fx: [
+        { t: .18, type: 'aura', col: A, n: 14, r: .9, h: 2, dur: .28, p: [1, 6.4, -.7] },
+        { t: .42, type: 'orb', col: A, col2: A2, r: 1.0, dur: .45, p: [1, 5, 1.5], vers: [0, 3, 13] },
+        { t: .87, type: 'sphere', col: A, r: 8, from: 1, dur: .5, op: .45, p: [0, 2.6, 13] },
+        { t: .87, type: 'aura', col: A2, n: 22, r: 4, h: 5, dur: .8, p: [0, .2, 13] },
+        { t: .87, type: 'decal', col: A, r: 7, dur: .9, op: .3, p: [0, 0, 13] },
+        { t: .87, type: 'shake', amp: .7, dur: .28 },
+      ],
+      suite: 1.3,
+    }),
+    clip({
+      id: 'fq-2', nom: 'Poison Pool', windup: .4, duree: .9, note: 'flaque de 15 studs pendant 7 s, bulles qui montent',
+      keys: [
+        { t: 0, Root: [-4, 22, 0], RS: [-56, -34, 30], LS: [26, 44, -18] },
+        { t: .4, Root: [-16, 12, 0], P: [0, .14, 0], N: [-20, 8, 0], RS: [-164, -30, 24], LS: [-164, 30, -24], RH: [-10, 0, 8], LH: [8, 0, -8], e: 'inq' },
+        { t: .56, Root: [34, 6, 0], P: [0, -.3, .4], N: [34, 0, 0], RS: [-16, -16, 40], LS: [-16, 16, -40], RH: [-40, 0, 10], LH: [-40, 0, -10], e: 'outq' },
+        { t: .72, Root: [22, 8, 0], P: [0, 0, .4], N: [22, 0, 0], RS: [-24, -20, 36], LS: [-24, 20, -36], e: 'out' },
+        { t: .9, Root: [-4, 22, 0], P: [0, 0, .4], N: [2, -18, 0], RS: [-56, -34, 30], LS: [26, 44, -18], RH: [-6, 0, 5], LH: [4, 0, -5], e: 'ease' },
+      ],
+      fx: [
+        { t: .56, type: 'decal', col: A, r: 7.5, dur: 2.4, op: .42, p: [0, 0, 5], spin: .15 },
+        { t: .56, type: 'ring', col: A2, r: 8, from: 1, dur: .5, p: [0, .06, 5] },
+        { t: .56, type: 'aura', col: A2, n: 34, r: 6.5, h: 4, dur: 2.4, p: [0, .1, 5] },
+        { t: .56, type: 'dust', n: 18, r: 5, dur: .7, col: '#9ad04a', p: [0, .1, 5] },
+        { t: .56, type: 'shake', amp: .8, dur: .3 },
+      ],
+      suite: 1.6,
+    }),
+    clip({
+      id: 'fq-3', nom: 'Miasma Wave', windup: .4, duree: .9, note: 'onde de gaz de 22 studs',
+      keys: [
+        { t: 0, Root: [-4, 22, 0], RS: [-56, -34, 30], LS: [26, 44, -18] },
+        { t: .4, Root: [-12, 34, 0], P: [0, .1, -.4], N: [-14, 24, 0], RS: [-110, -66, 56], LS: [-110, 66, -56], e: 'inq' },
+        { t: .54, Root: [14, -16, 0], P: [0, 0, .9], N: [10, -8, 0], RS: [-96, 10, 10], LS: [-96, -10, -10], RH: [-26, 0, 8], LH: [20, 0, -8], e: 'outq' },
+        { t: .7, Root: [8, -6, 0], P: [0, 0, .9], RS: [-80, -6, 18], LS: [-80, 6, -18], e: 'out' },
+        { t: .9, Root: [-4, 22, 0], P: [0, 0, .8], N: [2, -18, 0], RS: [-56, -34, 30], LS: [26, 44, -18], e: 'ease' },
+      ],
+      fx: [
+        { t: .54, type: 'ring', col: A, r: 22, from: 1.5, dur: .75, p: [0, .06, 1] },
+        { t: .54, type: 'ring', col: P2, r: 17, from: 1, dur: .65, p: [0, .06, 1] },
+        { t: .56, type: 'sphere', col: A, r: 14, from: 1, dur: .6, op: .32, p: [0, 3, 5] },
+        { t: .54, type: 'aura', col: A2, n: 34, r: 9, h: 5, dur: 1.0, p: [0, .1, 4] },
+        { t: .54, type: 'dust', n: 24, r: 10, dur: .9, col: '#9ad04a', p: [0, .1, 3] },
+        { t: .54, type: 'shake', amp: 1.0, dur: .35 },
+      ],
+      suite: .5,
+    }),
+    clip({
+      id: 'fq-4', nom: 'Venom Chains', windup: .3, duree: 1.3, note: 'rayon de chaînes, ralentit la cible',
+      keys: [
+        { t: 0, Root: [-4, 22, 0], RS: [-56, -34, 30], LS: [26, 44, -18] },
+        { t: .3, Root: [-12, 30, -6], P: [0, .06, -.2], N: [-10, 22, 0], RS: [-130, -50, 42], LS: [-40, 46, -30], e: 'inq' },
+        { t: .44, Root: [10, -10, 4], P: [0, 0, .5], N: [8, -8, 0], RS: [-92, 6, 12], LS: [-62, 30, -24], e: 'outq' },
+        { t: .9, Root: [12, -10, 4], P: [0, 0, .5], RS: [-96, 8, 10], LS: [-66, 30, -24], e: 'ease' },
+        { t: 1.1, Root: [4, 0, 2], P: [0, 0, .4], RS: [-60, -14, 24], LS: [-20, 38, -24], e: 'out' },
+        { t: 1.3, Root: [-4, 22, 0], P: [0, 0, .3], N: [2, -18, 0], RS: [-56, -34, 30], LS: [26, 44, -18], e: 'ease' },
+      ],
+      fx: [
+        { t: .3, type: 'aura', col: P2, n: 14, r: 1.1, h: 2.2, dur: .3, p: [1.2, 5.4, -.5] },
+        { t: .44, type: 'chain', col: P2, n: 16, dur: .75, p: [.8, 4.6, 1.6], vers2: [.2, 4.2, 10.6] },
+        { t: .44, type: 'sparks', col: P2, n: 12, r: 2.4, dur: .3, p: [.8, 4.6, 1.8] },
+        { t: .5, type: 'decal', col: P2, r: 3.4, dur: .8, op: .3, p: [0, 0, 10.6], spin: 1.2 },
+        { t: .55, type: 'aura', col: P2, n: 16, r: 2, h: 4, dur: .7, p: [0, .2, 10.6] },
+        { t: .44, type: 'shake', amp: .5, dur: .2 },
+      ],
+    }),
+  ],
+  ult: clip({
+    id: 'fq-ult', nom: 'ULT — Royal Fallout', windup: 1.3, duree: 2.0, note: 'couronne toxique, zone de 36 studs pendant 10 s',
+    prop: 'couronne', propA: .55,
+    keys: [
+      { t: 0, Root: [-4, 22, 0], RS: [-56, -34, 30], LS: [26, 44, -18] },
+      { t: .5, Root: [-16, 10, 0], P: [0, .2, 0], N: [-26, 6, 0], RS: [-120, -58, 50], LS: [-120, 58, -50], RH: [-10, 0, 8], LH: [8, 0, -8], e: 'ease' },
+      { t: 1.0, Root: [-22, 6, 0], P: [0, .5, 0], N: [-34, 4, 0], RS: [-158, -40, 34], LS: [-158, 40, -34], e: 'ease' },
+      { t: 1.3, Root: [-26, 2, 0], P: [0, .7, 0], N: [-40, 0, 0], RS: [-176, -26, 22], LS: [-176, 26, -22], e: 'ease' },
+      { t: 1.48, Root: [30, 0, 0], P: [0, -.2, 0], N: [30, 0, 0], RS: [-20, -14, 44], LS: [-20, 14, -44], RH: [-34, 0, 10], LH: [-34, 0, -10], e: 'outq' },
+      { t: 1.7, Root: [16, 8, 0], P: [0, 0, 0], N: [16, 0, 0], RS: [-34, -22, 38], LS: [-34, 22, -38], e: 'out' },
+      { t: 2.0, Root: [-4, 22, 0], N: [2, -18, 0], RS: [-56, -34, 30], LS: [26, 44, -18], RH: [-6, 0, 5], LH: [4, 0, -5], e: 'ease' },
+    ],
+    fx: [
+      { t: .2, type: 'aura', col: A, n: 40, r: 2.4, h: 8, dur: 1.3, p: [0, .2, 0] },
+      { t: .2, type: 'decal', col: P2, r: 6, dur: 1.3, op: .25, p: [0, 0, 0], spin: .8 },
+      { t: .2, type: 'shake', amp: .3, dur: 1.2 },
+      { t: .55, type: 'ring', col: P2, r: 5, from: 5, dur: .5, p: [0, .06, 0], fade: .6 },
+      { t: .55, type: 'sparks', col: P2, n: 16, r: 3, dur: .5, p: [0, 7, 0] },
+      { t: 1.0, type: 'ring', col: A, r: 7, from: 7, dur: .5, p: [0, .06, 0], fade: .6 },
+      { t: 1.48, type: 'flash', col: A2, a: .55, dur: .28 },
+      { t: 1.48, type: 'decal', col: A, r: 18, dur: 2.6, op: .4, sym: 'biohazard', p: [0, 0, 0], spin: .25 },
+      { t: 1.48, type: 'sphere', col: A, r: 24, from: 2, dur: .7, op: .4, p: [0, 3.4, 0] },
+      { t: 1.48, type: 'ring', col: A2, r: 36, from: 2, dur: .9, p: [0, .06, 0] },
+      { t: 1.54, type: 'ring', col: P2, r: 28, from: 1, dur: .8, p: [0, .06, 0] },
+      { t: 1.48, type: 'aura', col: A2, n: 60, r: 14, h: 7, dur: 2.6, p: [0, .1, 0] },
+      { t: 1.48, type: 'dust', n: 34, r: 14, dur: 1.2, col: '#9ad04a', p: [0, .1, 0] },
+      { t: 1.48, type: 'shake', amp: 2.0, dur: .7 },
+    ],
+    suite: 1.0,
+  }),
+};

@@ -9,7 +9,7 @@ const solide = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color:
 const std = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, emissive: c, emissiveIntensity: .55, transparent: true, roughness: .35, fog: false }, o));
 
 export function makeVFX(sc, N = {}) {
-  const n = Object.assign({ ring: 14, sphere: 10, orb: 8, spark: 180, crack: 26, aura: 60, dust: 70, ghost: 10, beam: 4, decal: 6, bolt: 40 }, N);
+  const n = Object.assign({ ring: 16, sphere: 12, orb: 10, spark: 220, crack: 26, aura: 90, dust: 90, ghost: 10, beam: 6, decal: 8, bolt: 60, slash: 10, chain: 40, swarm: 60 }, N);
   const V = { live: [], shake: 0, flash: null, chroma: 0, now: 0 };
 
   const P = {
@@ -24,10 +24,19 @@ export function makeVFX(sc, N = {}) {
     aura: Array.from({ length: n.aura }, () => add(sc, new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), addi('#b6ff6e')))),
     dust: Array.from({ length: n.dust }, () => add(sc, new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: '#cfc6b0', transparent: true, roughness: 1, fog: false })))),
     decal: Array.from({ length: n.decal }, () => add(sc, new THREE.Mesh(new THREE.CircleGeometry(1, 48), addi('#8dff4a', { opacity: .35 })))),
+    slash: Array.from({ length: n.slash }, () => add(sc, new THREE.Mesh(new THREE.TorusGeometry(1, .07, 8, 48, Math.PI * .85), addi('#bfefff')))),
+    chain: Array.from({ length: n.chain }, () => add(sc, new THREE.Mesh(new THREE.TorusGeometry(.5, .17, 6, 12), addi('#b07aff')))),
+    swarm: Array.from({ length: n.swarm }, () => add(sc, new THREE.Mesh(new THREE.TetrahedronGeometry(1, 0), solide('#2a1838', { opacity: .95 })))),
     beam: Array.from({ length: n.beam }, () => { const g = new THREE.Group(); sc.add(g); g.visible = false; g.add(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 24, 1, true), addi('#8dff4a'))); g.add(new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, 1, 16, 1, true), addi('#ffffff'))); return g; }),
   };
   const libre = (k) => { for (const o of P[k]) if (!o.visible && !o.__busy) return o; const o = P[k][0]; return o; };
   const C = (c) => new THREE.Color(c);
+  const symT = {};
+  const symbole = (nom) => { if (symT[nom]) return symT[nom]; const cv = document.createElement('canvas'); cv.width = cv.height = 512; const x = cv.getContext('2d'); x.translate(256, 256); x.fillStyle = '#ffffff';
+    if (nom === 'biohazard') { for (let i = 0; i < 3; i++) { x.save(); x.rotate(i * 2.094); x.beginPath(); x.arc(0, -120, 74, 0, 7); x.arc(0, -120, 40, 0, 7, true); x.fill(); x.restore(); } x.beginPath(); x.arc(0, 0, 46, 0, 7); x.arc(0, 0, 24, 0, 7, true); x.fill(); x.lineWidth = 14; x.strokeStyle = '#ffffff'; x.beginPath(); x.arc(0, 0, 210, 0, 7); x.stroke(); }
+    else if (nom === 'mark') { x.lineWidth = 22; x.strokeStyle = '#ffffff'; x.beginPath(); x.arc(0, 0, 150, 0, 7); x.stroke(); x.beginPath(); x.arc(0, 0, 70, 0, 7); x.stroke(); for (let i = 0; i < 4; i++) { x.save(); x.rotate(i * 1.5708); x.fillRect(-11, -230, 22, 70); x.restore(); } }
+    else { x.lineWidth = 18; x.strokeStyle = '#ffffff'; x.beginPath(); x.arc(0, 0, 190, 0, 7); x.stroke(); for (let i = 0; i < 12; i++) { x.save(); x.rotate(i * .5236); x.fillRect(-9, -240, 18, 60); x.restore(); } }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; symT[nom] = t; return t; };
 
   // ---- émetteurs -------------------------------------------------------
   // p = position en studs [x,y,z] (monde), r = rayon en studs
@@ -37,8 +46,12 @@ export function makeVFX(sc, N = {}) {
     if (type === 'ring' || type === 'disc') { const m = libre(type === 'ring' ? 'ring' : 'disc'); m.__busy = 1; e.obj = [m]; m.material.color = C(e.col); }
     else if (type === 'sphere') { const m = libre('sphere'); m.__busy = 1; e.obj = [m]; m.material.color = C(e.col); }
     else if (type === 'orb') { const m = libre('orb'); m.__busy = 1; e.obj = [m]; m.children[0].material.color = C(e.col); m.children[1].material.color = C(e.col2 || e.col); }
-    else if (type === 'decal') { const m = libre('decal'); m.__busy = 1; e.obj = [m]; m.material.color = C(e.col); }
+    else if (type === 'decal') { const m = libre('decal'); m.__busy = 1; e.obj = [m]; m.material.color = C(e.col); m.material.map = e.sym ? symbole(e.sym) : null; m.material.needsUpdate = true; }
     else if (type === 'beam') { const m = libre('beam'); m.__busy = 1; e.obj = [m]; m.children[0].material.color = C(e.col); }
+    else if (type === 'slash') { const q = e.n || 1; for (let i = 0; i < q; i++) { const m = libre('slash'); m.__busy = 1; m.material.color = C(e.col); e.obj.push(m); } }
+    else if (type === 'chain') { const q = e.n || 14; for (let i = 0; i < q; i++) { const m = libre('chain'); m.__busy = 1; m.material.color = C(e.col); e.obj.push(m); } }
+    else if (type === 'swarm') { const q = e.n || 28; for (let i = 0; i < q; i++) { const m = libre('swarm'); m.__busy = 1; m.material.color = C(e.col); e.obj.push(m); } e.seed = e.obj.map(() => [Math.random() * 6.28, Math.random() * 6.28, .5 + Math.random()]); }
+    else if (type === 'implode') { const q = e.n || 30; for (let i = 0; i < q; i++) { const m = libre('spark'); m.__busy = 1; m.material.color = C(e.col); e.obj.push(m); } e.seed = e.obj.map(() => [Math.random() * 6.28, Math.random() * 1.4 - .2, .5 + Math.random()]); }
     else if (type === 'sparks' || type === 'bolts') { const k = type === 'sparks' ? 'spark' : 'bolt'; const q = e.n || 18; for (let i = 0; i < q; i++) { const m = libre(k); m.__busy = 1; m.material.color = C(e.col); e.obj.push(m); } e.seed = e.obj.map((_, i) => [Math.random() * 6.28, Math.random() * 1.6 - .3, .6 + Math.random() * .9]); }
     else if (type === 'cracks') { const q = e.n || 12; for (let i = 0; i < q; i++) { const m = libre('crack'); m.__busy = 1; e.obj.push(m); const g = libre('crackG'); g.__busy = 1; g.material.color = C(e.col); e.glow = e.glow || []; e.glow.push(g); } e.seed = e.obj.map((_, i) => [i / q * 6.28 + Math.random() * .5, .45 + Math.random() * .9]); }
     else if (type === 'aura') { const q = e.n || 26; for (let i = 0; i < q; i++) { const m = libre('aura'); m.__busy = 1; m.material.color = C(e.col); e.obj.push(m); } e.seed = e.obj.map(() => [Math.random() * 6.28, Math.random(), .6 + Math.random() * .8]); }
@@ -56,14 +69,14 @@ export function makeVFX(sc, N = {}) {
       if (!vis) { e.obj.forEach(m => { m.visible = false; }); (e.glow || []).forEach(m => { m.visible = false; }); continue; }
       const q = 1 - u, pos = e.pos ? e.pos(u) : e.p;
       if (e.type === 'ring' || e.type === 'disc') {
-        const m = e.obj[0]; m.visible = true; const R = (e.from + (e.r - e.from) * (1 - Math.pow(1 - u, 2.4))) * S;
+        const m = e.obj[0]; m.visible = true; const k2 = e.plat === false ? .55 : 1, R = k2 * (e.from + (e.r - e.from) * (1 - Math.pow(1 - u, 2.4))) * S;
         m.position.set(pos[0] * S, pos[1] * S + .01, pos[2] * S); m.scale.set(R, R, R * (e.type === 'ring' ? 1 : 1));
         if (e.plat !== false) m.rotation.set(-Math.PI / 2, 0, e.spin ? now * e.spin : 0); else { m.rotation.set(0, e.ry || 0, 0); }
         m.material.opacity = (e.op || .85) * Math.pow(q, e.fade || 1.1);
         if (e.type === 'ring') m.scale.z = R * .25;
       } else if (e.type === 'sphere') {
-        const m = e.obj[0]; m.visible = true; const R = (e.from + (e.r - e.from) * (1 - Math.pow(1 - u, 2.6))) * S;
-        m.position.set(pos[0] * S, pos[1] * S, pos[2] * S); m.scale.setScalar(R); m.material.opacity = (e.op || .4) * Math.pow(q, 1.6);
+        const m = e.obj[0]; m.visible = true; const R = (e.tenu ? e.r * Math.min(1, u * 8) * (1 + .04 * Math.sin(now * 18)) : (e.from + (e.r - e.from) * (1 - Math.pow(1 - u, 2.6)))) * S;
+        m.position.set(pos[0] * S, pos[1] * S, pos[2] * S); m.scale.setScalar(R); m.rotation.y = e.tenu ? now * .8 : 0; m.material.opacity = (e.op || .4) * (e.tenu ? (u > .85 ? (1 - u) / .15 : Math.min(1, u * 8)) : Math.pow(q, 1.6));
       } else if (e.type === 'orb') {
         const m = e.obj[0]; m.visible = true; const R = (e.r || 1) * S * (1 + .12 * Math.sin(now * 40));
         m.position.set(pos[0] * S, pos[1] * S, pos[2] * S); m.scale.setScalar(R); m.rotation.set(now * 3, now * 4, 0);
@@ -76,6 +89,26 @@ export function makeVFX(sc, N = {}) {
         const m = e.obj[0]; m.visible = true; const L = e.len * S, W = (e.w || 1) * S * (1 + .08 * Math.sin(now * 60));
         m.position.set(pos[0] * S, pos[1] * S, pos[2] * S); m.rotation.set(0, e.ry || 0, 0);
         m.children.forEach((c, i) => { c.scale.set(W * (i ? .45 : 1), L, W * (i ? .45 : 1)); c.rotation.set(Math.PI / 2, 0, 0); c.position.set(0, 0, L / 2); c.material.opacity = (i ? .9 : .5) * (u > .85 ? (1 - u) / .15 : Math.min(1, u * 8)); });
+      } else if (e.type === 'slash') {
+        e.obj.forEach((m, i) => { m.visible = true; const R = .45 * (e.r || 5) * (e.grow === false ? 1 : (.5 + .5 * Math.min(1, u * 3))) * S, a = (e.a0 || 0) + i * (e.pas || .5);
+          const d = e.vole ? (e.vole * u) : 0; const f = [Math.sin(e.ry || 0), 0, Math.cos(e.ry || 0)];
+          m.position.set(pos[0] * S + f[0] * d * S, pos[1] * S, pos[2] * S + f[2] * d * S);
+          m.rotation.set(e.plat ? -Math.PI / 2 : (e.incl || 0), (e.ry || 0) + (e.tourne ? now * e.tourne : 0), a + (e.spin ? now * e.spin : 0));
+          m.scale.set(R, R, R * (e.ep || .35)); m.material.opacity = (e.op || .9) * (u < .12 ? u / .12 : Math.pow(1 - (u - .12) / .88, 1.3)); });
+      } else if (e.type === 'chain') {
+        const a = pos, b = e.vers2 || [pos[0], pos[1], pos[2] + 10];
+        e.obj.forEach((m, i) => { const f = i / (e.obj.length - 1), vis2 = f <= Math.min(1, u * 2.2); m.visible = vis2; if (!vis2) return;
+          m.position.set(lerp(a[0], b[0], f) * S, (lerp(a[1], b[1], f) + Math.sin(f * 9 + now * 6) * .22) * S, lerp(a[2], b[2], f) * S);
+          m.rotation.set(Math.PI / 2, 0, i % 2 ? 0 : Math.PI / 2); m.scale.setScalar(.55 * S * 2); m.material.opacity = .9 * (u > .8 ? (1 - u) / .2 : 1); });
+      } else if (e.type === 'swarm') {
+        e.obj.forEach((m, i) => { const [a, b2, sp] = e.seed[i]; m.visible = true; const R = (e.r || 4) * (.4 + .6 * Math.sin(u * Math.PI)) * sp * S, w = now * 5 * sp;
+          const d = e.vole ? e.vole * u : 0, f = [Math.sin(e.ry || 0), 0, Math.cos(e.ry || 0)];
+          m.position.set(pos[0] * S + f[0] * d * S + Math.cos(a + w) * R, pos[1] * S + Math.sin(b2 + w * 1.4) * R * .7, pos[2] * S + f[2] * d * S + Math.sin(a + w) * R);
+          m.scale.setScalar(.16 * sp * S * 2); m.rotation.set(w, w * 1.3, 0); m.material.opacity = .9 * Math.sin(Math.min(1, u * 1.6) * Math.PI) + .1; });
+      } else if (e.type === 'implode') {
+        e.obj.forEach((m, i) => { const [a, h, sp] = e.seed[i]; m.visible = true; const d = (e.r || 12) * sp * Math.pow(1 - u, 1.4) * S;
+          m.position.set(pos[0] * S + Math.cos(a) * d, pos[1] * S + h * d * .5, pos[2] * S + Math.sin(a) * d);
+          const L = .22 * sp * S * 2 * (1 - u * .4); m.scale.set(L * 2.4, L * .5, L * .5); m.rotation.set(0, -a, h * .4); m.material.opacity = .9 * Math.min(1, u * 3) * (u > .85 ? (1 - u) / .15 : 1); });
       } else if (e.type === 'sparks' || e.type === 'bolts') {
         e.obj.forEach((m, i) => { const [a, h, sp] = e.seed[i]; m.visible = true; const d = (e.r || 3) * sp * u * S, y = (h * 2.2 * u - 2.4 * u * u) * S;
           m.position.set(pos[0] * S + Math.cos(a) * d, pos[1] * S + y + (e.type === 'bolts' ? Math.sin(a * 3) * .1 : 0), pos[2] * S + Math.sin(a) * d);
