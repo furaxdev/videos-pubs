@@ -1,0 +1,24 @@
+{
+  "slug": "cloudflare-phrase-llm",
+  "mot": "PHRASE",
+  "titre": "Cloudflare : la phrase « on n'entraîne pas de LLM » a disparu",
+  "resume": "Cloudflare a retiré de sa page « IA responsable » une phrase disant qu'il n'entraîne pas lui-même de grands modèles de langage. Ce que dit la page aujourd'hui, ce qu'elle ne dit pas, et d'où vient le buzz.",
+  "points": [
+    "Selon un billet Hacker News du 23 décembre (572 points), une archive du 8 décembre montrait la phrase « we do not train large language models (LLMs) ourselves » ; la copie du 15 décembre ne l'a plus.",
+    "La page actuelle dit que Cloudflare a commencé à publier des modèles (Clef et Clairic), obtenus en ajustant des modèles Qwen d'un tiers pour classer des données et renvoyer des sorties structurées avec probabilités.",
+    "Toujours selon la page, la puissance de calcul utilisée est « bien en dessous » des seuils indicatifs de la Commission européenne pour les modèles d'IA à usage général.",
+    "La page indique que les données du réseau (dont les renseignements sur les menaces) servent à entraîner les modèles qui détectent fraudes et attaques. Pour l'assistant Agent Lee, elle dit ne pas stocker les requêtes ni entraîner de modèle avec.",
+    "Limite : la page ne précise pas sur quelles données Clef et Clairic ont été entraînés, et je n'ai pas trouvé de déclaration de Cloudflare sur le retrait de la phrase. Je n'ai pas relu moi-même le contenu des archives : la comparaison vient du billet HN."
+  ],
+  "sources": [
+    { "titre": "Hacker News — Cloudflare's Responsible AI page stops saying they don't train LLMs on your data", "url": "https://news.ycombinator.com/item?id=51016411" },
+    { "titre": "Cloudflare — Responsible AI (page actuelle)", "url": "https://www.cloudflare.com/trust-hub/responsible-ai/" },
+    { "titre": "Archive du 8 décembre (citée sur HN)", "url": "https://web.archive.org/web/20261208220914/https://www.cloudflare.com/trust-hub/responsible-ai/" },
+    { "titre": "Archive du 15 décembre (citée sur HN)", "url": "https://web.archive.org/web/20261215162727/https://www.cloudflare.com/trust-hub/responsible-ai/" }
+  ],
+  "tags": ["IA", "Cloudflare", "vie privée", "données", "LLM"],
+  "date": "2026-12-23",
+  "video": "cloudflare-llm.mp4",
+  "note": "Page actuelle lue directement ; contenu des archives non relu (billet HN).",
+  "thumb_at": 7.5
+}

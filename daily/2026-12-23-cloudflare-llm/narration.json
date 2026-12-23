@@ -1,0 +1,82 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 50.46,
+ "lines": [
+  {
+   "say": "Sur Hacker News, on a remarqué que Cloudflare a retiré une phrase de sa page sur l'IA responsable.",
+   "emo": "(serious tone)",
+   "text": "Sur Hacker News, on a remarqué que Cloudflare a retiré une phrase de sa page sur l'IA responsable.",
+   "start": 0.0,
+   "end": 4.5
+  },
+  {
+   "say": "Le huit décembre, d'après une archive, elle disait que Cloudflare n'entraîne pas de grands modèles de langage lui-même.",
+   "text": "Le huit décembre, d'après une archive, elle disait que Cloudflare n'entraîne pas de grands modèles de langage lui-même.",
+   "start": 4.5,
+   "end": 9.69
+  },
+  {
+   "say": "Dans la copie suivante, du quinze décembre, la phrase avait disparu.",
+   "text": "Dans la copie suivante, du quinze décembre, la phrase avait disparu.",
+   "start": 9.69,
+   "end": 13.15
+  },
+  {
+   "say": "La page actuelle explique pourquoi : Cloudflare a commencé à publier des modèles, Clef et Clairic.",
+   "text": "La page actuelle explique pourquoi : Cloudflare a commencé à publier des modèles, Clef et Clairic.",
+   "start": 13.15,
+   "end": 18.27
+  },
+  {
+   "say": "Ils sont ajustés à partir de modèles Qwen d'un tiers.",
+   "text": "Ils sont ajustés à partir de modèles Qwen d'un tiers.",
+   "start": 18.27,
+   "end": 21.46
+  },
+  {
+   "say": "Ils servent à classer des données, avec une puissance de calcul bien sous les seuils européens, selon la page.",
+   "text": "Ils servent à classer des données, avec une puissance de calcul bien sous les seuils européens, selon la page.",
+   "start": 21.46,
+   "end": 26.15
+  },
+  {
+   "say": "Elle précise aussi que les données du réseau, comme les menaces repérées, servent à entraîner ses modèles de sécurité.",
+   "text": "Elle précise aussi que les données du réseau, comme les menaces repérées, servent à entraîner ses modèles de sécurité.",
+   "start": 26.15,
+   "end": 30.81
+  },
+  {
+   "say": "En revanche, pour son assistant Agent Lee, elle dit ne pas stocker tes requêtes ni entraîner de modèle avec.",
+   "text": "En revanche, pour son assistant Agent Lee, elle dit ne pas stocker tes requêtes ni entraîner de modèle avec.",
+   "start": 30.81,
+   "end": 35.34
+  },
+  {
+   "say": "Ce que la page ne dit pas clairement : sur quelles données Clef et Clairic ont été entraînés.",
+   "text": "Ce que la page ne dit pas clairement : sur quelles données Clef et Clairic ont été entraînés.",
+   "start": 35.34,
+   "end": 39.06
+  },
+  {
+   "text": "Commente « PHRASE », et je t'envoie la ressource en message privé.",
+   "say": "Commente phrase, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 39.06,
+   "end": 42.19
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 42.19,
+   "end": 46.1
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 46.1,
+   "end": 50.46
+  }
+ ]
+}

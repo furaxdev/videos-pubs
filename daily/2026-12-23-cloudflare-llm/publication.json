@@ -1,0 +1,9 @@
+{
+  "titre": "Cloudflare : la phrase « on n'entraîne pas de LLM » a disparu",
+  "description": "Selon un billet Hacker News, Cloudflare a retiré de sa page « IA responsable » une phrase disant ne pas entraîner de grands modèles de langage (archives du 8 et du 15 décembre). La page actuelle parle de Clef et Clairic, ajustés à partir de modèles Qwen, mais ne dit pas sur quelles données. Source : cloudflare.com/trust-hub/responsible-ai. Commente PHRASE et je t'envoie la ressource en DM.",
+  "hashtags": ["#IA", "#Cloudflare", "#ViePrivée", "#LLM", "#Tech", "#Shorts"],
+  "mot_cta": "PHRASE",
+  "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=PHRASE",
+  "heure_publication": "12:30 Europe/Paris",
+  "sources": ["https://news.ycombinator.com/item?id=51016411", "https://www.cloudflare.com/trust-hub/responsible-ai/"]
+}

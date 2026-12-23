@@ -1,0 +1,13 @@
+YOUTUBE
+Titre : Cloudflare : la phrase « on n'entraîne pas de LLM » a disparu
+Selon un billet Hacker News, Cloudflare a retiré de sa page « IA responsable » une phrase disant ne pas entraîner de grands modèles de langage (archives du 8 et du 15 décembre). La page actuelle parle de Clef et Clairic, ajustés à partir de modèles Qwen d'un tiers, mais ne dit pas sur quelles données ils sont entraînés.
+Source : https://www.cloudflare.com/trust-hub/responsible-ai/
+Commente PHRASE et je t'envoie la ressource en DM.
+#IA #Cloudflare #ViePrivée #LLM #Tech #Shorts
+
+TIKTOK
+Cloudflare a retiré « on n'entraîne pas de LLM » de sa page IA. Ce que dit la page aujourd'hui 👇 Commente PHRASE #IA #Cloudflare #Tech
+
+INSTAGRAM
+Une phrase a disparu de la page « IA responsable » de Cloudflare : « nous n'entraînons pas de LLM nous-mêmes ». La page parle désormais de Clef et Clairic, mais ne précise pas leurs données d'entraînement. Commente PHRASE et je t'envoie la ressource en DM.
+#IA #Cloudflare #ViePrivée #LLM #Tech

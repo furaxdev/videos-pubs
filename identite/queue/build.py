@@ -35,7 +35,7 @@ def voice():
 def scene():
     cfg=json.load(open(f"{D}/narration.json"));dur=cfg["duration"];C={"red":"C.red","blue":"C.blue","amber":"C.amber","green":"C.green"}
     narr=",\n".join(f"  [{l['start']}, {l['end']}, {json.dumps(l['text'],ensure_ascii=False)}, {C.get(lines[i].get('col','blue'))}]" for i,l in enumerate(cfg["lines"]))
-    cta=open(f"{ID}/queue/tpl_cta.js").read().replace("NARR[8]",f"NARR[{CTA}]").replace("NARR[9]",f"NARR[{CTA+1}]").replace("sc(t, 9,",f"sc(t, {CTA+1},").replace("sc(t, 10,",f"sc(t, {CTA+2},").replace("'REQUETE'",f"'{mot}'")
+    cta=open(f"{ID}/queue/tpl_cta.js").read();cta=re.sub(r"NARR\[(8|9)\]",lambda m:f"NARR[{CTA+int(m.group(1))-8}]",cta);cta=re.sub(r"sc\(t, (9|10),",lambda m:f"sc(t, {CTA+int(m.group(1))-8},",cta).replace("'REQUETE'",f"'{mot}'")
     wipes=",".join(f"NARR[{i}][0]" for i in spec["wipes"]+[CTA])
     beats=open(f"{D}/beats.js").read()
     out=f"""// {spec['title']} — voix Fish « Unique », sous-titres de narration en bas. (file d'attente, non publié)

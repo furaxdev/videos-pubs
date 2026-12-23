@@ -1,0 +1,134 @@
+[
+ {
+  "i": 0,
+  "text": "Sur Hacker News, on a remarqué que Cloudflare a retiré une phrase de sa page sur l'IA responsable.",
+  "start": 0.1,
+  "end": 4.096,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   4.5
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Le huit décembre, d'après une archive, elle disait que Cloudflare n'entraîne pas de grands modèles de langage lui-même.",
+  "start": 4.6,
+  "end": 9.294,
+  "speed": 1.22,
+  "window": [
+   4.5,
+   9.69
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Dans la copie suivante, du quinze décembre, la phrase avait disparu.",
+  "start": 9.79,
+  "end": 12.751,
+  "speed": 1.22,
+  "window": [
+   9.69,
+   13.15
+  ]
+ },
+ {
+  "i": 3,
+  "text": "La page actuelle explique pourquoi : Cloudflare a commencé à publier des modèles, Clef et Clairic.",
+  "start": 13.25,
+  "end": 17.869,
+  "speed": 1.22,
+  "window": [
+   13.15,
+   18.27
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Ils sont ajustés à partir de modèles Qwen d'un tiers.",
+  "start": 18.37,
+  "end": 21.058,
+  "speed": 1.22,
+  "window": [
+   18.27,
+   21.46
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Ils servent à classer des données, avec une puissance de calcul bien sous les seuils européens, selon la page.",
+  "start": 21.56,
+  "end": 25.748,
+  "speed": 1.22,
+  "window": [
+   21.46,
+   26.15
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Elle précise aussi que les données du réseau, comme les menaces repérées, servent à entraîner ses modèles de sécurité.",
+  "start": 26.25,
+  "end": 30.411,
+  "speed": 1.22,
+  "window": [
+   26.15,
+   30.81
+  ]
+ },
+ {
+  "i": 7,
+  "text": "En revanche, pour son assistant Agent Lee, elle dit ne pas stocker tes requêtes ni entraîner de modèle avec.",
+  "start": 30.91,
+  "end": 34.947,
+  "speed": 1.22,
+  "window": [
+   30.81,
+   35.34
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Ce que la page ne dit pas clairement : sur quelles données Clef et Clairic ont été entraînés.",
+  "start": 35.44,
+  "end": 38.654,
+  "speed": 1.22,
+  "window": [
+   35.34,
+   39.06
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Commente « PHRASE », et je t'envoie la ressource en message privé.",
+  "start": 39.16,
+  "end": 41.796,
+  "speed": 1.22,
+  "window": [
+   39.06,
+   42.19
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 42.29,
+  "end": 45.693,
+  "speed": 1.22,
+  "window": [
+   42.19,
+   46.1
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 46.2,
+  "end": 49.963,
+  "speed": 1.22,
+  "window": [
+   46.1,
+   50.46
+  ]
+ }
+]

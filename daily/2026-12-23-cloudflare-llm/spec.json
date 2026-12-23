@@ -1,0 +1,56 @@
+{
+ "slug": "cloudflare-llm",
+ "mot": "PHRASE",
+ "title": "Cloudflare : la phrase « on n'entraîne pas de LLM » a disparu",
+ "kicker": "IA · Vie privée",
+ "wipes": [
+  2,
+  6
+ ],
+ "thumb": {
+  "title": "Une *phrase*|a disparu",
+  "logos": [
+   "cloudflare",
+   "ycombinator"
+  ],
+  "accent": "#FFB020"
+ },
+ "lines": [
+  {
+   "say": "Sur Hacker News, on a remarqué que Cloudflare a retiré une phrase de sa page sur l'IA responsable.",
+   "col": "amber"
+  },
+  {
+   "say": "Le huit décembre, d'après une archive, elle disait que Cloudflare n'entraîne pas de grands modèles de langage lui-même.",
+   "col": "blue"
+  },
+  {
+   "say": "Dans la copie suivante, du quinze décembre, la phrase avait disparu.",
+   "col": "red"
+  },
+  {
+   "say": "La page actuelle explique pourquoi : Cloudflare a commencé à publier des modèles, Clef et Clairic.",
+   "col": "blue"
+  },
+  {
+   "say": "Ils sont ajustés à partir de modèles Qwen d'un tiers.",
+   "col": "blue"
+  },
+  {
+   "say": "Ils servent à classer des données, avec une puissance de calcul bien sous les seuils européens, selon la page.",
+   "col": "green"
+  },
+  {
+   "say": "Elle précise aussi que les données du réseau, comme les menaces repérées, servent à entraîner ses modèles de sécurité.",
+   "col": "amber"
+  },
+  {
+   "say": "En revanche, pour son assistant Agent Lee, elle dit ne pas stocker tes requêtes ni entraîner de modèle avec.",
+   "col": "green"
+  },
+  {
+   "say": "Ce que la page ne dit pas clairement : sur quelles données Clef et Clairic ont été entraînés.",
+   "col": "amber"
+  }
+ ]
+}
