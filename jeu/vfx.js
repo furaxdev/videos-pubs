@@ -1,7 +1,7 @@
 // Effets spéciaux du jeu : anneaux de choc, explosions, orbes, traînées, étincelles, fissures, aura, poussière, images rémanentes.
 // Tout est en pool (rien n'est créé pendant l'animation). Unités : studs (1 stud = S mètres).
 import * as THREE from 'three';
-import { S } from './anim.js';
+import { S, lerp, clamp } from './anim.js';
 
 const add = (sc, m) => { sc.add(m); m.visible = false; return m; };
 const addi = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c, transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false, toneMapped: false }, o));
