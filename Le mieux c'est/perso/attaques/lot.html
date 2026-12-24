@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="720" height="1280"></canvas>
+<script type="module">
+// Démo des attaques du catalogue : ?ids=kamehameha,rasengan… (ou ?lot=1). Chaque attaque : carton du nom, l'attaque, pause.
+// renderFrame(t) déterministe. window.SONS = [[t, son, dB], …] pour le mixage (mux.py).
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeHero } from '../hero.js';
+import { makeMannequin } from '../mannequin.js';
+import { poseAt, applique, compile, S, clamp, lerp } from '../../../jeu/anim.js';
+import { makeVFX, makeGhosts } from '../../../jeu/vfx.js';
+import { LOTS } from './lots.js';
+await document.fonts.load('900 40px Inter'); await document.fonts.load('700 20px Inter');
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+
+const W_ = 720, H_ = 1280;
+const out = document.getElementById('c'), oc = out.getContext('2d'), gl = document.createElement('canvas');
+const R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W_, H_, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .95; R.outputColorSpace = THREE.SRGBColorSpace;
+const sc = new THREE.Scene(); sc.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const FOND = new THREE.Color('#dfe6ee'), FOND_SOMBRE = new THREE.Color('#141a28'); sc.background = FOND.clone(); sc.fog = new THREE.Fog('#dfe6ee', 30, 90);
+const sun = new THREE.DirectionalLight('#fff3e2', 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0005; sun.shadow.normalBias = .03;
+Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 60 }); sc.add(sun, sun.target);
+const HEMI = new THREE.HemisphereLight('#ffffff', '#9aa3ad', 1.15); sc.add(HEMI);
+// sol en planches (comme makeStudio)
+{ const pc = document.createElement('canvas'); pc.width = pc.height = 512; const x2 = pc.getContext('2d');
+  for (let i = 0; i < 8; i++) { x2.fillStyle = ['#b7895b', '#ad7f52', '#bf9163', '#a8794d'][i % 4]; x2.fillRect(0, i * 64, 512, 64); x2.fillStyle = 'rgba(0,0,0,.25)'; x2.fillRect(0, i * 64, 512, 3); }
+  const ft = new THREE.CanvasTexture(pc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(14, 14); ft.colorSpace = THREE.SRGBColorSpace;
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.MeshStandardMaterial({ map: ft, roughness: .8 })); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; sc.add(f); }
+// ---- persos ----
+const A = makeHero(); sc.add(A.g);                       // l'attaquant (bleu)
+const C = makeMannequin(); sc.add(C.g);                  // la cible
+const EXTRA = Array.from({ length: 6 }, () => { const h = makeHero(); h.g.visible = false; sc.add(h.g); return h; });   // clones, renforts…
+const VFX = makeVFX(sc), GH = makeGhosts(sc, () => makeHero(), 8, '#7fd0ff');
+// ---- les attaques du lot ----
+const q = new URLSearchParams(location.search);
+const ids = q.get('ids') ? q.get('ids').split(',') : (LOTS[q.get('lot') || '1'] || []);
+const ATT = [];
+for (const id of ids) { const m = await import(`./${id}.js`); const a = m.default; a.att = compile(a.att); a.cib = compile(a.cib); ATT.push(a); }
+const CARTE = .7, PAUSE = .45; let T = .4;
+for (const a of ATT) { a.t0 = T + CARTE; a.t1 = a.t0 + a.duree + PAUSE; T = a.t1; }
+const DUR = T + .3; window.DURATION = DUR;
+// timeline des sons (absolue) pour le mixage
+window.SONS = ATT.flatMap(a => (a.sons || []).map(([t, n, db]) => [+(a.t0 + t).toFixed(3), n, db ?? -12]));
+const segAt = t => ATT.find(a => t >= a.t0 - CARTE && t < a.t1) || null;
+// ---- lecture ----
+const BASE = { x: 0, y: 0, z: 0, ry: Math.PI / 2 };
+const local = (p, pos) => [pos.x / S + p[2], pos.y / S + p[1], pos.z / S - p[0]];   // [droite, haut, avant] → monde (studs), l'attaquant regarde +x
+let dernier = null;
+const ctx = { A, C, EXTRA, VFX, GH, S, sc, poseAt, applique, local, lerp, clamp, sm };
+function joue(a, t) {
+  const u = t - a.t0;
+  if (a !== dernier) { VFX.reset(); GH.reset(); EXTRA.forEach(h => h.g.visible = false); dernier = a; a.fait = new Set(); a.ghost = null; if (a.init) a.init(ctx); }
+  const ua = Math.min(Math.max(u, 0), a.duree);
+  const D = a.dist ?? 7;
+  applique(A, poseAt(a.att, ua), BASE); A.g.visible = true;
+  applique(C, poseAt(a.cib, ua), { x: D * S, y: 0, z: 0, ry: -Math.PI / 2 }); C.g.visible = true;
+  A.setFace((a.visage && a.visage(ua)) || (ua > .05 && ua < a.duree - .1 ? 'determined' : 'neutral'), 0);
+  C.setFace((a.visageC && a.visageC(ua)) || 'neutral', 0);
+  // effets : positions relatives à l'attaquant au départ ([droite, haut, avant])
+  (a.fx || []).forEach((f, i) => {
+    if (u < f.t || a.fait.has(i)) return; a.fait.add(i);
+    if (f.type === 'ghosts') { a.ghost = { t0: a.t0 + f.t, n: f.n || 5, dur: f.dur || .3, src: f.src === 'C' ? C : A }; return; }
+    const o = Object.assign({}, f); delete o.t; o.p = local(f.p || [0, 0, 0], { x: 0, y: 0, z: 0 });
+    if (f.vers) { const p0 = o.p, p1 = local(f.vers, { x: 0, y: 0, z: 0 }); o.pos = (k) => [lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k) + (f.cloche || 0) * Math.sin(Math.PI * k), lerp(p0[2], p1[2], k)]; }
+    VFX.emit(f.type, Object.assign({ t0: a.t0 + f.t }, o));
+  });
+  if (a.ghost && t - a.ghost.t0 < a.ghost.dur && (!a.ghost.last || t - a.ghost.last > a.ghost.dur / a.ghost.n)) { a.ghost.last = t; GH.pousse(t, .3, a.ghost.src); }
+  if (a.maj) a.maj(ua, ctx);
+}
+// ---- caméra : orbite autour du milieu du duel ----
+const cam = new THREE.PerspectiveCamera(40, W_ / H_, .05, 300);
+const CAM0 = [{ t: 0, d: 15, az: .9, h: 5, lh: 3, fov: 44 }];
+function placeCam(a, t) {
+  const K = (a && a.cam) || CAM0, u = a ? clamp(t - a.t0, 0, a.duree + PAUSE) : 0, D = a ? (a.dist ?? 7) : 7;
+  let i = 0; for (let j = 0; j < K.length; j++) if (u >= K[j].t) i = j;
+  const k0 = K[i], k1 = K[Math.min(i + 1, K.length - 1)], w = k1 === k0 ? 0 : sm((u - k0.t) / Math.max(.05, k1.t - k0.t));
+  const L = (n, def) => lerp(k0[n] ?? def, k1[n] ?? def, w);
+  const d = L('d', 15), az = L('az', .9), h = L('h', 5), lf = L('lf', D / 2), lh = L('lh', 3), fov = L('fov', 44);
+  const sh = VFX.shake;
+  cam.position.set((lf - d * Math.cos(az)) * S + Math.sin(t * 57) * .04 * sh, h * S + Math.sin(t * 43) * .03 * sh, -d * Math.sin(az) * S);
+  cam.lookAt(lf * S, lh * S, 0); cam.fov = fov; cam.updateProjectionMatrix();
+  sun.target.position.set(lf * S, 0, 0); sun.position.set(lf * S + 4, 9, 5);
+}
+// ---- habillage ----
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function overlay(g, t, a) {
+  const fl = VFX.flashAt(t);
+  if (fl && Number.isFinite(fl.a) && fl.a > 0) { const c = new THREE.Color(fl.col); g.save(); g.globalAlpha = Math.min(1, fl.a); g.fillStyle = `rgb(${c.r * 255 | 0},${c.g * 255 | 0},${c.b * 255 | 0})`; g.fillRect(0, 0, W_, H_); g.restore(); }
+  if (!a) return;
+  const n = ATT.indexOf(a) + 1;
+  if (t < a.t0) {   // carton
+    const k = clamp((t - (a.t0 - CARTE)) / .18) * clamp((a.t0 - t) / .15);
+    g.save(); g.globalAlpha = k; g.fillStyle = 'rgba(10,14,24,.86)'; g.fillRect(0, H_ / 2 - 90, W_, 180); g.textAlign = 'center';
+    g.fillStyle = '#ffd21f'; g.font = '900 26px Inter'; g.fillText(`ATTAQUE ${a.num || n}`, W_ / 2, H_ / 2 - 40);
+    g.fillStyle = '#fff'; g.font = '900 54px Inter'; g.fillText(a.nom.toUpperCase(), W_ / 2, H_ / 2 + 18);
+    g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '700 22px Inter'; g.fillText(a.src || '', W_ / 2, H_ / 2 + 58); g.restore(); return;
+  }
+  g.save(); g.textAlign = 'left'; const k = clamp((t - a.t0) / .2);
+  g.globalAlpha = k; g.fillStyle = 'rgba(10,14,24,.75)'; g.font = '900 30px Inter'; const w = g.measureText(a.nom).width + 40; rr(g, 24, 28, w, 74, 14); g.fill();
+  g.fillStyle = '#fff'; g.fillText(a.nom, 44, 66); g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '700 16px Inter'; g.fillText(`${a.num || n} · ${a.src || ''}`, 44, 90); g.restore();
+  if (a.texte) a.texte(g, t - a.t0, { W: W_, H: H_ });
+}
+window.renderFrame = (t) => {
+  const a = segAt(t);
+  if (a) joue(a, t); else { applique(A, poseAt(ATT[0].att, 0), BASE); applique(C, poseAt(ATT[0].cib, 0), { x: (ATT[0].dist ?? 7) * S, y: 0, z: 0, ry: -Math.PI / 2 }); }
+  const som = a && a.sombre ? a.sombre(clamp(t - a.t0, 0, a.duree)) : 0;
+  sc.background.copy(FOND).lerp(FOND_SOMBRE, som); sc.fog.color.copy(sc.background); sun.intensity = 2.4 * (1 - .7 * som); HEMI.intensity = 1.15 * (1 - .6 * som);
+  VFX.update(t, cam); GH.update(t); placeCam(a, t);
+  R.render(sc, cam); oc.drawImage(gl, 0, 0, W_, H_); overlay(oc, t, a);
+};
+window.READY = true;
+</script></body></html>
