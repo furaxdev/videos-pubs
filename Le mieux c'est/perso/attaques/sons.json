@@ -1,8 +1,12 @@
 {
-  "_": "Vrais sons de mèmes, téléchargés depuis MyInstants (hors dépôt, comme la musique). bash telecharge-sons.sh",
-  "fahhh":  "https://www.myinstants.com/media/sounds/actually-good-fahhhh-sfx.mp3",
-  "fahhh2": "https://www.myinstants.com/media/sounds/crazy-fahhhh.mp3",
-  "nani":   "https://www.myinstants.com/media/sounds/nani_Pmxf5n3.mp3",
-  "omae":   "https://www.myinstants.com/media/sounds/hokuto-hyakuretsu-ken-omae-wa-mou-shindeiru-copia-mp3cut.mp3",
-  "sparta": "https://www.myinstants.com/media/sounds/thisissparta.swf.mp3"
+  "_": "Vrais sons de mèmes, téléchargés depuis MyInstants (hors dépôt, comme la musique). bash telecharge-sons.sh — debut/fin = découpe en secondes.",
+  "fahhh":    { "url": "https://www.myinstants.com/media/sounds/actually-good-fahhhh-sfx.mp3" },
+  "fahhh2":   { "url": "https://www.myinstants.com/media/sounds/crazy-fahhhh.mp3" },
+  "nani":     { "url": "https://www.myinstants.com/media/sounds/nani_Pmxf5n3.mp3" },
+  "omae":     { "url": "https://www.myinstants.com/media/sounds/hokuto-hyakuretsu-ken-omae-wa-mou-shindeiru-copia-mp3cut.mp3" },
+  "sparta":   { "url": "https://www.myinstants.com/media/sounds/thisissparta.swf.mp3" },
+  "ora":      { "url": "https://www.myinstants.com/media/sounds/star-platnium-ora-ora-ora-sound-effect-youtubemp3free.mp3", "debut": 0, "fin": 3.0 },
+  "ryoiki":   { "url": "https://www.myinstants.com/media/sounds/sukunas-ryoiki-tenkai.mp3" },
+  "murasaki": { "url": "https://www.myinstants.com/media/sounds/hollow-purple.mp3", "debut": 0.85, "fin": 1.95 },
+  "serieux":  { "url": "https://www.myinstants.com/media/sounds/serious-series-punch.mp3", "debut": 3.7, "fin": 7.75 }
 }

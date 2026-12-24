@@ -48,9 +48,17 @@ const segAt = t => ATT.find(a => t >= a.t0 - CARTE && t < a.t1) || null;
 const BASE = { x: 0, y: 0, z: 0, ry: Math.PI / 2 };
 const local = (p, pos) => [pos.x / S + p[2], pos.y / S + p[1], pos.z / S - p[0]];   // [droite, haut, avant] → monde (studs), l'attaquant regarde +x
 let dernier = null;
+// remet tout en état après une attaque (tailles, accessoires, Stand, couleurs) : chaque attaque repart propre
+function remet(a) {
+  if (a.fin) a.fin(ctx);
+  for (const P of [A, C]) { P.g.scale.set(1, 1, 1); P.g.traverse(o => { if (o !== P.g && o.scale) o.scale.set(1, 1, 1); });
+    for (const k in P) if (k.startsWith('__') && P[k] && P[k].isObject3D) P[k].visible = false; }
+  for (const k in ctx) if (k.startsWith('__') && ctx[k] && ctx[k].g) ctx[k].g.visible = false;
+}
 const ctx = { A, C, EXTRA, VFX, GH, S, sc, poseAt, applique, local, lerp, clamp, sm };
 function joue(a, t) {
   const u = t - a.t0;
+  if (a !== dernier && dernier) remet(dernier);
   if (a !== dernier) { VFX.reset(); GH.reset(); EXTRA.forEach(h => h.g.visible = false); dernier = a; a.fait = new Set(); a.ghost = null; if (a.init) a.init(ctx); }
   const ua = Math.min(Math.max(u, 0), a.duree);
   const D = a.dist ?? 7;
