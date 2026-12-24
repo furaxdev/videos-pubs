@@ -34,11 +34,13 @@ const mesh = (g, m, x = 0, y = 0, z = 0, p = sc) => { const o = new THREE.Mesh(g
 const rb = (w, h, d, r = .04) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001));
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 // ---- plateau ----
-sc.background = tex(4, 256, x => { const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#16233f'); g.addColorStop(.6, '#30466e'); g.addColorStop(1, '#6b7fa4'); x.fillStyle = g; x.fillRect(0, 0, 4, 256); });
+const CIEL = tex(4, 256, x => { const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#16233f'); g.addColorStop(.6, '#30466e'); g.addColorStop(1, '#6b7fa4'); x.fillStyle = g; x.fillRect(0, 0, 4, 256); });
+const CIEL_SOMBRE = tex(4, 256, x => { const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#060a16'); g.addColorStop(.6, '#101829'); g.addColorStop(1, '#232c40'); x.fillStyle = g; x.fillRect(0, 0, 4, 256); });
+sc.background = CIEL;
 sc.fog = new THREE.Fog('#49608c', 70, 260);
 const sun = new THREE.DirectionalLight('#fff4e2', 2.1); sun.position.set(10, 22, -14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0005; sun.shadow.normalBias = .03;
 Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 70 }); sc.add(sun, sun.target);
-sc.add(new THREE.HemisphereLight('#cfe0ff', '#45506a', 1.0));
+const HEMI = new THREE.HemisphereLight('#cfe0ff', '#45506a', 1.0); sc.add(HEMI);
 const plaque = tex(512, 512, (x) => { x.fillStyle = '#7d8691'; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { x.fillStyle = (i + j) % 2 ? '#78818b' : '#828c97'; x.fillRect(i * 64, j * 64, 64, 64); x.fillStyle = 'rgba(255,255,255,.22)'; x.beginPath(); x.arc(i * 64 + 32, j * 64 + 32, 13, 0, 7); x.fill(); x.fillStyle = 'rgba(0,0,0,.14)'; x.beginPath(); x.arc(i * 64 + 32, j * 64 + 34, 13, 0, 7); x.fill(); } });
 plaque.wrapS = plaque.wrapT = THREE.RepeatWrapping; plaque.repeat.set(14, 14);
 plaque.repeat.set(34, 34);
@@ -88,12 +90,15 @@ function cineTemps(c, u) {            // temps réel écoulé → temps du clip
   return tc + r;
 }
 function cineFacteur(c, tc) { for (const [a, b, f] of (c.cine.lent || [])) if (tc >= a && tc < b) return f; return 1; }
+// caméra 3e personne : distance d, azimut az (0 = derrière), hauteur h, point visé (lf en avant, lh en hauteur)
 function cineCam(c, tc) {
-  const P = c.cine.plans; let i = 0; for (let j = 0; j < P.length; j++) if (tc >= P[j].t) i = j;
-  const p = P[i], su = P[i + 1], fin = su ? su.t : 1e3, q = sm(clamp((tc - p.t) / Math.max(.15, p.d || (fin - p.t))));
-  const a = p.cam, b = p.vers || p.cam;
-  return [V(lerp(a[0], b[0], q), lerp(a[1], b[1], q), lerp(a[2], b[2], q)), V(lerp(a[3], b[3], q), lerp(a[4], b[4], q), lerp(a[5], b[5], q)), lerp(a[6], b[6], q)];
+  const K = c.cine.orbite; let i = 0; for (let j = 0; j < K.length; j++) if (tc >= K[j].t) i = j;
+  const a = K[i], b = K[Math.min(i + 1, K.length - 1)], q = b === a ? 0 : sm(clamp((tc - a.t) / Math.max(.05, b.t - a.t)));
+  const d = lerp(a.d, b.d, q), az = lerp(a.az, b.az, q), h = lerp(a.h, b.h, q);
+  const lf = lerp(a.lf || 0, b.lf || 0, q), lh = lerp(a.lh, b.lh, q), fov = lerp(a.fov, b.fov, q);
+  return [V(lf - d * Math.cos(az), h, d * Math.sin(az)), V(lf, lh, 0), fov];
 }
+const cineSombre = (c, tc) => { const w = c.cine.sombre; if (!w) return 0; const [a, b] = w; return clamp(Math.min((tc - a) / .35, (b - tc) / .5)); };
 // durée de chaque segment : carte + animation + temps de pose
 const CARTE = .85, QUEUE = .55;
 let T = 1.6; let sectPrec = '';                                    // 1,6 s de titre au début
@@ -191,14 +196,13 @@ function overlay(g, t) {
     g.fillStyle = '#8dff4a'; g.fillRect(0, H_ / 2 - 70, W_, 4); g.fillRect(0, H_ / 2 + 66, W_, 4);
     g.textAlign = 'center'; g.fillStyle = '#eaf2ff'; g.font = '900 46px Inter'; g.fillText(s.sect, W_ / 2, H_ / 2 + 16); g.restore(); return;
   }
-  if (s.c.cine && t >= s.t0) {   // cinématique : bandes noires + carton du nom
-    const u = t - s.t0, fin = s.anim, bar = H_ * .11 * clamp(Math.min(u / .35, (fin - u) / .4));
-    g.fillStyle = '#000'; g.fillRect(0, 0, W_, bar); g.fillRect(0, H_ - bar, W_, bar);
-    const kk2 = clamp((u - .15) / .3) * clamp((1.5 - u) / .4);
+  if (s.c.cine && t >= s.t0) {   // façon jeu : vignette quand le monde s'assombrit + nom de l'ult en haut
+    const som = window.__som || 0, u = t - s.t0;
+    if (som > .02) { const q = g.createRadialGradient(W_ / 2, H_ / 2, H_ * .34, W_ / 2, H_ / 2, H_ * .95); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(1, `rgba(2,4,10,${.72 * som})`); g.fillStyle = q; g.fillRect(0, 0, W_, H_); }
+    const kk2 = clamp((u - .1) / .25) * clamp((1.9 - u) / .5);
     if (kk2 > 0) { g.save(); g.globalAlpha = kk2; g.textAlign = 'center'; const col2 = s.hero ? s.hero.col : '#fff';
-      g.font = '900 64px Inter'; g.fillStyle = '#ffffff'; g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 18; g.fillText(s.c.nom.replace('ULT — ', ''), W_ / 2, H_ * .40);
-      g.shadowBlur = 0; g.fillStyle = col2; g.font = '900 26px Inter'; g.fillText(s.hero ? s.hero.nom.toUpperCase() : 'ULTIME', W_ / 2, H_ * .40 + 42);
-      g.fillRect(W_ / 2 - 60, H_ * .40 + 62, 120, 4); g.restore(); }
+      g.font = '900 40px Inter'; g.fillStyle = '#ffffff'; g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 14; g.fillText(s.c.nom.replace('ULT — ', '').toUpperCase(), W_ / 2, 76);
+      g.shadowBlur = 0; g.fillStyle = col2; g.font = '900 18px Inter'; g.fillText(s.hero ? s.hero.nom.toUpperCase() : 'ULTIME', W_ / 2, 104); g.restore(); }
   }
   // étiquette du clip
   const k = clamp((t - s.t0) / .2) * (s.c.cine ? clamp((s.t1 - t - .1) / .3) : 1); g.save(); g.globalAlpha = k;
@@ -224,6 +228,10 @@ window.renderFrame = (t) => {
   const s = segAt(t);
   if (s && t >= s.t0) joue(s, t); else if (s) { applique(HERO, poseAt(s.c, 0), BASE); DUM.g.visible = DUMB.visible = !!s.dummy; if (s.dummy) { DUM.g.position.set(9.2 * S, 0, 0); DUM.g.rotation.y = -Math.PI / 2; DUMB.position.set(9.2 * S, .25 * S, 0); } }
   else { applique(HERO, poseAt(COMMUN[0], t % COMMUN[0].duree), BASE); DUM.g.visible = DUMB.visible = false; }
+  const som = (s && s.c && s.c.cine && t >= s.t0) ? cineSombre(s.c, cineTemps(s.c, t - s.t0)) : 0;
+  sun.intensity = 2.1 * (1 - .72 * som); HEMI.intensity = 1.0 * (1 - .62 * som);
+  sc.background = som > .02 ? CIEL_SOMBRE : CIEL; if (sc.fog) sc.fog.color.set(som > .02 ? '#1a2238' : '#49608c');
+  window.__som = som;
   VFX.update(t, cam); GH.update(t); placeCam(s, t);
   R.render(sc, cam); oc.drawImage(gl, 0, 0, W_, H_); overlay(oc, t);
 };

@@ -9,7 +9,7 @@ const solide = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color:
 const std = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, emissive: c, emissiveIntensity: .55, transparent: true, roughness: .35, fog: false }, o));
 
 export function makeVFX(sc, N = {}) {
-  const n = Object.assign({ ring: 16, sphere: 12, orb: 10, spark: 220, crack: 26, aura: 90, dust: 90, ghost: 10, beam: 6, decal: 8, bolt: 60, slash: 10, chain: 40, swarm: 60 }, N);
+  const n = Object.assign({ ring: 16, sphere: 12, orb: 10, spark: 220, crack: 26, aura: 90, dust: 90, ghost: 10, beam: 6, decal: 8, bolt: 60, slash: 10, chain: 40, swarm: 60, dalle: 30, ruban: 16 }, N);
   const V = { live: [], shake: 0, flash: null, chroma: 0, now: 0 };
 
   const P = {
@@ -24,6 +24,8 @@ export function makeVFX(sc, N = {}) {
     aura: Array.from({ length: n.aura }, () => add(sc, new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), addi('#b6ff6e')))),
     dust: Array.from({ length: n.dust }, () => add(sc, new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: '#cfc6b0', transparent: true, roughness: 1, fog: false })))),
     decal: Array.from({ length: n.decal }, () => add(sc, new THREE.Mesh(new THREE.CircleGeometry(1, 48), addi('#8dff4a', { opacity: .35 })))),
+    dalle: Array.from({ length: n.dalle }, () => { const m = add(sc, new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#8d959f', roughness: .9, transparent: true }))); m.castShadow = true; m.receiveShadow = true; return m; }),
+    ruban: Array.from({ length: n.ruban }, () => add(sc, new THREE.Mesh(new THREE.TorusGeometry(1, .055, 8, 40, Math.PI * .55), addi('#ff5cf0')))),
     slash: Array.from({ length: n.slash }, () => add(sc, new THREE.Mesh(new THREE.TorusGeometry(1, .07, 8, 48, Math.PI * .85), addi('#bfefff')))),
     chain: Array.from({ length: n.chain }, () => add(sc, new THREE.Mesh(new THREE.TorusGeometry(.5, .17, 6, 12), addi('#b07aff')))),
     swarm: Array.from({ length: n.swarm }, () => add(sc, new THREE.Mesh(new THREE.TetrahedronGeometry(1, 0), solide('#2a1838', { opacity: .95 })))),
@@ -35,6 +37,10 @@ export function makeVFX(sc, N = {}) {
   const symbole = (nom) => { if (symT[nom]) return symT[nom]; const cv = document.createElement('canvas'); cv.width = cv.height = 512; const x = cv.getContext('2d'); x.translate(256, 256); x.fillStyle = '#ffffff';
     if (nom === 'biohazard') { for (let i = 0; i < 3; i++) { x.save(); x.rotate(i * 2.094); x.beginPath(); x.arc(0, -120, 74, 0, 7); x.arc(0, -120, 40, 0, 7, true); x.fill(); x.restore(); } x.beginPath(); x.arc(0, 0, 46, 0, 7); x.arc(0, 0, 24, 0, 7, true); x.fill(); x.lineWidth = 14; x.strokeStyle = '#ffffff'; x.beginPath(); x.arc(0, 0, 210, 0, 7); x.stroke(); }
     else if (nom === 'mark') { x.lineWidth = 22; x.strokeStyle = '#ffffff'; x.beginPath(); x.arc(0, 0, 150, 0, 7); x.stroke(); x.beginPath(); x.arc(0, 0, 70, 0, 7); x.stroke(); for (let i = 0; i < 4; i++) { x.save(); x.rotate(i * 1.5708); x.fillRect(-11, -230, 22, 70); x.restore(); } }
+    else if (nom === 'rune') { x.lineWidth = 10; x.strokeStyle = '#ffffff'; [240, 196, 96].forEach(R2 => { x.beginPath(); for (let i = 0; i <= 6; i++) { const a = i / 6 * 6.283; x[i ? 'lineTo' : 'moveTo'](Math.cos(a) * R2, Math.sin(a) * R2); } x.stroke(); });
+      for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283; x.beginPath(); x.moveTo(Math.cos(a) * 96, Math.sin(a) * 96); x.lineTo(Math.cos(a) * 240, Math.sin(a) * 240); x.stroke(); }
+      for (let i = 0; i < 12; i++) { const a = (i + .5) / 12 * 6.283; x.save(); x.translate(Math.cos(a) * 218, Math.sin(a) * 218); x.rotate(a); x.fillRect(-7, -16, 14, 32); x.restore(); }
+      x.lineWidth = 16; x.beginPath(); x.arc(0, 0, 60, 0, 7); x.stroke(); }
     else { x.lineWidth = 18; x.strokeStyle = '#ffffff'; x.beginPath(); x.arc(0, 0, 190, 0, 7); x.stroke(); for (let i = 0; i < 12; i++) { x.save(); x.rotate(i * .5236); x.fillRect(-9, -240, 18, 60); x.restore(); } }
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; symT[nom] = t; return t; };
 
@@ -48,6 +54,8 @@ export function makeVFX(sc, N = {}) {
     else if (type === 'orb') { const m = libre('orb'); m.__busy = 1; e.obj = [m]; m.children[0].material.color = C(e.col); m.children[1].material.color = C(e.col2 || e.col); }
     else if (type === 'decal') { const m = libre('decal'); m.__busy = 1; e.obj = [m]; m.material.color = C(e.col); m.material.map = e.sym ? symbole(e.sym) : null; m.material.needsUpdate = true; }
     else if (type === 'beam') { const m = libre('beam'); m.__busy = 1; e.obj = [m]; m.children[0].material.color = C(e.col); }
+    else if (type === 'dalles') { const q = e.n || 14; for (let i = 0; i < q; i++) { const m = libre('dalle'); m.__busy = 1; e.obj.push(m); } e.seed = e.obj.map((_, i) => [i / q * 6.28 + (Math.random() - .5) * .5, .45 + Math.random() * .75, (Math.random() - .5) * 1.4, .6 + Math.random() * .8]); }
+    else if (type === 'rubans') { const q = e.n || 8; for (let i = 0; i < q; i++) { const m = libre('ruban'); m.__busy = 1; m.material.color = C(e.col); e.obj.push(m); } e.seed = e.obj.map((_, i) => [i / q * 6.28, .4 + Math.random() * 1.2, .7 + Math.random() * .7, Math.random() * 6.28]); }
     else if (type === 'slash') { const q = e.n || 1; for (let i = 0; i < q; i++) { const m = libre('slash'); m.__busy = 1; m.material.color = C(e.col); e.obj.push(m); } }
     else if (type === 'chain') { const q = e.n || 14; for (let i = 0; i < q; i++) { const m = libre('chain'); m.__busy = 1; m.material.color = C(e.col); e.obj.push(m); } }
     else if (type === 'swarm') { const q = e.n || 28; for (let i = 0; i < q; i++) { const m = libre('swarm'); m.__busy = 1; m.material.color = C(e.col); e.obj.push(m); } e.seed = e.obj.map(() => [Math.random() * 6.28, Math.random() * 6.28, .5 + Math.random()]); }
@@ -89,6 +97,19 @@ export function makeVFX(sc, N = {}) {
         const m = e.obj[0]; m.visible = true; const L = e.len * S, W = (e.w || 1) * S * (1 + .08 * Math.sin(now * 60));
         m.position.set(pos[0] * S, pos[1] * S, pos[2] * S); m.rotation.set(0, e.ry || 0, 0);
         m.children.forEach((c, i) => { c.scale.set(W * (i ? .45 : 1), L, W * (i ? .45 : 1)); c.rotation.set(Math.PI / 2, 0, 0); c.position.set(0, 0, L / 2); c.material.opacity = (i ? .9 : .5) * (u > .85 ? (1 - u) / .15 : Math.min(1, u * 8)); });
+      } else if (e.type === 'dalles') {
+        e.obj.forEach((m, i) => { const [a, sp, tilt, ph] = e.seed[i]; m.visible = true;
+          const R = (e.r || 9) * (.35 + .65 * sp), mo = Math.min(1, u * (e.vite || 5)), fin = u > .88 ? (1 - u) / .12 : 1, L = (e.w || 3.2) * sp;
+          m.position.set(pos[0] * S + Math.cos(a) * R * S, pos[1] * S + (mo * (.5 + sp * 1.3) - .25) * S, pos[2] * S + Math.sin(a) * R * S);
+          m.scale.set(L * S, .45 * S, L * S);
+          m.rotation.set(tilt * mo * .9, a + ph, (ph - .5) * mo * .8);
+          m.material.opacity = fin; });
+      } else if (e.type === 'rubans') {
+        e.obj.forEach((m, i) => { const [a, hh, sp, ph] = e.seed[i]; m.visible = true;
+          const w = now * (e.vit || 2.2) * sp + a, R = (e.r || 4.5) * (.6 + .4 * Math.sin(w * .7 + ph)) * Math.min(1, u * 3) * S;
+          m.position.set(pos[0] * S, pos[1] * S + (hh * (e.h || 4) * (.3 + .7 * (Math.sin(w * .5 + ph) * .5 + .5))) * S, pos[2] * S);
+          m.scale.set(R, R, R); m.rotation.set(Math.PI / 2 + Math.sin(w * .4) * .5, w, Math.cos(w * .33) * .6);
+          m.material.opacity = (e.op || .85) * (u > .8 ? (1 - u) / .2 : Math.min(1, u * 4)); });
       } else if (e.type === 'slash') {
         e.obj.forEach((m, i) => { m.visible = true; const R = .45 * (e.r || 5) * (e.grow === false ? 1 : (.5 + .5 * Math.min(1, u * 3))) * S, a = (e.a0 || 0) + i * (e.pas || .5);
           const d = e.vole ? (e.vole * u) : 0; const f = [Math.sin(e.ry || 0), 0, Math.cos(e.ry || 0)];
