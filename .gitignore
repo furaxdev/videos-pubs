@@ -38,3 +38,4 @@ Le mieux c'est/perso/attaques/pl*.mp4
 Le mieux c'est/perso/attaques/pl*.log
 Le mieux c'est/perso/attaques/pl*.txt
 Le mieux c'est/perso/attaques/sons-lot*.json
+__pycache__/
