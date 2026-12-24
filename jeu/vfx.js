@@ -15,7 +15,7 @@ export function makeVFX(sc, N = {}) {
   const P = {
     ring: Array.from({ length: n.ring }, () => add(sc, new THREE.Mesh(new THREE.TorusGeometry(1, .035, 10, 64), addi('#8dff4a')))),
     disc: Array.from({ length: n.ring }, () => add(sc, new THREE.Mesh(new THREE.RingGeometry(.55, 1, 64), addi('#8dff4a')))),
-    sphere: Array.from({ length: n.sphere }, () => add(sc, new THREE.Mesh(new THREE.IcosahedronGeometry(1, 3), addi('#8dff4a', { wireframe: false })))),
+    sphere: Array.from({ length: n.sphere }, () => add(sc, new THREE.Mesh(new THREE.IcosahedronGeometry(1, 3), addi('#8dff4a', { side: THREE.FrontSide })))),   // FrontSide : invisible quand la caméra est dedans
     orb: Array.from({ length: n.orb }, () => { const g = new THREE.Group(); sc.add(g); g.visible = false; g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), solide('#8dff4a', { opacity: 1 }))); g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.55, 1), addi('#c8ff8a', { opacity: .35 }))); return g; }),
     spark: Array.from({ length: n.spark }, () => add(sc, new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), addi('#c8ff8a')))),
     bolt: Array.from({ length: n.bolt }, () => add(sc, new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), addi('#eaffd0')))),

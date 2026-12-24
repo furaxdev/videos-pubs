@@ -8,6 +8,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { makeHero } from '../Le mieux c\'est/perso/hero.js';
 import { S, poseAt, applique, clamp, lerp } from './anim.js';
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 import { makeVFX, makeGhosts } from './vfx.js';
 import { makeProps } from './props.js';
 import { COMMUN } from './clips/commun.js';
@@ -61,13 +62,16 @@ const push = (sect, hero, c, cam, o = {}) => CLIPS.push(Object.assign({ sect, he
 const choix = (new URLSearchParams(location.search).get('h') || 'commun,1,2,3,4,5,6,7,8').split(',');
 const camPour = (c) => c.cam || (c.suite >= .9 || (c.fx || []).some(f => (f.p && f.p[2] > 8) || f.len >= 30) ? 'large' : (c.fx || []).some(f => f.r >= 24) ? 'ult' : 'duel');
 if (choix.includes('commun')) COMMUN.forEach(c => push('ANIMATIONS COMMUNES', null, c, c.id === 'm1' ? 'duel' : c.id === 'course' || c.id === 'dash' ? 'large' : 'proche', { cycles: c.boucle ? (c.id === 'course' ? 3 : 2) : 1, dummy: c.id === 'm1' }));
+const seulUlt = new URLSearchParams(location.search).get('only') === 'ult';
 HEROS.forEach((H, i) => {
   if (!choix.includes(String(i + 1))) return;
-  const sect = `${i + 1}. ${H.nom.toUpperCase()} — ${H.sous.toLowerCase()}`;
-  push(sect, H, H.stance, 'proche', { cycles: 2 });
-  H.clips.forEach(c => push(sect, H, c, c.id === 'uc-3' ? 'saut' : camPour(c), { dummy: true }));
+  const sect = seulUlt ? 'CINÉMATIQUES — ULTIMES' : `${i + 1}. ${H.nom.toUpperCase()} — ${H.sous.toLowerCase()}`;
+  if (!seulUlt) {
+    push(sect, H, H.stance, 'proche', { cycles: 2 });
+    H.clips.forEach(c => push(sect, H, c, c.id === 'uc-3' ? 'saut' : camPour(c), { dummy: true }));
+  }
   push(sect, H, H.ult, 'ult', { dummy: true });
-  if (H.extra) push(sect, H, H.extra, 'proche', {});
+  if (H.extra && !seulUlt) push(sect, H, H.extra, 'proche', {});
 });
 const CAM = {
   proche: [V(2.6, 4.8, -11.6), V(.6, 3.0, 0), 34],
@@ -76,13 +80,27 @@ const CAM = {
   saut: [V(5.4, 7.0, -16.0), V(.8, 4.6, 0), 42],
   ult: [V(9.0, 10.0, -24.5), V(3.0, 3.8, 0), 44],
 };
+// ---- cinématique des ults : plans qui s'enchaînent + ralentis (temps exprimés DANS le clip) ----
+function cineDuree(c) { const D = c.duree + (c.suite || 0); return D + (c.cine.lent || []).reduce((a, [x, y, f]) => a + (y - x) * (f - 1), 0); }
+function cineTemps(c, u) {            // temps réel écoulé → temps du clip
+  const L = (c.cine.lent || []).slice().sort((a, b) => a[0] - b[0]); let r = u, tc = 0, prev = 0;
+  for (const [a, b, f] of L) { const av = a - prev; if (r <= av) return tc + r; r -= av; tc = a; const dd = (b - a) * f; if (r <= dd) return tc + r / f; r -= dd; tc = b; prev = b; }
+  return tc + r;
+}
+function cineFacteur(c, tc) { for (const [a, b, f] of (c.cine.lent || [])) if (tc >= a && tc < b) return f; return 1; }
+function cineCam(c, tc) {
+  const P = c.cine.plans; let i = 0; for (let j = 0; j < P.length; j++) if (tc >= P[j].t) i = j;
+  const p = P[i], su = P[i + 1], fin = su ? su.t : 1e3, q = sm(clamp((tc - p.t) / Math.max(.15, p.d || (fin - p.t))));
+  const a = p.cam, b = p.vers || p.cam;
+  return [V(lerp(a[0], b[0], q), lerp(a[1], b[1], q), lerp(a[2], b[2], q)), V(lerp(a[3], b[3], q), lerp(a[4], b[4], q), lerp(a[5], b[5], q)), lerp(a[6], b[6], q)];
+}
 // durée de chaque segment : carte + animation + temps de pose
 const CARTE = .85, QUEUE = .55;
 let T = 1.6; let sectPrec = '';                                    // 1,6 s de titre au début
 for (const s of CLIPS) {
   s.carte = s.sect !== sectPrec; sectPrec = s.sect;
   s.t0 = T + (s.carte ? CARTE : 0);
-  const n = s.cycles || 1; s.anim = s.c.duree * n + (s.c.suite || 0);
+  const n = s.cycles || 1; s.anim = s.c.cine ? cineDuree(s.c) : s.c.duree * n + (s.c.suite || 0);
   s.t1 = s.t0 + s.anim + QUEUE; T = s.t1;
 }
 const DUR = T + 1.4; window.DURATION = DUR;
@@ -91,7 +109,9 @@ const segAt = t => { for (const s of CLIPS) if (t >= (s.carte ? s.t0 - CARTE : s
 let dernier = null, dumHit = -9;
 function local(p, base, pos) { const f = V(Math.sin(base.ry), 0, Math.cos(base.ry)), r = V(Math.cos(base.ry), 0, -Math.sin(base.ry)); return [pos.x / S + r.x * p[0] + f.x * p[2], pos.y / S + p[1], pos.z / S + r.z * p[0] + f.z * p[2]]; }
 function joue(s, t) {
-  const u = t - s.t0, n = s.cycles || 1, tc = s.c.boucle ? (u % s.c.duree) : Math.min(u, s.c.duree);
+  const u = t - s.t0, n = s.cycles || 1, cine = s.c.cine;
+  const uc = cine ? cineTemps(s.c, u) : u;
+  const tc = s.c.boucle ? (uc % s.c.duree) : Math.min(uc, s.c.duree);
   if (s !== dernier) {                                            // nouveau clip : on remet tout à zéro
     VFX.reset(); GH.reset(); dernier = s; dumHit = -9;
     heroSkin = s.hero ? s.hero.skin : skinNeutre; appliqueSkin(HERO, heroSkin); PR.cache();
@@ -103,12 +123,17 @@ function joue(s, t) {
   if (quoi) { if (u >= (s.c.prop ? (s.c.propA || 0) : 0)) PR.montre(quoi); else PR.cache(); } else PR.cache();
   HERO.setFace(s.c.boucle ? 'neutral' : (u > (s.c.windup || 0) - .02 && u < s.c.duree ? 'determined' : 'neutral'), 0);
   // effets
+  const lent = cine ? cineFacteur(s.c, tc) : 1;
   for (let cyc = 0; cyc < n; cyc++) for (let i = 0; i < (s.c.fx || []).length; i++) {
-    const f = s.c.fx[i], key = cyc * 1000 + i, ft = s.t0 + cyc * s.c.duree + f.t;
-    if (t >= ft && !s.fxFait.has(key)) {
+    const f = s.c.fx[i], key = cyc * 1000 + i;
+    const pret = cine ? (uc >= cyc * s.c.duree + f.t) : (t >= s.t0 + cyc * s.c.duree + f.t);
+    const ft = cine ? t : s.t0 + cyc * s.c.duree + f.t;
+    if (pret && !s.fxFait.has(key)) {
       s.fxFait.add(key);
-      if (f.type === 'ghosts') { s.ghost = { t0: ft, n: f.n || 5, dur: f.dur || .3 }; continue; }
+      if (f.type === 'ghosts') { s.ghost = { t0: ft, n: f.n || 5, dur: (f.dur || .3) * lent }; continue; }
       const o = Object.assign({}, f); delete o.t;
+      if (o.dur && f.type !== 'flash') o.dur *= lent;             // au ralenti les effets durent plus longtemps, sauf le flash
+      if (f.type === 'flash' && cine) { o.a = Math.min(o.a || .9, .45); o.dur = Math.min(o.dur || .2, .18); }   // en cinématique, pas d'écran blanc qui dure
       o.p = local(f.p || [0, 0, 0], BASE, HERO.g.position);
       if (f.vers) { const a = o.p, b = local(f.vers, BASE, HERO.g.position); o.pos = (q) => [lerp(a[0], b[0], q), lerp(a[1], b[1], q), lerp(a[2], b[2], q)]; }
       VFX.emit(f.type, Object.assign({ t0: ft }, o));
@@ -137,6 +162,12 @@ function appliqueSkin(P, k) {
 // ---- caméra ----
 const cam = new THREE.PerspectiveCamera(40, W_ / H_, .05, 400);
 function placeCam(s, t) {
+  if (s && s.c && s.c.cine && t >= s.t0) {
+    const tc = cineTemps(s.c, t - s.t0), [cp, cl, cf] = cineCam(s.c, tc), sh = VFX.shake;
+    cam.position.set(cp.x * S + Math.sin(t * 57) * .04 * sh, cp.y * S + Math.sin(t * 43) * .035 * sh, cp.z * S);
+    cam.lookAt(cl.x * S, cl.y * S, cl.z * S); cam.fov = cf; cam.updateProjectionMatrix();
+    sun.target.position.set(cl.x * S, cl.y * S, cl.z * S); sun.position.set(cl.x * S + 5, cl.y * S + 9, cl.z * S - 6); return;
+  }
   const [p, l, f] = CAM[(s && s.cam) || 'duel'], u = s ? clamp((t - s.t0) / Math.max(.6, s.anim)) : 0;
   const d = 1 + .045 * u, sh = VFX.shake;
   cam.position.set(p.x * S * d + Math.sin(t * 57) * .035 * sh, p.y * S * (1 + .02 * u) + Math.sin(t * 43) * .03 * sh, p.z * S * d);
@@ -160,8 +191,17 @@ function overlay(g, t) {
     g.fillStyle = '#8dff4a'; g.fillRect(0, H_ / 2 - 70, W_, 4); g.fillRect(0, H_ / 2 + 66, W_, 4);
     g.textAlign = 'center'; g.fillStyle = '#eaf2ff'; g.font = '900 46px Inter'; g.fillText(s.sect, W_ / 2, H_ / 2 + 16); g.restore(); return;
   }
+  if (s.c.cine && t >= s.t0) {   // cinématique : bandes noires + carton du nom
+    const u = t - s.t0, fin = s.anim, bar = H_ * .11 * clamp(Math.min(u / .35, (fin - u) / .4));
+    g.fillStyle = '#000'; g.fillRect(0, 0, W_, bar); g.fillRect(0, H_ - bar, W_, bar);
+    const kk2 = clamp((u - .15) / .3) * clamp((1.5 - u) / .4);
+    if (kk2 > 0) { g.save(); g.globalAlpha = kk2; g.textAlign = 'center'; const col2 = s.hero ? s.hero.col : '#fff';
+      g.font = '900 64px Inter'; g.fillStyle = '#ffffff'; g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 18; g.fillText(s.c.nom.replace('ULT — ', ''), W_ / 2, H_ * .40);
+      g.shadowBlur = 0; g.fillStyle = col2; g.font = '900 26px Inter'; g.fillText(s.hero ? s.hero.nom.toUpperCase() : 'ULTIME', W_ / 2, H_ * .40 + 42);
+      g.fillRect(W_ / 2 - 60, H_ * .40 + 62, 120, 4); g.restore(); }
+  }
   // étiquette du clip
-  const k = clamp((t - s.t0) / .2); g.save(); g.globalAlpha = k;
+  const k = clamp((t - s.t0) / .2) * (s.c.cine ? clamp((s.t1 - t - .1) / .3) : 1); g.save(); g.globalAlpha = k;
   const col = s.hero ? s.hero.col : '#9fd8ff';
   g.font = '900 36px Inter'; const wn = g.measureText(s.c.nom).width; g.font = '700 17px Inter';
   const w = Math.max(wn, s.c.note ? g.measureText(s.c.note).width : 0, 300) + 54, hh = s.c.note ? 118 : 90;
