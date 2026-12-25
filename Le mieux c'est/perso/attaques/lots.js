@@ -2,4 +2,5 @@
 export const LOTS = {
   1: ['kamehameha', 'genkidama', 'final-flash', 'makankosappo', 'kienzan', 'rasengan', 'chidori', 'kage-bunshin', 'shinra-tensei', 'amaterasu'],
   2: ['gomu-gomu', 'gear-5', 'getsuga-tensho', 'extension-territoire', 'violet', 'black-flash', 'detroit-smash', 'souffle-foudre', 'ora-ora', 'serious-punch'],
+  3: ['jab-direct', 'crochet', 'swing', 'revers', 'superman-punch', 'coude', 'retourne-pied', 'high-kick', 'cinq-cent-quarante', 'pied-face'],
 };
