@@ -1,0 +1,156 @@
+[
+ {
+  "i": 0,
+  "text": "Des chercheurs de Google ont trouvé une porte dérobée dans anacron, un outil Linux qui lance des tâches planifiées.",
+  "start": 0.1,
+  "end": 6.281,
+  "speed": 1.22,
+  "window": [
+   0,
+   6.93
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Le message est paru hier, et il dépasse déjà 450 points sur Hacker News.",
+  "start": 7.03,
+  "end": 10.88,
+  "speed": 1.22,
+  "window": [
+   6.93,
+   11.4
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Elle touche les versions 2.3-46 à 2.3-53 du paquet Debian.",
+  "start": 11.5,
+  "end": 16.879,
+  "speed": 1.22,
+  "window": [
+   11.4,
+   17.59
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Elle vient d'un gros correctif proposé en novembre 2025, pour ajouter une vérification d'empreintes.",
+  "start": 17.69,
+  "end": 21.823,
+  "speed": 1.22,
+  "window": [
+   17.59,
+   22.34
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Mais ce correctif cachait un autre code, qui lance un fichier de /tmp.",
+  "start": 22.44,
+  "end": 26.308,
+  "speed": 1.22,
+  "window": [
+   22.34,
+   26.79
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Si ce fichier fait 4 Ko et a la bonne empreinte, son contenu s'exécute en root.",
+  "start": 26.89,
+  "end": 30.986,
+  "speed": 1.22,
+  "window": [
+   26.79,
+   31.5
+  ]
+ },
+ {
+  "i": 6,
+  "text": "L'empreinte est cachée dans un message d'erreur, et la tâche piégée disparaît des journaux.",
+  "start": 31.6,
+  "end": 34.646,
+  "speed": 1.22,
+  "window": [
+   31.5,
+   36.01
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Google l'a testé avec sa propre commande, et elle s'est exécutée en root.",
+  "start": 36.11,
+  "end": 39.776,
+  "speed": 1.22,
+  "window": [
+   36.01,
+   40.27
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Mais la vraie charge reste inconnue : on connaît seulement son empreinte.",
+  "start": 40.37,
+  "end": 43.033,
+  "speed": 1.22,
+  "window": [
+   40.27,
+   43.76
+  ]
+ },
+ {
+  "i": 9,
+  "text": "D'après les listes de paquets Debian, la version stable, Trixie, est en 2.3-43 : avant les versions touchées.",
+  "start": 43.86,
+  "end": 49.234,
+  "speed": 1.22,
+  "window": [
+   43.76,
+   49.95
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Et je n'ai pas trouvé de réponse officielle de Debian à ce stade.",
+  "start": 50.05,
+  "end": 53.039,
+  "speed": 1.22,
+  "window": [
+   49.95,
+   53.54
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Commente « ROOT », et je t'envoie la ressource en message privé.",
+  "start": 53.64,
+  "end": 56.664,
+  "speed": 1.22,
+  "window": [
+   53.54,
+   57.4
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 57.5,
+  "end": 59.596,
+  "speed": 1.22,
+  "window": [
+   57.4,
+   60.83
+  ]
+ },
+ {
+  "i": 13,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 60.93,
+  "end": 65.314,
+  "speed": 1.22,
+  "window": [
+   60.83,
+   66.07
+  ]
+ }
+]

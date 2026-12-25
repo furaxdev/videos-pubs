@@ -1,0 +1,21 @@
+{
+ "titre": "Une porte dérobée trouvée dans anacron (Debian) : exécution en root",
+ "description": "Google Security a signalé le 23 décembre une porte dérobée dans le paquet Debian d'anacron (versions 2.3-46 à 2.3-53), cachée dans un gros correctif proposé en novembre 2025 : un fichier de 4 Ko avec la bonne empreinte est exécuté en root. La charge visée est inconnue ; la version stable de Debian (2.3-43) est antérieure aux versions touchées. Je n'ai pas trouvé de réponse officielle de Debian à ce stade. Source : alerte oss-security de Google. Commente ROOT et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#Linux",
+  "#Debian",
+  "#Cybersécurité",
+  "#OpenSource",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "ROOT",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=ROOT",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+  "https://news.ycombinator.com/item?id=51041924",
+  "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956",
+  "https://packages.debian.org/search?suite=all&searchon=names&keywords=anacron"
+ ]
+}

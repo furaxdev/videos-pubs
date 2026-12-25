@@ -1,0 +1,14 @@
+YOUTUBE
+Une porte dérobée trouvée dans anacron (Debian) : exécution en root
+Google Security a signalé le 23 décembre une porte dérobée dans le paquet Debian d'anacron (versions 2.3-46 à 2.3-53), cachée dans un gros correctif proposé en novembre 2025 : un fichier de 4 Ko avec la bonne empreinte est exécuté en root. La charge visée est inconnue ; la version stable de Debian (2.3-43) est antérieure aux versions touchées. Je n'ai pas trouvé de réponse officielle de Debian à ce stade. Source : alerte oss-security de Google. Commente ROOT et je t'envoie la ressource en DM.
+#Linux #Debian #Cybersécurité #OpenSource #Tech #Shorts
+
+TIKTOK
+Porte dérobée dans anacron (Debian) : exécution en root. Commente ROOT pour la ressource. #Linux #Debian #Cybersécurité #Tech
+
+INSTAGRAM
+Google Security a signalé le 23 décembre une porte dérobée dans le paquet Debian d'anacron (versions 2.3-46 à 2.3-53), cachée dans un gros correctif proposé en novembre 2025 : un fichier de 4 Ko avec la bonne empreinte est exécuté en root. La charge visée est inconnue ; la version stable de Debian (2.3-43) est antérieure aux versions touchées. Je n'ai pas trouvé de réponse officielle de Debian à ce stade. Source : alerte oss-security de Google. Commente ROOT et je t'envoie la ressource en DM.
+
+#Linux #Debian #Cybersécurité #OpenSource #Tech
+
+DM : https://furaxdev-ressources.vercel.app/?q=ROOT

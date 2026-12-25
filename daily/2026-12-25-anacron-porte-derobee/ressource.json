@@ -1,0 +1,24 @@
+{
+  "slug": "anacron-porte-derobee",
+  "mot": "ROOT",
+  "titre": "Anacron : une porte dérobée trouvée dans le paquet Debian (2.3-46 à 2.3-53)",
+  "resume": "Des chercheurs de Google Security ont signalé le 23 décembre une porte dérobée dans le paquet Debian d'anacron, cachée dans un gros correctif de novembre 2025 : elle peut lancer en root le contenu d'un fichier de /tmp, sous conditions. Ce qui est établi, ce qui reste inconnu.",
+  "points": [
+    "Google Security a trouvé, lors d'un audit de paquets Debian, une porte dérobée dans anacron, versions 2.3-46 à 2.3-53 du paquet (alerte oss-security du 23/12/2026).",
+    "Elle vient du commit 2ae4c00, un correctif proposé en novembre 2025 (bug Debian #1120956) censé ajouter une vérification d'empreintes de fichiers ; Google dit qu'il cache du code dans readtab.c et main.c.",
+    "Si un fichier /tmp/anacron-XXXXXXX de 4 Ko a l'empreinte SHA-256 attendue, son contenu est exécuté en root ; la tâche piégée est masquée dans les journaux. Google l'a vérifié avec sa propre commande (id > /tmp/backdoor → uid=0).",
+    "La charge réelle visée par l'attaquant est inconnue : on connaît seulement son empreinte (d7f2db3b…64d01d).",
+    "D'après les listes de paquets Debian, la stable (Trixie) est en 2.3-43, antérieure aux versions touchées ; testing et unstable sont en 2.3-53.1. Je n'ai trouvé aucune réponse officielle de Debian à la date du relevé."
+  ],
+  "sources": [
+    { "titre": "oss-security — backdoor in upstream anacron since Dec 2025 (Google Security)", "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12" },
+    { "titre": "Hacker News — Backdoor in upstream anacron since Dec 2025 (452 pts)", "url": "https://news.ycombinator.com/item?id=51041924" },
+    { "titre": "Debian bug #1120956 — anacron: Add support for checking scripts", "url": "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956" },
+    { "titre": "Paquets Debian — anacron (versions par distribution)", "url": "https://packages.debian.org/search?suite=all&searchon=names&keywords=anacron" }
+  ],
+  "tags": ["Linux", "Debian", "sécurité", "supply chain", "open source"],
+  "date": "2026-12-25",
+  "video": "anacron-porte-derobee.mp4",
+  "note": "Faits tirés de l'alerte oss-security de Google ; versions par distribution relevées sur packages.debian.org le 25/12. Aucune réponse officielle de Debian trouvée à ce stade.",
+  "thumb_at": 39.6
+}

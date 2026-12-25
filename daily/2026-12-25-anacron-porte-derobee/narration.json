@@ -1,0 +1,91 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 66.07,
+ "lines": [
+  {
+   "text": "Des chercheurs de Google ont trouvé une porte dérobée dans anacron, un outil Linux qui lance des tâches planifiées.",
+   "say": "Des chercheurs de Google ont trouvé une porte dérobée dans anacron, un outil Linux qui lance des tâches planifiées.",
+   "start": 0,
+   "end": 6.93
+  },
+  {
+   "text": "Le message est paru hier, et il dépasse déjà 450 points sur Hacker News.",
+   "say": "Le message est paru hier, et il dépasse déjà quatre cent cinquante points sur Hacker News.",
+   "start": 6.93,
+   "end": 11.4
+  },
+  {
+   "text": "Elle touche les versions 2.3-46 à 2.3-53 du paquet Debian.",
+   "say": "Elle touche les versions deux point trois, tiret quarante-six, à deux point trois, tiret cinquante-trois, du paquet Debian.",
+   "start": 11.4,
+   "end": 17.59
+  },
+  {
+   "text": "Elle vient d'un gros correctif proposé en novembre 2025, pour ajouter une vérification d'empreintes.",
+   "say": "Elle vient d'un gros correctif proposé en novembre deux mille vingt-cinq, pour ajouter une vérification d'empreintes.",
+   "start": 17.59,
+   "end": 22.34
+  },
+  {
+   "text": "Mais ce correctif cachait un autre code, qui lance un fichier de /tmp.",
+   "say": "Mais ce correctif cachait un autre code, qui lance un fichier du dossier temporaire.",
+   "start": 22.34,
+   "end": 26.79
+  },
+  {
+   "text": "Si ce fichier fait 4 Ko et a la bonne empreinte, son contenu s'exécute en root.",
+   "say": "Si ce fichier fait quatre kilo-octets et a la bonne empreinte, son contenu s'exécute en root.",
+   "start": 26.79,
+   "end": 31.5
+  },
+  {
+   "text": "L'empreinte est cachée dans un message d'erreur, et la tâche piégée disparaît des journaux.",
+   "say": "L'empreinte est cachée dans un message d'erreur, et la tâche piégée disparaît des journaux.",
+   "start": 31.5,
+   "end": 36.01
+  },
+  {
+   "text": "Google l'a testé avec sa propre commande, et elle s'est exécutée en root.",
+   "say": "Google l'a testé avec sa propre commande, et elle s'est exécutée en root.",
+   "start": 36.01,
+   "end": 40.27
+  },
+  {
+   "text": "Mais la vraie charge reste inconnue : on connaît seulement son empreinte.",
+   "say": "Mais la vraie charge reste inconnue : on connaît seulement son empreinte.",
+   "start": 40.27,
+   "end": 43.76
+  },
+  {
+   "text": "D'après les listes de paquets Debian, la version stable, Trixie, est en 2.3-43 : avant les versions touchées.",
+   "say": "D'après les listes de paquets Debian, la version stable, Trixie, est en deux point trois, tiret quarante-trois : avant les versions touchées.",
+   "start": 43.76,
+   "end": 49.95
+  },
+  {
+   "text": "Et je n'ai pas trouvé de réponse officielle de Debian à ce stade.",
+   "say": "Et je n'ai pas trouvé de réponse officielle de Debian à ce stade.",
+   "start": 49.95,
+   "end": 53.54
+  },
+  {
+   "text": "Commente « ROOT », et je t'envoie la ressource en message privé.",
+   "say": "Commente « ROOT », et je t'envoie la ressource en message privé.",
+   "start": 53.54,
+   "end": 57.4
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 57.4,
+   "end": 60.83
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 60.83,
+   "end": 66.07
+  }
+ ]
+}
