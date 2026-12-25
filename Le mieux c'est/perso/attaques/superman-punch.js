@@ -13,6 +13,6 @@ export default {
     { t: .95, type: 'dust', n: 8, r: 1.6, dur: .4, p: [0, .2, 3] },
     { t: 1.4, type: 'dust', n: 10, r: 2, dur: .5, p: [0, .2, 11] },
   ],
-  sons: [[.35, 'swish', -14], [.6, 'swoosh_up', -10], [.82, 'kick', -3], [.83, 'hit', -6], [1.42, 'thud', -8]],
+  sons: [[.35, 'coup:souffle', -14], [.6, 'coup:souffle_long', -10], [.82, 'coup:poing_fort', -3], [.83, 'coup:poing', -6], [1.42, 'coup:chute', -8]],
   cam: [{ t: 0, d: 24, az: 1.05, h: 4.4, lh: 3.6, lf: 3, fov: 44 }, { t: 2.5, d: 25.5, az: 1.05, h: 4.6, lh: 2.6, lf: 6, fov: 46 }],
 };

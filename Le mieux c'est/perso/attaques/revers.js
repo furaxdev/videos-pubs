@@ -11,6 +11,6 @@ export default {
     { t: .68, type: 'shake', amp: .8, dur: .25 },
     { t: 1.15, type: 'dust', n: 10, r: 2, dur: .5, p: [-2, .2, 3.4] },
   ],
-  sons: [[.4, 'swoosh_up', -12], [.62, 'whoosh', -8], [.68, 'slam', -6], [.69, 'hit', -6], [1.15, 'thud', -8]],
+  sons: [[.4, 'coup:souffle_long', -12], [.62, 'coup:souffle_long', -8], [.68, 'coup:claque', -4], [.69, 'coup:poing', -6], [1.15, 'coup:chute', -8]],
   cam: [{ t: 0, d: 19.5, az: 1.05, h: 4.4, lh: 3.4, fov: 44 }, { t: 2.2, d: 21, az: 1.05, h: 4.4, lh: 2.6, lf: 3, fov: 46 }],
 };
