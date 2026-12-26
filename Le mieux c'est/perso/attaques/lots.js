@@ -4,4 +4,5 @@ export const LOTS = {
   2: ['gomu-gomu', 'gear-5', 'getsuga-tensho', 'extension-territoire', 'violet', 'black-flash', 'detroit-smash', 'souffle-foudre', 'ora-ora', 'serious-punch'],
   3: ['jab-direct', 'crochet', 'swing', 'revers', 'superman-punch', 'coude', 'retourne-pied', 'high-kick', 'cinq-cent-quarante', 'pied-face'],
   4: ['pied-marteau', 'genou-saute', 'drop-kick', 'suplex', 'ddt', 'powerbomb', 'chokeslam', 'stunner', 'spear', 'clothesline'],
+  5: ['prise-ours', 'croche-pied', 'tacle-glisse', 'plaquage-rugby', 'smash-volley', 'sparta-kick', 'mille-ans', 'omae-wa', 'falcon-punch', 'poing-normal'],
 };

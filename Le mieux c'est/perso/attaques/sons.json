@@ -32,5 +32,25 @@
   "url": "https://www.myinstants.com/media/sounds/serious-series-punch.mp3",
   "debut": 3.7,
   "fin": 7.75
+ },
+ "omae_seul": {
+  "url": "https://www.myinstants.com/media/sounds/hokuto-hyakuretsu-ken-omae-wa-mou-shindeiru-copia-mp3cut.mp3",
+  "debut": 0,
+  "fin": 2.3
+ },
+ "nani_seul": {
+  "url": "https://www.myinstants.com/media/sounds/hokuto-hyakuretsu-ken-omae-wa-mou-shindeiru-copia-mp3cut.mp3",
+  "debut": 2.2,
+  "fin": 3.6
+ },
+ "falcon": {
+  "url": "https://www.myinstants.com/media/sounds/falconpunch.swf.mp3",
+  "debut": 0,
+  "fin": 1.7
+ },
+ "sparta_seul": {
+  "url": "https://www.myinstants.com/media/sounds/thisissparta.swf.mp3",
+  "debut": 0,
+  "fin": 2.45
  }
 }
