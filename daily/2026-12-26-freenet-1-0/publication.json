@@ -1,0 +1,20 @@
+{
+ "titre": "Freenet 1.0 : un réseau pour remplacer le web, sans serveurs",
+ "description": "Freenet, réseau pair-à-pair fondé en 2001, sort sa version 1.0 (annonce du 25 décembre) : des applications qui tournent sans serveur, hébergées par les nœuds de ses utilisateurs. Selon le projet, plus de 180 applications existent déjà ; la 1.0 promet la compatibilité des applications publiées, mais l'auteur reconnaît que Freenet reste expérimental à bien des égards. Code en Rust, licence AGPL. Source : annonce officielle de Freenet. Commente FREENET et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#Freenet",
+  "#OpenSource",
+  "#Décentralisé",
+  "#Rust",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "FREENET",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=FREENET",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://freenet.org/about/news/freenet-1-0/",
+  "https://news.ycombinator.com/item?id=51052051",
+  "https://github.com/freenet/freenet-core"
+ ]
+}

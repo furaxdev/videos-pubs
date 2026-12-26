@@ -1,0 +1,26 @@
+{
+  "slug": "freenet-1-0",
+  "mot": "FREENET",
+  "titre": "Freenet 1.0 : un réseau pour remplacer le web, sans serveurs (version du 25/12/2026)",
+  "resume": "Freenet, réseau pair-à-pair fondé en 2001, publie sa version 1.0 le 25 décembre 2026 : des applications qui tournent sans serveur, hébergées par les nœuds de ses utilisateurs. Ce que dit l'annonce, ce que ça promet, et la limite que le projet reconnaît lui-même.",
+  "points": [
+    "Annonce de Freenet 1.0 par son fondateur Ian Clarke le 25/12/2026 : « a decentralized replacement for the World Wide Web », avec des applications temps réel sans serveurs (billet n°1 de Hacker News, plus de 900 points).",
+    "Chaque personne qui fait tourner un nœud apporte un peu de bande passante, de stockage et de calcul ; plus une application est utilisée, plus de pairs la servent, donc la capacité grandit avec la demande (selon le projet).",
+    "Le réseau tourne depuis un an ; l'annuaire Atlas liste plus de 180 applications (River, messagerie de groupe ; FreeChess ; FreePlace, canevas de pixels…) — chiffres du projet, non vérifiés de façon indépendante.",
+    "La 1.0 est un engagement de compatibilité ascendante pour les applications déjà déployées ; l'auteur écrit aussi que « in many respects Freenet is still experimental », avec des bugs encore inconnus.",
+    "Le code (freenet-core, version 1.0.0, Rust) est sous licence AGPL ; les applications construites dessus ne sont pas obligées de l'être. Essai : passerelle dans le navigateur ou son propre nœud (cargo install --path crates/core)."
+  ],
+  "sources": [
+    { "titre": "Freenet 1.0 — annonce officielle (Ian Clarke, 25/12/2026)", "url": "https://freenet.org/about/news/freenet-1-0/" },
+    { "titre": "Hacker News — Freenet 1.0 (920+ pts)", "url": "https://news.ycombinator.com/item?id=51052051" },
+    { "titre": "Dépôt freenet/freenet-core (README, LICENSE.md)", "url": "https://github.com/freenet/freenet-core" }
+  ],
+  "commandes": [
+    { "titre": "Installer le nœud depuis les sources (README de freenet-core, dépôt cloné)", "code": "cargo install --path crates/core\ncargo install --path crates/fdev" }
+  ],
+  "tags": ["Freenet", "décentralisé", "pair-à-pair", "open source", "Rust"],
+  "date": "2026-12-26",
+  "video": "freenet-1-0.mp4",
+  "note": "Faits tirés de l'annonce officielle ; licence, version et langage lus dans le dépôt cloné le 26/12. Aucune mesure indépendante du réseau.",
+  "thumb_at": 3.6
+}

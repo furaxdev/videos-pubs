@@ -370,5 +370,10 @@
   "title": "mistral",
   "hex": "",
   "colored": true
+ },
+ "freenet": {
+  "title": "freenet",
+  "hex": "",
+  "colored": true
  }
 }

@@ -1,0 +1,91 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 53.97,
+ "lines": [
+  {
+   "text": "Freenet, un réseau qui veut remplacer le web, vient de sortir en version 1.0.",
+   "say": "Freenet, un réseau qui veut remplacer le web, vient de sortir en version un point zéro.",
+   "start": 0.0,
+   "end": 5.11
+  },
+  {
+   "text": "Son fondateur l'a annoncée hier, et le billet dépasse 900 points sur Hacker News.",
+   "say": "Son fondateur l'a annoncée hier, et le billet dépasse neuf cents points sur Hacker News.",
+   "start": 5.11,
+   "end": 8.24
+  },
+  {
+   "text": "L'idée : des applications qui tournent sans aucun serveur.",
+   "say": "L'idée : des applications qui tournent sans aucun serveur.",
+   "start": 8.24,
+   "end": 12.14
+  },
+  {
+   "text": "Chaque personne qui lance un nœud prête un peu de bande passante, de stockage et de calcul.",
+   "say": "Chaque personne qui lance un nœud prête un peu de bande passante, de stockage et de calcul.",
+   "start": 12.14,
+   "end": 17.04
+  },
+  {
+   "text": "Et plus une application est utilisée, plus il y a de machines pour la servir.",
+   "say": "Et plus une application est utilisée, plus il y a de machines pour la servir.",
+   "start": 17.04,
+   "end": 20.52
+  },
+  {
+   "text": "Le réseau tourne depuis un an, et l'annuaire Atlas liste plus de 180 applications.",
+   "say": "Le réseau tourne depuis un an, et l'annuaire Atlas liste plus de cent quatre-vingts applications.",
+   "start": 20.52,
+   "end": 24.46
+  },
+  {
+   "text": "Par exemple River, une messagerie de groupe, ou FreeChess, pour jouer aux échecs.",
+   "say": "Par exemple River, une messagerie de groupe, ou FreeChess, pour jouer aux échecs.",
+   "start": 24.46,
+   "end": 28.57
+  },
+  {
+   "text": "La version 1.0 promet que les applications déjà publiées resteront compatibles.",
+   "say": "La version un point zéro promet que les applications déjà publiées resteront compatibles.",
+   "start": 28.57,
+   "end": 32.14
+  },
+  {
+   "text": "Mais le projet l'admet : à bien des égards, Freenet reste expérimental.",
+   "say": "Mais le projet l'admet : à bien des égards, Freenet reste expérimental.",
+   "start": 32.14,
+   "end": 35.67
+  },
+  {
+   "text": "Le code est en Rust, sous licence A G P L, et le projet existe depuis 2001.",
+   "say": "Le code est en Rust, sous licence A G P L, et le projet existe depuis deux mille un.",
+   "start": 35.67,
+   "end": 39.36
+  },
+  {
+   "text": "Pour l'essayer : une passerelle dans ton navigateur, ou ton propre nœud.",
+   "say": "Pour l'essayer : une passerelle dans ton navigateur, ou ton propre nœud.",
+   "start": 39.36,
+   "end": 43.78
+  },
+  {
+   "text": "Commente « FREENET », et je t'envoie la ressource en message privé.",
+   "say": "Commente « FREENET », et je t'envoie la ressource en message privé.",
+   "start": 43.78,
+   "end": 47.14
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 47.14,
+   "end": 49.73
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 49.73,
+   "end": 53.97
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+[
+["Freenet, un réseau qui veut remplacer le web, vient de sortir en version 1.0.", "Freenet, un réseau qui veut remplacer le web, vient de sortir en version un point zéro."],
+["Son fondateur l'a annoncée hier, et le billet dépasse 900 points sur Hacker News.", "Son fondateur l'a annoncée hier, et le billet dépasse neuf cents points sur Hacker News."],
+["L'idée : des applications qui tournent sans aucun serveur.", null],
+["Chaque personne qui lance un nœud prête un peu de bande passante, de stockage et de calcul.", null],
+["Et plus une application est utilisée, plus il y a de machines pour la servir.", null],
+["Le réseau tourne depuis un an, et l'annuaire Atlas liste plus de 180 applications.", "Le réseau tourne depuis un an, et l'annuaire Atlas liste plus de cent quatre-vingts applications."],
+["Par exemple River, une messagerie de groupe, ou FreeChess, pour jouer aux échecs.", null],
+["La version 1.0 promet que les applications déjà publiées resteront compatibles.", "La version un point zéro promet que les applications déjà publiées resteront compatibles."],
+["Mais le projet l'admet : à bien des égards, Freenet reste expérimental.", null],
+["Le code est en Rust, sous licence A G P L, et le projet existe depuis 2001.", "Le code est en Rust, sous licence A G P L, et le projet existe depuis deux mille un."],
+["Pour l'essayer : une passerelle dans ton navigateur, ou ton propre nœud.", null],
+["Commente « FREENET », et je t'envoie la ressource en message privé.", null],
+["Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.", "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours."],
+["Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.", null]
+]
