@@ -1,0 +1,91 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 59.34,
+ "lines": [
+  {
+   "text": "Epoch AI a mesuré combien de temps il faut pour qu'une IA de pointe tienne sur un ordinateur portable.",
+   "say": "Epoch I A a mesuré combien de temps il faut pour qu'une I A de pointe tienne sur un ordinateur portable.",
+   "start": 0,
+   "end": 4.79
+  },
+  {
+   "text": "L'étude date du 22 décembre, et elle dépasse déjà 900 points sur Hacker News.",
+   "say": "L'étude date du vingt-deux décembre, et elle dépasse déjà neuf cents points sur Hacker News.",
+   "start": 4.79,
+   "end": 8.88
+  },
+  {
+   "text": "Ils ont pris les modèles ouverts de moins de 40 milliards de paramètres, ceux qui tiennent sur un MacBook Pro de 48 Go.",
+   "say": "Ils ont pris les modèles ouverts de moins de quarante milliards de paramètres, ceux qui tiennent sur un MacBook Pro de quarante-huit gigas.",
+   "start": 8.88,
+   "end": 14.13
+  },
+  {
+   "text": "Selon eux, ces modèles rattrapent le niveau de pointe avec environ 11 mois de retard.",
+   "say": "Selon eux, ces modèles rattrapent le niveau de pointe avec environ onze mois de retard.",
+   "start": 14.13,
+   "end": 18.67
+  },
+  {
+   "text": "Mais l'écart grandit : 6 mois en janvier 2024, 16 mois aujourd'hui.",
+   "say": "Mais l'écart grandit : six mois en janvier deux mille vingt-quatre, seize mois aujourd'hui.",
+   "start": 18.67,
+   "end": 22.81
+  },
+  {
+   "text": "Sur les tests de code en terminal, le retard tombe à 6 mois.",
+   "say": "Sur les tests de code en terminal, le retard tombe à six mois.",
+   "start": 22.81,
+   "end": 25.8
+  },
+  {
+   "text": "Mais pour retenir des faits, c'est 28 mois, parce que ça dépend surtout de la taille du modèle.",
+   "say": "Mais pour retenir des faits, c'est vingt-huit mois, parce que ça dépend surtout de la taille du modèle.",
+   "start": 25.8,
+   "end": 29.41
+  },
+  {
+   "text": "Ils ont aussi testé un agent de code pendant une heure : les trois modèles ont réussi.",
+   "say": "Ils ont aussi testé un agent de code pendant une heure : les trois modèles ont réussi.",
+   "start": 29.41,
+   "end": 32.97
+  },
+  {
+   "text": "Le plus rapide sort 157 tokens par seconde, contre 75 en médiane pour Claude Fable 5.2 chez les fournisseurs.",
+   "say": "Le plus rapide sort cent cinquante-sept tokens par seconde, contre soixante-quinze en médiane pour Claude Fable 5.2 chez les fournisseurs.",
+   "start": 32.97,
+   "end": 39.49
+  },
+  {
+   "text": "Si la tendance continue, un modèle de portable pourrait égaler Claude Fable 5 vers mi-2027.",
+   "say": "Si la tendance continue, un modèle de portable pourrait égaler Claude Fable 5 vers mi deux mille vingt-sept.",
+   "start": 39.49,
+   "end": 44.45
+  },
+  {
+   "text": "Mais attention : une seule tâche testée, et peu de modèles record derrière la courbe.",
+   "say": "Mais attention : une seule tâche testée, et peu de modèles record derrière la courbe.",
+   "start": 44.45,
+   "end": 48.46
+  },
+  {
+   "text": "Commente « LAPTOP », et je t'envoie la ressource en message privé.",
+   "say": "Commente « LAPTOP », et je t'envoie la ressource en message privé.",
+   "start": 48.46,
+   "end": 51.48
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 51.48,
+   "end": 55.2
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 55.2,
+   "end": 59.34
+  }
+ ]
+}

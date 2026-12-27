@@ -1,0 +1,156 @@
+[
+ {
+  "i": 0,
+  "text": "Epoch AI a mesuré combien de temps il faut pour qu'une IA de pointe tienne sur un ordinateur portable.",
+  "start": 0.1,
+  "end": 4.389,
+  "speed": 1.22,
+  "window": [
+   0,
+   4.79
+  ]
+ },
+ {
+  "i": 1,
+  "text": "L'étude date du 22 décembre, et elle dépasse déjà 900 points sur Hacker News.",
+  "start": 4.89,
+  "end": 8.479,
+  "speed": 1.22,
+  "window": [
+   4.79,
+   8.88
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Ils ont pris les modèles ouverts de moins de 40 milliards de paramètres, ceux qui tiennent sur un MacBook Pro de 48 Go.",
+  "start": 8.98,
+  "end": 13.729,
+  "speed": 1.22,
+  "window": [
+   8.88,
+   14.13
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Selon eux, ces modèles rattrapent le niveau de pointe avec environ 11 mois de retard.",
+  "start": 14.23,
+  "end": 18.274,
+  "speed": 1.22,
+  "window": [
+   14.13,
+   18.67
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Mais l'écart grandit : 6 mois en janvier 2024, 16 mois aujourd'hui.",
+  "start": 18.77,
+  "end": 22.412,
+  "speed": 1.22,
+  "window": [
+   18.67,
+   22.81
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Sur les tests de code en terminal, le retard tombe à 6 mois.",
+  "start": 22.91,
+  "end": 25.398,
+  "speed": 1.22,
+  "window": [
+   22.81,
+   25.8
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Mais pour retenir des faits, c'est 28 mois, parce que ça dépend surtout de la taille du modèle.",
+  "start": 25.9,
+  "end": 29.013,
+  "speed": 1.22,
+  "window": [
+   25.8,
+   29.41
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Ils ont aussi testé un agent de code pendant une heure : les trois modèles ont réussi.",
+  "start": 29.51,
+  "end": 32.567,
+  "speed": 1.22,
+  "window": [
+   29.41,
+   32.97
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Le plus rapide sort 157 tokens par seconde, contre 75 en médiane pour Claude Fable 5.2 chez les fournisseurs.",
+  "start": 33.07,
+  "end": 39.087,
+  "speed": 1.22,
+  "window": [
+   32.97,
+   39.49
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Si la tendance continue, un modèle de portable pourrait égaler Claude Fable 5 vers mi-2027.",
+  "start": 39.59,
+  "end": 44.054,
+  "speed": 1.22,
+  "window": [
+   39.49,
+   44.45
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Mais attention : une seule tâche testée, et peu de modèles record derrière la courbe.",
+  "start": 44.55,
+  "end": 48.061,
+  "speed": 1.22,
+  "window": [
+   44.45,
+   48.46
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Commente « LAPTOP », et je t'envoie la ressource en message privé.",
+  "start": 48.56,
+  "end": 51.073,
+  "speed": 1.22,
+  "window": [
+   48.46,
+   51.48
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 51.58,
+  "end": 54.844,
+  "speed": 1.22,
+  "window": [
+   51.48,
+   55.2
+  ]
+ },
+ {
+  "i": 13,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 55.3,
+  "end": 58.639,
+  "speed": 1.22,
+  "window": [
+   55.2,
+   59.34
+  ]
+ }
+]

@@ -1,0 +1,22 @@
+{
+  "slug": "modeles-portable-epoch",
+  "mot": "LAPTOP",
+  "titre": "Modèles ouverts de portable : ~11 mois de retard sur la pointe (Epoch AI)",
+  "resume": "Une étude d'Epoch AI (22 décembre) mesure le retard des meilleurs modèles ouverts tenant sur un MacBook Pro 48 Go par rapport aux modèles de pointe : environ 11 mois en moyenne, mais un écart qui grandit, et très variable selon le type de test.",
+  "points": [
+    "Epoch AI (Avery Yen, 22/12/2026) : depuis janvier 2024, les meilleurs modèles ouverts de moins de 40 Md de paramètres (tenant sur un Mac 48 Go) égalent le niveau de pointe avec 11,2 mois de retard en moyenne (IC 90 % : 9,8–12,2).",
+    "L'écart n'est pas stable : 6,3 mois en janvier 2024, 16,2 mois en décembre 2026.",
+    "Selon le test : Terminal-Bench 4.1 6,4 mois ; FrontierCode 2.0 5,0 mois et CritPt v2 6,7 mois (bornes basses) ; SimpleQA Verified (faits) 28,5 mois, car le score suit surtout la taille du modèle.",
+    "Test pratique sur MacBook Pro 48 Go (M5 Pro) : un agent de code d'environ 1 h a été réussi par Muse Glimmer 1.5, Inkling 2 Mini et Qwen4 35B-A3B ; Qwen4 35B QAT sort 157 tokens/s, contre ~75 en médiane pour Claude Fable 5.2 chez les fournisseurs OpenRouter.",
+    "Projection d'Epoch : un modèle de portable pourrait égaler Claude Fable 5 vers mi-2027 (IC 90 % : mai–novembre 2027), si la tendance continue. Limites : une seule tâche testée, peu de modèles record derrière la courbe."
+  ],
+  "sources": [
+    { "titre": "Epoch AI — Frontier AI performance arrives in laptop-sized open models approximately 11 months later", "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap" },
+    { "titre": "Hacker News — discussion (930 pts)", "url": "https://news.ycombinator.com/item?id=51062875" }
+  ],
+  "tags": ["IA", "modèles ouverts", "MacBook", "Epoch AI", "local"],
+  "date": "2026-12-27",
+  "video": "modeles-portable-epoch.mp4",
+  "note": "Chiffres tirés de la page Epoch AI (données au 21/12/2026). Interprétation propre à Epoch ; une seule tâche de test.",
+  "thumb_at": 22
+}

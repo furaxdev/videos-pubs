@@ -1,0 +1,9 @@
+{
+ "titre": "Une IA de pointe sur ton portable dans ~11 mois ? (étude Epoch AI)",
+ "description": "Selon Epoch AI (étude du 22 décembre), les meilleurs modèles ouverts qui tiennent sur un MacBook Pro 48 Go rattrapent le niveau de pointe avec environ 11 mois de retard — mais l'écart grandit (6 mois en 2024, 16 aujourd'hui) et monte à 28 mois pour la mémoire des faits. Limites : une seule tâche testée, peu de modèles record. Source : epoch.ai. Commente LAPTOP et je t'envoie la ressource en DM.",
+ "hashtags": ["#IA", "#OpenSource", "#LLM", "#Tech", "#Shorts"],
+ "mot_cta": "LAPTOP",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=LAPTOP",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": ["https://epoch.ai/data-insights/laptop-open-models-eci-gap", "https://news.ycombinator.com/item?id=51062875"]
+}
