@@ -52,5 +52,26 @@
   "url": "https://www.myinstants.com/media/sounds/thisissparta.swf.mp3",
   "debut": 0,
   "fin": 2.45
+ },
+ "zawarudo": {
+  "url": "https://www.myinstants.com/media/sounds/za-warudo-toki-wo-tomare_WJVdsYt.mp3",
+  "debut": 0,
+  "fin": 3.3
+ },
+ "toki": {
+  "url": "https://www.myinstants.com/media/sounds/toki-wa-ugoki-dasu_cut.mp3",
+  "debut": 0,
+  "fin": 1.75
+ },
+ "fusrodah": {
+  "url": "https://www.myinstants.com/media/sounds/skyrim-fus-ro-dah-short.mp3",
+  "debut": 0,
+  "fin": 3.2
+ },
+ "bonk": {
+  "url": "https://www.myinstants.com/media/sounds/bonk-meme.mp3"
+ },
+ "yeet": {
+  "url": "https://www.myinstants.com/media/sounds/yeet_znS2yxt.mp3"
  }
 }

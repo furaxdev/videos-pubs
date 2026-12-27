@@ -37,3 +37,43 @@ export function trou(ctx, r = 3.2) {
   bord.rotation.x = fond.rotation.x = -Math.PI / 2; bord.position.y = .004; fond.position.y = .008; g.add(bord, fond);
   g.visible = false; ctx.sc.add(g); ctx.__trou = { g }; return ctx.__trou;
 }
+
+// ---------- objets tenus en main (pistolets, batte, poêle, chaise…) ----------
+// tenir(P, W, nom, cote) : accroche l'objet W ({ g, pts.grip }) à la main du perso. Repère de l'objet : +z = dans le prolongement du bras, +y = devant quand le bras pend.
+export function tenir(P, W, nom, cote = 'R') {
+  const k = '__' + nom; if (P[k]) return P[k]; if (typeof W === 'function') W = W();
+  const h = new THREE.Group(); h.position.set(0, -.68, 0); h.rotation.x = Math.PI / 2; (cote === 'R' ? P.armR : P.armL).add(h);
+  const sc = W.g.scale.x; if (W.pts && W.pts.grip) W.g.position.copy(W.pts.grip).multiplyScalar(-sc);
+  h.add(W.g); h.visible = false; h.W = W; P[k] = h; return h;
+}
+const bois = c => M(c, { metalness: 0, roughness: .7 });
+export function makeBatte() {          // batte de baseball (BONK)
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(.045, .022, .9, 16), bois('#c9935a')); m.rotation.x = Math.PI / 2; m.position.z = .4; m.castShadow = true; g.add(m);
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(.026, .026, .14, 12), M('#222', { metalness: 0, roughness: .8 })); t.rotation.x = Math.PI / 2; t.position.z = -.02; g.add(t);
+  return { g, pts: { grip: new THREE.Vector3(0, 0, 0) } };
+}
+export function makePoele() {          // poêle : manche + plat
+  const g = new THREE.Group(), noir = M('#2a2b2f', { metalness: .5, roughness: .4 });
+  const man = new THREE.Mesh(new THREE.BoxGeometry(.035, .025, .3), M('#3a2a1e', { metalness: 0, roughness: .7 })); man.position.z = .1; g.add(man);
+  const plat = new THREE.Mesh(new THREE.CylinderGeometry(.17, .15, .04, 28), noir); plat.position.z = .42; plat.castShadow = true; g.add(plat);
+  return { g, pts: { grip: new THREE.Vector3(0, 0, 0) } };
+}
+export function makeChaise() {         // chaise en bois tenue par le haut du dossier, les pieds vers l'avant
+  const g = new THREE.Group(), b = bois('#9a6a3a'), add = (w, h, d, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), b); o.position.set(x, y, z); o.castShadow = true; g.add(o); };
+  add(.42, .04, .3, 0, 0, .05);                                  // barre du dossier (dans la main)
+  add(.42, .42, .04, 0, -.02, .25); add(.42, .04, .42, 0, .2, .46);   // dossier, assise
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => add(.04, .45, .04, sx * .19, .42, .46 + sz * .18));
+  return { g, pts: { grip: new THREE.Vector3(0, 0, 0) } };
+}
+// Objet libre dans la scène (tong lancée, pistolet jeté, fléchette, grenade…) : ctx.__<nom>.g, à placer avec ctx.local().
+export function objet(ctx, nom, fab) { const k = '__' + nom; if (ctx[k]) return ctx[k]; const g = fab(); g.visible = false; ctx.sc.add(g); ctx[k] = { g }; return ctx[k]; }
+export function fabTong() {
+  const g = new THREE.Group(); const s = new THREE.Mesh(new THREE.BoxGeometry(.11, .025, .28), M('#ff5d8f', { metalness: 0, roughness: .6 })); s.castShadow = true; g.add(s);
+  const lan = new THREE.Mesh(new THREE.TorusGeometry(.05, .01, 6, 16, Math.PI), M('#ffffff', { metalness: 0, roughness: .6 })); lan.position.set(0, .01, .03); lan.rotation.x = -Math.PI / 2; g.add(lan); return g;
+}
+export function fabFlechette() {
+  const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, .16, 12), M('#2f5bff', { metalness: 0, roughness: .6 })); c.rotation.z = Math.PI / 2; g.add(c);
+  const v = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .03, 14), M('#ff7a1a', { metalness: 0, roughness: .5 })); v.rotation.z = Math.PI / 2; v.position.x = .09; g.add(v); return g;
+}
+export function fabGrenade() { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.SphereGeometry(.09, 16, 12), M('#3f5a2a', { metalness: .3, roughness: .5 })); b.castShadow = true; g.add(b); return g; }

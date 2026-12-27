@@ -69,7 +69,49 @@ def souffle_long(r): return souffle(r, .45)
 def pas(r):           # appui / pas au sol
     d = .2; return _piece(_bp(_bruit(r, d), 80, 900) * _env(d, .002, .025) + .25 * _sourd(r, d, 90, .03, .05), r)
 
-SONS = dict(poing=poing, poing_fort=poing_fort, pied=pied, claque=claque, craque=craque, chute=chute, slam=slam, souffle=souffle, souffle_long=souffle_long, pas=pas)
+def tir(r, lourd=1.0):   # coup de feu : claquement sec large bande + souffle grave + queue de pièce (pas de ton)
+    d = .7; t = _t(d)
+    crack = _hp(_bruit(r, d), 900) * _env(d, .0003, .006 * lourd)
+    corps = _bp(_bruit(r, d), 120, 1400) * _env(d, .001, .03 * lourd)
+    grave = .8 * _sourd(r, d, 75 / lourd ** .3, .07 * lourd, .2)
+    queue = _bp(_bruit(r, d), 300, 3000) * _env(d, .01, .16 * lourd) * .22
+    return _piece(1.6 * crack + 1.6 * corps * lourd + grave * lourd + queue, r, d=.18, mix=.35)
+def tir_lourd(r): return tir(r, 1.6)
+def tir_petit(r):        # petite arme automatique (Uzi) : plus sec, plus court
+    d = .35
+    return _piece(1.5 * _hp(_bruit(r, d), 1200) * _env(d, .0003, .004) + 1.2 * _bp(_bruit(r, d), 200, 2000) * _env(d, .001, .018), r, d=.1, mix=.25)
+def clic(r):             # gâchette à vide / culasse
+    d = .12; x = np.zeros(int(d * SR))
+    for t0, g in ((0, 1), (.035, .6)):
+        i = int(t0 * SR); n = int(.006 * SR); x[i:i + n] += r.standard_normal(n) * np.exp(-np.arange(n) / (n / 6)) * g
+    return _bp(x, 1500, 8000)
+def douille(r):          # douille qui tombe : petits « tink » métalliques (partiels inharmoniques, très courts)
+    d = .5; t = _t(d); x = np.zeros_like(t)
+    for t0, g in ((0, 1), (.12, .5), (.2, .25)):
+        tt = np.maximum(0, t - t0)
+        for f, a in ((4200, 1), (6900, .6), (9800, .35)): x += g * a * np.sin(2 * np.pi * f * r.uniform(.97, 1.03) * tt) * np.exp(-tt / .03) * (t >= t0)
+    return x
+def poele(r):            # coup de poêle : « BONG » métallique (partiels inharmoniques d'une plaque) + choc
+    d = 1.2; t = _t(d); x = np.zeros_like(t)
+    for f, a, tau in ((310, 1, .5), (742, .7, .35), (1215, .5, .25), (1890, .35, .18), (2730, .2, .12)):
+        x += a * np.sin(2 * np.pi * f * t + r.uniform(0, 6)) * np.exp(-t / tau)
+    return _piece(.7 * x + 1.2 * _bp(_bruit(r, d), 300, 4000) * _env(d, .0005, .01), r, mix=.2)
+def eau(r, d=.9):        # jet d'eau sous pression : bruit modulé qui gargouille
+    t = _t(d); mod = 1 + .5 * np.sin(2 * np.pi * 23 * t) * np.sin(2 * np.pi * 3.1 * t)
+    x = _bp(_bruit(r, d), 600, 6000) * mod * np.minimum(1, t / .04) * np.minimum(1, (d - t) / .1)
+    return x + .3 * _bp(_bruit(r, d), 150, 600) * mod
+def eclaboussure(r):
+    d = .5; return _piece(_bp(_bruit(r, d), 400, 7000) * _env(d, .002, .07), r, mix=.3)
+def nerf(r):             # « pfft » de pistolet Nerf (air comprimé) + petit pop
+    d = .3; return _bp(_bruit(r, d), 500, 4000) * _env(d, .002, .045) + .4 * _bp(_bruit(r, d), 150, 700) * _env(d, .001, .015)
+def ventouse(r):         # fléchette en mousse qui tape et colle
+    d = .25; return _piece(_bp(_bruit(r, d), 200, 1500) * _env(d, .001, .02) * .8, r)
+def bois(r):             # chaise en bois qui se brise : craquements + chocs
+    x = craque(r); n = len(x); y = np.zeros(int(.5 * SR)); y[:n] += x
+    p = poing_fort(r); y[:min(len(p), len(y))] += .7 * p[:len(y)]
+    return y
+
+SONS = dict(poing=poing, poing_fort=poing_fort, pied=pied, claque=claque, craque=craque, chute=chute, slam=slam, souffle=souffle, souffle_long=souffle_long, pas=pas, tir=tir, tir_lourd=tir_lourd, tir_petit=tir_petit, clic=clic, douille=douille, poele=poele, eau=eau, eclaboussure=eclaboussure, nerf=nerf, ventouse=ventouse, bois=bois)
 def gen(nom, graine=0):
     r = np.random.default_rng(abs(hash((nom, graine))) % (2 ** 32)); x = SONS[nom](r)
     return _norm(x[:int(len(x))] * np.concatenate([np.ones(max(0, len(x) - 400)), np.linspace(1, 0, min(400, len(x)))]))
