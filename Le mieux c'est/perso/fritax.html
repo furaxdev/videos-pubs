@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#dfe6ee}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="c" width="1080" height="1080"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { makeFritax } from './fritax.js';
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); R.shadowMap.enabled = true; R.setClearColor('#dfe6ee'); R.outputColorSpace = THREE.SRGBColorSpace;
+const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight('#ffffff', '#b8a990', 1.4)); const L = new THREE.DirectionalLight('#ffffff', 2); L.position.set(3, 6, 5); L.castShadow = true; sc.add(L);
+const sol = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: '#cbb48e' })); sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; sc.add(sol);
+const faces = ['neutral', 'grin', 'furious', 'shocked'];
+[[-1.4, .5, true], [-.45, .15, true], [.5, -.3, true], [1.45, Math.PI, false]].forEach(([x, ry, cap], i) => { const P = makeFritax({ capuche: cap }); P.g.position.x = x; P.g.rotation.y = ry; P.setFace(faces[i], 0); if (i === 2) { P.armR.rotation.x = -1.6; } sc.add(P.g); });
+const cam = new THREE.PerspectiveCamera(32, 1, .1, 100); cam.position.set(0, 1.5, 6.2); cam.lookAt(0, 1.05, 0);
+R.render(sc, cam); window.READY = true;
+</script></body></html>
