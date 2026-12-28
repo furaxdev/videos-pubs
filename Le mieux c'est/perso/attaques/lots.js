@@ -7,4 +7,5 @@ export const LOTS = {
   5: ['prise-ours', 'croche-pied', 'tacle-glisse', 'plaquage-rugby', 'smash-volley', 'sparta-kick', 'mille-ans', 'omae-wa', 'falcon-punch', 'poing-normal'],
   6: ['pichenette', 'za-warudo', 'fus-ro-dah', 'bonk', 'yeet', 'tong', 'chaise', 'poele', 'trois-cent-soixante', 'danse-victoire'],
   7: ['revolver', 'desert-eagle', 'double-pistolets', 'uzi', 'pistolet-couche', 'ak47', 'pistolet-eau', 'pistolet-laser', 'nerf', 'lance-grenades'],
+  8: ['john-cena'],
 };
