@@ -1,0 +1,22 @@
+{
+  "slug": "nvidia-euv",
+  "mot": "EUV",
+  "titre": "Nvidia et l'EUV : 6 à 9 % de la capacité mondiale de gravure en 2026 (Epoch AI)",
+  "resume": "Selon une estimation d'Epoch AI publiée le 22 décembre, les puces d'IA de Nvidia ont utilisé 6 à 9 % de la capacité mondiale de lithographie EUV en 2026, contre environ 1 % en 2023. La mémoire HBM explique l'essentiel de la hausse. Ce que dit l'étude, et ses limites.",
+  "points": [
+    "Epoch AI estime que les puces d'IA de Nvidia ont utilisé environ 6 à 9 % de la capacité mondiale de lithographie EUV en 2026 (fourchette 5,8–8,9 %), contre environ 1 % en 2023.",
+    "Les machines EUV, qui gravent les puces les plus fines avec de l'ultraviolet extrême, ne sont fabriquées que par une entreprise : ASML.",
+    "Environ 60 % de la hausse des expositions EUV entre 2023 et 2026 vient de la mémoire HBM empilée sur les puces, pas de la puce de calcul seule.",
+    "En 2026, la demande EUV liée à Nvidia a augmenté d'environ 72 %, contre environ 25 % pour la capacité mondiale. Projection d'Epoch : 6,3 à 11 % au premier semestre 2027.",
+    "Limites : c'est une estimation (rendements de fabrication non publiés, couches EUV supposées), limitée aux puces phares de Nvidia ; plus de la moitié du total 2026 dépend d'une projection des ventes 2027."
+  ],
+  "sources": [
+    { "titre": "Epoch AI — Nvidia's AI chips are taking up a growing share of the world's EUV chip-printing capacity", "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share" },
+    { "titre": "Hacker News — Nvidia's AI chips use 6–9% of world EUV capacity (≈ 390 pts)", "url": "https://news.ycombinator.com/item?id=51073598" }
+  ],
+  "tags": ["Nvidia", "EUV", "puces", "ASML", "IA"],
+  "date": "2026-12-28",
+  "video": "nvidia-euv.mp4",
+  "note": "Chiffres d'Epoch AI (estimations avec fourchettes d'incertitude), lus sur la page de l'étude le 28/12/2026.",
+  "thumb_at": 5
+}

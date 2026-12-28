@@ -1,0 +1,156 @@
+[
+ {
+  "i": 0,
+  "text": "Selon Epoch AI, les puces d'IA de Nvidia utilisent entre 6 et 9 % de la capacité mondiale de gravure EUV en 2026.",
+  "start": 0.1,
+  "end": 6.683,
+  "speed": 1.22,
+  "window": [
+   0,
+   7.08
+  ]
+ },
+ {
+  "i": 1,
+  "text": "L'étude est parue le 22 décembre, et elle dépasse 380 points sur Hacker News.",
+  "start": 7.18,
+  "end": 10.814,
+  "speed": 1.22,
+  "window": [
+   7.08,
+   11.21
+  ]
+ },
+ {
+  "i": 2,
+  "text": "L'EUV, c'est l'ultraviolet extrême : la lumière qui grave les puces les plus fines.",
+  "start": 11.31,
+  "end": 14.59,
+  "speed": 1.22,
+  "window": [
+   11.21,
+   14.99
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Et ces machines sont fabriquées par une seule entreprise : ASML.",
+  "start": 15.09,
+  "end": 18.062,
+  "speed": 1.22,
+  "window": [
+   14.99,
+   18.46
+  ]
+ },
+ {
+  "i": 4,
+  "text": "En 2023, la part de Nvidia était d'environ 1 %.",
+  "start": 18.56,
+  "end": 21.338,
+  "speed": 1.22,
+  "window": [
+   18.46,
+   21.74
+  ]
+ },
+ {
+  "i": 5,
+  "text": "En 2026, elle serait de 6 à 9 %.",
+  "start": 21.84,
+  "end": 24.122,
+  "speed": 1.22,
+  "window": [
+   21.74,
+   24.52
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Environ 60 % de cette hausse vient de la mémoire HBM, empilée sur les puces.",
+  "start": 24.62,
+  "end": 28.391,
+  "speed": 1.22,
+  "window": [
+   24.52,
+   28.79
+  ]
+ },
+ {
+  "i": 7,
+  "text": "La demande de Nvidia a grimpé d'environ 70 % en 2026, contre 25 % pour la capacité mondiale.",
+  "start": 28.89,
+  "end": 34.285,
+  "speed": 1.22,
+  "window": [
+   28.79,
+   34.69
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Epoch prévoit même entre 6 et 11 % au premier semestre 2027.",
+  "start": 34.79,
+  "end": 38.295,
+  "speed": 1.22,
+  "window": [
+   34.69,
+   38.7
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Plus cette part grandit, plus la production de puces d'IA dépend de la croissance de cette capacité, dit Epoch.",
+  "start": 38.8,
+  "end": 42.808,
+  "speed": 1.22,
+  "window": [
+   38.7,
+   43.21
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Mais c'est une estimation : seules les puces phares de Nvidia sont comptées.",
+  "start": 43.31,
+  "end": 47.573,
+  "speed": 1.22,
+  "window": [
+   43.21,
+   47.97
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Commente « EUV », et je t'envoie la ressource en message privé.",
+  "start": 48.07,
+  "end": 51.497,
+  "speed": 1.22,
+  "window": [
+   47.97,
+   51.9
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 52.0,
+  "end": 54.354,
+  "speed": 1.22,
+  "window": [
+   51.9,
+   54.75
+  ]
+ },
+ {
+  "i": 13,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 54.85,
+  "end": 58.098,
+  "speed": 1.22,
+  "window": [
+   54.75,
+   58.5
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+{
+ "titre": "Nvidia : 6 à 9 % de la capacité mondiale de gravure EUV",
+ "description": "Selon une estimation d'Epoch AI publiée le 22 décembre, les puces d'IA de Nvidia ont utilisé 6 à 9 % de la capacité mondiale de lithographie EUV en 2026, contre environ 1 % en 2023. La mémoire HBM explique environ 60 % de la hausse. Limites : c'est une estimation (rendements non publiés) et seules les puces phares de Nvidia sont comptées. Source : Epoch AI. Commente EUV et je t'envoie la ressource en DM.",
+ "hashtags": ["#Nvidia", "#IA", "#Puces", "#Tech", "#ASML", "#Shorts"],
+ "mot_cta": "EUV",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=EUV",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": ["https://epoch.ai/data-insights/nvidia-euv-capacity-share", "https://news.ycombinator.com/item?id=51073598"]
+}

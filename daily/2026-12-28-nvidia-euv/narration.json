@@ -1,0 +1,91 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 58.5,
+ "lines": [
+  {
+   "text": "Selon Epoch AI, les puces d'IA de Nvidia utilisent entre 6 et 9 % de la capacité mondiale de gravure EUV en 2026.",
+   "say": "Selon Epoch A I, les puces d'I A de Nvidia utilisent entre six et neuf pour cent de la capacité mondiale de gravure E U V en deux mille vingt-six.",
+   "start": 0,
+   "end": 7.08
+  },
+  {
+   "text": "L'étude est parue le 22 décembre, et elle dépasse 380 points sur Hacker News.",
+   "say": "L'étude est parue le vingt-deux décembre, et elle dépasse trois cent quatre-vingts points sur Hacker News.",
+   "start": 7.08,
+   "end": 11.21
+  },
+  {
+   "text": "L'EUV, c'est l'ultraviolet extrême : la lumière qui grave les puces les plus fines.",
+   "say": "L'E U V, c'est l'ultraviolet extrême : la lumière qui grave les puces les plus fines.",
+   "start": 11.21,
+   "end": 14.99
+  },
+  {
+   "text": "Et ces machines sont fabriquées par une seule entreprise : ASML.",
+   "say": "Et ces machines sont fabriquées par une seule entreprise : A S M L.",
+   "start": 14.99,
+   "end": 18.46
+  },
+  {
+   "text": "En 2023, la part de Nvidia était d'environ 1 %.",
+   "say": "En deux mille vingt-trois, la part de Nvidia était d'environ un pour cent.",
+   "start": 18.46,
+   "end": 21.74
+  },
+  {
+   "text": "En 2026, elle serait de 6 à 9 %.",
+   "say": "En deux mille vingt-six, elle serait de six à neuf pour cent.",
+   "start": 21.74,
+   "end": 24.52
+  },
+  {
+   "text": "Environ 60 % de cette hausse vient de la mémoire HBM, empilée sur les puces.",
+   "say": "Environ soixante pour cent de cette hausse vient de la mémoire H B M, empilée sur les puces.",
+   "start": 24.52,
+   "end": 28.79
+  },
+  {
+   "text": "La demande de Nvidia a grimpé d'environ 70 % en 2026, contre 25 % pour la capacité mondiale.",
+   "say": "La demande de Nvidia a grimpé d'environ soixante-dix pour cent en deux mille vingt-six, contre vingt-cinq pour cent pour la capacité mondiale.",
+   "start": 28.79,
+   "end": 34.69
+  },
+  {
+   "text": "Epoch prévoit même entre 6 et 11 % au premier semestre 2027.",
+   "say": "Epoch prévoit même entre six et onze pour cent au premier semestre deux mille vingt-sept.",
+   "start": 34.69,
+   "end": 38.7
+  },
+  {
+   "text": "Plus cette part grandit, plus la production de puces d'IA dépend de la croissance de cette capacité, dit Epoch.",
+   "say": "Plus cette part grandit, plus la production de puces d'I A dépend de la croissance de cette capacité, dit Epoch.",
+   "start": 38.7,
+   "end": 43.21
+  },
+  {
+   "text": "Mais c'est une estimation : seules les puces phares de Nvidia sont comptées.",
+   "say": "Mais c'est une estimation : seules les puces phares de Nvidia sont comptées.",
+   "start": 43.21,
+   "end": 47.97
+  },
+  {
+   "text": "Commente « EUV », et je t'envoie la ressource en message privé.",
+   "say": "Commente « E U V », et je t'envoie la ressource en message privé.",
+   "start": 47.97,
+   "end": 51.9
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 51.9,
+   "end": 54.75
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 54.75,
+   "end": 58.5
+  }
+ ]
+}
