@@ -7,6 +7,15 @@ Mots anglais : dans `say`, écrire {en:GitHub} → clip anglais de la bibliothè
 narration.json = {"lines":[{"text":"…","start":s,"end":s}], "duration":D, "voice":"<reference_id>"}
 sortie : voix.wav (timeline complète, −16 LUFS) + timing.json (début/fin parlés de chaque ligne, vérifiés par transcription)."""
 import json,subprocess,sys,os,re
+
+def tts(raw, body):
+    """Fish Audio : essaie le modèle demandé (FISH_MODEL, s1 par défaut) ; si le crédit est épuisé (HTTP 402) ou en cas d'erreur,
+    bascule sur le modèle gratuit s2.1-pro-free (mêmes voix / reference_id). Crédit Fish épuisé depuis le 29/12."""
+    for m in dict.fromkeys([os.environ.get("FISH_MODEL", "s1"), "s2.1-pro-free"]):
+        r = subprocess.run(["curl","-sS","-f","-o",raw,"-X","POST","https://api.fish.audio/v1/tts","-H","Content-Type: application/json","-H","Authorization: Bearer proxy-injected","-H","model: "+m,"-d",body])
+        if r.returncode == 0: return
+        print(f"Fish : modèle {m} refusé, essai suivant…")
+    raise SystemExit("Fish Audio : aucun modèle n'a répondu (voix de secours : identite/voix/gen_secours.py)")
 cfg=json.load(open(sys.argv[1]));out=sys.argv[2];os.makedirs(out,exist_ok=True)
 BASE=float(cfg.get("speed",1.12));MAXV=1.35
 def sh(*a):subprocess.run(a,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -27,7 +36,7 @@ for i,l in enumerate(cfg["lines"]):
             pieces.append(lib);continue
         txt=((l["emo"]+" ") if l.get("emo") else "")+sg.strip();raw=f"{out}/l{i}_{j}.mp3";w=f"{out}/l{i}_{j}.wav"
         body=json.dumps({"text":txt,"reference_id":cfg["voice"],"format":"mp3","latency":"normal"})
-        if not (os.environ.get("REUSE") and os.path.exists(raw)): subprocess.run(["curl","-sS","-f","-o",raw,"-X","POST","https://api.fish.audio/v1/tts","-H","Content-Type: application/json","-H","Authorization: Bearer proxy-injected","-H","model: "+os.environ.get("FISH_MODEL","s1"),"-d",body],check=True)
+        if not (os.environ.get("REUSE") and os.path.exists(raw)): tts(raw, body)
         sh("ffmpeg","-y","-i",raw,"-af","silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse","-ar","44100","-ac","1",w);pieces.append(w)
     if len(pieces)==1:sh("ffmpeg","-y","-i",pieces[0],"-ar","44100","-ac","1",trim)
     else:sh("ffmpeg","-y",*sum((["-i",x] for x in pieces),[]),"-filter_complex",f"concat=n={len(pieces)}:v=0:a=1",trim)
