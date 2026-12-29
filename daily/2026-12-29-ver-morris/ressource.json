@@ -1,0 +1,23 @@
+{
+  "slug": "ver-morris-code-original",
+  "mot": "BANDE",
+  "titre": "Le code original du ver Morris retrouvé, 38 ans après (1988)",
+  "resume": "Le chercheur Sebastian Garcia a retrouvé et analysé les sauvegardes d'origine du ver Morris, le premier ver d'Internet. Ce qu'il y a dans l'archive, comment elle a été retrouvée, ce que la simulation suggère — et les limites.",
+  "points": [
+    "Jusqu'ici, la seule version connue du ver Morris était une décompilation gardée sur le serveur FTP du CERIAS (Purdue), censurée et incomplète ; toutes les autres copies en dérivent.",
+    "Sebastian Garcia (Stratosphere Lab) a contacté plus de 30 personnes liées à l'analyse de 1988 : aucune n'avait le code complet. Une organisation non nommée détenait deux bandes magnétiques et en a partagé une copie.",
+    "L'archive compte environ 300 fichiers, dont six versions du ver (15 octobre – 2 novembre 1988), des fichiers jamais vus hors de l'enquête et six binaires cachés dans des données masquées par XOR.",
+    "Les sauvegardes chiffrées de 1988 avaient été cassées à Cornell ; le mot de passe, révélé au procès de janvier 1990, était « simple ».",
+    "Limites : l'organisation détentrice n'est pas nommée, et la simulation de 60 000 machines (le réseau s'effondre même sans la règle du 1 sur 7 ; selon l'auteur, le ver faisait trop, trop lentement) est calée sur l'événement connu, sans validation indépendante."
+  ],
+  "sources": [
+    { "titre": "Stratosphere Lab — Hunting for the Worm (Sebastian Garcia, 28/12/2026)", "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm" },
+    { "titre": "Internet Archive — Morris Worm Source Code", "url": "https://archive.org/details/morris_worm_source_code_release" },
+    { "titre": "Hacker News — The recovery of the Morris Worm's original source code (178 pts)", "url": "https://news.ycombinator.com/item?id=51095312" }
+  ],
+  "tags": ["histoire", "ver Morris", "1988", "Unix", "cybersécurité"],
+  "date": "2026-12-29",
+  "video": "ver-morris.mp4",
+  "note": "Faits tirés du billet de Sebastian Garcia et de la page Internet Archive, lus le 29/12/2026. Aucun code n'est reproduit.",
+  "thumb_at": 5
+}

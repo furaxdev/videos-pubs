@@ -370,5 +370,9 @@
   "title": "mistral",
   "hex": "",
   "colored": true
+ },
+ "internetarchive": {
+  "title": "Internet Archive",
+  "hex": "666666"
  }
 }

@@ -1,0 +1,97 @@
+{
+ "voice": "secours-chatterbox",
+ "speed": 1.2,
+ "duration": 75.1,
+ "lines": [
+  {
+   "text": "Le code original du ver Morris, le premier ver d'Internet, vient d'être retrouvé après 38 ans.",
+   "say": "Le code original du ver Morris, le premier ver d'Internet, vient d'être retrouvé après trente-huit ans.",
+   "start": 0,
+   "end": 5.09
+  },
+  {
+   "text": "Le chercheur Sebastian Garcia l'a présenté au congrès 40 C3, et l'article dépasse 170 points sur Hacker News.",
+   "say": "Le chercheur Sebastian Garcia l'a présenté au congrès 40 C 3, et l'article dépasse cent soixante-dix points sur Hacker News.",
+   "start": 5.09,
+   "end": 10.81
+  },
+  {
+   "text": "Jusqu'ici, on n'avait qu'une version décompilée, gardée à l'université Purdue, et toutes les copies en venaient.",
+   "say": "Jusqu'ici, on n'avait qu'une version décompilée, gardée à l'université Purdue, et toutes les copies en venaient.",
+   "start": 10.81,
+   "end": 16.1
+  },
+  {
+   "text": "Elle était incomplète : des fonctions vidées, et les mots de passe supprimés.",
+   "say": "Elle était incomplète : des fonctions vidées, et les mots de passe supprimés.",
+   "start": 16.1,
+   "end": 20.84
+  },
+  {
+   "text": "Il a écrit à plus de 30 personnes liées à l'affaire de 1988, mais aucune n'avait le code complet.",
+   "say": "Il a écrit à plus de trente personnes liées à l'affaire de mille neuf cent quatre-vingt-huit, mais aucune n'avait le code complet.",
+   "start": 20.84,
+   "end": 26.22
+  },
+  {
+   "text": "Finalement, une organisation dont le nom n'est pas public détenait deux bandes magnétiques, et en a partagé une copie.",
+   "say": "Finalement, une organisation dont le nom n'est pas public détenait deux bandes magnétiques, et en a partagé une copie.",
+   "start": 26.22,
+   "end": 31.37
+  },
+  {
+   "text": "L'archive fait environ 300 fichiers, dont six versions du ver, datées du 15 octobre au 2 novembre 1988.",
+   "say": "L'archive fait environ trois cents fichiers, dont six versions du ver, datées du quinze octobre au deux novembre mille neuf cent quatre-vingt-huit.",
+   "start": 31.37,
+   "end": 37.66
+  },
+  {
+   "text": "Il y a aussi des fichiers jamais vus hors de l'enquête, et six binaires cachés dans des données masquées.",
+   "say": "Il y a aussi des fichiers jamais vus hors de l'enquête, et six binaires cachés dans des données masquées.",
+   "start": 37.66,
+   "end": 41.86
+  },
+  {
+   "text": "Des sauvegardes chiffrées avaient été cassées en 1988 à Cornell, et le mot de passe, révélé au procès, était « simple ».",
+   "say": "Des sauvegardes chiffrées avaient été cassées en mille neuf cent quatre-vingt-huit à Cornell, et le mot de passe, révélé au procès, était « simple ».",
+   "start": 41.86,
+   "end": 48.48
+  },
+  {
+   "text": "Dans une simulation de 60 000 machines, le réseau s'effondre même sans la fameuse règle du un sur sept.",
+   "say": "Dans une simulation de soixante mille machines, le réseau s'effondre même sans la fameuse règle du un sur sept.",
+   "start": 48.48,
+   "end": 54.24
+  },
+  {
+   "text": "Selon l'auteur, le vrai problème : le ver en faisait trop, et trop lentement.",
+   "say": "Selon l'auteur, le vrai problème : le ver en faisait trop, et trop lentement.",
+   "start": 54.24,
+   "end": 58.89
+  },
+  {
+   "text": "Mais l'organisation n'est pas nommée, et la simulation est calée sur l'événement connu, sans validation indépendante.",
+   "say": "Mais l'organisation n'est pas nommée, et la simulation est calée sur l'événement connu, sans validation indépendante.",
+   "start": 58.89,
+   "end": 63.57
+  },
+  {
+   "text": "Commente « BANDE », et je t'envoie la ressource en message privé.",
+   "say": "Commente « BANDE », et je t'envoie la ressource en message privé.",
+   "start": 63.57,
+   "end": 66.89
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 66.89,
+   "end": 70.04
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 70.04,
+   "end": 75.1
+  }
+ ]
+}

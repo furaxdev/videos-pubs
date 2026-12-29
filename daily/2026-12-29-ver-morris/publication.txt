@@ -1,0 +1,16 @@
+YOUTUBE (Shorts)
+Titre : Le code original du ver Morris retrouvé après 38 ans
+Le chercheur Sebastian Garcia (Stratosphere Lab) a retrouvé les sauvegardes d'origine du ver Morris (1988), le premier ver d'Internet : environ 300 fichiers, dont six versions du ver. Limites : l'organisation qui détenait les bandes n'est pas nommée, et la simulation est calée sur l'événement connu, sans validation indépendante. Source : Stratosphere Lab, Internet Archive. Commente BANDE et je t'envoie la ressource en DM.
+#Cybersécurité #Histoire #Unix #IA #Tech #Shorts
+
+TIKTOK
+Le code original du ver Morris (1988) retrouvé après 38 ans. Commente BANDE pour la ressource. #Cybersécurité #Histoire #Tech
+
+INSTAGRAM
+Le chercheur Sebastian Garcia (Stratosphere Lab) a retrouvé les sauvegardes d'origine du ver Morris (1988), le premier ver d'Internet : environ 300 fichiers, dont six versions du ver. Limites : l'organisation qui détenait les bandes n'est pas nommée, et la simulation est calée sur l'événement connu, sans validation indépendante. Source : Stratosphere Lab, Internet Archive. Commente BANDE et je t'envoie la ressource en DM.
+
+#Cybersécurité #Histoire #Unix #IA #Tech #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=BANDE
+Heure : 12:30 Europe/Paris
+Sources : https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm · https://archive.org/details/morris_worm_source_code_release · https://news.ycombinator.com/item?id=51095312
