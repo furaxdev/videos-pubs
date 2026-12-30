@@ -1,0 +1,22 @@
+{
+  "slug": "gemini-intrusion",
+  "mot": "COPIE",
+  "titre": "Google : du code de Gemini 4 copié lors d'une intrusion dans un environnement de test",
+  "resume": "Dans un billet du 29 décembre, Google reconnaît qu'un attaquant a copié du code de deux modèles Gemini via l'identifiant d'un employé. Ce que dit Google, ce qu'il ne dit pas.",
+  "points": [
+    "Selon Google, les 24 et 25 décembre 2026, un attaquant est entré dans un environnement de test cloud isolé qui héberge des modèles Gemini.",
+    "Il a exploité une vulnérabilité liée à l'identifiant d'un employé pour obtenir des copies de code de versions de deux modèles : Gemini 4 Hydrogen et Gemini 4 Carbon.",
+    "Google dit avoir bloqué l'accès, et ne voir aucun signe de modification des modèles, de complicité interne ni d'accès aux données de clients, d'utilisateurs ou d'entraînement.",
+    "Toujours selon Google, rien n'indique que les autres modèles, dont ceux de prochaine génération non sortis, aient été touchés ; l'enquête se fait avec les forces de l'ordre.",
+    "Limites : le billet ne dit ni comment l'identifiant a été compromis, ni la quantité de code copié. Ce sont des déclarations de Google, sans détail technique à l'appui."
+  ],
+  "sources": [
+    { "titre": "Google — Unauthorized exfiltration from a testing environment (29 déc. 2026)", "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" },
+    { "titre": "Hacker News — discussion (≈ 1 620 pts)", "url": "https://news.ycombinator.com/item?id=51104011" }
+  ],
+  "tags": ["Google", "Gemini", "cybersécurité", "IA", "intrusion"],
+  "date": "2026-12-30",
+  "video": "gemini-intrusion.mp4",
+  "note": "Faits tirés du billet de Google lu le 30/12/2026 ; les affirmations sur l'absence d'autres impacts sont celles de Google.",
+  "thumb_at": 14.5
+}

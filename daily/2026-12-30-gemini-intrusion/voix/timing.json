@@ -1,0 +1,156 @@
+[
+ {
+  "i": 0,
+  "text": "Google reconnaît qu'un pirate a copié du code de deux modèles Gemini.",
+  "start": 0.1,
+  "end": 2.896,
+  "speed": 1.22,
+  "window": [
+   0,
+   3.3
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Le billet date du 29 décembre, et il dépasse 1 600 points sur Hacker News.",
+  "start": 3.4,
+  "end": 6.828,
+  "speed": 1.22,
+  "window": [
+   3.3,
+   7.23
+  ]
+ },
+ {
+  "i": 2,
+  "text": "L'intrusion a eu lieu les 24 et 25 décembre, dans un environnement de test isolé.",
+  "start": 7.33,
+  "end": 11.058,
+  "speed": 1.22,
+  "window": [
+   7.23,
+   11.46
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Les modèles concernés : Gemini 4 Hydrogen et Gemini 4 Carbon.",
+  "start": 11.56,
+  "end": 15.079,
+  "speed": 1.22,
+  "window": [
+   11.46,
+   15.48
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Selon Google, le pirate a exploité une faille liée à l'identifiant d'un employé.",
+  "start": 15.58,
+  "end": 19.027,
+  "speed": 1.22,
+  "window": [
+   15.48,
+   19.43
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Google dit avoir bloqué son accès.",
+  "start": 19.53,
+  "end": 21.068,
+  "speed": 1.22,
+  "window": [
+   19.43,
+   21.47
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Toujours selon Google : aucune trace de modification des modèles, de complicité interne, ni d'accès aux données de clients ou d'entraînement.",
+  "start": 21.57,
+  "end": 27.238,
+  "speed": 1.22,
+  "window": [
+   21.47,
+   27.64
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Les modèles de prochaine génération, pas encore sortis, n'auraient pas été touchés, dit Google.",
+  "start": 27.74,
+  "end": 31.451,
+  "speed": 1.22,
+  "window": [
+   27.64,
+   31.85
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Google travaille avec les forces de l'ordre pour identifier le pirate.",
+  "start": 31.95,
+  "end": 34.56,
+  "speed": 1.22,
+  "window": [
+   31.85,
+   34.96
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Google dit aussi voir d'autres tentatives de copier des modèles d'IA, chez lui et chez d'autres.",
+  "start": 35.06,
+  "end": 38.888,
+  "speed": 1.22,
+  "window": [
+   34.96,
+   39.29
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Limites : le billet ne dit ni comment l'identifiant a été compromis, ni combien de code a été copié.",
+  "start": 39.39,
+  "end": 43.757,
+  "speed": 1.22,
+  "window": [
+   39.29,
+   44.16
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Commente « COPIE », et je t'envoie la ressource en message privé.",
+  "start": 44.26,
+  "end": 46.877,
+  "speed": 1.22,
+  "window": [
+   44.16,
+   47.28
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 47.38,
+  "end": 50.228,
+  "speed": 1.22,
+  "window": [
+   47.28,
+   50.63
+  ]
+ },
+ {
+  "i": 13,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 50.73,
+  "end": 54.603,
+  "speed": 1.22,
+  "window": [
+   50.63,
+   55.0
+  ]
+ }
+]

@@ -1,0 +1,91 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 55.0,
+ "lines": [
+  {
+   "text": "Google reconnaît qu'un pirate a copié du code de deux modèles Gemini.",
+   "say": "Google reconnaît qu'un pirate a copié du code de deux modèles Gemini.",
+   "start": 0,
+   "end": 3.3
+  },
+  {
+   "text": "Le billet date du 29 décembre, et il dépasse 1 600 points sur Hacker News.",
+   "say": "Le billet date du vingt-neuf décembre, et il dépasse mille six cents points sur Hacker News.",
+   "start": 3.3,
+   "end": 7.23
+  },
+  {
+   "text": "L'intrusion a eu lieu les 24 et 25 décembre, dans un environnement de test isolé.",
+   "say": "L'intrusion a eu lieu les vingt-quatre et vingt-cinq décembre, dans un environnement de test isolé.",
+   "start": 7.23,
+   "end": 11.46
+  },
+  {
+   "text": "Les modèles concernés : Gemini 4 Hydrogen et Gemini 4 Carbon.",
+   "say": "Les modèles concernés : Gemini quatre Hydrogen, et Gemini quatre Carbon.",
+   "start": 11.46,
+   "end": 15.48
+  },
+  {
+   "text": "Selon Google, le pirate a exploité une faille liée à l'identifiant d'un employé.",
+   "say": "Selon Google, le pirate a exploité une faille liée à l'identifiant d'un employé.",
+   "start": 15.48,
+   "end": 19.43
+  },
+  {
+   "text": "Google dit avoir bloqué son accès.",
+   "say": "Google dit avoir bloqué son accès.",
+   "start": 19.43,
+   "end": 21.47
+  },
+  {
+   "text": "Toujours selon Google : aucune trace de modification des modèles, de complicité interne, ni d'accès aux données de clients ou d'entraînement.",
+   "say": "Toujours selon Google : aucune trace de modification des modèles, de complicité interne, ni d'accès aux données de clients ou d'entraînement.",
+   "start": 21.47,
+   "end": 27.64
+  },
+  {
+   "text": "Les modèles de prochaine génération, pas encore sortis, n'auraient pas été touchés, dit Google.",
+   "say": "Les modèles de prochaine génération, pas encore sortis, n'auraient pas été touchés, dit Google.",
+   "start": 27.64,
+   "end": 31.85
+  },
+  {
+   "text": "Google travaille avec les forces de l'ordre pour identifier le pirate.",
+   "say": "Google travaille avec les forces de l'ordre pour identifier le pirate.",
+   "start": 31.85,
+   "end": 34.96
+  },
+  {
+   "text": "Google dit aussi voir d'autres tentatives de copier des modèles d'IA, chez lui et chez d'autres.",
+   "say": "Google dit aussi voir d'autres tentatives de copier des modèles d'I A, chez lui et chez d'autres.",
+   "start": 34.96,
+   "end": 39.29
+  },
+  {
+   "text": "Limites : le billet ne dit ni comment l'identifiant a été compromis, ni combien de code a été copié.",
+   "say": "Limites : le billet ne dit ni comment l'identifiant a été compromis, ni combien de code a été copié.",
+   "start": 39.29,
+   "end": 44.16
+  },
+  {
+   "text": "Commente « COPIE », et je t'envoie la ressource en message privé.",
+   "say": "Commente « COPIE », et je t'envoie la ressource en message privé.",
+   "start": 44.16,
+   "end": 47.28
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 47.28,
+   "end": 50.63
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 50.63,
+   "end": 55.0
+  }
+ ]
+}

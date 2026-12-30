@@ -1,0 +1,9 @@
+{
+ "titre": "Google : du code de Gemini 4 copié lors d'une intrusion",
+ "description": "Selon un billet de Google du 29 décembre, un attaquant a copié du code de Gemini 4 Hydrogen et Gemini 4 Carbon dans un environnement de test, les 24 et 25 décembre, grâce à l'identifiant d'un employé. Google dit avoir bloqué l'accès et ne voir aucune atteinte aux données de clients ni aux autres modèles. Limites : on ne sait ni comment l'identifiant a été compromis, ni quelle quantité de code a été copiée. Source : blog Google. Commente COPIE et je t'envoie la ressource en DM.",
+ "hashtags": ["#Google", "#Gemini", "#IA", "#Cybersécurité", "#Tech", "#Shorts"],
+ "mot_cta": "COPIE",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=COPIE",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": ["https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/", "https://news.ycombinator.com/item?id=51104011"]
+}
