@@ -35,3 +35,5 @@
 - logo git : simple-icons (CC0)
 - logo paypal : simple-icons (CC0)
 - logo mistral : https://commons.wikimedia.org/wiki/Special:FilePath/Mistral_AI_logo_(2025–).svg
+- image ladybird : Logo Ladybird Browser Initiative (favicon ladybird.org)
+- image ladybird : Logo Ladybird Browser Initiative (ladybird.org)

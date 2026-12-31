@@ -1,0 +1,34 @@
+{
+  "slug": "ladybird-windows",
+  "mot": "LADYBIRD",
+  "titre": "Ladybird, le navigateur indépendant, arrive en alpha sur Windows",
+  "resume": "Le 30 décembre, le projet Ladybird a publié une alpha pour Windows (version 2026.53.0) : même moteur que sur macOS et Linux, mais plus jeune, donc avec des bugs en plus et aucune promesse de sécurité.",
+  "points": [
+    "Le 30 décembre 2026, le projet Ladybird annonce une alpha pour Windows, à partir de la version 2026.53.0, à télécharger sur son site.",
+    "C'est une version native de Windows, avec le même moteur que sur macOS et Linux.",
+    "Selon le projet, les pages sont dessinées avec Direct3D, la vidéo est décodée sur le processeur graphique et le contenu web tourne dans un bac à sable.",
+    "Pour l'instant, la version ne concerne que les PC x64 ; le navigateur peut télécharger et installer lui-même les nouvelles versions.",
+    "Limites : c'est la plus jeune des trois versions (bugs en plus), et le projet ne promet rien sur la sécurité en alpha. On peut signaler un site cassé depuis le navigateur et choisir d'envoyer ou non un rapport de plantage."
+  ],
+  "sources": [
+    {
+      "titre": "Ladybird — « Ladybird is now available for Windows » (30 déc. 2026, Andreas Kling)",
+      "url": "https://ladybird.org/posts/windows-alpha/"
+    },
+    {
+      "titre": "Hacker News — discussion (≈ 1 050 pts)",
+      "url": "https://news.ycombinator.com/item?id=51120999"
+    }
+  ],
+  "tags": [
+    "Ladybird",
+    "navigateur",
+    "Windows",
+    "open source",
+    "alpha"
+  ],
+  "date": "2026-12-31",
+  "video": "ladybird-windows.mp4",
+  "note": "Faits tirés du billet de Ladybird lu le 31/12/2026 ; points Hacker News relevés le même jour.",
+  "thumb_at": 2.2
+}

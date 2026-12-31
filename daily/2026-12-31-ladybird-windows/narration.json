@@ -1,0 +1,85 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 50.5,
+ "lines": [
+  {
+   "text": "Le navigateur Ladybird arrive enfin sur Windows.",
+   "say": "Le navigateur Ladybird arrive enfin sur Windows.",
+   "start": 0,
+   "end": 2.98
+  },
+  {
+   "text": "Le billet date du 30 décembre, et il dépasse 1 000 points sur Hacker News.",
+   "say": "Le billet date du trente décembre, et il dépasse mille points sur Hacker News.",
+   "start": 2.98,
+   "end": 6.63
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 6.63,
+   "end": 9.74
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 9.74,
+   "end": 14.03
+  },
+  {
+   "text": "C'est une alpha, à partir de la version 2026.53.0.",
+   "say": "C'est une alpha, à partir de la version deux mille vingt-six, point cinquante-trois, point zéro.",
+   "start": 14.03,
+   "end": 18.15
+  },
+  {
+   "text": "C'est une version native de Windows, avec le même moteur que sur macOS et Linux.",
+   "say": "C'est une version native de Windows, avec le même moteur que sur macOS et Linux.",
+   "start": 18.15,
+   "end": 22.11
+  },
+  {
+   "text": "Selon le projet, les pages sont dessinées avec Direct3D, la vidéo est décodée par la carte graphique, et le contenu web tourne dans un bac à sable.",
+   "say": "Selon le projet, les pages sont dessinées avec Direct3D, la vidéo est décodée par la carte graphique, et le contenu web tourne dans un bac à sable.",
+   "start": 22.11,
+   "end": 28.73
+  },
+  {
+   "text": "L'équipe comptait la sortir bien plus tard, mais beaucoup de gens la réclamaient.",
+   "say": "L'équipe comptait la sortir bien plus tard, mais beaucoup de gens la réclamaient.",
+   "start": 28.73,
+   "end": 32.2
+  },
+  {
+   "text": "Limite : pour l'instant, seulement les PC x64.",
+   "say": "Limite : pour l'instant, seulement les P C x soixante-quatre.",
+   "start": 32.2,
+   "end": 35.79
+  },
+  {
+   "text": "C'est la plus jeune des trois versions : attends-toi à des bugs absents de macOS et Linux.",
+   "say": "C'est la plus jeune des trois versions : attends-toi à des bugs absents de macOS et Linux.",
+   "start": 35.79,
+   "end": 39.88
+  },
+  {
+   "text": "Et en alpha, le projet ne promet rien sur la sécurité.",
+   "say": "Et en alpha, le projet ne promet rien sur la sécurité.",
+   "start": 39.88,
+   "end": 42.59
+  },
+  {
+   "text": "Tu peux signaler un site cassé depuis le navigateur, et choisir d'envoyer ou non un rapport de plantage.",
+   "say": "Tu peux signaler un site cassé depuis le navigateur, et choisir d'envoyer ou non un rapport de plantage.",
+   "start": 42.59,
+   "end": 47.22
+  },
+  {
+   "text": "Commente « LADYBIRD », et je t'envoie la ressource en message privé.",
+   "say": "Commente « LADYBIRD », et je t'envoie la ressource en message privé.",
+   "start": 47.22,
+   "end": 50.5
+  }
+ ]
+}
