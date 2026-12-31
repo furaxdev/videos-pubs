@@ -42,9 +42,9 @@ const OM = [ombre()];
 // pose debout + Macarena (16 temps) — directions des pattes avant dans le repère du chat (x = sa gauche, y = haut, z = devant)
 const V = (x, y, z) => new THREE.Vector3(x, y, z).normalize(), BAS = V(0, -1, .15), DEV = V(0, 0, 1);
 const MOVES = [ // [droite, gauche] pour chaque temps
-  [DEV, BAS], [DEV, DEV], [DEV, DEV], [DEV, DEV], [V(1, .35, .5), DEV], [V(1, .35, .5), V(-1, .35, .5)], [V(.2, 1, -.4), V(-1, .35, .5)], [V(.2, 1, -.4), V(-.2, 1, -.4)],
-  [V(.7, -.6, .4), V(-.2, 1, -.4)], [V(.7, -.6, .4), V(-.7, -.6, .4)], [V(-.4, -.6, -.7), V(-.7, -.6, .4)], [V(-.4, -.6, -.7), V(.4, -.6, -.7)],
-  [V(-.4, -.6, -.7), V(.4, -.6, -.7)], [V(-.4, -.6, -.7), V(.4, -.6, -.7)], [V(-.4, -.6, -.7), V(.4, -.6, -.7)], [BAS, BAS]];
+  [DEV, BAS], [DEV, DEV], [DEV, DEV], [DEV, DEV], [V(.8, .35, .9), DEV], [V(.8, .35, .9), V(-.8, .35, .9)], [V(-.15, 1, -.25), V(-.8, .35, .9)], [V(-.15, 1, -.25), V(.15, 1, -.25)],
+  [V(.55, -.55, .75), V(.15, 1, -.25)], [V(.55, -.55, .75), V(-.55, -.55, .75)], [V(-.6, -.6, -.5), V(-.55, -.55, .75)], [V(-.6, -.6, -.5), V(.6, -.6, -.5)],
+  [V(-.6, -.6, -.5), V(.6, -.6, -.5)], [V(-.6, -.6, -.5), V(.6, -.6, -.5)], [V(-.6, -.6, -.5), V(.6, -.6, -.5)], [BAS, BAS]];
 const PAUME = [0, 0, Math.PI, Math.PI];                    // temps 3–4 : paumes vers le haut
 const toCorps = v => new THREE.Vector3(v.x, -v.z, v.y);  // repère « debout » → repère du corps (corps tourné de −90° en x)
 const D0 = new THREE.Vector3(0, -1, 0), q = new THREE.Quaternion(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), ez = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
@@ -55,6 +55,8 @@ function danse(c, beat, x, z, o = {}) {
   const dip = lead ? Math.exp(-f * 7) : 0;                                      // rebond : les genoux plient sur chaque temps
   const sc = c.g.scale.x;
   c.corps.rotation.set(-Math.PI / 2, 0, 0); c.corps.position.y = .52 - .05 * dip;
+  // épaules sorties du corps : sur les côtés et devant le ventre (sinon les mains traversent le torse)
+  if (!c.__ep) { c.__ep = 1; const souris = !!c.oreilles, ex = souris ? .33 : .27; [0, 1].forEach(j => { const p = c.pattes[j]; p.position.set(Math.sign(p.position.x) * ex, souris ? -.26 : -.21, .22); }); }
   // jambes : un peu pliées sur le temps, petit pas de côté alterné
   const pasG = lead ? Math.sin(b * Math.PI) * .12 : 0;
   c.pattes[2].quaternion.setFromUnitVectors(D0, toCorps(V(.05 + pasG * .5, -1, .12 * dip))); c.pattes[3].quaternion.setFromUnitVectors(D0, toCorps(V(-.05 + pasG * .5, -1, .12 * dip)));
