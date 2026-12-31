@@ -26,7 +26,9 @@ def rd(p):
 v=rd('voix/voix.wav');n=int(D*SR);v=np.pad(v,(0,max(0,n-len(v))))[:n]
 e=np.convolve(np.abs(v),np.ones(2205)/2205,'same');e=np.convolve(np.minimum(1,e/.03),np.ones(5292)/5292,'same');tt=np.arange(n)/SR
 # « Allo Doudou » (mp3 acheté par Furax, hors dépôt) : boucle de 4 mesures sur « Allô doudou, allô doudou… » (146,45 s, 158,96 BPM)
-st=rd('voix/allo-doudou-achete.wav');T0=146.45;L4=16*60/158.96;nl=int(L4*SR);x=int(.012*SR);a0=int(T0*SR);bou=st[a0:a0+nl+x].copy();bou[:x]*=np.linspace(0,1,x);bou[-x:]*=np.linspace(1,0,x)
+import os
+ACHETE=os.path.exists('voix/allo-doudou-achete.wav')
+st=rd('voix/allo-doudou-achete.wav') if ACHETE else np.zeros(int(200*44100));T0=146.45;L4=16*60/158.96;nl=int(L4*SR);x=int(.012*SR);a0=int(T0*SR);bou=st[a0:a0+nl+x].copy();bou[:x]*=np.linspace(0,1,x);bou[-x:]*=np.linspace(1,0,x)
 mus=np.zeros(n+nl*2)
 for s0,s1 in SEC:
     q=np.zeros(int((s1-s0+L4*2)*SR)+x);k=0
@@ -42,5 +44,6 @@ fx=bruitages()
 def sortie(mix,nom):
     mix=np.tanh(mix*.95);w=wave.open('voix/mix.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mix*32767).astype(np.int16).tobytes());w.close()
     subprocess.run(['ffmpeg','-loglevel','error','-y','-i','video-muette.mp4','-i','voix/mix.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=9','-c:v','copy','-c:a','aac','-b:a','192k','-ar','44100','-shortest',nom],check=True);print('OK',nom)
-sortie(v*1.15+mus+fx,'allo-doudou.mp4')
+if ACHETE: sortie(v*1.15+mus+fx,'allo-doudou.mp4')
+else: print('mp3 « Allô Doudou » absent (voix/allo-doudou-achete.wav) : seule la version sans musique est faite')
 sortie(v*1.15+fx,'allo-doudou-sans-musique.mp4')          # pour poser le vrai son officiel dans TikTok
