@@ -18,15 +18,17 @@ const mkChat = (o, sc) => { const c = makeChat(o); c.g.scale.setScalar(sc); S.ad
   const som = new THREE.Group(); const brim = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .025, 24), M('#f2c14e')); const crown = new THREE.Mesh(new THREE.ConeGeometry(.15, .22, 16), M('#f2c14e')); crown.position.y = .12;
   const band = new THREE.Mesh(new THREE.CylinderGeometry(.11, .13, .04, 16), M('#ff3b6b')); band.position.y = .04; som.add(brim, crown, band); som.position.set(0, .34, .05); som.rotation.x = -.12; c.tete.add(som); c.som = som; return c; };
 const CHAT = mkChat({ pelage: '#f7f3ec', ventre: '#ffffff', rayures: '#f7f3ec' }, 3.2);
-// taches calico : orange et noir sur le corps et la tête (pas sur le visage)
-{ const T = (p, c, w, h, d, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c)); o.position.set(x, y, z); p.add(o); };
-  T(CHAT.corps, '#e8892e', .22, .3, .36, -.11, .06, -.08); T(CHAT.corps, '#1f1f24', .2, .26, .26, .12, .08, .16); T(CHAT.corps, '#e8892e', .2, .12, .2, .12, .14, -.2);
-  T(CHAT.tete, '#e8892e', .24, .14, .3, -.12, .25, .0); T(CHAT.tete, '#1f1f24', .2, .14, .26, .13, .25, -.02); T(CHAT.tete, '#e8892e', .3, .3, .06, .06, .12, -.15);
-  // visibles de face : tête (derrière le visage transparent), oreilles, ventre, pattes
-  T(CHAT.tete, '#e8892e', .2, .2, .02, -.12, .2, .232); T(CHAT.tete, '#1f1f24', .16, .17, .02, .14, .22, .232); T(CHAT.tete, '#e8892e', .1, .1, .02, .17, .02, .232);
-  T(CHAT.corps, '#e8892e', .18, .03, .22, -.12, -.172, .1); T(CHAT.corps, '#1f1f24', .16, .03, .2, .13, -.172, -.12); T(CHAT.corps, '#e8892e', .12, .03, .12, .14, -.172, .15);
-  [[0, '#e8892e'], [3, '#1f1f24']].forEach(([i, c]) => T(CHAT.pattes[i], c, .115, .14, .115, 0, -.08, 0));
-  T(CHAT.queue, '#1f1f24', .09, .09, .12, 0, .06, -.2); }
+// pelage calico : texture blanche avec de vraies taches arrondies et irrégulières (orange + noir), différente sur chaque partie
+function calicoTex(seed) {
+  let r = seed * 9301 + 49297; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d'); g.fillStyle = '#f7f3ec'; g.fillRect(0, 0, 256, 256);
+  const tache = (col, n) => { const cx = rnd() * 256, cy = rnd() * 256, R = 40 + rnd() * 55; g.fillStyle = col;
+    for (let k = 0; k < n; k++) { const a = rnd() * 6.28, d = rnd() * R * .8; g.beginPath(); g.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, R * (.25 + rnd() * .35), 0, 7); g.fill(); } };
+  tache('#e8892e', 14); tache('#1f1f24', 11); if (rnd() > .4) tache('#e8892e', 9); if (rnd() > .6) tache('#1f1f24', 7);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+{ let n = 0; const blanc = new THREE.Color('#f7f3ec');
+  CHAT.g.traverse(o => { if (o.isMesh && o.material && o.material.color && !o.material.map && o.material.color.equals(blanc)) o.material = new THREE.MeshLambertMaterial({ map: calicoTex(7 + 13 * n++) }); }); }
 CHAT.som.visible = false;
 const K1 = { g: { visible: false } }, K2 = { g: { visible: false } };
 const ombre = (c) => { const o = new THREE.Mesh(new THREE.CircleGeometry(.6, 20), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .22 })); o.rotation.x = -Math.PI / 2; o.position.y = .01; S.add(o); return o; };
