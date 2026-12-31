@@ -2,9 +2,10 @@
 <script type="importmap">{"imports":{"three":"../short4/node_modules/three/build/three.module.js","three/addons/":"../short4/node_modules/three/examples/jsm/"}}</script></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
 <script type="module">
-// « Mon chat quand La Cucaracha passe » — un chat calico, debout sur fond rouge, fait la Macarena sur La Cucaracha. Mode faible détail (LDM) : 3D en 540×960, sans ombres ni anticrénelage, agrandie ; textes nets en 1080×1920.
+// « Mon chat quand La Cucaracha passe » — un chat calico et une souris, debout sur fond rouge, font la Macarena sur La Cucaracha. Mode faible détail (LDM) : 3D en 540×960, sans ombres ni anticrénelage, agrandie ; textes nets en 1080×1920.
 import * as THREE from 'three';
 import { makeChat } from '../perso/chat.js';
+import { makeSouris } from '../perso/souris.js';
 const TEMPS = { bpm: 132, T0: 1.0, beats: 48 }, B = 60 / TEMPS.bpm, DUR = TEMPS.T0 + TEMPS.beats * B + 1.6; window.DURATION = DUR;
 const W = 540, H = 960, gl = document.createElement('canvas'); gl.width = W; gl.height = H;
 const R = new THREE.WebGLRenderer({ canvas: gl, antialias: false, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.setSize(W, H, false); R.outputColorSpace = THREE.SRGBColorSpace; R.shadowMap.enabled = false;
@@ -16,7 +17,7 @@ const solR = new THREE.Mesh(new THREE.CircleGeometry(30, 48), new THREE.MeshBasi
 // les chats : un grand debout + deux chatons qui le rejoignent au 2e tour
 const mkChat = (o, sc) => { const c = makeChat(o); c.g.scale.setScalar(sc); S.add(c.g);
   const som = new THREE.Group(); const brim = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .025, 24), M('#f2c14e')); const crown = new THREE.Mesh(new THREE.ConeGeometry(.15, .22, 16), M('#f2c14e')); crown.position.y = .12;
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(.11, .13, .04, 16), M('#ff3b6b')); band.position.y = .04; som.add(brim, crown, band); som.position.set(0, .34, .05); som.rotation.x = -.12; c.tete.add(som); c.som = som; return c; };
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(.11, .13, .04, 16), M('#ff3b6b')); band.position.y = .04; som.add(brim, crown, band); som.visible = false; c.som = som; return c; };
 const CHAT = mkChat({ pelage: '#f7f3ec', ventre: '#ffffff', rayures: '#f7f3ec' }, 3.2);
 // pelage calico : texture blanche avec de vraies taches arrondies et irrégulières (orange + noir), différente sur chaque partie
 function calicoTex(seed) {
@@ -32,6 +33,11 @@ function calicoTex(seed) {
 CHAT.som.visible = false;
 const K1 = { g: { visible: false } }, K2 = { g: { visible: false } };
 const ombre = (c) => { const o = new THREE.Mesh(new THREE.CircleGeometry(.6, 20), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .22 })); o.rotation.x = -Math.PI / 2; o.position.y = .01; S.add(o); return o; };
+// une foule de petites souris en demi-cercle derrière et à côté du chat
+const GRIS = ['#b9b4ad', '#a8a29a', '#c9c3ba', '#8f8a84', '#d8d2c8', '#9e968c'];
+const SOURIS = []; { let n = 0; [[2.4, 9, -1.95, 1.95], [3.3, 13, -2.0, 2.0], [4.2, 17, -2.05, 2.05], [5.1, 21, -2.1, 2.1]].forEach(([r, k, a0, a1], row) => {
+  for (let j = 0; j < k; j++) { const a = a0 + (a1 - a0) * j / (k - 1), m = makeSouris({ pelage: GRIS[(n * 5) % 6] }); const sc = .95 + ((n * 37) % 10) / 40; m.g.scale.setScalar(sc); S.add(m.g);
+    SOURIS.push({ m, x: Math.sin(a) * r + .0, z: -Math.cos(a) * r * .8 - .2, sc, ry: -a * .35, d: ((n * 13) % 7) * .02 }); n++; } }); }
 const OM = [ombre()];
 // pose debout + Macarena (16 temps) — directions des pattes avant dans le repère du chat (x = sa gauche, y = haut, z = devant)
 const V = (x, y, z) => new THREE.Vector3(x, y, z).normalize(), BAS = V(0, -1, .15), DEV = V(0, 0, 1);
@@ -42,18 +48,36 @@ const MOVES = [ // [droite, gauche] pour chaque temps
 const PAUME = [0, 0, Math.PI, Math.PI];                    // temps 3–4 : paumes vers le haut
 const toCorps = v => new THREE.Vector3(v.x, -v.z, v.y);  // repère « debout » → repère du corps (corps tourné de −90° en x)
 const D0 = new THREE.Vector3(0, -1, 0), q = new THREE.Quaternion(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), ez = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
-function debout(c, beat, x, z, ry0, face) {
-  const b = Math.max(0, beat), i = Math.floor(b), f = b - i, m = i % 16, cyc = Math.floor(i / 16), k = ez(Math.min(1, f / .35));
-  c.corps.rotation.set(-Math.PI / 2, 0, 0); c.corps.position.y = .52;
-  c.tete.rotation.set(Math.PI / 2 - .1, 0, 0); c.pattes[2].quaternion.setFromUnitVectors(D0, toCorps(V(.05, -1, 0))); c.pattes[3].quaternion.setFromUnitVectors(D0, toCorps(V(-.05, -1, 0)));
+const back = k => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * (k - 1) ** 3 + c1 * (k - 1) ** 2; };
+function danse(c, beat, x, z, o = {}) {
+  const b = Math.max(0, beat), i = Math.floor(b), f = b - i, m = i % 16, lead = beat >= 0;
+  const k = lead ? Math.min(1, back(Math.min(1, f / .32))) : 0;                 // mouvement de bras avec petit dépassement
+  const dip = lead ? Math.exp(-f * 7) : 0;                                      // rebond : les genoux plient sur chaque temps
+  const sc = c.g.scale.x;
+  c.corps.rotation.set(-Math.PI / 2, 0, 0); c.corps.position.y = .52 - .05 * dip;
+  // jambes : un peu pliées sur le temps, petit pas de côté alterné
+  const pasG = lead ? Math.sin(b * Math.PI) * .12 : 0;
+  c.pattes[2].quaternion.setFromUnitVectors(D0, toCorps(V(.05 + pasG * .5, -1, .12 * dip))); c.pattes[3].quaternion.setFromUnitVectors(D0, toCorps(V(-.05 + pasG * .5, -1, .12 * dip)));
+  // bras : Macarena
   const prev = MOVES[(m + 15) % 16], cur = MOVES[m];
-  [0, 1].forEach(j => { qa.setFromUnitVectors(D0, toCorps(prev[j])); qb.setFromUnitVectors(D0, toCorps(cur[j])); c.pattes[j].quaternion.slerpQuaternions(qa, qb, beat < 0 ? 0 : k); c.pattes[j].rotateY(m >= 2 && m < 4 ? (PAUME[m] || 0) : 0); });
-  if (beat < 0) [0, 1].forEach(j => c.pattes[j].quaternion.setFromUnitVectors(D0, toCorps(BAS)));
-  const hanche = m >= 12 && m < 15 ? Math.sin((b - 12) * Math.PI) * .18 : 0, saut = m === 15 ? Math.sin(Math.PI * f) * .35 : 0;
-  const tours = cyc + (m === 15 ? ez(f) : 0);
-  c.g.position.set(x, saut * c.g.scale.x / 3.2, z); c.g.rotation.set(0, ry0 + tours * Math.PI / 2 * (beat < 0 ? 0 : 1), hanche);
-  c.queue.rotation.set(.3, Math.sin(b * Math.PI) * .5, 0); c.queue2.rotation.x = .3 * Math.sin(b * 2);
-  c.tete.rotation.z = Math.sin(b * Math.PI) * .1; c.setFace(face, 0);
+  [0, 1].forEach(j => { qa.setFromUnitVectors(D0, toCorps(lead ? prev[j] : BAS)); qb.setFromUnitVectors(D0, toCorps(lead ? cur[j] : BAS)); c.pattes[j].quaternion.copy(qa).slerp(qb, k);
+    if (m >= 2 && m < 4 && lead) c.pattes[j].rotateY(Math.PI * Math.min(1, f * 3)); });
+  if (!lead) [0, 1].forEach(j => c.pattes[j].quaternion.setFromUnitVectors(D0, toCorps(V(j ? .25 : -.25, -1, .2))));
+  // buste : penche vers le bras qui bouge, roule des hanches sur 12-14, saut + tour complet sur 15
+  const cote = m % 2 ? -1 : 1, penche = lead && m < 12 ? cote * .09 * Math.sin(Math.min(1, f / .4) * Math.PI / 2) * (1 - f * .5) : 0;
+  const hanche = lead && m >= 12 && m < 15 ? Math.sin((b - 12) * Math.PI * 2) * .22 : 0;
+  let saut = 0, tour = 0, ecrase = 1;
+  if (lead && m === 15) { saut = Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (f - .15) / .7)))) * .55; tour = ez(Math.min(1, Math.max(0, (f - .15) / .7))) * Math.PI * 2; ecrase = f < .15 ? 1 - .12 * (f / .15) : f > .85 ? 1 - .12 * ((f - .85) / .15) : 1 + .08 * saut; }
+  if (lead && m === 0 && f < .12) ecrase = .9 + f / .12 * .1;
+  c.g.position.set(x, saut * sc / 3.2 * 1.4, z); c.g.rotation.set(0, (o.ry || 0) + tour * (o.sens || 1), hanche + penche);
+  c.g.scale.set(sc / Math.sqrt(ecrase) * 0 + o.sc / Math.sqrt(ecrase), o.sc * ecrase, o.sc / Math.sqrt(ecrase));
+  // tête : hoche sur chaque temps, s'incline de côté
+  c.tete.rotation.set(Math.PI / 2 - .1 + .14 * dip, Math.sin(b * Math.PI * .5) * .15, Math.sin(b * Math.PI) * .12);
+  // queue
+  if (c.queue2) { c.queue.rotation.set(.3, Math.sin(b * Math.PI) * .7, 0); c.queue2.rotation.x = .3 * Math.sin(b * 2); }
+  else if (Array.isArray(c.queue)) c.queue.forEach((q, n) => q.rotation.set(.15, Math.sin(b * Math.PI + n * .6) * .35, 0));
+  if (c.oreilles) c.oreilles.forEach((e, n) => e.rotation.z = (n ? -1 : 1) * .15 * dip);
+  c.setFace(o.face, o.bouche || 0);
 }
 // textes (2D, pleine taille)
 const C2 = document.getElementById('c').getContext('2d');
@@ -63,20 +87,21 @@ function bandeau(txt, sous, col, y, a) { if (a <= 0) return; C2.save(); C2.globa
 function gros(txt, col, y, k) { C2.save(); const s = 1 + .25 * Math.max(0, 1 - k * 5); C2.translate(540, y); C2.scale(s, s); C2.font = '900 96px Inter, Arial, sans-serif'; C2.textAlign = 'center'; C2.lineWidth = 16; C2.strokeStyle = '#111'; C2.strokeText(txt, 0, 0); C2.fillStyle = col; C2.fillText(txt, 0, 0); C2.restore(); }
 // caméra : un plan toutes les ≈ 2 s
 const cam = new THREE.PerspectiveCamera(40, W / H, .05, 100);
-const PLANS = [[0, 10, .0, 2.4, 1.6, 46], [2.0, 8, .4, 2.0, 1.8, 42], [4.2, 11, -.5, 1.6, 1.5, 48], [6.2, 7.5, .0, 2.8, 2.0, 38], [8.0, 12, .6, 3.0, 1.4, 50],
-  [10.2, 9, -.35, 2.2, 1.6, 46], [12.4, 8, -.6, 1.7, 1.8, 42], [14.6, 11, .4, 3.4, 1.5, 48], [16.8, 7.5, 0, 2.4, 2.0, 38], [19.0, 12, -.45, 2.6, 1.4, 50], [21.4, 9, .2, 2.0, 1.7, 46]];
+const PLANS = [[0, 12, .0, 3.0, 1.5, 48], [2.0, 9.5, .35, 2.2, 1.7, 44], [4.2, 14, -.45, 4.5, 1.2, 50], [6.2, 9, -.15, 2.6, 1.9, 42], [8.0, 11, .55, 2.0, 1.5, 48],
+  [10.2, 15, .1, 6, 1.0, 50], [12.4, 9.5, -.6, 1.7, 1.6, 44], [14.6, 12, .45, 4, 1.4, 50], [16.8, 9.5, .1, 2.4, 1.9, 42], [19.0, 15, -.4, 5, 1.2, 50], [21.4, 11, .15, 2.4, 1.6, 46]];
 function camera(t, ry) { let p = PLANS[0]; for (const q of PLANS) if (t >= q[0]) p = q; const u = t - p[0], az = p[2] + u * .05 + ry, d = p[1] - u * .25;
-  cam.fov = p[5]; cam.position.set(Math.sin(az) * d, p[3], Math.cos(az) * d); cam.lookAt(0, p[4], 0); cam.updateProjectionMatrix(); }
+  cam.fov = p[5]; cam.position.set(Math.sin(az) * d, p[3], Math.cos(az) * d); cam.lookAt(0, p[4], -.6); cam.updateProjectionMatrix(); }
 window.renderFrame = t => {
-  const beat = (t - TEMPS.T0) / B, fin = beat >= TEMPS.beats;
-  debout(CHAT, Math.min(beat, TEMPS.beats - .01), 0, 0, 0, fin ? 'rire' : beat < 0 ? 'content' : (Math.floor(beat) % 16 === 15 ? 'rire' : 'content'));
-  CHAT.som.visible = true; CHAT.som.scale.setScalar(t < .25 ? .3 + 2.8 * t : 1);
-  OM[0].position.set(0, .01, 0); OM[0].scale.setScalar(1.6);
-  camera(t, CHAT.g.rotation.y); R.render(S, cam);
+  const beat = (t - TEMPS.T0) / B, fin = beat >= TEMPS.beats, bt = Math.min(beat, TEMPS.beats - .01), m = Math.floor(Math.max(0, beat)) % 16, f = beat - Math.floor(beat);
+  const chante = beat >= 0 && !fin ? Math.max(0, Math.sin(f * Math.PI)) * .5 : 0;
+  danse(CHAT, bt, 0, .6, { sc: 3.2, face: fin ? 'amour' : m === 15 ? 'rire' : 'content', bouche: chante });
+  SOURIS.forEach((o, n) => danse(o.m, beat - o.d, o.x, o.z, { sc: o.sc, ry: o.ry, sens: n % 2 ? -1 : 1, face: m === 15 ? 'sonne' : 'normal', bouche: chante }));
+  OM[0].position.set(0, .01, 0); OM[0].scale.setScalar(1.6 * (1 - .3 * Math.min(1, CHAT.g.position.y)));
+  camera(t, 0); R.render(S, cam);
   C2.imageSmoothingEnabled = true; C2.drawImage(gl, 0, 0, 1080, 1920);
   bandeau('MON CHAT QUAND', 'LA CUCARACHA PASSE', '#16181d', 150, Math.min(1, t / .25));
-  if (!fin && beat >= 0) { const m = Math.floor(beat) % 16; if (m === 15) gros('¡AY!', '#ffd21f', 1280, beat - Math.floor(beat)); }
-  if (fin) gros('¡OLÉ!', '#ffd21f', 1250, beat - TEMPS.beats);
+  if (!fin && beat >= 0 && m === 15) gros('¡AY!', '#ffd21f', 1320, f);
+  if (fin) gros('¡OLÉ!', '#ffd21f', 1320, beat - TEMPS.beats);
 };
 window.READY = true;
 </script></body></html>
