@@ -1,0 +1,79 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 53.4,
+ "lines": [
+  {
+   "text": "River-1-Base, un modèle ouvert de 2 660 milliards de paramètres, vient de sortir.",
+   "say": "River un Base, un modèle ouvert de deux mille six cent soixante milliards de paramètres, vient de sortir.",
+   "start": 0,
+   "end": 4.99
+  },
+  {
+   "text": "Il date du 31 décembre et dépasse 700 points sur Hacker News.",
+   "say": "Il date du trente et un décembre et dépasse sept cents points sur Hacker News.",
+   "start": 4.99,
+   "end": 8.38
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 8.38,
+   "end": 11.46
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 11.46,
+   "end": 15.55
+  },
+  {
+   "text": "River AI dit l'avoir entraîné à quatre personnes, en 60 jours environ.",
+   "say": "River A I dit l'avoir entraîné à quatre personnes, en soixante jours environ.",
+   "start": 15.55,
+   "end": 19.36
+  },
+  {
+   "text": "Selon le projet : plus de 15 000 milliards de jetons, sur 2 304 cartes Nvidia.",
+   "say": "Selon le projet : plus de quinze mille milliards de jetons, sur deux mille trois cent quatre cartes Nvidia.",
+   "start": 19.36,
+   "end": 24.14
+  },
+  {
+   "text": "À chaque jeton, seuls 52,8 milliards de paramètres travaillent, avec un contexte d'un million de jetons.",
+   "say": "À chaque jeton, seuls 52,8 milliards de paramètres travaillent, avec un contexte d'un million de jetons.",
+   "start": 24.14,
+   "end": 29.7
+  },
+  {
+   "text": "Selon River, sur SWE-bench Verified : 59,9 % contre 44,4 % pour DeepSeek V4 Pro Base.",
+   "say": "Selon River, sur S W E bench Verified : cinquante-neuf virgule neuf pour cent, contre quarante-quatre virgule quatre pour cent pour DeepSeek V quatre Pro Base.",
+   "start": 29.7,
+   "end": 37.84
+  },
+  {
+   "text": "Ces chiffres viennent de River, et il reste derrière DeepSeek sur SimpleQA et TriviaQA.",
+   "say": "Ces chiffres viennent de River, et il reste derrière DeepSeek sur SimpleQA et TriviaQA.",
+   "start": 37.84,
+   "end": 42.63
+  },
+  {
+   "text": "Attention : c'est un modèle de base, pas un assistant prêt à discuter.",
+   "say": "Attention : c'est un modèle de base, pas un assistant prêt à discuter.",
+   "start": 42.63,
+   "end": 45.9
+  },
+  {
+   "text": "Les poids sont sur Hugging Face, usage commercial permis, avec River dans le nom des dérivés.",
+   "say": "Les poids sont sur Hugging Face, usage commercial permis, avec River dans le nom des dérivés.",
+   "start": 45.9,
+   "end": 50.18
+  },
+  {
+   "text": "Commente « RIVER », et je t'envoie la ressource en message privé.",
+   "say": "Commente RIVER, et je t'envoie la ressource en message privé.",
+   "start": 50.18,
+   "end": 53.2
+  }
+ ]
+}

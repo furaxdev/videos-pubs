@@ -1,0 +1,23 @@
+{
+  "slug": "river-1-base",
+  "mot": "RIVER",
+  "titre": "River-1-Base : un modèle à poids ouverts de 2,66 T de paramètres",
+  "resume": "Le 31 décembre, River AI a publié River-1-Base, un modèle de base à poids ouverts (2,66 T de paramètres, 52,8 Md actifs par jeton). Chiffres et comparaisons viennent de l'éditeur ; ce n'est pas un assistant prêt à discuter.",
+  "points": [
+    "River AI a publié River-1-Base le 31 décembre 2026 : un modèle de base (pré-entraîné, pas post-entraîné), dont les poids sont sur Hugging Face (riverai-org/River-1-Base). Le billet dépassait 700 points sur Hacker News le 1er janvier.",
+    "Selon la page du projet : 2,66 T de paramètres au total, 52,8 Md actifs par jeton (architecture à experts), contexte natif d'un million de jetons.",
+    "Entraînement annoncé : plus de 15 000 Md de jetons sur 2 304 GPU Nvidia GB300, par une équipe de 4 personnes en environ 60 jours ; coût estimé à environ 7,5 M$ avec un tarif d'exemple de 5,45 $ l'heure de GPU.",
+    "Résultats donnés par River : 59,91 % sur SWE-bench Verified (variante « Func ») contre 44,40 % pour DeepSeek-V4-Pro-Base. Ce sont des chiffres de l'éditeur, non vérifiés de façon indépendante ici.",
+    "Limites reconnues : derrière DeepSeek-V4-Pro-Base sur SimpleQA et TriviaQA, modèle de base donc pas un assistant prêt à discuter. Licence « River Open Model License » : usage commercial permis, avec « River » obligatoire dans le nom des modèles dérivés."
+  ],
+  "sources": [
+    { "titre": "River AI — River-1-Base", "url": "https://river.ai/river-1-base" },
+    { "titre": "Hugging Face — riverai-org/River-1-Base", "url": "https://huggingface.co/riverai-org/River-1-Base" },
+    { "titre": "Hacker News — discussion", "url": "https://news.ycombinator.com/item?id=51136885" }
+  ],
+  "tags": ["modèle ouvert", "IA", "poids ouverts", "Hugging Face", "Nvidia"],
+  "date": "2027-01-01",
+  "video": "river-1-base.mp4",
+  "note": "Chiffres issus de la page de l'éditeur (lue le 01/01/2027).",
+  "thumb_at": 3.2
+}
