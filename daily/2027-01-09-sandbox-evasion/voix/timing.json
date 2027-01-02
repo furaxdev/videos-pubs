@@ -1,0 +1,145 @@
+[
+ {
+  "i": 0,
+  "text": "Un agent IA tourne dans un bac à sable. Alors, comment est-ce qu'il peut en sortir ?",
+  "start": 0.1,
+  "end": 3.313,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   3.71
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 3.81,
+  "end": 6.262,
+  "speed": 1.22,
+  "window": [
+   3.71,
+   6.67
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 6.77,
+  "end": 10.426,
+  "speed": 1.22,
+  "window": [
+   6.67,
+   10.82
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Un bac à sable, c'est un ensemble de limites que ton système impose à un programme : où il peut écrire, et quels serveurs il peut joindre.",
+  "start": 10.92,
+  "end": 16.446,
+  "speed": 1.22,
+  "window": [
+   10.82,
+   16.85
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Première sortie : une faille. Les conteneurs Linux partagent le noyau de la machine, donc une faille du noyau peut tout exposer.",
+  "start": 16.95,
+  "end": 22.728,
+  "speed": 1.22,
+  "window": [
+   16.85,
+   23.12
+  ]
+ },
+ {
+  "i": 5,
+  "text": "En 2019, une faille de runc, utilisé par Docker, permettait d'écraser un programme de la machine hôte, et d'obtenir les droits root.",
+  "start": 23.22,
+  "end": 29.132,
+  "speed": 1.22,
+  "window": [
+   23.12,
+   29.54
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Deuxième sortie : une mauvaise configuration. Selon l'OWASP, donner accès au socket Docker, c'est donner un accès root complet à la machine.",
+  "start": 29.64,
+  "end": 35.857,
+  "speed": 1.22,
+  "window": [
+   29.54,
+   36.25
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Pareil pour le mode privilégié de Docker : il donne au conteneur toutes les capacités du noyau Linux.",
+  "start": 36.35,
+  "end": 40.468,
+  "speed": 1.22,
+  "window": [
+   36.25,
+   40.87
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Troisième sortie : convaincre l'agent. La doc de Claude Code prévient que son bac à sable n'est pas une vraie frontière de sécurité.",
+  "start": 40.97,
+  "end": 46.247,
+  "speed": 1.22,
+  "window": [
+   40.87,
+   46.65
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Un dépôt piégé peut pousser l'agent à relancer une commande en dehors du bac à sable.",
+  "start": 46.75,
+  "end": 49.938,
+  "speed": 1.22,
+  "window": [
+   46.65,
+   50.34
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Pour isoler plus fort, on utilise une machine virtuelle, ou gVisor, qui intercepte les appels système du programme.",
+  "start": 50.44,
+  "end": 55.298,
+  "speed": 1.22,
+  "window": [
+   50.34,
+   55.7
+  ]
+ },
+ {
+  "i": 11,
+  "text": "La limite : selon gVisor, cette isolation coûte en compatibilité, et chaque appel système devient plus lent.",
+  "start": 55.8,
+  "end": 60.761,
+  "speed": 1.22,
+  "window": [
+   55.7,
+   61.16
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Commente « EVASION », et je t'envoie la ressource en message privé.",
+  "start": 61.26,
+  "end": 63.714,
+  "speed": 1.22,
+  "window": [
+   61.16,
+   64.21
+  ]
+ }
+]

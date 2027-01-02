@@ -1,0 +1,9 @@
+{
+ "titre": "Comment une IA peut sortir de son bac à sable",
+ "description": "Un bac à sable, c'est un ensemble de limites que ton système impose à un programme. Trois façons d'en sortir : une faille (les conteneurs partagent le noyau ; en 2019, une faille de runc donnait les droits root sur l'hôte), une mauvaise configuration (selon l'OWASP, exposer le socket Docker = accès root complet ; le mode privilégié donne toutes les capacités du noyau), ou convaincre l'agent (la doc de Claude Code prévient que son bac à sable n'est pas une frontière de sécurité). Pour isoler plus fort : machine virtuelle ou gVisor, au prix de compatibilité et de vitesse. Sources : doc Claude Code, OWASP, CVE-2019-5736, gVisor. Commente EVASION et je t'envoie la ressource en DM.",
+ "hashtags": ["#IA", "#Cybersécurité", "#Docker", "#Sandbox", "#Tech", "#Shorts"],
+ "mot_cta": "EVASION",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=EVASION",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": ["https://code.claude.com/docs/en/sandboxing", "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html", "https://www.cve.org/CVERecord?id=CVE-2019-5736", "https://gvisor.dev/docs/"]
+}

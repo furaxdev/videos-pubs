@@ -1,0 +1,69 @@
+{
+ "slug": "sandbox-evasion",
+ "mot": "EVASION",
+ "title": "Sandbox : c'est quoi, et comment un agent en sort",
+ "kicker": "Cybersécurité · IA",
+ "hook": 1,
+ "wipes": [
+  4,
+  6,
+  8
+ ],
+ "thumb": {
+  "title": "Comment une IA|*sort* de son|bac à sable",
+  "logos": [
+   "docker",
+   "linux"
+  ]
+ },
+ "logos": [
+  "docker",
+  "linux",
+  "anthropic",
+  "owasp"
+ ],
+ "lines": [
+  {
+   "say": "Un agent I A tourne dans un bac à sable. Alors, comment est-ce qu'il peut en sortir ?",
+   "text": "Un agent IA tourne dans un bac à sable. Alors, comment est-ce qu'il peut en sortir ?",
+   "col": "red"
+  },
+  {
+   "say": "Un bac à sable, c'est un ensemble de limites que ton système impose à un programme : où il peut écrire, et quels serveurs il peut joindre.",
+   "col": "blue"
+  },
+  {
+   "say": "Première sortie : une faille. Les conteneurs Linux partagent le noyau de la machine, donc une faille du noyau peut tout exposer.",
+   "col": "red"
+  },
+  {
+   "say": "En deux mille dix-neuf, une faille de runc, utilisé par Docker, permettait d'écraser un programme de la machine hôte, et d'obtenir les droits root.",
+   "text": "En 2019, une faille de runc, utilisé par Docker, permettait d'écraser un programme de la machine hôte, et d'obtenir les droits root.",
+   "col": "red"
+  },
+  {
+   "say": "Deuxième sortie : une mauvaise configuration. Selon l'OWASP, donner accès au socket Docker, c'est donner un accès root complet à la machine.",
+   "col": "amber"
+  },
+  {
+   "say": "Pareil pour le mode privilégié de Docker : il donne au conteneur toutes les capacités du noyau Linux.",
+   "col": "amber"
+  },
+  {
+   "say": "Troisième sortie : convaincre l'agent. La doc de Claude Code prévient que son bac à sable n'est pas une vraie frontière de sécurité.",
+   "col": "red"
+  },
+  {
+   "say": "Un dépôt piégé peut pousser l'agent à relancer une commande en dehors du bac à sable.",
+   "col": "red"
+  },
+  {
+   "say": "Pour isoler plus fort, on utilise une machine virtuelle, ou gVisor, qui intercepte les appels système du programme.",
+   "col": "green"
+  },
+  {
+   "say": "La limite : selon gVisor, cette isolation coûte en compatibilité, et chaque appel système devient plus lent.",
+   "col": "amber"
+  }
+ ]
+}

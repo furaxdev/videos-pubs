@@ -1,0 +1,85 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 64.21,
+ "lines": [
+  {
+   "text": "Un agent IA tourne dans un bac à sable. Alors, comment est-ce qu'il peut en sortir ?",
+   "say": "Un agent I A tourne dans un bac à sable. Alors, comment est-ce qu'il peut en sortir ?",
+   "start": 0.0,
+   "end": 3.71
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 3.71,
+   "end": 6.67
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 6.67,
+   "end": 10.82
+  },
+  {
+   "text": "Un bac à sable, c'est un ensemble de limites que ton système impose à un programme : où il peut écrire, et quels serveurs il peut joindre.",
+   "say": "Un bac à sable, c'est un ensemble de limites que ton système impose à un programme : où il peut écrire, et quels serveurs il peut joindre.",
+   "start": 10.82,
+   "end": 16.85
+  },
+  {
+   "text": "Première sortie : une faille. Les conteneurs Linux partagent le noyau de la machine, donc une faille du noyau peut tout exposer.",
+   "say": "Première sortie : une faille. Les conteneurs Linux partagent le noyau de la machine, donc une faille du noyau peut tout exposer.",
+   "start": 16.85,
+   "end": 23.12
+  },
+  {
+   "text": "En 2019, une faille de runc, utilisé par Docker, permettait d'écraser un programme de la machine hôte, et d'obtenir les droits root.",
+   "say": "En deux mille dix-neuf, une faille de runc, utilisé par Docker, permettait d'écraser un programme de la machine hôte, et d'obtenir les droits root.",
+   "start": 23.12,
+   "end": 29.54
+  },
+  {
+   "text": "Deuxième sortie : une mauvaise configuration. Selon l'OWASP, donner accès au socket Docker, c'est donner un accès root complet à la machine.",
+   "say": "Deuxième sortie : une mauvaise configuration. Selon l'OWASP, donner accès au socket Docker, c'est donner un accès root complet à la machine.",
+   "start": 29.54,
+   "end": 36.25
+  },
+  {
+   "text": "Pareil pour le mode privilégié de Docker : il donne au conteneur toutes les capacités du noyau Linux.",
+   "say": "Pareil pour le mode privilégié de Docker : il donne au conteneur toutes les capacités du noyau Linux.",
+   "start": 36.25,
+   "end": 40.87
+  },
+  {
+   "text": "Troisième sortie : convaincre l'agent. La doc de Claude Code prévient que son bac à sable n'est pas une vraie frontière de sécurité.",
+   "say": "Troisième sortie : convaincre l'agent. La doc de Claude Code prévient que son bac à sable n'est pas une vraie frontière de sécurité.",
+   "start": 40.87,
+   "end": 46.65
+  },
+  {
+   "text": "Un dépôt piégé peut pousser l'agent à relancer une commande en dehors du bac à sable.",
+   "say": "Un dépôt piégé peut pousser l'agent à relancer une commande en dehors du bac à sable.",
+   "start": 46.65,
+   "end": 50.34
+  },
+  {
+   "text": "Pour isoler plus fort, on utilise une machine virtuelle, ou gVisor, qui intercepte les appels système du programme.",
+   "say": "Pour isoler plus fort, on utilise une machine virtuelle, ou gVisor, qui intercepte les appels système du programme.",
+   "start": 50.34,
+   "end": 55.7
+  },
+  {
+   "text": "La limite : selon gVisor, cette isolation coûte en compatibilité, et chaque appel système devient plus lent.",
+   "say": "La limite : selon gVisor, cette isolation coûte en compatibilité, et chaque appel système devient plus lent.",
+   "start": 55.7,
+   "end": 61.16
+  },
+  {
+   "text": "Commente « EVASION », et je t'envoie la ressource en message privé.",
+   "say": "Commente evasion, et je t'envoie la ressource en message privé.",
+   "start": 61.16,
+   "end": 64.21
+  }
+ ]
+}
