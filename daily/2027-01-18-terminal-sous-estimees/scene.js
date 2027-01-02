@@ -48,7 +48,7 @@ function mainFrame(t) {
   sc(t, 1, lt => {
     ctx.translate(0, lt * 8);
     ['watch', 'du', 'mkdir', 'less', 'tee'].forEach((c, i) => tile(ctx, lt, { x: 120 + i * 172, y: 560, s: 150, i, delay: .05, fill: i % 2 === 1, inner: (cx, cy, f) => M(c, cx, cy + 12, c.length > 4 ? 30 : 36, f ? '#fff' : C.ink, 700, 'center') }));
-    textFx(ctx, lt, { style: 'letters', text: 'quelques lettres', x: CX, y: 880, size: 54, color: C.blue, delay: .45, hold: 1.2, weight: 800, align: 'center' });
+    textFx(ctx, lt, { style: 'letters', text: 'quelques lettres', x: CX - width(ctx, 'quelques lettres', 54, { weight: 800 }) / 2, y: 880, size: 54, color: C.blue, delay: .45, hold: 1.2, weight: 800 });
   });
   // 2. FuraxDev
   sc(t, 2, lt => {

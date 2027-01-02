@@ -109,7 +109,7 @@ function scenes(t) {
     if (gone < 1) { ctx.save(); ctx.globalAlpha = 1 - gone; icon2(ctx, 'file', 250, 630 - gone * 40, 70, C.ink); icon2(ctx, 'file', 350, 630 - gone * 40, 70, C.ink); ctx.restore(); }
     stamp(ctx, lt, { text: 'SUPPRIMÉ', cx: 300, cy: 625, color: C.red, delay: 1.0, size: 28 });
     const q = ease.out(seg(lt, 2.2, 2.7)); if (q > 0) { ctx.save(); ctx.globalAlpha = q; ctx.translate(0, (1 - q) * 30); icon2(ctx, 'db', 780, 620, 190, C.green); ctx.restore(); }
-    textFx(ctx, lt, { style: 'letters', text: 'volume', x: 780, y: 776, size: 34, color: C.green, delay: 2.5, hold: 2, weight: 800, align: 'center' });
+    textFx(ctx, lt, { style: 'letters', text: 'volume', x: 780 - width(ctx, 'volume', 34, { weight: 800 }) / 2, y: 776, size: 34, color: C.green, delay: 2.5, hold: 2, weight: 800 });
     checklist(ctx, lt, { x: 200, y: 1010, delay: 3.0, gap: 90, items: ['tes données restent'] });
   });
 }
