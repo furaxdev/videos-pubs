@@ -1,0 +1,25 @@
+{
+  "slug": "phishing-3-signes-qui-ne-trompent-pas",
+  "mot": "ARNAQUE",
+  "titre": "Phishing : 3 signes qui ne trompent pas",
+  "resume": "L'urgence, une demande de mot de passe, de code ou de carte bancaire, et un lien qui ne mène pas au vrai site : les trois signes d'un message de phishing. Dans le doute, ne clique pas et passe par le site ou l'appli officielle.",
+  "points": [
+    "Signe 1 — l'urgence : un langage pressant qui annonce de graves conséquences si tu ne réagis pas tout de suite (CISA), un délai très court comme « dans les 24 heures » ou « immédiatement » (NCSC), un problème soi-disant lié à ton compte ou à ton paiement (FTC).",
+    "Signe 2 — une demande sensible : « Aucun organisme n'a le droit de vous demander votre code carte bleue, vos codes d'accès et mots de passe » (CNIL) ; une entreprise légitime n'envoie pas de lien par e-mail ou SMS pour mettre à jour tes informations de paiement (FTC).",
+    "Signe 3 — un lien ou une adresse qui ne colle pas : sur ordinateur, laisse la souris sur le lien pour voir l'adresse réelle ; méfie-toi des domaines comme impots.gouvv.fr ; l'adresse de l'expéditeur n'est pas un critère fiable, elle peut facilement être usurpée (CNIL).",
+    "Limite : les fautes d'orthographe sont un indice « de moins en moins vrai » (CNIL) et les arnaques deviennent plus convaincantes, « certaines trompent même les experts » (NCSC). Sur smartphone, survoler un lien est parfois impossible (CNIL).",
+    "Que faire : ne clique sur aucun lien, va toi-même sur le site ou l'appli officielle (CISA, FTC) ; si tu as donné ton mot de passe, change-le sur tous les comptes qui l'utilisent (NCSC). En France, signale les escroqueries sur internet-signalement.gouv.fr et les spams sur signal-spam.fr (CNIL)."
+  ],
+  "sources": [
+    {"titre": "CNIL — Phishing : détecter un message malveillant", "url": "https://www.cnil.fr/fr/phishing-detecter-un-message-malveillant"},
+    {"titre": "CISA — Recognize and Report Phishing", "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"},
+    {"titre": "FTC — How To Recognize and Avoid Phishing Scams", "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"},
+    {"titre": "NCSC — Spot the scam", "url": "https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams"},
+    {"titre": "NCSC — What to do if you've been scammed", "url": "https://www.ncsc.gov.uk/collection/phishing-scams/what-to-do"}
+  ],
+  "tags": ["Cybersécurité", "Phishing", "Arnaques", "Bases"],
+  "date": "2027-01-13",
+  "video": "phishing.mp4",
+  "note": "Vidéo intemporelle ; faits relus le 02/01/2027 sur les pages citées.",
+  "thumb_at": 41
+}

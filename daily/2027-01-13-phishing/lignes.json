@@ -1,0 +1,18 @@
+[
+ {"text": "Un message te dit que ton compte va être bloqué ? Attends deux secondes.", "col": "red", "emo": "(serious tone)"},
+ {"text": "Voici trois signes de phishing qui ne trompent pas.", "col": "blue"},
+ {"text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.", "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.", "col": "blue"},
+ {"text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.", "col": "blue"},
+ {"text": "Signe numéro un : l'urgence.", "col": "amber"},
+ {"text": "« Dans les 24 heures », « immédiatement », sinon ton compte saute : tout est fait pour que tu agisses sans réfléchir.", "say": "« Dans les vingt-quatre heures », « immédiatement », sinon ton compte saute : tout est fait pour que tu agisses sans réfléchir.", "col": "red"},
+ {"text": "Signe numéro deux : on te demande un mot de passe, un code ou ta carte bancaire.", "col": "amber"},
+ {"text": "Selon la CNIL, aucun organisme n'a le droit de te demander ton code de carte, tes codes d'accès ou tes mots de passe.", "say": "Selon la CNIL, aucun organisme n'a le droit de te demander ton code de carte, tes codes d'accès ou tes mots de passe.", "col": "green"},
+ {"text": "Et la FTC le rappelle : une vraie entreprise ne t'envoie pas de lien pour mettre à jour ton paiement.", "say": "Et la F T C le rappelle : une vraie entreprise ne t'envoie pas de lien pour mettre à jour ton paiement.", "col": "green"},
+ {"text": "Signe numéro trois : le lien ne mène pas au vrai site.", "col": "amber"},
+ {"text": "Sur ordinateur, laisse la souris sur le lien pour voir la vraie adresse, comme ce faux site des impôts avec deux v.", "say": "Sur ordinateur, laisse la souris sur le lien pour voir la vraie adresse, comme ce faux site des impôts avec deux v.", "col": "blue"},
+ {"text": "Et ne te fie pas à l'expéditeur : selon la CNIL, une adresse d'envoi peut facilement être usurpée.", "col": "red"},
+ {"text": "Limite : les fautes d'orthographe ne sont plus un bon indice, et les arnaques sont de plus en plus convaincantes.", "col": "amber"},
+ {"text": "Dans le doute, ne clique pas : va toi-même sur le site ou l'appli officielle.", "col": "green"},
+ {"text": "Et si tu as tapé ton mot de passe, change-le partout où tu l'utilises.", "col": "green"},
+ {"text": "Commente « ARNAQUE », et je t'envoie la ressource en message privé.", "col": "blue"}
+]
