@@ -1,0 +1,59 @@
+{
+  "slug": "raspberry-pi-3-projets-utiles",
+  "mot": "RASPBERRY",
+  "titre": "Raspberry Pi : 3 projets utiles",
+  "resume": "Suivre les avions avec PiAware, faire un timelapse avec le module caméra, et fabriquer un miroir connecté avec MagicMirror² : trois projets pour un Raspberry Pi qui dort dans un tiroir, avec le matériel à prévoir.",
+  "points": [
+    "PiAware est le logiciel libre de FlightAware : avec un Raspberry Pi, un récepteur ADS-B USB (clé radio) et une antenne 1090 MHz, il capte les signaux des avions ; la carte SkyAware les affiche sur ton réseau local.",
+    "Les données sont aussi envoyées à FlightAware, qui offre en échange un compte FlightAware Enterprise gratuit aux personnes qui partagent leurs données. FlightAware liste les Raspberry Pi 3, 4 et Zero W.",
+    "Timelapse : avec un module caméra Raspberry Pi, rpicam-still a une option --timelapse (intervalle en millisecondes). L'exemple de la doc prend une photo toutes les 2 secondes pendant 30 secondes : image0000.jpg à image0013.jpg.",
+    "MagicMirror² est une plateforme libre et modulaire de miroir connecté, développée pour le Raspberry Pi : un écran placé derrière un miroir sans tain affiche l'heure, l'agenda, la météo ou des actus.",
+    "Limites : chaque projet demande du matériel en plus (clé radio + antenne, module caméra, écran + miroir), et il faut vérifier les modèles : MagicMirror² ne prend pas en charge les Pi Zéro et Pi 1, et ne marche pas avec Raspberry Pi OS Lite (il faut un bureau). Pour installer le système : Raspberry Pi Imager."
+  ],
+  "commandes": [
+    {
+      "titre": "Timelapse : une photo toutes les 2 s pendant 30 s (exemple de la doc)",
+      "code": [
+        "mkdir -p timelapse",
+        "rpicam-still --timeout 30000 --timelapse 2000 -o timelapse/image%04d.jpg"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "titre": "FlightAware — PiAware",
+      "url": "https://www.flightaware.com/adsb/piaware/"
+    },
+    {
+      "titre": "FlightAware — Construire un récepteur PiAware (matériel)",
+      "url": "https://www.flightaware.com/adsb/piaware/build"
+    },
+    {
+      "titre": "Raspberry Pi — Camera software (rpicam-still, timelapse)",
+      "url": "https://www.raspberrypi.com/documentation/computers/camera_software.html"
+    },
+    {
+      "titre": "MagicMirror² — site officiel",
+      "url": "https://magicmirror.builders/"
+    },
+    {
+      "titre": "MagicMirror² — prérequis (modèles de Raspberry Pi)",
+      "url": "https://docs.magicmirror.builders/getting-started/requirements.html"
+    },
+    {
+      "titre": "Raspberry Pi Imager",
+      "url": "https://www.raspberrypi.com/software/"
+    }
+  ],
+  "tags": [
+    "Raspberry Pi",
+    "projets",
+    "DIY",
+    "PiAware",
+    "MagicMirror"
+  ],
+  "date": "2027-01-21",
+  "video": "raspberry-pi-3-projets.mp4",
+  "note": "Vidéo intemporelle ; faits tirés des pages officielles (FlightAware, Raspberry Pi, MagicMirror²) lues le 02/01/2027. La carte, les avions et l'heure du miroir dans la vidéo sont des illustrations.",
+  "thumb_at": 2.5
+}

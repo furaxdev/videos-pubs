@@ -1,0 +1,145 @@
+[
+ {
+  "i": 0,
+  "text": "Ton Raspberry Pi dort dans un tiroir ? Voici trois projets utiles à lui confier.",
+  "start": 0.1,
+  "end": 3.302,
+  "speed": 1.22,
+  "window": [
+   0,
+   3.7
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 3.8,
+  "end": 6.196,
+  "speed": 1.22,
+  "window": [
+   3.7,
+   6.59
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 6.69,
+  "end": 10.585,
+  "speed": 1.22,
+  "window": [
+   6.59,
+   10.97
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Premier projet : suivre les avions au-dessus de chez toi, avec PiAware, le logiciel libre de FlightAware.",
+  "start": 11.07,
+  "end": 16.008,
+  "speed": 1.22,
+  "window": [
+   10.97,
+   16.4
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Avec une clé radio USB et une antenne, ton Pi capte les signaux des avions, et tu les vois sur une carte.",
+  "start": 16.5,
+  "end": 20.701,
+  "speed": 1.22,
+  "window": [
+   16.4,
+   21.09
+  ]
+ },
+ {
+  "i": 5,
+  "text": "En échange des données partagées, FlightAware offre un compte Entreprise gratuit.",
+  "start": 21.19,
+  "end": 24.34,
+  "speed": 1.22,
+  "window": [
+   21.09,
+   24.73
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Deuxième projet : un timelapse avec le module caméra. La commande rpicam-still a une option prévue pour ça.",
+  "start": 24.83,
+  "end": 29.891,
+  "speed": 1.22,
+  "window": [
+   24.73,
+   30.29
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Dans l'exemple de la doc officielle, elle prend une photo toutes les 2 secondes pendant 30 secondes.",
+  "start": 30.39,
+  "end": 33.965,
+  "speed": 1.22,
+  "window": [
+   30.29,
+   34.36
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Troisième projet : un miroir connecté avec MagicMirror, un logiciel libre conçu pour le Raspberry Pi.",
+  "start": 34.46,
+  "end": 38.839,
+  "speed": 1.22,
+  "window": [
+   34.36,
+   39.24
+  ]
+ },
+ {
+  "i": 9,
+  "text": "C'est un écran placé derrière un miroir sans tain : l'heure, l'agenda ou la météo apparaissent à travers le verre.",
+  "start": 39.34,
+  "end": 44.232,
+  "speed": 1.22,
+  "window": [
+   39.24,
+   44.62
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Limite : chaque projet demande du matériel en plus, comme une antenne, un module caméra ou un écran.",
+  "start": 44.72,
+  "end": 49.297,
+  "speed": 1.22,
+  "window": [
+   44.62,
+   49.69
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Et vérifie les modèles compatibles : MagicMirror, par exemple, ne prend pas en charge le Pi Zéro.",
+  "start": 49.79,
+  "end": 53.598,
+  "speed": 1.22,
+  "window": [
+   49.69,
+   54.0
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Commente « RASPBERRY », et je t'envoie la ressource en message privé.",
+  "start": 54.1,
+  "end": 56.789,
+  "speed": 1.22,
+  "window": [
+   54.0,
+   57.18
+  ]
+ }
+]

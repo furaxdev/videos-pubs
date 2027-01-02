@@ -1,0 +1,23 @@
+{
+ "titre": "Raspberry Pi : 3 projets utiles",
+ "description": "Ton Raspberry Pi dort dans un tiroir ? 3 projets utiles : suivre les avions au-dessus de chez toi avec PiAware (logiciel libre de FlightAware, clé radio USB + antenne), faire un timelapse avec le module caméra et rpicam-still, et fabriquer un miroir connecté avec MagicMirror² (un écran derrière un miroir sans tain). Limites : du matériel en plus pour chaque projet, et MagicMirror² ne prend pas en charge le Pi Zéro. Sources : FlightAware, documentation Raspberry Pi, MagicMirror². Commente RASPBERRY et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#RaspberryPi",
+  "#DIY",
+  "#Maker",
+  "#Linux",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "RASPBERRY",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=RASPBERRY",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://www.flightaware.com/adsb/piaware/",
+  "https://www.flightaware.com/adsb/piaware/build",
+  "https://www.raspberrypi.com/documentation/computers/camera_software.html",
+  "https://magicmirror.builders/",
+  "https://docs.magicmirror.builders/getting-started/requirements.html",
+  "https://www.raspberrypi.com/software/"
+ ]
+}

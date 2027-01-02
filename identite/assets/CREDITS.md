@@ -38,3 +38,4 @@
 - image ladybird : Logo Ladybird Browser Initiative (favicon ladybird.org)
 - image ladybird : Logo Ladybird Browser Initiative (ladybird.org)
 - logo nginx : simple-icons (CC0)
+- logo flightaware : simple-icons (CC0)

@@ -374,5 +374,9 @@
  "nginx": {
   "title": "NGINX",
   "hex": "009639"
+ },
+ "flightaware": {
+  "title": "Flightaware",
+  "hex": "19315B"
  }
 }
