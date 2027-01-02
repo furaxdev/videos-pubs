@@ -1,0 +1,14 @@
+YOUTUBE (Short)
+Titre : River-1-Base : un modèle ouvert de 2,66 T de paramètres
+Le 31 décembre, River AI a publié River-1-Base : un modèle de base à poids ouverts, 2,66 T de paramètres dont 52,8 Md actifs par jeton, contexte d'un million de jetons. Selon l'éditeur : entraîné en 60 jours par 4 personnes, 59,9 % contre 44,4 % pour DeepSeek V4 Pro Base sur SWE-bench Verified. Limites : chiffres de l'éditeur, derrière DeepSeek sur SimpleQA et TriviaQA, et ce n'est pas un assistant prêt à discuter. Source : page de River AI. Commente RIVER et je t'envoie la ressource en DM.
+#IA #ModèleOuvert #OpenSource #HuggingFace #Tech #Shorts
+
+TIKTOK
+River-1-Base : un modèle ouvert de 2,66 T de paramètres (selon l'éditeur). Commente RIVER pour la ressource ! #IA #OpenSource #HuggingFace #Tech
+
+INSTAGRAM (Reel)
+Le 31 décembre, River AI a publié River-1-Base : un modèle de base à poids ouverts, 2,66 T de paramètres dont 52,8 Md actifs par jeton, contexte d'un million de jetons. Selon l'éditeur : entraîné en 60 jours par 4 personnes, 59,9 % contre 44,4 % pour DeepSeek V4 Pro Base sur SWE-bench Verified. Limites : chiffres de l'éditeur, derrière DeepSeek sur SimpleQA et TriviaQA, et ce n'est pas un assistant prêt à discuter. Source : page de River AI. Commente RIVER et je t'envoie la ressource en DM.
+
+#IA #ModèleOuvert #OpenSource #HuggingFace #Tech #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=RIVER
