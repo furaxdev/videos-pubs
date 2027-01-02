@@ -41,3 +41,4 @@
 - logo icloud : simple-icons (CC0)
 - logo wikipedia : simple-icons (CC0)
 - logo wireguard : simple-icons (CC0)
+- logo yubico : simple-icons (CC0)

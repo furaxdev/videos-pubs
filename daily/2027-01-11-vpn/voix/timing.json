@@ -1,0 +1,178 @@
+[
+ {
+  "i": 0,
+  "text": "Un VPN, ça te rend invisible sur internet ? Pas vraiment.",
+  "start": 0.1,
+  "end": 2.696,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   3.1
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Voilà ce qu'il protège, et ce qu'il ne protège pas.",
+  "start": 3.2,
+  "end": 5.17,
+  "speed": 1.22,
+  "window": [
+   3.1,
+   5.57
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 5.67,
+  "end": 8.19,
+  "speed": 1.22,
+  "window": [
+   5.57,
+   8.59
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 8.69,
+  "end": 12.362,
+  "speed": 1.22,
+  "window": [
+   8.59,
+   12.76
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Un VPN fait passer tout ton trafic dans un tunnel chiffré, entre ton appareil et son serveur.",
+  "start": 12.86,
+  "end": 17.23,
+  "speed": 1.22,
+  "window": [
+   12.76,
+   17.63
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Sur un Wi-Fi public, ni les autres sur le réseau, ni le propriétaire de la borne ne voient ce que tu envoies.",
+  "start": 17.73,
+  "end": 22.147,
+  "speed": 1.22,
+  "window": [
+   17.63,
+   22.55
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Et selon l'EFF, ton fournisseur d'accès à internet non plus.",
+  "start": 22.65,
+  "end": 25.274,
+  "speed": 1.22,
+  "window": [
+   22.55,
+   25.67
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Pour les sites, tu as l'air d'être là où se trouve le serveur du VPN.",
+  "start": 25.77,
+  "end": 28.619,
+  "speed": 1.22,
+  "window": [
+   25.67,
+   29.02
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Mais attention : tout ce que tu caches à ton fournisseur, le VPN, lui, peut le voir.",
+  "start": 29.12,
+  "end": 32.901,
+  "speed": 1.22,
+  "window": [
+   29.02,
+   33.3
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Tu déplaces ta confiance, et certains VPN gratuits revendent tes données, prévient l'EFF.",
+  "start": 33.4,
+  "end": 37.409,
+  "speed": 1.22,
+  "window": [
+   33.3,
+   37.81
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Un VPN ne te rend pas anonyme : les cookies, les pixels de suivi ou l'empreinte de ton navigateur te suivent quand même.",
+  "start": 37.91,
+  "end": 43.163,
+  "speed": 1.22,
+  "window": [
+   37.81,
+   43.56
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Et si tu es connecté à un compte, ton historique y reste enregistré.",
+  "start": 43.66,
+  "end": 46.428,
+  "speed": 1.22,
+  "window": [
+   43.56,
+   46.83
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Il ne remplace pas non plus un bon mot de passe, la double authentification ou le HTTPS.",
+  "start": 46.93,
+  "end": 51.097,
+  "speed": 1.22,
+  "window": [
+   46.83,
+   51.5
+  ]
+ },
+ {
+  "i": 13,
+  "text": "Limite : la plupart des sites sont déjà chiffrés en HTTPS, donc un VPN n'est plus indispensable pour tout le monde.",
+  "start": 51.6,
+  "end": 57.313,
+  "speed": 1.22,
+  "window": [
+   51.5,
+   57.71
+  ]
+ },
+ {
+  "i": 14,
+  "text": "Mais même en HTTPS, le réseau voit le nom des sites que tu visites, et ça, le VPN le cache.",
+  "start": 57.81,
+  "end": 62.364,
+  "speed": 1.22,
+  "window": [
+   57.71,
+   62.76
+  ]
+ },
+ {
+  "i": 15,
+  "text": "Commente « VPN », et je t'envoie la ressource en message privé.",
+  "start": 62.86,
+  "end": 65.474,
+  "speed": 1.22,
+  "window": [
+   62.76,
+   65.97
+  ]
+ }
+]

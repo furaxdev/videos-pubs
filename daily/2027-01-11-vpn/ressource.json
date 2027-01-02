@@ -1,0 +1,22 @@
+{
+  "slug": "vpn-ce-qu-il-protege",
+  "mot": "VPN",
+  "titre": "Ce qu'un VPN protège (et ne protège pas)",
+  "resume": "Un VPN chiffre le trajet entre ton appareil et son serveur : utile sur un Wi-Fi public et face à ton fournisseur d'accès. Mais il ne te rend pas anonyme, le fournisseur du VPN voit ce que tu lui confies, et il ne remplace ni un bon mot de passe ni la double authentification.",
+  "points": [
+    "Un VPN fait passer ton trafic dans un « tunnel chiffré » entre ton appareil et le serveur du VPN ; pour les sites, tu sembles être là où se trouve ce serveur (EFF). Le NCSC britannique le décrit comme une connexion chiffrée qui protège les données en transit sur un réseau non fiable.",
+    "Il cache ton trafic sortant à ton fournisseur d'accès et au propriétaire du réseau local, par exemple un Wi-Fi public (EFF).",
+    "Mais tout devient visible pour le fournisseur du VPN : tu déplaces ta confiance. Certains VPN gratuits revendent les données de leurs utilisateurs (EFF).",
+    "Un VPN n'est pas un outil d'anonymat : cookies, pixels de suivi et empreinte du navigateur permettent toujours de te suivre, et ton historique reste enregistré dans un compte où tu es connecté. Il ne remplace pas un mot de passe solide, la double authentification ni le mode « HTTPS uniquement » (EFF).",
+    "Limite : la plupart du trafic web est déjà chiffré en HTTPS, donc un VPN n'est plus indispensable pour tout le monde ; mais HTTPS ne cache pas les métadonnées, comme le nom des sites visités, que le VPN masque au réseau local et au fournisseur d'accès (EFF)."
+  ],
+  "sources": [
+    {"titre": "EFF Surveillance Self-Defense — Choosing the VPN That's Right for You", "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you"},
+    {"titre": "NCSC (Royaume-Uni) — Virtual Private Networks", "url": "https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks"}
+  ],
+  "tags": ["Cybersécurité", "VPN", "Vie privée", "Bases"],
+  "date": "2027-01-11",
+  "video": "vpn.mp4",
+  "note": "Vidéo intemporelle ; faits relus le 02/01/2027 (page EFF révisée le 28/07/2026).",
+  "thumb_at": 20
+}

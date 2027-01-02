@@ -1,0 +1,19 @@
+{
+ "titre": "Ce qu'un VPN protège (et ne protège pas)",
+ "description": "Un VPN chiffre le trajet entre ton appareil et son serveur : sur un Wi-Fi public, les autres et le propriétaire de la borne ne voient plus ce que tu envoies, ton fournisseur d'accès non plus, et les sites te situent là où est le serveur. Mais le VPN, lui, voit tout ce que tu lui confies (et certains VPN gratuits revendent tes données), il ne te rend pas anonyme (cookies, pixels, empreinte du navigateur) et ne remplace ni un bon mot de passe ni la double authentification. Limite : la plupart des sites sont déjà en HTTPS. Sources : EFF, NCSC. Commente VPN et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#VPN",
+  "#Cybersécurité",
+  "#ViePrivée",
+  "#WiFi",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "VPN",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=VPN",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://ssd.eff.org/module/choosing-vpn-thats-right-you",
+  "https://www.ncsc.gov.uk/collection/device-security-guidance/infrastructure/virtual-private-networks"
+ ]
+}

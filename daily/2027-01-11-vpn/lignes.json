@@ -1,0 +1,18 @@
+[
+ {"text": "Un VPN, ça te rend invisible sur internet ? Pas vraiment.", "col": "blue", "emo": "(serious tone)"},
+ {"text": "Voilà ce qu'il protège, et ce qu'il ne protège pas.", "col": "blue"},
+ {"text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.", "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.", "col": "blue"},
+ {"text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.", "col": "blue"},
+ {"text": "Un VPN fait passer tout ton trafic dans un tunnel chiffré, entre ton appareil et son serveur.", "say": "Un V P N fait passer tout ton trafic dans un tunnel chiffré, entre ton appareil et son serveur.", "col": "blue"},
+ {"text": "Sur un Wi-Fi public, ni les autres sur le réseau, ni le propriétaire de la borne ne voient ce que tu envoies.", "say": "Sur un wifi public, ni les autres sur le réseau, ni le propriétaire de la borne ne voient ce que tu envoies.", "col": "green"},
+ {"text": "Et selon l'EFF, ton fournisseur d'accès à internet non plus.", "say": "Et selon l'E F F, ton fournisseur d'accès à internet non plus.", "col": "green"},
+ {"text": "Pour les sites, tu as l'air d'être là où se trouve le serveur du VPN.", "say": "Pour les sites, tu as l'air d'être là où se trouve le serveur du V P N.", "col": "blue"},
+ {"text": "Mais attention : tout ce que tu caches à ton fournisseur, le VPN, lui, peut le voir.", "say": "Mais attention : tout ce que tu caches à ton fournisseur, le V P N, lui, peut le voir.", "col": "red"},
+ {"text": "Tu déplaces ta confiance, et certains VPN gratuits revendent tes données, prévient l'EFF.", "say": "Tu déplaces ta confiance, et certains V P N gratuits revendent tes données, prévient l'E F F.", "col": "amber"},
+ {"text": "Un VPN ne te rend pas anonyme : les cookies, les pixels de suivi ou l'empreinte de ton navigateur te suivent quand même.", "say": "Un V P N ne te rend pas anonyme : les cookies, les pixels de suivi ou l'empreinte de ton navigateur te suivent quand même.", "col": "red"},
+ {"text": "Et si tu es connecté à un compte, ton historique y reste enregistré.", "col": "red"},
+ {"text": "Il ne remplace pas non plus un bon mot de passe, la double authentification ou le HTTPS.", "say": "Il ne remplace pas non plus un bon mot de passe, la double authentification ou le H T T P S.", "col": "green"},
+ {"text": "Limite : la plupart des sites sont déjà chiffrés en HTTPS, donc un VPN n'est plus indispensable pour tout le monde.", "say": "Limite : la plupart des sites sont déjà chiffrés en H T T P S, donc un V P N n'est plus indispensable pour tout le monde.", "col": "amber"},
+ {"text": "Mais même en HTTPS, le réseau voit le nom des sites que tu visites, et ça, le VPN le cache.", "say": "Mais même en H T T P S, le réseau voit le nom des sites que tu visites, et ça, le V P N le cache.", "col": "blue"},
+ {"text": "Commente « VPN », et je t'envoie la ressource en message privé.", "say": "Commente V P N, et je t'envoie la ressource en message privé.", "col": "blue"}
+]

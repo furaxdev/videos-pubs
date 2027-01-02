@@ -1,0 +1,14 @@
+YOUTUBE (Short)
+Titre : Ce qu'un VPN protège… et ce qu'il ne protège pas
+Un VPN chiffre le trajet entre ton appareil et son serveur : sur un Wi-Fi public, les autres et le propriétaire de la borne ne voient plus ce que tu envoies, ton fournisseur d'accès non plus, et les sites te situent là où est le serveur. Mais le VPN, lui, voit tout ce que tu lui confies (et certains VPN gratuits revendent tes données), il ne te rend pas anonyme (cookies, pixels, empreinte du navigateur) et ne remplace ni un bon mot de passe ni la double authentification. Limite : la plupart des sites sont déjà en HTTPS. Sources : EFF, NCSC. Commente VPN et je t'envoie la ressource en DM.
+#VPN #Cybersécurité #ViePrivée #WiFi #Tech #Shorts
+
+TIKTOK
+Un VPN te rend invisible ? Pas vraiment. Commente VPN pour la ressource ! #VPN #Cybersécurité #ViePrivée #Tech
+
+INSTAGRAM (Reel)
+Un VPN chiffre le trajet entre ton appareil et son serveur : sur un Wi-Fi public, les autres et le propriétaire de la borne ne voient plus ce que tu envoies, ton fournisseur d'accès non plus, et les sites te situent là où est le serveur. Mais le VPN, lui, voit tout ce que tu lui confies (et certains VPN gratuits revendent tes données), il ne te rend pas anonyme (cookies, pixels, empreinte du navigateur) et ne remplace ni un bon mot de passe ni la double authentification. Limite : la plupart des sites sont déjà en HTTPS. Sources : EFF, NCSC. Commente VPN et je t'envoie la ressource en DM.
+
+#VPN #Cybersécurité #ViePrivée #WiFi #Tech #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=VPN

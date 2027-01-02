@@ -382,5 +382,9 @@
  "wireguard": {
   "title": "WireGuard",
   "hex": "88171A"
+ },
+ "yubico": {
+  "title": "Yubico",
+  "hex": "84BD00"
  }
 }
