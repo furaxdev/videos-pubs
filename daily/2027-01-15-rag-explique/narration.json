@@ -1,0 +1,91 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 50.0,
+ "lines": [
+  {
+   "text": "Comment une IA peut répondre avec tes documents à toi, sans être réentraînée ?",
+   "say": "Comment une I A peut répondre avec tes documents à toi, sans être réentraînée ?",
+   "start": 0.0,
+   "end": 3.38
+  },
+  {
+   "text": "Grâce au RAG : la génération augmentée par la recherche.",
+   "say": "Grâce au R A G : la génération augmentée par la recherche.",
+   "start": 3.38,
+   "end": 6.51
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 6.51,
+   "end": 9.3
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 9.3,
+   "end": 13.38
+  },
+  {
+   "text": "L'idée vient d'un article de chercheurs de Facebook, publié en 2020.",
+   "say": "L'idée vient d'un article de chercheurs de Facebook, publié en deux mille vingt.",
+   "start": 13.38,
+   "end": 16.87
+  },
+  {
+   "text": "D'abord, on découpe tes documents en petits morceaux de texte.",
+   "say": "D'abord, on découpe tes documents en petits morceaux de texte.",
+   "start": 16.87,
+   "end": 19.65
+  },
+  {
+   "text": "Chaque morceau devient une liste de nombres qui résume son sens : on appelle ça un embedding.",
+   "say": "Chaque morceau devient une liste de nombres qui résume son sens : on appelle ça un embedding.",
+   "start": 19.65,
+   "end": 24.47
+  },
+  {
+   "text": "Ces listes sont rangées dans une base où l'on cherche par le sens, pas seulement par les mots.",
+   "say": "Ces listes sont rangées dans une base où l'on cherche par le sens, pas seulement par les mots.",
+   "start": 24.47,
+   "end": 28.21
+  },
+  {
+   "text": "Quand tu poses une question, le système retrouve les morceaux les plus proches de ta question.",
+   "say": "Quand tu poses une question, le système retrouve les morceaux les plus proches de ta question.",
+   "start": 28.21,
+   "end": 31.86
+  },
+  {
+   "text": "Puis il les ajoute à ta demande, et l'IA répond en s'appuyant dessus.",
+   "say": "Puis il les ajoute à ta demande, et l'I A répond en s'appuyant dessus.",
+   "start": 31.86,
+   "end": 35.26
+  },
+  {
+   "text": "Limite : si la recherche ramène le mauvais morceau, la réponse peut être fausse.",
+   "say": "Limite : si la recherche ramène le mauvais morceau, la réponse peut être fausse.",
+   "start": 35.26,
+   "end": 39.2
+  },
+  {
+   "text": "Par exemple, selon Anthropic, la recherche par le sens peut rater un code d'erreur exact.",
+   "say": "Par exemple, selon Anthropic, la recherche par le sens peut rater un code d'erreur exact.",
+   "start": 39.2,
+   "end": 43.25
+  },
+  {
+   "text": "C'est pour ça qu'Anthropic conseille de l'associer à une recherche par mots-clés.",
+   "say": "C'est pour ça qu'Anthropic conseille de l'associer à une recherche par mots-clés.",
+   "start": 43.25,
+   "end": 46.48
+  },
+  {
+   "text": "Commente « RAG », et je t'envoie la ressource en message privé.",
+   "say": "Commente R A G, et je t'envoie la ressource en message privé.",
+   "start": 46.48,
+   "end": 50.0
+  }
+ ]
+}

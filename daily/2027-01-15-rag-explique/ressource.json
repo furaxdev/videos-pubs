@@ -1,0 +1,22 @@
+{
+  "slug": "rag-explique",
+  "mot": "RAG",
+  "titre": "Le RAG expliqué : donner ses documents à une IA",
+  "resume": "Le RAG (génération augmentée par la recherche) permet à une IA de répondre avec tes documents sans être réentraînée : on découpe les documents, on les range par le sens, on retrouve les passages utiles et on les ajoute à la demande. Limite : si la recherche se trompe de passage, la réponse peut être fausse.",
+  "points": [
+    "Le terme « Retrieval-Augmented Generation » (RAG) vient d'un article de 2020 de Patrick Lewis et ses collègues (Facebook AI Research, avec UCL et NYU) : un modèle de langage y est relié à un index de passages de Wikipédia, consulté par un moteur de recherche neuronal.",
+    "En pratique (description d'Anthropic) : on découpe les documents en petits morceaux, en général quelques centaines de tokens au plus ; un modèle d'embedding transforme chaque morceau en vecteur (une liste de nombres qui encode le sens) ; les vecteurs sont rangés dans une base qui permet de chercher par similarité de sens.",
+    "Au moment de la question, la base retrouve les morceaux les plus proches de la question, puis ces morceaux sont ajoutés à la demande envoyée au modèle, qui répond en s'appuyant dessus.",
+    "Limite : si la recherche ne ramène pas le bon passage, la réponse peut être fausse. Selon Anthropic, la recherche par le sens peut rater une correspondance exacte, comme un code d'erreur précis (« TS-999 »).",
+    "Pour limiter ce problème, Anthropic combine les embeddings avec une recherche par mots-clés (BM25). Et si tes documents sont assez courts pour tenir dans la fenêtre de contexte du modèle, tu peux parfois tout mettre directement dans la demande, sans RAG."
+  ],
+  "sources": [
+    {"titre": "Lewis et al. (2020) — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv 2005.11401)", "url": "https://arxiv.org/abs/2005.11401"},
+    {"titre": "Anthropic — Introducing Contextual Retrieval (fonctionnement du RAG, limites, BM25)", "url": "https://www.anthropic.com/news/contextual-retrieval"}
+  ],
+  "tags": ["IA", "RAG", "embeddings", "recherche", "explication"],
+  "date": "2027-01-15",
+  "video": "rag-explique.mp4",
+  "note": "Faits tirés de l'article original du RAG (arXiv) et du billet technique d'Anthropic, lus le 02/01/2027. Le tableau de proximités de la vidéo est une illustration.",
+  "thumb_at": 4.6
+}

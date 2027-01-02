@@ -1,0 +1,19 @@
+{
+ "titre": "Le RAG expliqué : donner ses documents à une IA",
+ "description": "Le RAG (génération augmentée par la recherche) permet à une IA de répondre avec tes documents sans être réentraînée. L'idée vient d'un article de chercheurs de Facebook publié en 2020. On découpe tes documents en morceaux, chaque morceau devient une liste de nombres qui résume son sens (un embedding), on retrouve les morceaux les plus proches de ta question et on les ajoute à ta demande. Limite : si la recherche ramène le mauvais morceau, la réponse peut être fausse ; selon Anthropic, la recherche par le sens peut rater un code d'erreur exact, d'où l'intérêt d'y ajouter une recherche par mots-clés. Sources : Lewis et al. 2020 (arXiv), Anthropic. Commente RAG et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#RAG",
+  "#IA",
+  "#IntelligenceArtificielle",
+  "#Embeddings",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "RAG",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=RAG",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://arxiv.org/abs/2005.11401",
+  "https://www.anthropic.com/news/contextual-retrieval"
+ ]
+}

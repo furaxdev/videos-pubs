@@ -1,0 +1,16 @@
+[
+ {"text":"Comment une IA peut répondre avec tes documents à toi, sans être réentraînée ?","say":"Comment une I A peut répondre avec tes documents à toi, sans être réentraînée ?"},
+ {"text":"Grâce au RAG : la génération augmentée par la recherche.","say":"Grâce au R A G : la génération augmentée par la recherche."},
+ {"text":"Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.","say":"Moi, c'est FuraxDev, et ici on parle d'I A tous les jours."},
+ {"text":"Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres."},
+ {"text":"L'idée vient d'un article de chercheurs de Facebook, publié en 2020.","say":"L'idée vient d'un article de chercheurs de Facebook, publié en deux mille vingt."},
+ {"text":"D'abord, on découpe tes documents en petits morceaux de texte."},
+ {"text":"Chaque morceau devient une liste de nombres qui résume son sens : on appelle ça un embedding."},
+ {"text":"Ces listes sont rangées dans une base où l'on cherche par le sens, pas seulement par les mots."},
+ {"text":"Quand tu poses une question, le système retrouve les morceaux les plus proches de ta question."},
+ {"text":"Puis il les ajoute à ta demande, et l'IA répond en s'appuyant dessus.","say":"Puis il les ajoute à ta demande, et l'I A répond en s'appuyant dessus."},
+ {"text":"Limite : si la recherche ramène le mauvais morceau, la réponse peut être fausse."},
+ {"text":"Par exemple, selon Anthropic, la recherche par le sens peut rater un code d'erreur exact."},
+ {"text":"C'est pour ça qu'Anthropic conseille de l'associer à une recherche par mots-clés."},
+ {"text":"Commente « RAG », et je t'envoie la ressource en message privé.","say":"Commente R A G, et je t'envoie la ressource en message privé."}
+]
