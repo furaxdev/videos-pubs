@@ -1,0 +1,91 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 53.36,
+ "lines": [
+  {
+   "text": "Tu utilises le terminal ? Voici cinq commandes qu'on sous-estime beaucoup trop.",
+   "say": "Tu utilises le terminal ? Voici cinq commandes qu'on sous-estime beaucoup trop.",
+   "start": 0,
+   "end": 3.66
+  },
+  {
+   "text": "Et elles tiennent toutes en quelques lettres.",
+   "say": "Et elles tiennent toutes en quelques lettres.",
+   "start": 3.66,
+   "end": 5.44
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 5.44,
+   "end": 8.37
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 8.37,
+   "end": 12.7
+  },
+  {
+   "text": "Un : watch. Il relance une commande toutes les 2 secondes, et tu vois le résultat bouger en direct.",
+   "say": "Un : watch. Il relance une commande toutes les deux secondes, et tu vois le résultat bouger en direct.",
+   "start": 12.7,
+   "end": 17.53
+  },
+  {
+   "text": "Avec -n 5, c'est toutes les 5 secondes.",
+   "say": "Avec tiret n cinq, c'est toutes les cinq secondes.",
+   "start": 17.53,
+   "end": 20.08
+  },
+  {
+   "text": "Deux : du -sh, suivi d'une étoile. Tu vois d'un coup combien pèse chaque dossier.",
+   "say": "Deux : dé u, tiret esse ache, suivi d'une étoile. Tu vois d'un coup combien pèse chaque dossier.",
+   "start": 20.08,
+   "end": 25.36
+  },
+  {
+   "text": "Trois : mkdir -p. Il crée tous les dossiers d'un chemin d'un coup, et ne râle pas s'ils existent déjà.",
+   "say": "Trois : mkdir, tiret p. Il crée tous les dossiers d'un chemin d'un coup, et ne râle pas s'ils existent déjà.",
+   "start": 25.36,
+   "end": 31.15
+  },
+  {
+   "text": "Quatre : less. Il ouvre un gros fichier sans le lire en entier d'abord.",
+   "say": "Quatre : less. Il ouvre un gros fichier sans le lire en entier d'abord.",
+   "start": 31.15,
+   "end": 34.44
+  },
+  {
+   "text": "Tu tapes / et un mot pour le chercher, puis n pour passer au suivant.",
+   "say": "Tu tapes slash et un mot pour le chercher, puis n pour passer au suivant.",
+   "start": 34.44,
+   "end": 37.72
+  },
+  {
+   "text": "Cinq : tee. Après une barre verticale, il affiche le résultat à l'écran et l'enregistre aussi dans un fichier.",
+   "say": "Cinq : tee. Après une barre verticale, il affiche le résultat à l'écran et l'enregistre aussi dans un fichier.",
+   "start": 37.72,
+   "end": 43.16
+  },
+  {
+   "text": "Limite : ce sont les versions Linux. Sur macOS, certaines options peuvent changer.",
+   "say": "Limite : ce sont les versions Linux. Sur macOS, certaines options peuvent changer.",
+   "start": 43.16,
+   "end": 47.54
+  },
+  {
+   "text": "Dans le doute, tape man, suivi du nom de la commande.",
+   "say": "Dans le doute, tape man, suivi du nom de la commande.",
+   "start": 47.54,
+   "end": 50.39
+  },
+  {
+   "text": "Commente « TERMINAL », et je t'envoie la ressource en message privé.",
+   "say": "Commente « TERMINAL », et je t'envoie la ressource en message privé.",
+   "start": 50.39,
+   "end": 53.36
+  }
+ ]
+}

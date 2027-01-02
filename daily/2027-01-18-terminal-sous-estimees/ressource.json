@@ -1,0 +1,76 @@
+{
+  "slug": "terminal-commandes-sous-estimees",
+  "mot": "TERMINAL",
+  "titre": "Terminal : 5 commandes qu'on sous-estime",
+  "resume": "watch, du -sh, mkdir -p, less et tee : cinq commandes courtes qui rendent le terminal plus confortable, expliquées d'après leurs pages de manuel.",
+  "points": [
+    "watch relance une commande à intervalle régulier et affiche son résultat en plein écran : par défaut toutes les 2 secondes ; -n change l'intervalle (watch -n 5 …).",
+    "du -sh * affiche la place prise par chaque fichier et dossier du dossier courant : -s donne un total par argument, -h écrit les tailles lisibles (K, M, G).",
+    "mkdir -p crée tous les dossiers parents nécessaires d'un coup, et ne renvoie pas d'erreur si le dossier existe déjà.",
+    "less n'a pas besoin de lire tout le fichier avant de l'afficher : /mot cherche vers l'avant, n répète la recherche, q quitte, F suit la fin du fichier comme tail -f.",
+    "tee lit l'entrée standard et l'écrit à la fois à l'écran et dans des fichiers (commande | tee fichier.txt) ; -a ajoute au fichier au lieu de l'écraser. Limite : ce sont les versions GNU/Linux ; sur macOS, certaines options peuvent différer — vérifie avec man <commande>."
+  ],
+  "commandes": [
+    {
+      "titre": "Relancer une commande toutes les 2 s (Ctrl+C pour arrêter)",
+      "code": "watch df -h"
+    },
+    {
+      "titre": "Toutes les 5 secondes",
+      "code": "watch -n 5 df -h"
+    },
+    {
+      "titre": "Poids de chaque fichier et dossier ici",
+      "code": "du -sh *"
+    },
+    {
+      "titre": "Créer tout un chemin de dossiers",
+      "code": "mkdir -p projet/src/img"
+    },
+    {
+      "titre": "Lire un gros fichier (/mot pour chercher, n suivant, q quitter)",
+      "code": "less journal.log"
+    },
+    {
+      "titre": "Afficher ET enregistrer un résultat",
+      "code": "ls -l | tee liste.txt"
+    },
+    {
+      "titre": "Ouvrir le manuel d'une commande",
+      "code": "man du"
+    }
+  ],
+  "sources": [
+    {
+      "titre": "man watch(1) — man7.org",
+      "url": "https://man7.org/linux/man-pages/man1/watch.1.html"
+    },
+    {
+      "titre": "man du(1) — man7.org (GNU coreutils)",
+      "url": "https://man7.org/linux/man-pages/man1/du.1.html"
+    },
+    {
+      "titre": "man mkdir(1) — man7.org (GNU coreutils)",
+      "url": "https://man7.org/linux/man-pages/man1/mkdir.1.html"
+    },
+    {
+      "titre": "man less(1) — man7.org",
+      "url": "https://man7.org/linux/man-pages/man1/less.1.html"
+    },
+    {
+      "titre": "man tee(1) — man7.org (GNU coreutils)",
+      "url": "https://man7.org/linux/man-pages/man1/tee.1.html"
+    }
+  ],
+  "tags": [
+    "terminal",
+    "Linux",
+    "ligne de commande",
+    "bash",
+    "astuces"
+  ],
+  "date": "2027-01-18",
+  "video": "terminal-sous-estimees.mp4",
+  "note": "Vidéo intemporelle ; faits tirés des pages de manuel (man7.org) lues le 02/01/2027. Les tailles de dossiers montrées dans la vidéo sont un exemple fictif.",
+  "thumb_at": 3.2
+}

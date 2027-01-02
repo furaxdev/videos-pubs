@@ -1,0 +1,22 @@
+{
+ "titre": "5 commandes de terminal qu'on sous-estime",
+ "description": "Cinq commandes de terminal qu'on sous-estime : watch (relance une commande toutes les 2 s, -n pour changer), du -sh * (poids de chaque dossier), mkdir -p (crée tout un chemin d'un coup), less (ouvre un gros fichier sans le lire en entier, / pour chercher) et tee (affiche ET enregistre dans un fichier). Limite : versions Linux, sur macOS certaines options changent, vérifie avec man. Sources : pages de manuel (man7.org). Commente TERMINAL et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#Terminal",
+  "#Linux",
+  "#LigneDeCommande",
+  "#Bash",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "TERMINAL",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=TERMINAL",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://man7.org/linux/man-pages/man1/watch.1.html",
+  "https://man7.org/linux/man-pages/man1/du.1.html",
+  "https://man7.org/linux/man-pages/man1/mkdir.1.html",
+  "https://man7.org/linux/man-pages/man1/less.1.html",
+  "https://man7.org/linux/man-pages/man1/tee.1.html"
+ ]
+}

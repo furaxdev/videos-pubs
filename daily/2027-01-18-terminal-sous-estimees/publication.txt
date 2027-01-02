@@ -1,0 +1,14 @@
+YOUTUBE (Short)
+Titre : 5 commandes de terminal qu'on sous-estime
+Cinq commandes de terminal qu'on sous-estime : watch (relance une commande toutes les 2 s, -n pour changer), du -sh * (poids de chaque dossier), mkdir -p (crée tout un chemin d'un coup), less (ouvre un gros fichier sans le lire en entier, / pour chercher) et tee (affiche ET enregistre dans un fichier). Limite : versions Linux, sur macOS certaines options changent, vérifie avec man. Sources : pages de manuel (man7.org). Commente TERMINAL et je t'envoie la ressource en DM.
+#Terminal #Linux #LigneDeCommande #Bash #Tech #Shorts
+
+TIKTOK
+5 commandes de terminal qu'on sous-estime : watch, du, mkdir -p, less, tee. Commente TERMINAL pour la ressource ! #Terminal #Linux #Tech #Bash
+
+INSTAGRAM (Reel)
+Cinq commandes de terminal qu'on sous-estime : watch (relance une commande toutes les 2 s, -n pour changer), du -sh * (poids de chaque dossier), mkdir -p (crée tout un chemin d'un coup), less (ouvre un gros fichier sans le lire en entier, / pour chercher) et tee (affiche ET enregistre dans un fichier). Limite : versions Linux, sur macOS certaines options changent, vérifie avec man. Sources : pages de manuel (man7.org). Commente TERMINAL et je t'envoie la ressource en DM.
+
+#Terminal #Linux #LigneDeCommande #Bash #Tech #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=TERMINAL
