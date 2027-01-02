@@ -1,0 +1,24 @@
+{
+ "titre": "Open source vs payant : ce que les outils gratuits remplacent",
+ "description": "Tu paies peut-être pour un logiciel qui a un équivalent libre et gratuit. Open source ne veut pas juste dire « code visible » : l'OSI fixe 10 critères. Bureautique : LibreOffice. Photos : GIMP. Dessin : Krita. Écran et direct : OBS Studio. Vidéos : VLC. Mots de passe : KeePassXC (visa de sécurité de l'ANSSI). Limite : gratuit ne veut pas dire identique, vérifie que tes fichiers et tes habitudes suivent. Sources : OSI et sites officiels. Commente GRATUIT et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#OpenSource",
+  "#LogicielLibre",
+  "#Gratuit",
+  "#Outils",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "GRATUIT",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=GRATUIT",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://opensource.org/osd",
+  "https://www.libreoffice.org/discover/libreoffice/",
+  "https://www.gimp.org/about/",
+  "https://krita.org/fr/",
+  "https://obsproject.com/",
+  "https://www.videolan.org/vlc/",
+  "https://keepassxc.org/"
+ ]
+}

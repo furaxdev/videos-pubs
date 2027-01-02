@@ -1,0 +1,145 @@
+[
+ {
+  "i": 0,
+  "text": "Tu paies peut-être pour un logiciel qui a un équivalent libre et gratuit.",
+  "start": 0.1,
+  "end": 2.892,
+  "speed": 1.22,
+  "window": [
+   0,
+   3.31
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 3.41,
+  "end": 5.814,
+  "speed": 1.22,
+  "window": [
+   3.31,
+   6.23
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 6.33,
+  "end": 10.548,
+  "speed": 1.22,
+  "window": [
+   6.23,
+   10.97
+  ]
+ },
+ {
+  "i": 3,
+  "text": "D'abord, open source ne veut pas juste dire « code visible » : l'OSI fixe dix critères.",
+  "start": 11.07,
+  "end": 15.407,
+  "speed": 1.22,
+  "window": [
+   10.97,
+   15.83
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Par exemple, la licence ne doit pas t'empêcher de redistribuer le logiciel, gratuitement ou non.",
+  "start": 15.93,
+  "end": 19.683,
+  "speed": 1.22,
+  "window": [
+   15.83,
+   20.1
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Pour la bureautique, LibreOffice te donne traitement de texte, tableur et présentations, sans payer.",
+  "start": 20.2,
+  "end": 24.455,
+  "speed": 1.22,
+  "window": [
+   20.1,
+   24.88
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Pour retoucher tes photos, il y a GIMP, distribué librement sous licence GPL.",
+  "start": 24.98,
+  "end": 28.546,
+  "speed": 1.22,
+  "window": [
+   24.88,
+   28.97
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Pour dessiner, Krita se dit gratuit et open source, pour toujours.",
+  "start": 29.07,
+  "end": 31.893,
+  "speed": 1.22,
+  "window": [
+   28.97,
+   32.31
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Pour filmer ton écran ou faire un direct, OBS Studio, gratuit et open source.",
+  "start": 32.41,
+  "end": 36.283,
+  "speed": 1.22,
+  "window": [
+   32.31,
+   36.7
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Pour lire presque toutes les vidéos, VLC, sans pub ni pistage, selon l'équipe.",
+  "start": 36.8,
+  "end": 40.167,
+  "speed": 1.22,
+  "window": [
+   36.7,
+   40.59
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Et pour tes mots de passe, KeePassXC, qui a même reçu un visa de sécurité de l'ANSSI.",
+  "start": 40.69,
+  "end": 44.192,
+  "speed": 1.22,
+  "window": [
+   40.59,
+   44.49
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Limite : gratuit ne veut pas dire identique ; vérifie que tes fichiers et tes habitudes suivent avant de tout changer.",
+  "start": 44.59,
+  "end": 49.596,
+  "speed": 1.22,
+  "window": [
+   44.49,
+   50.02
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Commente « GRATUIT », et je t'envoie la ressource en message privé.",
+  "start": 50.12,
+  "end": 52.775,
+  "speed": 1.22,
+  "window": [
+   50.02,
+   53.32
+  ]
+ }
+]

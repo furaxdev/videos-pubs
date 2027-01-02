@@ -1,0 +1,54 @@
+{
+  "slug": "open-source-outils-gratuits",
+  "mot": "GRATUIT",
+  "titre": "Open source vs payant : 6 outils libres et gratuits pour remplacer des logiciels payants",
+  "resume": "Ce que veut vraiment dire « open source » (10 critères de l'OSI), puis des outils libres et gratuits pour la bureautique, les photos, le dessin, la vidéo et les mots de passe.",
+  "points": [
+    "Open source ne veut pas seulement dire « code visible » : la définition de l'OSI compte 10 critères, dont la libre redistribution (la licence ne doit pas empêcher de donner ou de vendre le logiciel).",
+    "Bureautique : LibreOffice (Writer, Calc, Impress…), suite open source utilisable sans payer. Photos : GIMP, distribué librement sous licence GNU GPL.",
+    "Dessin : Krita, « gratuit et open source, pour toujours » selon le projet. Enregistrement d'écran et direct : OBS Studio, gratuit et open source.",
+    "Vidéos : VLC lit la plupart des fichiers multimédias, sans pub ni pistage selon l'équipe. Mots de passe : KeePassXC, open source (GPLv3), dont la version 2.7.9 a reçu un visa de sécurité de l'ANSSI.",
+    "Limite : gratuit ne veut pas dire identique. Avant de tout changer, vérifie que tes fichiers et tes habitudes suivent (formats, fonctions dont tu as besoin)."
+  ],
+  "sources": [
+    {
+      "titre": "Open Source Initiative — The Open Source Definition",
+      "url": "https://opensource.org/osd"
+    },
+    {
+      "titre": "LibreOffice — présentation de la suite",
+      "url": "https://www.libreoffice.org/discover/libreoffice/"
+    },
+    {
+      "titre": "GIMP — About",
+      "url": "https://www.gimp.org/about/"
+    },
+    {
+      "titre": "Krita — site officiel (peinture numérique libre)",
+      "url": "https://krita.org/fr/"
+    },
+    {
+      "titre": "OBS Studio — site officiel",
+      "url": "https://obsproject.com/"
+    },
+    {
+      "titre": "VLC media player",
+      "url": "https://www.videolan.org/vlc/"
+    },
+    {
+      "titre": "KeePassXC (visa de sécurité ANSSI)",
+      "url": "https://keepassxc.org/"
+    }
+  ],
+  "tags": [
+    "open source",
+    "logiciel libre",
+    "gratuit",
+    "outils",
+    "bases"
+  ],
+  "date": "2027-01-25",
+  "video": "open-source-gratuit.mp4",
+  "note": "Vidéo d'explication intemporelle ; faits tirés de l'OSI et des sites officiels des logiciels, lus le 02/01/2027.",
+  "thumb_at": 2.8
+}
