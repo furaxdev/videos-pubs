@@ -1,0 +1,15 @@
+[
+ {"text":"Et si ton IA tournait sur ton ordinateur, même sans internet ?","say":"Et si ton I A tournait sur ton ordinateur, même sans internet ?","emo":"(curious)"},
+ {"text":"C'est possible avec Ollama, un outil gratuit et open source.","say":"C'est possible avec Ollama, un outil gratuit et open source."},
+ {"text":"Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.","say":"Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.","emo":"(joyful)"},
+ {"text":"Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres."},
+ {"text":"Tu l'installes sur macOS, Windows ou Linux, avec une commande du site officiel."},
+ {"text":"Ensuite, tu tapes ollama run, puis le nom d'un modèle, par exemple gemma4.","say":"Ensuite, tu tapes ollama run, puis le nom d'un modèle, par exemple gemma quatre."},
+ {"text":"La première fois, il télécharge le modèle, et ça pèse plusieurs gigaoctets."},
+ {"text":"Après, le modèle tourne sur ta machine : plus besoin d'internet pour discuter avec lui."},
+ {"text":"Et selon Ollama, quand tu l'utilises en local, ils ne voient ni tes questions ni tes données."},
+ {"text":"Attention : Ollama propose aussi des modèles dans le cloud. Pour rester 100 % local, tu peux les désactiver.","say":"Attention : Ollama propose aussi des modèles dans le cloud. Pour rester cent pour cent local, tu peux les désactiver."},
+ {"text":"Limite : le modèle doit tenir dans la mémoire de ton ordinateur. Sur une petite machine, prends une petite version."},
+ {"text":"Et la commande ollama list te montre tous les modèles déjà téléchargés."},
+ {"text":"Commente « OLLAMA », et je t'envoie la ressource en message privé.","say":"Commente ollama, et je t'envoie la ressource en message privé.","emo":"(joyful)"}
+]

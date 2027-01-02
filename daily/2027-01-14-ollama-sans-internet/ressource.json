@@ -1,0 +1,34 @@
+{
+  "slug": "ollama-sans-internet",
+  "mot": "OLLAMA",
+  "titre": "Lancer une IA sans internet avec Ollama (modèle local)",
+  "resume": "Ollama est un outil open source (licence MIT) qui télécharge des modèles d'IA et les fait tourner sur ton ordinateur. Internet ne sert qu'à télécharger le modèle ; ensuite, il tourne en local. Limite : le modèle doit tenir dans la mémoire de ta machine.",
+  "points": [
+    "Ollama est open source (licence MIT) et s'installe sur macOS, Windows et Linux depuis ollama.com, avec une commande ou un installateur.",
+    "La commande « ollama run » suivie du nom d'un modèle (par exemple gemma4) lance une discussion avec ce modèle ; « ollama pull » le télécharge sans le lancer.",
+    "Les modèles sont téléchargés depuis internet (plusieurs gigaoctets : la page de gemma4 indique par exemple 4,6 à 7,5 Go pour la petite version e2b et 19 à 20 Go pour la version 31b), puis stockés sur ta machine (dossier ~/.ollama/models sur macOS).",
+    "Selon la FAQ d'Ollama, quand tu utilises un modèle en local, Ollama ne voit ni tes questions ni tes données. Ollama propose aussi des modèles dans le cloud ; le mode « local uniquement » se règle avec OLLAMA_NO_CLOUD=1 (ou disable_ollama_cloud dans ~/.ollama/server.json).",
+    "Limite : le modèle doit tenir dans la mémoire disponible (mémoire vive, ou mémoire de la carte graphique si elle est utilisée). Sur une petite machine, choisis une petite version du modèle. « ollama list » affiche les modèles déjà téléchargés."
+  ],
+  "commandes": [
+    {"titre": "Installer Ollama (macOS ou Linux)", "code": "curl -fsSL https://ollama.com/install.sh | sh"},
+    {"titre": "Installer Ollama (Windows, PowerShell)", "code": "irm https://ollama.com/install.ps1 | iex"},
+    {"titre": "Lancer un modèle et discuter avec lui (téléchargé au premier lancement)", "code": "ollama run gemma4"},
+    {"titre": "Petite version du modèle, pour une machine modeste", "code": "ollama run gemma4:e2b"},
+    {"titre": "Télécharger un modèle sans le lancer", "code": "ollama pull gemma4"},
+    {"titre": "Voir les modèles téléchargés / en cours / supprimer", "code": ["ollama list", "ollama ps", "ollama rm gemma4"]},
+    {"titre": "Rester 100 % local (désactiver les modèles cloud, puis redémarrer Ollama)", "code": "OLLAMA_NO_CLOUD=1 ollama serve"}
+  ],
+  "sources": [
+    {"titre": "Ollama — README officiel (installation, ollama run)", "url": "https://github.com/ollama/ollama"},
+    {"titre": "Ollama — licence MIT", "url": "https://github.com/ollama/ollama/blob/main/LICENSE"},
+    {"titre": "Docs Ollama — référence de la ligne de commande", "url": "https://docs.ollama.com/cli"},
+    {"titre": "Docs Ollama — FAQ (confidentialité, mode local, emplacement des modèles, mémoire)", "url": "https://docs.ollama.com/faq"},
+    {"titre": "Ollama — page du modèle gemma4 (tailles)", "url": "https://ollama.com/library/gemma4/tags"}
+  ],
+  "tags": ["IA", "Ollama", "modèle local", "open source", "tuto"],
+  "date": "2027-01-14",
+  "video": "ollama-sans-internet.mp4",
+  "note": "Faits tirés de la documentation officielle d'Ollama (README, CLI, FAQ) et de la page du modèle gemma4, lues le 02/01/2027.",
+  "thumb_at": 5.6
+}

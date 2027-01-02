@@ -370,5 +370,15 @@
   "title": "mistral",
   "hex": "",
   "colored": true
+ },
+ "ollama": {
+  "title": "ollama",
+  "hex": "",
+  "colored": true
+ },
+ "claudeicon": {
+  "title": "claudeicon",
+  "hex": "",
+  "colored": true
  }
 }

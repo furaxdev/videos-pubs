@@ -1,0 +1,88 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 49.62,
+ "lines": [
+  {
+   "text": "Et si ton IA tournait sur ton ordinateur, même sans internet ?",
+   "say": "Et si ton I A tournait sur ton ordinateur, même sans internet ?",
+   "emo": "(curious)",
+   "start": 0.0,
+   "end": 3.36
+  },
+  {
+   "text": "C'est possible avec Ollama, un outil gratuit et open source.",
+   "say": "C'est possible avec Ollama, un outil gratuit et open source.",
+   "start": 3.36,
+   "end": 6.63
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "emo": "(joyful)",
+   "start": 6.63,
+   "end": 9.49
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 9.49,
+   "end": 13.93
+  },
+  {
+   "text": "Tu l'installes sur macOS, Windows ou Linux, avec une commande du site officiel.",
+   "say": "Tu l'installes sur macOS, Windows ou Linux, avec une commande du site officiel.",
+   "start": 13.93,
+   "end": 17.72
+  },
+  {
+   "text": "Ensuite, tu tapes ollama run, puis le nom d'un modèle, par exemple gemma4.",
+   "say": "Ensuite, tu tapes ollama run, puis le nom d'un modèle, par exemple gemma quatre.",
+   "start": 17.72,
+   "end": 21.42
+  },
+  {
+   "text": "La première fois, il télécharge le modèle, et ça pèse plusieurs gigaoctets.",
+   "say": "La première fois, il télécharge le modèle, et ça pèse plusieurs gigaoctets.",
+   "start": 21.42,
+   "end": 24.87
+  },
+  {
+   "text": "Après, le modèle tourne sur ta machine : plus besoin d'internet pour discuter avec lui.",
+   "say": "Après, le modèle tourne sur ta machine : plus besoin d'internet pour discuter avec lui.",
+   "start": 24.87,
+   "end": 28.7
+  },
+  {
+   "text": "Et selon Ollama, quand tu l'utilises en local, ils ne voient ni tes questions ni tes données.",
+   "say": "Et selon Ollama, quand tu l'utilises en local, ils ne voient ni tes questions ni tes données.",
+   "start": 28.7,
+   "end": 32.9
+  },
+  {
+   "text": "Attention : Ollama propose aussi des modèles dans le cloud. Pour rester 100 % local, tu peux les désactiver.",
+   "say": "Attention : Ollama propose aussi des modèles dans le cloud. Pour rester cent pour cent local, tu peux les désactiver.",
+   "start": 32.9,
+   "end": 38.13
+  },
+  {
+   "text": "Limite : le modèle doit tenir dans la mémoire de ton ordinateur. Sur une petite machine, prends une petite version.",
+   "say": "Limite : le modèle doit tenir dans la mémoire de ton ordinateur. Sur une petite machine, prends une petite version.",
+   "start": 38.13,
+   "end": 43.42
+  },
+  {
+   "text": "Et la commande ollama list te montre tous les modèles déjà téléchargés.",
+   "say": "Et la commande ollama list te montre tous les modèles déjà téléchargés.",
+   "start": 43.42,
+   "end": 46.62
+  },
+  {
+   "text": "Commente « OLLAMA », et je t'envoie la ressource en message privé.",
+   "say": "Commente ollama, et je t'envoie la ressource en message privé.",
+   "emo": "(joyful)",
+   "start": 46.62,
+   "end": 49.62
+  }
+ ]
+}

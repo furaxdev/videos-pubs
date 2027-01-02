@@ -1,0 +1,145 @@
+[
+ {
+  "i": 0,
+  "text": "Et si ton IA tournait sur ton ordinateur, même sans internet ?",
+  "start": 0.1,
+  "end": 2.959,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   3.36
+  ]
+ },
+ {
+  "i": 1,
+  "text": "C'est possible avec Ollama, un outil gratuit et open source.",
+  "start": 3.46,
+  "end": 6.226,
+  "speed": 1.22,
+  "window": [
+   3.36,
+   6.63
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 6.73,
+  "end": 9.089,
+  "speed": 1.22,
+  "window": [
+   6.63,
+   9.49
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 9.59,
+  "end": 13.534,
+  "speed": 1.22,
+  "window": [
+   9.49,
+   13.93
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Tu l'installes sur macOS, Windows ou Linux, avec une commande du site officiel.",
+  "start": 14.03,
+  "end": 17.318,
+  "speed": 1.22,
+  "window": [
+   13.93,
+   17.72
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Ensuite, tu tapes ollama run, puis le nom d'un modèle, par exemple gemma4.",
+  "start": 17.82,
+  "end": 21.016,
+  "speed": 1.22,
+  "window": [
+   17.72,
+   21.42
+  ]
+ },
+ {
+  "i": 6,
+  "text": "La première fois, il télécharge le modèle, et ça pèse plusieurs gigaoctets.",
+  "start": 21.52,
+  "end": 24.465,
+  "speed": 1.22,
+  "window": [
+   21.42,
+   24.87
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Après, le modèle tourne sur ta machine : plus besoin d'internet pour discuter avec lui.",
+  "start": 24.97,
+  "end": 28.304,
+  "speed": 1.22,
+  "window": [
+   24.87,
+   28.7
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Et selon Ollama, quand tu l'utilises en local, ils ne voient ni tes questions ni tes données.",
+  "start": 28.8,
+  "end": 32.503,
+  "speed": 1.22,
+  "window": [
+   28.7,
+   32.9
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Attention : Ollama propose aussi des modèles dans le cloud. Pour rester 100 % local, tu peux les désactiver.",
+  "start": 33.0,
+  "end": 37.728,
+  "speed": 1.22,
+  "window": [
+   32.9,
+   38.13
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Limite : le modèle doit tenir dans la mémoire de ton ordinateur. Sur une petite machine, prends une petite version.",
+  "start": 38.23,
+  "end": 43.017,
+  "speed": 1.22,
+  "window": [
+   38.13,
+   43.42
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Et la commande ollama list te montre tous les modèles déjà téléchargés.",
+  "start": 43.52,
+  "end": 46.225,
+  "speed": 1.22,
+  "window": [
+   43.42,
+   46.62
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Commente « OLLAMA », et je t'envoie la ressource en message privé.",
+  "start": 46.72,
+  "end": 49.022,
+  "speed": 1.22,
+  "window": [
+   46.62,
+   49.62
+  ]
+ }
+]

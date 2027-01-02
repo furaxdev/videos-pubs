@@ -1,0 +1,5 @@
+{"titre":"Une IA sans internet avec Ollama","yt_titre":"Faire tourner une IA sur ton ordi, sans internet (Ollama)",
+"description":"Ollama est un outil gratuit et open source qui fait tourner des modèles d'IA directement sur ton ordinateur (macOS, Windows, Linux). Tu l'installes, tu tapes ollama run puis le nom d'un modèle : il se télécharge une fois (plusieurs gigaoctets), puis il tourne en local, sans internet. Selon Ollama, en local, ils ne voient ni tes questions ni tes données ; les modèles cloud peuvent être désactivés. Limite : le modèle doit tenir dans la mémoire de ta machine, donc prends une petite version sur un petit ordi. Sources : documentation officielle d'Ollama.",
+"tiktok":"Une IA qui tourne sur ton ordi, même sans internet : c'est possible avec Ollama.",
+"hashtags":["#Ollama","#IA","#IALocale","#OpenSource","#Tuto","#Shorts"],
+"sources":["https://github.com/ollama/ollama","https://docs.ollama.com/cli","https://docs.ollama.com/faq","https://ollama.com/library/gemma4/tags"]}
