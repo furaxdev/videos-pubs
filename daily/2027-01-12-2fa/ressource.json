@@ -1,0 +1,25 @@
+{
+  "slug": "2fa-sms-appli-cle-securite",
+  "mot": "CODE",
+  "titre": "2FA : SMS, application ou clé de sécurité ?",
+  "resume": "Les trois formes de double authentification ne se valent pas : le SMS peut être détourné, le code d'une appli peut être tapé sur une fausse page, et la clé de sécurité FIDO est la seule largement disponible qui résiste au phishing. Mais n'importe quelle 2FA vaut mieux que rien.",
+  "points": [
+    "La double authentification combine quelque chose que tu sais (mot de passe) et quelque chose que tu as ou que tu es (FTC, CISA).",
+    "SMS : un escroc peut convaincre l'opérateur de transférer ton numéro (échange de carte SIM) et recevoir tes codes ; le NIST classe l'usage du réseau téléphonique (SMS, appel) pour l'authentification comme « restreint » (FTC, NIST SP 800-63B).",
+    "Application d'authentification : le code (TOTP) est calculé à partir d'un secret partagé et de l'heure, avec un pas de 30 secondes par défaut ; Google Authenticator génère des codes même sans connexion. Mais un code tapé à la main n'est pas résistant au phishing (RFC 6238, Google, NIST).",
+    "Clé de sécurité FIDO / WebAuthn : elle lie sa réponse au nom du site (résistance au phishing) ; pour la CISA, c'est la seule authentification résistante au phishing largement disponible, et la FTC la présente comme la méthode de 2FA la plus solide.",
+    "Limites : la perte d'un facteur rend la récupération du compte critique (NIST) — garde des codes de secours. Et selon la CISA, n'importe quelle double authentification vaut mieux que rien ; la FTC juge même un code par SMS « mieux que rien »."
+  ],
+  "sources": [
+    {"titre": "NIST SP 800-63B (rév. 4) — Authentication and Authenticator Management", "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"},
+    {"titre": "CISA — More than a Password (MFA)", "url": "https://www.cisa.gov/MFA"},
+    {"titre": "FTC — Use Two-Factor Authentication to Protect Your Accounts", "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts"},
+    {"titre": "IETF RFC 6238 — TOTP: Time-Based One-Time Password Algorithm", "url": "https://datatracker.ietf.org/doc/html/rfc6238"},
+    {"titre": "Google — Obtenir des codes de validation avec Google Authenticator", "url": "https://support.google.com/accounts/answer/1066447"}
+  ],
+  "tags": ["Cybersécurité", "Comptes", "2FA", "Bases"],
+  "date": "2027-01-12",
+  "video": "2fa.mp4",
+  "note": "Vidéo intemporelle ; faits relus le 02/01/2027 sur les pages citées.",
+  "thumb_at": 49
+}

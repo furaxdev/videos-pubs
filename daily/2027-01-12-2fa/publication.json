@@ -1,0 +1,22 @@
+{
+ "titre": "2FA : SMS, appli ou clé de sécurité ?",
+ "description": "La double authentification, c'est ton mot de passe plus un objet que tu as. Mais les 3 méthodes ne se valent pas : le code par SMS peut être détourné par un échange de carte SIM (le NIST le classe « restreint ») ; l'appli calcule un code toutes les 30 secondes par défaut, même sans réseau, mais ce code peut être tapé sur une fausse page ; la clé de sécurité FIDO vérifie le nom du site, et pour la CISA c'est la seule méthode résistante au phishing largement disponible. Limite : une clé se perd, prévois des codes de secours. Et n'importe quelle 2FA vaut mieux que rien. Sources : NIST, CISA, FTC, RFC 6238. Commente CODE et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#2FA",
+  "#Cybersécurité",
+  "#DoubleAuthentification",
+  "#Phishing",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "CODE",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=CODE",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://pages.nist.gov/800-63-4/sp800-63b.html",
+  "https://www.cisa.gov/MFA",
+  "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts",
+  "https://datatracker.ietf.org/doc/html/rfc6238",
+  "https://support.google.com/accounts/answer/1066447"
+ ]
+}

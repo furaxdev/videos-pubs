@@ -1,0 +1,19 @@
+[
+ {"text": "SMS, appli ou clé physique : ta double authentification n'est pas aussi solide selon la méthode.", "say": "S M S, appli ou clé physique : ta double authentification n'est pas aussi solide selon la méthode.", "col": "blue", "emo": "(serious tone)"},
+ {"text": "On compare les trois.", "col": "blue"},
+ {"text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.", "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.", "col": "blue"},
+ {"text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.", "col": "blue"},
+ {"text": "Le principe : ton mot de passe, plus une preuve que tu as un objet sur toi, souvent ton téléphone.", "col": "blue"},
+ {"text": "Un : le code par SMS. C'est le plus fragile des trois.", "say": "Un : le code par S M S. C'est le plus fragile des trois.", "col": "amber"},
+ {"text": "Un escroc peut convaincre ton opérateur de transférer ton numéro sur sa carte SIM, et recevoir tes codes.", "col": "red"},
+ {"text": "Le NIST, l'organisme américain des normes, classe d'ailleurs le SMS comme une méthode « restreinte ».", "say": "Le NIST, l'organisme américain des normes, classe d'ailleurs le S M S comme une méthode « restreinte ».", "col": "amber"},
+ {"text": "Deux : l'application d'authentification. Elle calcule le code avec un secret et l'heure, toutes les 30 secondes par défaut.", "say": "Deux : l'application d'authentification. Elle calcule le code avec un secret et l'heure, toutes les trente secondes par défaut.", "col": "blue"},
+ {"text": "Ça marche même sans réseau, et détourner ton numéro ne sert plus à rien.", "col": "green"},
+ {"text": "Mais si tu tapes ce code sur une fausse page, le pirate peut s'en servir aussitôt.", "col": "red"},
+ {"text": "Trois : la clé de sécurité, un petit objet physique.", "col": "blue"},
+ {"text": "Elle utilise le standard FIDO et vérifie le nom du site : sur une fausse page, elle ne répond pas.", "col": "green"},
+ {"text": "Pour la CISA, l'agence américaine de cybersécurité, c'est la seule méthode résistante au phishing largement disponible.", "say": "Pour la C I S A, l'agence américaine de cybersécurité, c'est la seule méthode résistante au phishing largement disponible.", "col": "green"},
+ {"text": "Limite : une clé, ça se perd, et la récupération du compte devient le point faible. Prévois des codes de secours.", "col": "amber"},
+ {"text": "Et selon la CISA, n'importe quelle double authentification vaut mieux que rien.", "say": "Et selon la C I S A, n'importe quelle double authentification vaut mieux que rien.", "col": "green"},
+ {"text": "Commente « CODE », et je t'envoie la ressource en message privé.", "col": "blue"}
+]
