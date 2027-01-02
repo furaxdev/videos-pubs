@@ -1,0 +1,22 @@
+{
+ "titre": "Récolter maintenant, déchiffrer plus tard : la menace quantique",
+ "description": "« Récolter maintenant, déchiffrer plus tard » : selon le NIST, des attaquants stockent des données chiffrées aujourd'hui pour les déchiffrer quand un ordinateur quantique en sera capable. Visés : RSA et les courbes elliptiques. La parade : les standards post-quantiques du NIST (août 2024 : ML-KEM, ML-DSA, SLH-DSA), déjà adoptés par Signal et iMessage. Le NIST prévoit de déprécier RSA après 2030 et de l'interdire après 2035. Limite : personne ne sait quand un tel ordinateur existera. Sources : NIST, NCSC, Signal, Apple. Commente RECOLTE et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#Quantique",
+  "#Cryptographie",
+  "#Cybersécurité",
+  "#NIST",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "RECOLTE",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=RECOLTE",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+  "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+  "https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography",
+  "https://signal.org/blog/pqxdh/",
+  "https://security.apple.com/blog/imessage-pq3/"
+ ]
+}

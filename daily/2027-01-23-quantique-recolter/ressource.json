@@ -1,0 +1,46 @@
+{
+  "slug": "quantique-recolter-dechiffrer",
+  "mot": "RECOLTE",
+  "titre": "« Récolter maintenant, déchiffrer plus tard » : pourquoi le quantique menace déjà tes données",
+  "resume": "Des attaquants peuvent stocker aujourd'hui des données chiffrées pour les lire quand un ordinateur quantique en sera capable. Ce qui est visé, les nouveaux standards du NIST, et le calendrier 2030–2035.",
+  "points": [
+    "Selon le NIST, des attaquants collectent des données chiffrées maintenant, dans le but de les déchiffrer quand la technologie quantique sera prête : c'est « récolter maintenant, déchiffrer plus tard ».",
+    "Ce qui est visé : la cryptographie à clé publique actuelle (RSA, courbes elliptiques). Le risque compte surtout pour les données qui doivent rester secrètes longtemps ; les signatures, elles, ne sont pas touchées par cette attaque-là (NIST IR 8547).",
+    "Le 13 août 2024, le NIST a publié trois standards post-quantiques : ML-KEM (FIPS 203) pour établir des clés, ML-DSA (FIPS 204) et SLH-DSA (FIPS 205) pour signer.",
+    "Le NIST prévoit de déprécier RSA et les courbes elliptiques après 2030 et de les interdire dans ses normes après 2035. Côté messageries, Signal a ajouté PQXDH en 2023 et Apple PQ3 à iMessage en 2024.",
+    "Limite : personne ne sait quand un ordinateur quantique capable existera (le NCSC britannique juge cela difficile à prédire). Mais les migrations passées ont pris 10 à 20 ans, d'où le conseil du NIST de commencer dès maintenant."
+  ],
+  "sources": [
+    {
+      "titre": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards (octobre 2026, PDF)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+    },
+    {
+      "titre": "NIST — premiers standards post-quantiques finalisés (13 août 2024)",
+      "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
+    },
+    {
+      "titre": "NCSC — Next steps in preparing for post-quantum cryptography",
+      "url": "https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography"
+    },
+    {
+      "titre": "Signal — Quantum Resistance and the Signal Protocol (PQXDH, 19 sept. 2023)",
+      "url": "https://signal.org/blog/pqxdh/"
+    },
+    {
+      "titre": "Apple Security Research — iMessage with PQ3 (21 févr. 2024)",
+      "url": "https://security.apple.com/blog/imessage-pq3/"
+    }
+  ],
+  "tags": [
+    "quantique",
+    "cryptographie",
+    "post-quantique",
+    "NIST",
+    "sécurité"
+  ],
+  "date": "2027-01-23",
+  "video": "quantique-recolter.mp4",
+  "note": "Vidéo d'explication intemporelle ; faits tirés du NIST (IR 8547 final, annonce FIPS 203/204/205), du NCSC, de Signal et d'Apple, lus le 02/01/2027.",
+  "thumb_at": 19.0
+}

@@ -1,0 +1,14 @@
+YOUTUBE (Short)
+Titre : Tes messages copiés aujourd'hui, lus demain ? La menace quantique
+« Récolter maintenant, déchiffrer plus tard » : selon le NIST, des attaquants stockent des données chiffrées aujourd'hui pour les déchiffrer quand un ordinateur quantique en sera capable. Visés : RSA et les courbes elliptiques. La parade : les standards post-quantiques du NIST (août 2024 : ML-KEM, ML-DSA, SLH-DSA), déjà adoptés par Signal et iMessage. Le NIST prévoit de déprécier RSA après 2030 et de l'interdire après 2035. Limite : personne ne sait quand un tel ordinateur existera. Sources : NIST, NCSC, Signal, Apple. Commente RECOLTE et je t'envoie la ressource en DM.
+#Quantique #Cryptographie #Cybersécurité #NIST #Tech #Shorts
+
+TIKTOK
+On peut copier tes données chiffrées aujourd'hui et les lire plus tard : la menace quantique expliquée. Commente RECOLTE pour la ressource ! #Quantique #Cybersécurité #Tech
+
+INSTAGRAM (Reel)
+« Récolter maintenant, déchiffrer plus tard » : selon le NIST, des attaquants stockent des données chiffrées aujourd'hui pour les déchiffrer quand un ordinateur quantique en sera capable. Visés : RSA et les courbes elliptiques. La parade : les standards post-quantiques du NIST (août 2024 : ML-KEM, ML-DSA, SLH-DSA), déjà adoptés par Signal et iMessage. Le NIST prévoit de déprécier RSA après 2030 et de l'interdire après 2035. Limite : personne ne sait quand un tel ordinateur existera. Sources : NIST, NCSC, Signal, Apple. Commente RECOLTE et je t'envoie la ressource en DM.
+
+#Quantique #Cryptographie #Cybersécurité #NIST #Tech #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=RECOLTE

@@ -1,0 +1,91 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 66.28,
+ "lines": [
+  {
+   "text": "Quelqu'un peut copier tes messages chiffrés aujourd'hui, et attendre de pouvoir les lire demain.",
+   "say": "Quelqu'un peut copier tes messages chiffrés aujourd'hui, et attendre de pouvoir les lire demain.",
+   "start": 0,
+   "end": 3.96
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 3.96,
+   "end": 7.05
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 7.05,
+   "end": 11.23
+  },
+  {
+   "text": "Ça a un nom : « récolter maintenant, déchiffrer plus tard ».",
+   "say": "Ça a un nom : « récolter maintenant, déchiffrer plus tard ».",
+   "start": 11.23,
+   "end": 14.5
+  },
+  {
+   "text": "Selon le NIST, des attaquants collectent des données chiffrées maintenant, pour les déchiffrer quand la technologie quantique sera prête.",
+   "say": "Selon le N I S T, des attaquants collectent des données chiffrées maintenant, pour les déchiffrer quand la technologie quantique sera prête.",
+   "start": 14.5,
+   "end": 20.32
+  },
+  {
+   "text": "Ce qui est visé : la cryptographie à clé publique d'aujourd'hui, comme RSA ou les courbes elliptiques.",
+   "say": "Ce qui est visé : la cryptographie à clé publique d'aujourd'hui, comme R S A ou les courbes elliptiques.",
+   "start": 20.32,
+   "end": 25.24
+  },
+  {
+   "text": "Ça compte surtout pour les données qui doivent rester secrètes longtemps, comme les secrets d'État.",
+   "say": "Ça compte surtout pour les données qui doivent rester secrètes longtemps, comme les secrets d'État.",
+   "start": 25.24,
+   "end": 29.02
+  },
+  {
+   "text": "La parade existe : en août 2024, le NIST a publié ses trois premiers standards post-quantiques.",
+   "say": "La parade existe : en août deux mille vingt-quatre, le N I S T a publié ses trois premiers standards post-quantiques.",
+   "start": 29.02,
+   "end": 34.51
+  },
+  {
+   "text": "ML-KEM sert à échanger des clés, ML-DSA et SLH-DSA servent à signer.",
+   "say": "M L K E M sert à échanger des clés, M L D S A et S L H D S A servent à signer.",
+   "start": 34.51,
+   "end": 40.49
+  },
+  {
+   "text": "Des messageries s'y mettent déjà : Signal en 2023, puis iMessage d'Apple en 2024.",
+   "say": "Des messageries s'y mettent déjà : Signal en deux mille vingt-trois, puis iMessage d'Apple en deux mille vingt-quatre.",
+   "start": 40.49,
+   "end": 45.35
+  },
+  {
+   "text": "Le NIST prévoit de déprécier RSA et les courbes elliptiques après 2030, puis de les interdire après 2035.",
+   "say": "Le N I S T prévoit de déprécier R S A et les courbes elliptiques après deux mille trente, puis de les interdire après deux mille trente-cinq.",
+   "start": 45.35,
+   "end": 52.22
+  },
+  {
+   "text": "Limite : personne ne sait quand un tel ordinateur existera ; le NCSC britannique juge ça difficile à prédire.",
+   "say": "Limite : personne ne sait quand un tel ordinateur existera ; le N C S C britannique juge ça difficile à prédire.",
+   "start": 52.22,
+   "end": 58.18
+  },
+  {
+   "text": "Mais les migrations passées ont pris dix à vingt ans, alors le NIST conseille de commencer dès maintenant.",
+   "say": "Mais les migrations passées ont pris dix à vingt ans, alors le N I S T conseille de commencer dès maintenant.",
+   "start": 58.18,
+   "end": 62.98
+  },
+  {
+   "text": "Commente « RECOLTE », et je t'envoie la ressource en message privé.",
+   "say": "Commente « RÉCOLTE », et je t'envoie la ressource en message privé.",
+   "start": 62.98,
+   "end": 66.28
+  }
+ ]
+}
