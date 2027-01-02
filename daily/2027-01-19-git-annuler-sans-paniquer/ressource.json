@@ -1,0 +1,84 @@
+{
+  "slug": "git-annuler-sans-paniquer",
+  "mot": "OUPS",
+  "titre": "Git : annuler une erreur sans paniquer",
+  "resume": "Cinq réflexes pour rattraper une erreur avec Git : git status, git restore --staged, git reset --soft HEAD~1, git stash et git clean -n, avec leurs limites, d'après la documentation officielle.",
+  "points": [
+    "git status montre où tu en es et, par défaut (réglage advice.statusHints), indique quoi faire ensuite, par exemple « git restore --staged <fichier> » pour retirer un fichier de l'index.",
+    "git restore --staged <fichier> ne restaure que l'index : le fichier sort du prochain commit, tes modifications restent dans le dossier de travail.",
+    "git reset --soft HEAD~1 annule le dernier commit en laissant les fichiers et l'index tels quels (exemple « Undo a commit and redo » de la doc) : tu peux recommiter proprement.",
+    "git stash met de côté les modifications du dossier de travail et de l'index pour revenir à un état propre ; git stash pop les réapplique ; git stash list liste ce qui est de côté.",
+    "git clean -n montre les fichiers non suivis qui seraient supprimés, sans rien effacer. Limites : git clean -f supprime vraiment (« often no retrieving » selon Pro Git), et on ne modifie pas un commit déjà poussé, ça pose problème aux collaborateurs (Pro Git)."
+  ],
+  "commandes": [
+    {
+      "titre": "Voir où tu en es (et les indices de Git)",
+      "code": "git status"
+    },
+    {
+      "titre": "Retirer un fichier ajouté par erreur (modifs gardées)",
+      "code": "git restore --staged notes.txt"
+    },
+    {
+      "titre": "Annuler le dernier commit, garder les fichiers",
+      "code": "git reset --soft HEAD~1"
+    },
+    {
+      "titre": "Mettre de côté puis récupérer ton travail",
+      "code": [
+        "git stash",
+        "git stash list",
+        "git stash pop"
+      ]
+    },
+    {
+      "titre": "Voir ce que git clean supprimerait (sans rien effacer)",
+      "code": "git clean -n"
+    }
+  ],
+  "sources": [
+    {
+      "titre": "Git — git-config (advice.statusHints)",
+      "url": "https://git-scm.com/docs/git-config"
+    },
+    {
+      "titre": "Git — git-restore",
+      "url": "https://git-scm.com/docs/git-restore"
+    },
+    {
+      "titre": "Git — git-reset",
+      "url": "https://git-scm.com/docs/git-reset"
+    },
+    {
+      "titre": "Git — gitrevisions (HEAD~1)",
+      "url": "https://git-scm.com/docs/gitrevisions"
+    },
+    {
+      "titre": "Git — git-stash",
+      "url": "https://git-scm.com/docs/git-stash"
+    },
+    {
+      "titre": "Git — git-clean",
+      "url": "https://git-scm.com/docs/git-clean"
+    },
+    {
+      "titre": "Pro Git — Stashing and Cleaning",
+      "url": "https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning"
+    },
+    {
+      "titre": "Pro Git — Undoing Things",
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things"
+    }
+  ],
+  "tags": [
+    "Git",
+    "versionnage",
+    "astuces",
+    "développement",
+    "ligne de commande"
+  ],
+  "date": "2027-01-19",
+  "video": "git-annuler-sans-paniquer.mp4",
+  "note": "Vidéo intemporelle ; faits tirés de la documentation officielle de Git et du livre Pro Git, lus le 02/01/2027. git clean -f n'est volontairement pas dans les commandes à copier : il supprime définitivement.",
+  "thumb_at": 2.6
+}

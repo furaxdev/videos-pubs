@@ -1,0 +1,134 @@
+[
+ {
+  "i": 0,
+  "text": "Tu as fait une bêtise avec Git ? Respire : beaucoup d'erreurs se rattrapent en une commande.",
+  "start": 0.1,
+  "end": 3.645,
+  "speed": 1.22,
+  "window": [
+   0,
+   4.03
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Voici cinq réflexes pour annuler sans paniquer.",
+  "start": 4.13,
+  "end": 6.32,
+  "speed": 1.22,
+  "window": [
+   4.03,
+   6.72
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 6.82,
+  "end": 9.174,
+  "speed": 1.22,
+  "window": [
+   6.72,
+   9.56
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 9.66,
+  "end": 13.369,
+  "speed": 1.22,
+  "window": [
+   9.56,
+   13.75
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Un : git status. Il te dit où tu en es, et souvent quelle commande taper pour revenir en arrière.",
+  "start": 13.85,
+  "end": 18.124,
+  "speed": 1.22,
+  "window": [
+   13.75,
+   18.51
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Deux : un fichier ajouté par erreur ? git restore --staged, suivi du nom du fichier, le retire sans toucher à tes modifications.",
+  "start": 18.61,
+  "end": 25.788,
+  "speed": 1.22,
+  "window": [
+   18.51,
+   26.19
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Trois : commité trop tôt ? git reset --soft HEAD~1 annule le dernier commit, mais garde tes fichiers tels quels.",
+  "start": 26.29,
+  "end": 32.864,
+  "speed": 1.22,
+  "window": [
+   26.19,
+   33.26
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Quatre : tu dois changer de tâche ? git stash met tes modifications de côté, et git stash pop les remet.",
+  "start": 33.36,
+  "end": 38.016,
+  "speed": 1.22,
+  "window": [
+   33.26,
+   38.41
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Cinq : des fichiers en trop ? git clean -n te montre ce qui serait supprimé, sans rien effacer.",
+  "start": 38.51,
+  "end": 43.345,
+  "speed": 1.22,
+  "window": [
+   38.41,
+   43.73
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Limite : git clean -f supprime pour de vrai, et souvent, impossible de récupérer ces fichiers.",
+  "start": 43.83,
+  "end": 48.204,
+  "speed": 1.22,
+  "window": [
+   43.73,
+   48.6
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Et ne modifie pas un commit déjà poussé : selon le livre officiel de Git, ça pose problème à tes collaborateurs.",
+  "start": 48.7,
+  "end": 53.374,
+  "speed": 1.22,
+  "window": [
+   48.6,
+   53.77
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Commente « OUPS », et je t'envoie la ressource en message privé.",
+  "start": 53.87,
+  "end": 56.168,
+  "speed": 1.22,
+  "window": [
+   53.77,
+   56.56
+  ]
+ }
+]

@@ -1,0 +1,79 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 56.56,
+ "lines": [
+  {
+   "text": "Tu as fait une bêtise avec Git ? Respire : beaucoup d'erreurs se rattrapent en une commande.",
+   "say": "Tu as fait une bêtise avec Git ? Respire : beaucoup d'erreurs se rattrapent en une commande.",
+   "start": 0,
+   "end": 4.03
+  },
+  {
+   "text": "Voici cinq réflexes pour annuler sans paniquer.",
+   "say": "Voici cinq réflexes pour annuler sans paniquer.",
+   "start": 4.03,
+   "end": 6.72
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 6.72,
+   "end": 9.56
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 9.56,
+   "end": 13.75
+  },
+  {
+   "text": "Un : git status. Il te dit où tu en es, et souvent quelle commande taper pour revenir en arrière.",
+   "say": "Un : git status. Il te dit où tu en es, et souvent quelle commande taper pour revenir en arrière.",
+   "start": 13.75,
+   "end": 18.51
+  },
+  {
+   "text": "Deux : un fichier ajouté par erreur ? git restore --staged, suivi du nom du fichier, le retire sans toucher à tes modifications.",
+   "say": "Deux : un fichier ajouté par erreur ? git restore, tiret tiret staged, suivi du nom du fichier, le retire sans toucher à tes modifications.",
+   "start": 18.51,
+   "end": 26.19
+  },
+  {
+   "text": "Trois : commité trop tôt ? git reset --soft HEAD~1 annule le dernier commit, mais garde tes fichiers tels quels.",
+   "say": "Trois : commité trop tôt ? git reset, tiret tiret soft, HEAD tilde un, annule le dernier commit, mais garde tes fichiers tels quels.",
+   "start": 26.19,
+   "end": 33.26
+  },
+  {
+   "text": "Quatre : tu dois changer de tâche ? git stash met tes modifications de côté, et git stash pop les remet.",
+   "say": "Quatre : tu dois changer de tâche ? git stash met tes modifications de côté, et git stash pop les remet.",
+   "start": 33.26,
+   "end": 38.41
+  },
+  {
+   "text": "Cinq : des fichiers en trop ? git clean -n te montre ce qui serait supprimé, sans rien effacer.",
+   "say": "Cinq : des fichiers en trop ? git clean, tiret n, te montre ce qui serait supprimé, sans rien effacer.",
+   "start": 38.41,
+   "end": 43.73
+  },
+  {
+   "text": "Limite : git clean -f supprime pour de vrai, et souvent, impossible de récupérer ces fichiers.",
+   "say": "Limite : git clean tiret f supprime pour de vrai, et souvent, impossible de récupérer ces fichiers.",
+   "start": 43.73,
+   "end": 48.6
+  },
+  {
+   "text": "Et ne modifie pas un commit déjà poussé : selon le livre officiel de Git, ça pose problème à tes collaborateurs.",
+   "say": "Et ne modifie pas un commit déjà poussé : selon le livre officiel de Git, ça pose problème à tes collaborateurs.",
+   "start": 48.6,
+   "end": 53.77
+  },
+  {
+   "text": "Commente « OUPS », et je t'envoie la ressource en message privé.",
+   "say": "Commente « OUPS », et je t'envoie la ressource en message privé.",
+   "start": 53.77,
+   "end": 56.56
+  }
+ ]
+}

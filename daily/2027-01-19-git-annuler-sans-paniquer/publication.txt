@@ -1,0 +1,14 @@
+YOUTUBE (Short)
+Titre : Git : annuler une erreur sans paniquer
+Une erreur avec Git ? Cinq réflexes : git status (il te souffle souvent la commande), git restore --staged pour retirer un fichier ajouté par erreur, git reset --soft HEAD~1 pour annuler le dernier commit en gardant tes fichiers, git stash / git stash pop pour mettre ton travail de côté, git clean -n pour voir ce qui serait supprimé. Limites : git clean -f supprime pour de vrai, et on ne modifie pas un commit déjà poussé. Sources : documentation officielle de Git et Pro Git. Commente OUPS et je t'envoie la ressource en DM.
+#Git #GitHub #Dev #Programmation #Tech #Shorts
+
+TIKTOK
+Une bêtise avec Git ? 5 réflexes pour annuler sans paniquer. Commente OUPS pour la ressource ! #Git #Dev #Tech #Programmation
+
+INSTAGRAM (Reel)
+Une erreur avec Git ? Cinq réflexes : git status (il te souffle souvent la commande), git restore --staged pour retirer un fichier ajouté par erreur, git reset --soft HEAD~1 pour annuler le dernier commit en gardant tes fichiers, git stash / git stash pop pour mettre ton travail de côté, git clean -n pour voir ce qui serait supprimé. Limites : git clean -f supprime pour de vrai, et on ne modifie pas un commit déjà poussé. Sources : documentation officielle de Git et Pro Git. Commente OUPS et je t'envoie la ressource en DM.
+
+#Git #GitHub #Dev #Programmation #Tech #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=OUPS
