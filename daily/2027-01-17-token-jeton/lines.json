@@ -1,0 +1,47 @@
+[
+ {
+  "text": "Quand tu écris à une IA, elle ne lit pas vraiment tes mots. Elle lit des tokens.",
+  "say": "Quand tu écris à une I A, elle ne lit pas vraiment tes mots. Elle lit des tokens."
+ },
+ {
+  "text": "Un token, ou jeton, c'est un petit morceau de texte : un mot, un bout de mot, ou une ponctuation."
+ },
+ {
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours."
+ },
+ {
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres."
+ },
+ {
+  "text": "Par exemple, pour GPT-4o, « Bonjour, comment ça va ? » fait six tokens.",
+  "say": "Par exemple, pour G P T quatre o, « Bonjour, comment ça va ? » fait six tokens."
+ },
+ {
+  "text": "Mais un mot long, comme anticonstitutionnellement, est coupé en cinq morceaux."
+ },
+ {
+  "text": "Chaque token correspond à un numéro, et c'est avec ces numéros que le modèle travaille."
+ },
+ {
+  "text": "Et le découpage change selon le modèle : « Le chat dort sur le canapé » fait neuf tokens pour GPT-4, et sept pour GPT-4o.",
+  "say": "Et le découpage change selon le modèle : « Le chat dort sur le canapé » fait neuf tokens pour G P T quatre, et sept pour G P T quatre o."
+ },
+ {
+  "text": "Pourquoi c'est important ? Parce que les API comptent et facturent en tokens, à l'entrée comme à la sortie.",
+  "say": "Pourquoi c'est important ? Parce que les A P I comptent et facturent en tokens, à l'entrée comme à la sortie."
+ },
+ {
+  "text": "Et chaque modèle a une limite : sa fenêtre de contexte, le nombre de tokens qu'il peut traiter d'un coup."
+ },
+ {
+  "text": "Attention : les modèles qui raisonnent utilisent aussi des tokens invisibles, facturés comme la réponse."
+ },
+ {
+  "text": "Pour compter les tiens, OpenAI propose un outil gratuit en ligne, le Tokenizer."
+ },
+ {
+  "text": "Commente « JETON », et je t'envoie la ressource en message privé.",
+  "say": "Commente jeton, et je t'envoie la ressource en message privé."
+ }
+]

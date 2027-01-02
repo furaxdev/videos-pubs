@@ -1,0 +1,85 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 57.35,
+ "lines": [
+  {
+   "text": "Quand tu écris à une IA, elle ne lit pas vraiment tes mots. Elle lit des tokens.",
+   "say": "Quand tu écris à une I A, elle ne lit pas vraiment tes mots. Elle lit des tokens.",
+   "start": 0.0,
+   "end": 3.83
+  },
+  {
+   "text": "Un token, ou jeton, c'est un petit morceau de texte : un mot, un bout de mot, ou une ponctuation.",
+   "say": "Un token, ou jeton, c'est un petit morceau de texte : un mot, un bout de mot, ou une ponctuation.",
+   "start": 3.83,
+   "end": 8.96
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 8.96,
+   "end": 12.02
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 12.02,
+   "end": 16.42
+  },
+  {
+   "text": "Par exemple, pour GPT-4o, « Bonjour, comment ça va ? » fait six tokens.",
+   "say": "Par exemple, pour G P T quatre o, « Bonjour, comment ça va ? » fait six tokens.",
+   "start": 16.42,
+   "end": 20.67
+  },
+  {
+   "text": "Mais un mot long, comme anticonstitutionnellement, est coupé en cinq morceaux.",
+   "say": "Mais un mot long, comme anticonstitutionnellement, est coupé en cinq morceaux.",
+   "start": 20.67,
+   "end": 24.49
+  },
+  {
+   "text": "Chaque token correspond à un numéro, et c'est avec ces numéros que le modèle travaille.",
+   "say": "Chaque token correspond à un numéro, et c'est avec ces numéros que le modèle travaille.",
+   "start": 24.49,
+   "end": 28.53
+  },
+  {
+   "text": "Et le découpage change selon le modèle : « Le chat dort sur le canapé » fait neuf tokens pour GPT-4, et sept pour GPT-4o.",
+   "say": "Et le découpage change selon le modèle : « Le chat dort sur le canapé » fait neuf tokens pour G P T quatre, et sept pour G P T quatre o.",
+   "start": 28.53,
+   "end": 35.8
+  },
+  {
+   "text": "Pourquoi c'est important ? Parce que les API comptent et facturent en tokens, à l'entrée comme à la sortie.",
+   "say": "Pourquoi c'est important ? Parce que les A P I comptent et facturent en tokens, à l'entrée comme à la sortie.",
+   "start": 35.8,
+   "end": 40.65
+  },
+  {
+   "text": "Et chaque modèle a une limite : sa fenêtre de contexte, le nombre de tokens qu'il peut traiter d'un coup.",
+   "say": "Et chaque modèle a une limite : sa fenêtre de contexte, le nombre de tokens qu'il peut traiter d'un coup.",
+   "start": 40.65,
+   "end": 45.2
+  },
+  {
+   "text": "Attention : les modèles qui raisonnent utilisent aussi des tokens invisibles, facturés comme la réponse.",
+   "say": "Attention : les modèles qui raisonnent utilisent aussi des tokens invisibles, facturés comme la réponse.",
+   "start": 45.2,
+   "end": 49.8
+  },
+  {
+   "text": "Pour compter les tiens, OpenAI propose un outil gratuit en ligne, le Tokenizer.",
+   "say": "Pour compter les tiens, OpenAI propose un outil gratuit en ligne, le Tokenizer.",
+   "start": 49.8,
+   "end": 54.03
+  },
+  {
+   "text": "Commente « JETON », et je t'envoie la ressource en message privé.",
+   "say": "Commente jeton, et je t'envoie la ressource en message privé.",
+   "start": 54.03,
+   "end": 57.35
+  }
+ ]
+}

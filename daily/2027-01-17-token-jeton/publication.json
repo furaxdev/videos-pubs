@@ -1,0 +1,20 @@
+{
+ "titre": "C'est quoi un token pour une IA ?",
+ "description": "Un token (ou jeton), c'est un petit morceau de texte : un mot, un bout de mot ou une ponctuation. Pour GPT-4o, « Bonjour, comment ça va ? » fait 6 tokens, et « anticonstitutionnellement » est coupé en 5. Chaque token correspond à un numéro, et le découpage change selon le modèle : « Le chat dort sur le canapé » fait 9 tokens pour GPT-4 et 7 pour GPT-4o. C'est en tokens que les API comptent et facturent, et que se mesure la fenêtre de contexte. Attention : les modèles qui raisonnent utilisent aussi des tokens invisibles, facturés comme la réponse. Sources : aide d'OpenAI, tiktoken. Commente JETON et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#Tokens",
+  "#IA",
+  "#ChatGPT",
+  "#LLM",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "JETON",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=JETON",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+  "https://platform.openai.com/tokenizer",
+  "https://github.com/openai/tiktoken"
+ ]
+}

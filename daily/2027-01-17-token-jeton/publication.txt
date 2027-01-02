@@ -1,0 +1,14 @@
+YOUTUBE (Short)
+Titre : Une IA ne lit pas tes mots : elle lit des tokens
+Un token (ou jeton), c'est un petit morceau de texte : un mot, un bout de mot ou une ponctuation. Pour GPT-4o, « Bonjour, comment ça va ? » fait 6 tokens, et « anticonstitutionnellement » est coupé en 5. Chaque token correspond à un numéro, et le découpage change selon le modèle : « Le chat dort sur le canapé » fait 9 tokens pour GPT-4 et 7 pour GPT-4o. C'est en tokens que les API comptent et facturent, et que se mesure la fenêtre de contexte. Attention : les modèles qui raisonnent utilisent aussi des tokens invisibles, facturés comme la réponse. Sources : aide d'OpenAI, tiktoken. Commente JETON et je t'envoie la ressource en DM.
+#Tokens #IA #ChatGPT #LLM #Tech #Shorts
+
+TIKTOK
+Une IA ne lit pas tes mots, elle lit des tokens. Explication en 1 minute. Commente JETON pour la ressource ! #Tokens #IA #ChatGPT #LLM
+
+INSTAGRAM (Reel)
+Un token (ou jeton), c'est un petit morceau de texte : un mot, un bout de mot ou une ponctuation. Pour GPT-4o, « Bonjour, comment ça va ? » fait 6 tokens, et « anticonstitutionnellement » est coupé en 5. Chaque token correspond à un numéro, et le découpage change selon le modèle : « Le chat dort sur le canapé » fait 9 tokens pour GPT-4 et 7 pour GPT-4o. C'est en tokens que les API comptent et facturent, et que se mesure la fenêtre de contexte. Attention : les modèles qui raisonnent utilisent aussi des tokens invisibles, facturés comme la réponse. Sources : aide d'OpenAI, tiktoken. Commente JETON et je t'envoie la ressource en DM.
+
+#Tokens #IA #ChatGPT #LLM #Tech #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=JETON

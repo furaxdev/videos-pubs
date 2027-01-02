@@ -1,0 +1,145 @@
+[
+ {
+  "i": 0,
+  "text": "Quand tu écris à une IA, elle ne lit pas vraiment tes mots. Elle lit des tokens.",
+  "start": 0.1,
+  "end": 3.429,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   3.83
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Un token, ou jeton, c'est un petit morceau de texte : un mot, un bout de mot, ou une ponctuation.",
+  "start": 3.93,
+  "end": 8.563,
+  "speed": 1.22,
+  "window": [
+   3.83,
+   8.96
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 9.06,
+  "end": 11.615,
+  "speed": 1.22,
+  "window": [
+   8.96,
+   12.02
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 12.12,
+  "end": 16.02,
+  "speed": 1.22,
+  "window": [
+   12.02,
+   16.42
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Par exemple, pour GPT-4o, « Bonjour, comment ça va ? » fait six tokens.",
+  "start": 16.52,
+  "end": 20.269,
+  "speed": 1.22,
+  "window": [
+   16.42,
+   20.67
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Mais un mot long, comme anticonstitutionnellement, est coupé en cinq morceaux.",
+  "start": 20.77,
+  "end": 24.086,
+  "speed": 1.22,
+  "window": [
+   20.67,
+   24.49
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Chaque token correspond à un numéro, et c'est avec ces numéros que le modèle travaille.",
+  "start": 24.59,
+  "end": 28.126,
+  "speed": 1.22,
+  "window": [
+   24.49,
+   28.53
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Et le découpage change selon le modèle : « Le chat dort sur le canapé » fait neuf tokens pour GPT-4, et sept pour GPT-4o.",
+  "start": 28.63,
+  "end": 35.399,
+  "speed": 1.22,
+  "window": [
+   28.53,
+   35.8
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Pourquoi c'est important ? Parce que les API comptent et facturent en tokens, à l'entrée comme à la sortie.",
+  "start": 35.9,
+  "end": 40.248,
+  "speed": 1.22,
+  "window": [
+   35.8,
+   40.65
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Et chaque modèle a une limite : sa fenêtre de contexte, le nombre de tokens qu'il peut traiter d'un coup.",
+  "start": 40.75,
+  "end": 44.797,
+  "speed": 1.22,
+  "window": [
+   40.65,
+   45.2
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Attention : les modèles qui raisonnent utilisent aussi des tokens invisibles, facturés comme la réponse.",
+  "start": 45.3,
+  "end": 49.401,
+  "speed": 1.22,
+  "window": [
+   45.2,
+   49.8
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Pour compter les tiens, OpenAI propose un outil gratuit en ligne, le Tokenizer.",
+  "start": 49.9,
+  "end": 53.626,
+  "speed": 1.22,
+  "window": [
+   49.8,
+   54.03
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Commente « JETON », et je t'envoie la ressource en message privé.",
+  "start": 54.13,
+  "end": 56.752,
+  "speed": 1.22,
+  "window": [
+   54.03,
+   57.35
+  ]
+ }
+]

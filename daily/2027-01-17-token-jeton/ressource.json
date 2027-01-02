@@ -1,0 +1,27 @@
+{
+  "slug": "token-jeton",
+  "mot": "JETON",
+  "titre": "C'est quoi un token (jeton) pour une IA ?",
+  "resume": "Un modèle de langage ne lit pas des mots mais des tokens : des morceaux de texte (mot entier, bout de mot, ponctuation) qui correspondent chacun à un numéro. Le découpage dépend du modèle, et c'est en tokens que se comptent les tarifs des API et la taille de la fenêtre de contexte.",
+  "points": [
+    "Selon OpenAI, un token peut être un caractère, un bout de mot, un mot entier ou une ponctuation ; les espaces et les majuscules changent aussi le découpage. Un nombre de tokens n'est pas un nombre de mots.",
+    "Exemples réels avec l'encodage o200k_base (celui de GPT-4o, bibliothèque tiktoken) : « Bonjour, comment ça va ? » = 6 tokens ; « anticonstitutionnellement » = 5 tokens (ant / icon / stitution / nel / lement). Chaque token a un numéro : « Bonjour » = 45751.",
+    "Le découpage dépend du modèle : « Le chat dort sur le canapé. » fait 9 tokens avec l'encodage de GPT-4 (cl100k_base, « canapé » coupé en 3) et 7 avec celui de GPT-4o. Pour un texte en anglais, OpenAI estime qu'un token fait environ 4 caractères, soit à peu près trois quarts de mot (100 tokens ≈ 75 mots).",
+    "Les API comptent et facturent en tokens, avec des prix différents pour l'entrée et la sortie ; et chaque modèle a une fenêtre de contexte, c'est-à-dire un nombre maximal de tokens qu'il peut traiter dans une requête.",
+    "Attention : les modèles de raisonnement utilisent des tokens de raisonnement invisibles dans la réponse, mais comptés et facturés comme des tokens de sortie (OpenAI). Pour compter tes tokens : l'outil Tokenizer d'OpenAI ou la bibliothèque tiktoken."
+  ],
+  "commandes": [
+    {"titre": "Installer tiktoken (Python)", "code": "pip install tiktoken"},
+    {"titre": "Compter les tokens d'une phrase (encodage de GPT-4o)", "code": "python3 -c \"import tiktoken; e = tiktoken.get_encoding('o200k_base'); t = e.encode('Bonjour, comment ça va ?'); print(len(t), t)\""}
+  ],
+  "sources": [
+    {"titre": "OpenAI Help Center — Understanding and counting tokens", "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them"},
+    {"titre": "OpenAI — Tokenizer (outil en ligne)", "url": "https://platform.openai.com/tokenizer"},
+    {"titre": "tiktoken — bibliothèque de tokenisation d'OpenAI (encodages o200k_base, cl100k_base)", "url": "https://github.com/openai/tiktoken"}
+  ],
+  "tags": ["IA", "tokens", "LLM", "API", "explication"],
+  "date": "2027-01-17",
+  "video": "token-jeton.mp4",
+  "note": "Découpages et numéros calculés le 02/01/2027 avec tiktoken (o200k_base pour GPT-4o, cl100k_base pour GPT-4) ; estimations et règles de facturation tirées de l'aide d'OpenAI lue le même jour.",
+  "thumb_at": 23.6
+}
