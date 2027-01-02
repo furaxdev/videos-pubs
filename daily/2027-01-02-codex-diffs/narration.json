@@ -1,0 +1,91 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 56.05,
+ "lines": [
+  {
+   "text": "L'appli Codex d'OpenAI envoyait ton code modifié, même avec l'analytics coupée.",
+   "say": "L'appli Codex d'OpenAI envoyait ton code modifié, même avec l'analytics coupée.",
+   "start": 0,
+   "end": 4.37
+  },
+  {
+   "text": "Le signalement date du 31 décembre, et la discussion dépasse 1 400 points sur Hacker News.",
+   "say": "Le signalement date du trente et un décembre, et la discussion dépasse mille quatre cents points sur Hacker News.",
+   "start": 4.37,
+   "end": 9.17
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 9.17,
+   "end": 11.98
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 11.98,
+   "end": 16.13
+  },
+  {
+   "text": "Selon le signalement sur GitHub, même avec l'analytics désactivée, l'appli envoyait les différences Git du dossier.",
+   "say": "Selon le signalement sur GitHub, même avec l'analytics désactivée, l'appli envoyait les différences Git du dossier.",
+   "start": 16.13,
+   "end": 21.42
+  },
+  {
+   "text": "Ça inclut des fichiers modifiés ou créés en dehors de Codex, avant même la tâche.",
+   "say": "Ça inclut des fichiers modifiés ou créés en dehors de Codex, avant même la tâche.",
+   "start": 21.42,
+   "end": 25.42
+  },
+  {
+   "text": "Les testeurs avaient mis de faux identifiants dans ces fichiers : ils se sont retrouvés dans les requêtes.",
+   "say": "Les testeurs avaient mis de faux identifiants dans ces fichiers : ils se sont retrouvés dans les requêtes.",
+   "start": 25.42,
+   "end": 29.51
+  },
+  {
+   "text": "Un autre test évoque jusqu'à un méga-octet envoyé à chaque message.",
+   "say": "Un autre test évoque jusqu'à un méga-octet envoyé à chaque message.",
+   "start": 29.51,
+   "end": 32.91
+  },
+  {
+   "text": "Côté OpenAI, un responsable de Codex, cité sur Hacker News, reconnaît un bug dans l'appli.",
+   "say": "Côté OpenAI, un responsable de Codex, cité sur Hacker News, reconnaît un bug dans l'appli.",
+   "start": 32.91,
+   "end": 37.57
+  },
+  {
+   "text": "Selon lui, la fonction est coupée, et le serveur écarte maintenant ces données.",
+   "say": "Selon lui, la fonction est coupée, et le serveur écarte maintenant ces données.",
+   "start": 37.57,
+   "end": 40.98
+  },
+  {
+   "text": "OpenAI affirme aussi ne pas entraîner ses modèles avec tes données.",
+   "say": "OpenAI affirme aussi ne pas entraîner ses modèles avec tes données.",
+   "start": 40.98,
+   "end": 44.24
+  },
+  {
+   "text": "Limite : les testeurs ne peuvent pas prouver ce qui a été conservé avant la correction.",
+   "say": "Limite : les testeurs ne peuvent pas prouver ce qui a été conservé avant la correction.",
+   "start": 44.24,
+   "end": 48.25
+  },
+  {
+   "text": "Leur conseil : bien ignorer tes fichiers secrets avec .gitignore, ou passer par la ligne de commande.",
+   "say": "Leur conseil : bien ignorer tes fichiers secrets avec point gitignore, ou passer par la ligne de commande.",
+   "start": 48.25,
+   "end": 53.04
+  },
+  {
+   "text": "Commente « CODEX », et je t'envoie la ressource en message privé.",
+   "say": "Commente « CODEX », et je t'envoie la ressource en message privé.",
+   "start": 53.04,
+   "end": 56.05
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "codex-diffs",
+  "mot": "CODEX",
+  "titre": "Codex Desktop envoyait tes diffs Git, même avec l'analytics coupée",
+  "resume": "Fin décembre, des testeurs ont montré que l'appli Codex Desktop d'OpenAI envoyait des différences Git brutes à un service d'analytics, même avec l'analytics désactivée. Selon un responsable de Codex, c'était un bug ; la fonction est coupée et le serveur écarte ces données.",
+  "points": [
+    "Le 31 décembre 2026, un signalement sur GitHub (openai/codex, n° 71902) décrit l'envoi de diffs Git bruts vers un point d'analytics, avec analytics.enabled = false.",
+    "Le test incluait des fichiers déjà modifiés ou non suivis avant la tâche, contenant de faux identifiants : ils sont partis dans les requêtes.",
+    "Un billet indépendant (Mooth, 31 décembre, macOS) évoque jusqu'à 1 Mo envoyé par tour et ne voit pas le CLI classique concerné.",
+    "Selon un responsable de Codex cité sur Hacker News : c'est un bug livré dans l'appli, la fonction est désactivée, un changement côté serveur écarte ces événements, et les données ne servent pas à entraîner les modèles.",
+    "Limites : les testeurs ne peuvent pas prouver ce qui a été conservé. Conseils du billet : ignorer les fichiers secrets (.gitignore), ou utiliser le CLI / une clé API pour les dépôts sensibles."
+  ],
+  "sources": [
+    { "titre": "GitHub — openai/codex, issue #71902 (31 déc. 2026)", "url": "https://github.com/openai/codex/issues/71902" },
+    { "titre": "Mooth — ChatGPT Desktop uploads local code with training and analytics off", "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" },
+    { "titre": "Hacker News — discussion (≈ 1 490 pts)", "url": "https://news.ycombinator.com/item?id=51133672" }
+  ],
+  "tags": ["Codex", "OpenAI", "confidentialité", "analytics", "Git"],
+  "date": "2027-01-02",
+  "video": "codex-diffs.mp4",
+  "note": "Faits lus le 02/01/2027 ; réponse d'OpenAI citée via Hacker News (non lue sur X).",
+  "thumb_at": 3.5
+}
