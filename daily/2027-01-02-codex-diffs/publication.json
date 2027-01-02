@@ -1,0 +1,9 @@
+{
+ "titre": "Codex envoyait ton code, analytics coupée",
+ "description": "Fin décembre, des testeurs ont montré que l'appli Codex Desktop d'OpenAI envoyait des différences Git brutes (même de fichiers modifiés hors de Codex) vers un service d'analytics, analytics désactivée. Selon un responsable de Codex cité sur Hacker News, c'est un bug : fonction coupée, données écartées côté serveur. Limite : personne ne peut prouver ce qui a été conservé. Sources : issue GitHub openai/codex n°71902, billet Mooth. Commente CODEX et je t'envoie la ressource en DM.",
+ "hashtags": ["#Codex", "#OpenAI", "#Confidentialité", "#Dev", "#IA", "#Shorts"],
+ "mot_cta": "CODEX",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=CODEX",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": ["https://github.com/openai/codex/issues/71902", "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass", "https://news.ycombinator.com/item?id=51133672"]
+}

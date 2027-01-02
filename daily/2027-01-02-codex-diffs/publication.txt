@@ -1,0 +1,15 @@
+YOUTUBE (Short)
+Titre : Codex envoyait ton code, analytics coupée
+Fin décembre, des testeurs ont montré que l'appli Codex Desktop d'OpenAI envoyait des différences Git brutes (même de fichiers modifiés hors de Codex) vers un service d'analytics, analytics désactivée. Selon un responsable de Codex cité sur Hacker News, c'est un bug : fonction coupée, données écartées côté serveur. Limite : personne ne peut prouver ce qui a été conservé. Sources : issue GitHub openai/codex n°71902, billet Mooth. Commente CODEX et je t'envoie la ressource en DM.
+#Codex #OpenAI #Confidentialité #Dev #IA #Shorts
+
+TIKTOK
+Codex envoyait ton code même avec l'analytics coupée (selon un bug reconnu). Commente CODEX pour la ressource ! #Codex #OpenAI #Confidentialité #Dev
+
+INSTAGRAM (Reel)
+Fin décembre, des testeurs ont montré que l'appli Codex Desktop d'OpenAI envoyait des différences Git brutes (même de fichiers modifiés hors de Codex) vers un service d'analytics, analytics désactivée. Selon un responsable de Codex cité sur Hacker News, c'est un bug : fonction coupée, données écartées côté serveur. Limite : personne ne peut prouver ce qui a été conservé. Sources : issue GitHub openai/codex n°71902, billet Mooth. Commente CODEX et je t'envoie la ressource en DM.
+
+#Codex #OpenAI #Confidentialité #Dev #IA #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=CODEX
+Vidéo du jour 02/01 : Codex Desktop et les diffs Git, ressource CODEX
