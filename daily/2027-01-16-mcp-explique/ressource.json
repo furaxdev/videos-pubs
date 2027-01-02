@@ -1,0 +1,23 @@
+{
+  "slug": "mcp-explique",
+  "mot": "MCP",
+  "titre": "Le MCP expliqué : brancher une IA à ses outils",
+  "resume": "Le Model Context Protocol (MCP) est un protocole ouvert, publié par Anthropic en novembre 2024, qui standardise la façon de brancher une application d'IA à des outils et des données. Sa documentation le compare à une prise USB-C. Limite : un outil, c'est du code qui agit ; la spécification demande ton accord avant chaque appel.",
+  "points": [
+    "Anthropic a publié le Model Context Protocol en open source le 25 novembre 2024, comme un standard pour relier les assistants d'IA aux systèmes où se trouvent les données (dépôts de contenu, outils de travail, environnements de développement).",
+    "La documentation officielle compare MCP à un port USB-C pour les applications d'IA : une façon standard de les connecter à des systèmes extérieurs. Avant, selon Anthropic, chaque nouvelle source de données demandait sa propre intégration.",
+    "Architecture (spécification) : l'hôte est l'application d'IA, qui contient des clients ; chaque client se connecte à un serveur MCP, qui fournit du contexte et des capacités. Les messages suivent le format JSON-RPC 2.0.",
+    "Un serveur peut proposer des outils (fonctions que le modèle peut lancer), des ressources (contexte et données à lire) et des prompts (modèles de messages pour l'utilisateur).",
+    "Limite : selon la spécification, les outils représentent une exécution de code arbitraire ; l'application doit obtenir ton accord explicite avant d'appeler un outil, et la description d'un outil doit être considérée comme non fiable si elle ne vient pas d'un serveur de confiance. N'installe que des serveurs fiables."
+  ],
+  "sources": [
+    {"titre": "Anthropic — Introducing the Model Context Protocol (25 nov. 2024)", "url": "https://www.anthropic.com/news/model-context-protocol"},
+    {"titre": "Spécification MCP (version en vigueur 2026-07-28)", "url": "https://modelcontextprotocol.io/specification/2026-07-28"},
+    {"titre": "Documentation MCP — « What is MCP? » (analogie USB-C)", "url": "https://modelcontextprotocol.io/docs/getting-started/intro"}
+  ],
+  "tags": ["IA", "MCP", "agents", "outils", "explication"],
+  "date": "2027-01-16",
+  "video": "mcp-explique.mp4",
+  "note": "Faits tirés de l'annonce d'Anthropic et de la spécification officielle, lues le 02/01/2027. Les serveurs « agenda » et « fichiers », l'outil « créer_evenement » et la fenêtre d'autorisation sont des illustrations.",
+  "thumb_at": 21.2
+}

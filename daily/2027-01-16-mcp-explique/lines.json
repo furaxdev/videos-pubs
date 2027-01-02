@@ -1,0 +1,16 @@
+[
+ {"text":"Et si ton IA pouvait utiliser ton agenda, tes fichiers ou ton code, avec une seule prise ?","say":"Et si ton I A pouvait utiliser ton agenda, tes fichiers ou ton code, avec une seule prise ?"},
+ {"text":"C'est l'idée du MCP, le Model Context Protocol.","say":"C'est l'idée du M C P, le Model Context Protocol."},
+ {"text":"Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.","say":"Moi, c'est FuraxDev, et ici on parle d'I A tous les jours."},
+ {"text":"Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres."},
+ {"text":"Anthropic l'a publié en open source en novembre 2024.","say":"Anthropic l'a publié en open source en novembre deux mille vingt-quatre."},
+ {"text":"Sa documentation le compare à une prise USB-C pour les applications d'IA.","say":"Sa documentation le compare à une prise U S B C pour les applications d'I A."},
+ {"text":"Avant, selon Anthropic, chaque nouvelle source de données demandait son propre branchement."},
+ {"text":"Avec MCP, l'application d'IA est le client, et chaque outil passe par un serveur MCP.","say":"Avec M C P, l'application d'I A est le client, et chaque outil passe par un serveur M C P."},
+ {"text":"Un serveur peut proposer trois choses : des outils à lancer, des ressources à lire, et des modèles de messages."},
+ {"text":"Par exemple, un serveur pour ton agenda, un autre pour tes fichiers, et la même IA utilise les deux.","say":"Par exemple, un serveur pour ton agenda, un autre pour tes fichiers, et la même I A utilise les deux."},
+ {"text":"Limite : un outil, c'est du code qui peut agir pour toi."},
+ {"text":"La spécification demande donc ton accord avant chaque appel d'outil."},
+ {"text":"Et selon elle, la description d'un outil n'est fiable que si le serveur l'est."},
+ {"text":"Commente « MCP », et je t'envoie la ressource en message privé.","say":"Commente M C P, et je t'envoie la ressource en message privé."}
+]

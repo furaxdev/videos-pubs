@@ -1,0 +1,91 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 54.35,
+ "lines": [
+  {
+   "text": "Et si ton IA pouvait utiliser ton agenda, tes fichiers ou ton code, avec une seule prise ?",
+   "say": "Et si ton I A pouvait utiliser ton agenda, tes fichiers ou ton code, avec une seule prise ?",
+   "start": 0.0,
+   "end": 4.48
+  },
+  {
+   "text": "C'est l'idée du MCP, le Model Context Protocol.",
+   "say": "C'est l'idée du M C P, le Model Context Protocol.",
+   "start": 4.48,
+   "end": 7.58
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 7.58,
+   "end": 10.6
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 10.6,
+   "end": 14.45
+  },
+  {
+   "text": "Anthropic l'a publié en open source en novembre 2024.",
+   "say": "Anthropic l'a publié en open source en novembre deux mille vingt-quatre.",
+   "start": 14.45,
+   "end": 17.9
+  },
+  {
+   "text": "Sa documentation le compare à une prise USB-C pour les applications d'IA.",
+   "say": "Sa documentation le compare à une prise U S B C pour les applications d'I A.",
+   "start": 17.9,
+   "end": 22.05
+  },
+  {
+   "text": "Avant, selon Anthropic, chaque nouvelle source de données demandait son propre branchement.",
+   "say": "Avant, selon Anthropic, chaque nouvelle source de données demandait son propre branchement.",
+   "start": 22.05,
+   "end": 26.29
+  },
+  {
+   "text": "Avec MCP, l'application d'IA est le client, et chaque outil passe par un serveur MCP.",
+   "say": "Avec M C P, l'application d'I A est le client, et chaque outil passe par un serveur M C P.",
+   "start": 26.29,
+   "end": 31.14
+  },
+  {
+   "text": "Un serveur peut proposer trois choses : des outils à lancer, des ressources à lire, et des modèles de messages.",
+   "say": "Un serveur peut proposer trois choses : des outils à lancer, des ressources à lire, et des modèles de messages.",
+   "start": 31.14,
+   "end": 36.11
+  },
+  {
+   "text": "Par exemple, un serveur pour ton agenda, un autre pour tes fichiers, et la même IA utilise les deux.",
+   "say": "Par exemple, un serveur pour ton agenda, un autre pour tes fichiers, et la même I A utilise les deux.",
+   "start": 36.11,
+   "end": 41.02
+  },
+  {
+   "text": "Limite : un outil, c'est du code qui peut agir pour toi.",
+   "say": "Limite : un outil, c'est du code qui peut agir pour toi.",
+   "start": 41.02,
+   "end": 44.14
+  },
+  {
+   "text": "La spécification demande donc ton accord avant chaque appel d'outil.",
+   "say": "La spécification demande donc ton accord avant chaque appel d'outil.",
+   "start": 44.14,
+   "end": 47.45
+  },
+  {
+   "text": "Et selon elle, la description d'un outil n'est fiable que si le serveur l'est.",
+   "say": "Et selon elle, la description d'un outil n'est fiable que si le serveur l'est.",
+   "start": 47.45,
+   "end": 50.97
+  },
+  {
+   "text": "Commente « MCP », et je t'envoie la ressource en message privé.",
+   "say": "Commente M C P, et je t'envoie la ressource en message privé.",
+   "start": 50.97,
+   "end": 54.35
+  }
+ ]
+}

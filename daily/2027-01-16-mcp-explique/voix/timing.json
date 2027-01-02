@@ -1,0 +1,156 @@
+[
+ {
+  "i": 0,
+  "text": "Et si ton IA pouvait utiliser ton agenda, tes fichiers ou ton code, avec une seule prise ?",
+  "start": 0.1,
+  "end": 4.078,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   4.48
+  ]
+ },
+ {
+  "i": 1,
+  "text": "C'est l'idée du MCP, le Model Context Protocol.",
+  "start": 4.58,
+  "end": 7.183,
+  "speed": 1.22,
+  "window": [
+   4.48,
+   7.58
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 7.68,
+  "end": 10.201,
+  "speed": 1.22,
+  "window": [
+   7.58,
+   10.6
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 10.7,
+  "end": 14.054,
+  "speed": 1.22,
+  "window": [
+   10.6,
+   14.45
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Anthropic l'a publié en open source en novembre 2024.",
+  "start": 14.55,
+  "end": 17.499,
+  "speed": 1.22,
+  "window": [
+   14.45,
+   17.9
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Sa documentation le compare à une prise USB-C pour les applications d'IA.",
+  "start": 18.0,
+  "end": 21.651,
+  "speed": 1.22,
+  "window": [
+   17.9,
+   22.05
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Avant, selon Anthropic, chaque nouvelle source de données demandait son propre branchement.",
+  "start": 22.15,
+  "end": 25.887,
+  "speed": 1.22,
+  "window": [
+   22.05,
+   26.29
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Avec MCP, l'application d'IA est le client, et chaque outil passe par un serveur MCP.",
+  "start": 26.39,
+  "end": 30.744,
+  "speed": 1.22,
+  "window": [
+   26.29,
+   31.14
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Un serveur peut proposer trois choses : des outils à lancer, des ressources à lire, et des modèles de messages.",
+  "start": 31.24,
+  "end": 35.714,
+  "speed": 1.22,
+  "window": [
+   31.14,
+   36.11
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Par exemple, un serveur pour ton agenda, un autre pour tes fichiers, et la même IA utilise les deux.",
+  "start": 36.21,
+  "end": 40.615,
+  "speed": 1.22,
+  "window": [
+   36.11,
+   41.02
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Limite : un outil, c'est du code qui peut agir pour toi.",
+  "start": 41.12,
+  "end": 43.735,
+  "speed": 1.22,
+  "window": [
+   41.02,
+   44.14
+  ]
+ },
+ {
+  "i": 11,
+  "text": "La spécification demande donc ton accord avant chaque appel d'outil.",
+  "start": 44.24,
+  "end": 47.048,
+  "speed": 1.22,
+  "window": [
+   44.14,
+   47.45
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Et selon elle, la description d'un outil n'est fiable que si le serveur l'est.",
+  "start": 47.55,
+  "end": 50.57,
+  "speed": 1.22,
+  "window": [
+   47.45,
+   50.97
+  ]
+ },
+ {
+  "i": 13,
+  "text": "Commente « MCP », et je t'envoie la ressource en message privé.",
+  "start": 51.07,
+  "end": 53.752,
+  "speed": 1.22,
+  "window": [
+   50.97,
+   54.35
+  ]
+ }
+]

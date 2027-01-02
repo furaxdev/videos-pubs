@@ -1,0 +1,14 @@
+YOUTUBE (Short)
+Titre : MCP : la « prise USB-C » des IA, expliquée
+Le MCP (Model Context Protocol) est un protocole ouvert publié par Anthropic en novembre 2024 pour brancher une application d'IA à ses outils : agenda, fichiers, code… Sa documentation le compare à une prise USB-C. L'application d'IA est le client, chaque outil passe par un serveur MCP, qui peut proposer des outils à lancer, des ressources à lire et des modèles de messages. Limite : un outil, c'est du code qui agit pour toi ; la spécification demande ton accord avant chaque appel d'outil, et la description d'un outil n'est fiable que si le serveur l'est. Sources : Anthropic, spécification MCP. Commente MCP et je t'envoie la ressource en DM.
+#MCP #IA #Agents #Anthropic #Tech #Shorts
+
+TIKTOK
+MCP, la « prise USB-C » qui branche une IA à tes outils, expliquée simplement. Commente MCP pour la ressource ! #MCP #IA #Agents #Anthropic
+
+INSTAGRAM (Reel)
+Le MCP (Model Context Protocol) est un protocole ouvert publié par Anthropic en novembre 2024 pour brancher une application d'IA à ses outils : agenda, fichiers, code… Sa documentation le compare à une prise USB-C. L'application d'IA est le client, chaque outil passe par un serveur MCP, qui peut proposer des outils à lancer, des ressources à lire et des modèles de messages. Limite : un outil, c'est du code qui agit pour toi ; la spécification demande ton accord avant chaque appel d'outil, et la description d'un outil n'est fiable que si le serveur l'est. Sources : Anthropic, spécification MCP. Commente MCP et je t'envoie la ressource en DM.
+
+#MCP #IA #Agents #Anthropic #Tech #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=MCP
