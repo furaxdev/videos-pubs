@@ -1,0 +1,22 @@
+{
+ "titre": "Clés d'API et mots de passe : comment ça fuite",
+ "description": "Une clé d'API ou un mot de passe peut fuiter sans que tu t'en rendes compte : clé écrite en dur dans le code, fichier .env oublié dans un commit (le .gitignore n'agit pas sur un fichier déjà suivi), historique Git, logs. Sur les dépôts publics, GitHub scanne gratuitement tout l'historique et bloque les secrets reconnus avant le push. Limite : surtout des formats de clés connus. Si ta clé a fuité : révoque-la ou change-la d'abord. Sources : GitHub Docs, OWASP. Commente JETON et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#Cybersécurité",
+  "#GitHub",
+  "#Dev",
+  "#API",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "JETON",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=JETON",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning",
+  "https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection",
+  "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+  "https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files",
+  "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+ ]
+}

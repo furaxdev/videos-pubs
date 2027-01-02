@@ -37,3 +37,7 @@
 - logo mistral : https://commons.wikimedia.org/wiki/Special:FilePath/Mistral_AI_logo_(2025–).svg
 - image ladybird : Logo Ladybird Browser Initiative (favicon ladybird.org)
 - image ladybird : Logo Ladybird Browser Initiative (ladybird.org)
+- logo keepassxc : simple-icons (CC0)
+- logo krita : simple-icons (CC0)
+- logo apache : simple-icons (CC0)
+- logo signal : simple-icons (CC0)

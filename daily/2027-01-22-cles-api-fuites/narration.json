@@ -1,0 +1,97 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 57.75,
+ "lines": [
+  {
+   "text": "Un mot de passe ou une clé d'API peut fuiter sans que tu t'en rendes compte.",
+   "say": "Un mot de passe ou une clé d'API peut fuiter sans que tu t'en rendes compte.",
+   "start": 0,
+   "end": 3.2
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 3.2,
+   "end": 6.12
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 6.12,
+   "end": 10.23
+  },
+  {
+   "text": "Premier piège : la clé écrite en dur dans le code, puis envoyée sur GitHub.",
+   "say": "Premier piège : la clé écrite en dur dans le code, puis envoyée sur GitHub.",
+   "start": 10.23,
+   "end": 13.88
+  },
+  {
+   "text": "Ou le fichier .env, oublié dans un commit.",
+   "say": "Ou le fichier point E N V, oublié dans un commit.",
+   "start": 13.88,
+   "end": 16.95
+  },
+  {
+   "text": "Attention : le .gitignore n'agit pas sur un fichier que Git suit déjà.",
+   "say": "Attention : le point gitignore n'agit pas sur un fichier que Git suit déjà.",
+   "start": 16.95,
+   "end": 20.82
+  },
+  {
+   "text": "Il faut d'abord le retirer du suivi, avec git rm --cached.",
+   "say": "Il faut d'abord le retirer du suivi, avec git R M, tiret tiret cached.",
+   "start": 20.82,
+   "end": 25.02
+  },
+  {
+   "text": "Et effacer la clé dans un nouveau commit ne suffit pas : elle reste dans l'historique.",
+   "say": "Et effacer la clé dans un nouveau commit ne suffit pas : elle reste dans l'historique.",
+   "start": 25.02,
+   "end": 28.57
+  },
+  {
+   "text": "Deuxième piège : les logs. OWASP conseille de ne jamais y écrire un secret en clair.",
+   "say": "Deuxième piège : les logs. O W A S P conseille de ne jamais y écrire un secret en clair.",
+   "start": 28.57,
+   "end": 33.38
+  },
+  {
+   "text": "Même les variables d'environnement peuvent finir dans des logs, selon OWASP.",
+   "say": "Même les variables d'environnement peuvent finir dans des logs, selon O W A S P.",
+   "start": 33.38,
+   "end": 37.37
+  },
+  {
+   "text": "Bonne nouvelle : sur un dépôt public, GitHub scanne tout l'historique, gratuitement.",
+   "say": "Bonne nouvelle : sur un dépôt public, GitHub scanne tout l'historique, gratuitement.",
+   "start": 37.37,
+   "end": 41.52
+  },
+  {
+   "text": "Et sa protection bloque un secret reconnu au moment de l'envoi, avant qu'il arrive sur le dépôt.",
+   "say": "Et sa protection bloque un secret reconnu au moment de l'envoi, avant qu'il arrive sur le dépôt.",
+   "start": 41.52,
+   "end": 45.45
+  },
+  {
+   "text": "Limite : le scan repère surtout des formats de clés connus, donc un mot de passe banal peut passer inaperçu.",
+   "say": "Limite : le scan repère surtout des formats de clés connus, donc un mot de passe banal peut passer inaperçu.",
+   "start": 45.45,
+   "end": 50.66
+  },
+  {
+   "text": "Si ta clé a fuité, GitHub conseille d'abord de la révoquer ou de la changer.",
+   "say": "Si ta clé a fuité, GitHub conseille d'abord de la révoquer ou de la changer.",
+   "start": 50.66,
+   "end": 54.36
+  },
+  {
+   "text": "Commente « JETON », et je t'envoie la ressource en message privé.",
+   "say": "Commente « JETON », et je t'envoie la ressource en message privé.",
+   "start": 54.36,
+   "end": 57.75
+  }
+ ]
+}

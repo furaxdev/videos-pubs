@@ -1,0 +1,14 @@
+YOUTUBE (Short)
+Titre : Tes clés d'API peuvent fuiter : voici comment
+Une clé d'API ou un mot de passe peut fuiter sans que tu t'en rendes compte : clé écrite en dur dans le code, fichier .env oublié dans un commit (le .gitignore n'agit pas sur un fichier déjà suivi), historique Git, logs. Sur les dépôts publics, GitHub scanne gratuitement tout l'historique et bloque les secrets reconnus avant le push. Limite : surtout des formats de clés connus. Si ta clé a fuité : révoque-la ou change-la d'abord. Sources : GitHub Docs, OWASP. Commente JETON et je t'envoie la ressource en DM.
+#Cybersécurité #GitHub #Dev #API #Tech #Shorts
+
+TIKTOK
+Ta clé d'API peut fuiter sans que tu le saches : les 3 pièges et le bon réflexe. Commente JETON pour la ressource ! #Cybersécurité #GitHub #Dev #Tech
+
+INSTAGRAM (Reel)
+Une clé d'API ou un mot de passe peut fuiter sans que tu t'en rendes compte : clé écrite en dur dans le code, fichier .env oublié dans un commit (le .gitignore n'agit pas sur un fichier déjà suivi), historique Git, logs. Sur les dépôts publics, GitHub scanne gratuitement tout l'historique et bloque les secrets reconnus avant le push. Limite : surtout des formats de clés connus. Si ta clé a fuité : révoque-la ou change-la d'abord. Sources : GitHub Docs, OWASP. Commente JETON et je t'envoie la ressource en DM.
+
+#Cybersécurité #GitHub #Dev #API #Tech #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=JETON

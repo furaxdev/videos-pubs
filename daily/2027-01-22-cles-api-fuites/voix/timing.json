@@ -1,0 +1,167 @@
+[
+ {
+  "i": 0,
+  "text": "Un mot de passe ou une clé d'API peut fuiter sans que tu t'en rendes compte.",
+  "start": 0.1,
+  "end": 2.776,
+  "speed": 1.22,
+  "window": [
+   0,
+   3.2
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 3.3,
+  "end": 5.702,
+  "speed": 1.22,
+  "window": [
+   3.2,
+   6.12
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 6.22,
+  "end": 9.81,
+  "speed": 1.22,
+  "window": [
+   6.12,
+   10.23
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Premier piège : la clé écrite en dur dans le code, puis envoyée sur GitHub.",
+  "start": 10.33,
+  "end": 13.465,
+  "speed": 1.22,
+  "window": [
+   10.23,
+   13.88
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Ou le fichier .env, oublié dans un commit.",
+  "start": 13.98,
+  "end": 16.529,
+  "speed": 1.22,
+  "window": [
+   13.88,
+   16.95
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Attention : le .gitignore n'agit pas sur un fichier que Git suit déjà.",
+  "start": 17.05,
+  "end": 20.404,
+  "speed": 1.22,
+  "window": [
+   16.95,
+   20.82
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Il faut d'abord le retirer du suivi, avec git rm --cached.",
+  "start": 20.92,
+  "end": 24.601,
+  "speed": 1.22,
+  "window": [
+   20.82,
+   25.02
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Et effacer la clé dans un nouveau commit ne suffit pas : elle reste dans l'historique.",
+  "start": 25.12,
+  "end": 28.149,
+  "speed": 1.22,
+  "window": [
+   25.02,
+   28.57
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Deuxième piège : les logs. OWASP conseille de ne jamais y écrire un secret en clair.",
+  "start": 28.67,
+  "end": 33.143,
+  "speed": 1.22,
+  "window": [
+   28.57,
+   33.38
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Même les variables d'environnement peuvent finir dans des logs, selon OWASP.",
+  "start": 33.48,
+  "end": 37.179,
+  "speed": 1.266,
+  "window": [
+   33.38,
+   37.37
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Bonne nouvelle : sur un dépôt public, GitHub scanne tout l'historique, gratuitement.",
+  "start": 37.47,
+  "end": 41.098,
+  "speed": 1.22,
+  "window": [
+   37.37,
+   41.52
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Et sa protection bloque un secret reconnu au moment de l'envoi, avant qu'il arrive sur le dépôt.",
+  "start": 41.62,
+  "end": 45.182,
+  "speed": 1.22,
+  "window": [
+   41.52,
+   45.45
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Limite : le scan repère surtout des formats de clés connus, donc un mot de passe banal peut passer inaperçu.",
+  "start": 45.55,
+  "end": 50.242,
+  "speed": 1.22,
+  "window": [
+   45.45,
+   50.66
+  ]
+ },
+ {
+  "i": 13,
+  "text": "Si ta clé a fuité, GitHub conseille d'abord de la révoquer ou de la changer.",
+  "start": 50.76,
+  "end": 53.943,
+  "speed": 1.22,
+  "window": [
+   50.66,
+   54.36
+  ]
+ },
+ {
+  "i": 14,
+  "text": "Commente « JETON », et je t'envoie la ressource en message privé.",
+  "start": 54.46,
+  "end": 57.251,
+  "speed": 1.22,
+  "window": [
+   54.36,
+   57.75
+  ]
+ }
+]

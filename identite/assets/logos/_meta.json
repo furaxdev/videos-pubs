@@ -370,5 +370,17 @@
   "title": "mistral",
   "hex": "",
   "colored": true
+ },
+ "keepassxc": {
+  "title": "KeePassXC",
+  "hex": "6CAC4D"
+ },
+ "krita": {
+  "title": "Krita",
+  "hex": "3BABFF"
+ },
+ "apache": {
+  "title": "Apache",
+  "hex": "D22128"
  }
 }

@@ -1,0 +1,56 @@
+{
+  "slug": "cles-api-fuites",
+  "mot": "JETON",
+  "titre": "Mots de passe et clés d'API exposés : comment ça fuite, et quoi faire",
+  "resume": "Une clé d'API ou un mot de passe fuit le plus souvent par le code : écrit en dur, fichier .env commité, logs. Les pièges à connaître, ce que GitHub détecte pour toi, et le bon réflexe si ta clé a fuité.",
+  "points": [
+    "Écrire une clé en dur dans le code, puis pousser sur GitHub, l'expose à tous les lecteurs du dépôt ; OWASP note que beaucoup de secrets sont encore « en dur dans le code source, en clair ».",
+    "Le .gitignore n'agit pas sur un fichier que Git suit déjà : il faut d'abord le retirer du suivi avec git rm --cached (documentation GitHub).",
+    "Effacer la clé dans un nouveau commit ne suffit pas : l'ancienne version reste dans l'historique Git (et dans les clones ou forks).",
+    "OWASP conseille de ne jamais écrire un secret en clair dans les logs, et rappelle que les variables d'environnement peuvent finir dans des logs ou des dumps.",
+    "Sur les dépôts publics, GitHub scanne gratuitement tout l'historique, sur toutes les branches, et sa protection bloque un secret reconnu avant qu'il arrive sur le dépôt. Limite : la détection vise surtout des formats de clés connus. Si ta clé a fuité, GitHub conseille d'abord de la révoquer ou de la changer."
+  ],
+  "commandes": [
+    {
+      "titre": "Retirer un fichier .env du suivi Git (sans le supprimer de ton disque)",
+      "code": [
+        "git rm --cached .env",
+        "echo \".env\" >> .gitignore",
+        "git commit -m \"Retire .env du suivi\""
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "titre": "GitHub Docs — About secret scanning",
+      "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning"
+    },
+    {
+      "titre": "GitHub Docs — About push protection",
+      "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection"
+    },
+    {
+      "titre": "GitHub Docs — Removing sensitive data from a repository",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+    },
+    {
+      "titre": "GitHub Docs — Ignoring files (.gitignore)",
+      "url": "https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files"
+    },
+    {
+      "titre": "OWASP — Secrets Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+    }
+  ],
+  "tags": [
+    "sécurité",
+    "clé d'API",
+    "mot de passe",
+    "GitHub",
+    "Git"
+  ],
+  "date": "2027-01-22",
+  "video": "cles-api-fuites.mp4",
+  "note": "Vidéo d'explication intemporelle ; faits tirés de la documentation GitHub et d'OWASP, lus le 02/01/2027.",
+  "thumb_at": 12.5
+}
