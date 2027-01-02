@@ -1,0 +1,156 @@
+[
+ {
+  "i": 0,
+  "text": "Tu demandes à un agent IA de réparer un test qui plante. Regarde ce qui se passe vraiment.",
+  "start": 0.1,
+  "end": 3.699,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   4.1
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 4.2,
+  "end": 6.55,
+  "speed": 1.22,
+  "window": [
+   4.1,
+   6.95
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 7.05,
+  "end": 10.756,
+  "speed": 1.22,
+  "window": [
+   6.95,
+   11.15
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Il tourne en boucle sur trois étapes : il observe, il réfléchit, puis il agit.",
+  "start": 11.25,
+  "end": 14.902,
+  "speed": 1.22,
+  "window": [
+   11.15,
+   15.31
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Premier tour, il observe : il lance les tests, et il lit le message d'erreur.",
+  "start": 15.41,
+  "end": 18.43,
+  "speed": 1.22,
+  "window": [
+   15.31,
+   18.83
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Il réfléchit : l'erreur vient sûrement de la fonction qui calcule le total.",
+  "start": 18.93,
+  "end": 22.051,
+  "speed": 1.22,
+  "window": [
+   18.83,
+   22.45
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Puis il agit : il modifie le fichier avec un outil d'édition.",
+  "start": 22.55,
+  "end": 25.273,
+  "speed": 1.22,
+  "window": [
+   22.45,
+   25.67
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Deuxième tour : il relance les tests pour voir le résultat. Cette fois, tout passe.",
+  "start": 25.77,
+  "end": 29.553,
+  "speed": 1.22,
+  "window": [
+   25.67,
+   29.95
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Des chercheurs ont décrit cette méthode en 2022, dans un papier appelé ReAct : alterner une réflexion et une action.",
+  "start": 30.05,
+  "end": 35.352,
+  "speed": 1.22,
+  "window": [
+   29.95,
+   35.76
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Selon Anthropic, un agent, c'est souvent juste un modèle qui utilise des outils en boucle, guidé par ce que son environnement lui renvoie.",
+  "start": 35.86,
+  "end": 40.854,
+  "speed": 1.22,
+  "window": [
+   35.76,
+   41.25
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Pour qu'il ne tourne pas à l'infini, on fixe une condition d'arrêt, par exemple un nombre maximum de tours.",
+  "start": 41.35,
+  "end": 45.352,
+  "speed": 1.22,
+  "window": [
+   41.25,
+   45.75
+  ]
+ },
+ {
+  "i": 11,
+  "text": "La limite : plus la boucle est longue, plus ça coûte cher, et plus une petite erreur peut s'accumuler.",
+  "start": 45.85,
+  "end": 49.74,
+  "speed": 1.22,
+  "window": [
+   45.75,
+   50.14
+  ]
+ },
+ {
+  "i": 12,
+  "text": "C'est pour ça qu'Anthropic conseille de tester les agents dans un bac à sable, avec des garde-fous.",
+  "start": 50.24,
+  "end": 53.899,
+  "speed": 1.22,
+  "window": [
+   50.14,
+   54.3
+  ]
+ },
+ {
+  "i": 13,
+  "text": "Commente « CYCLE », et je t'envoie la ressource en message privé.",
+  "start": 54.4,
+  "end": 56.672,
+  "speed": 1.22,
+  "window": [
+   54.3,
+   57.17
+  ]
+ }
+]

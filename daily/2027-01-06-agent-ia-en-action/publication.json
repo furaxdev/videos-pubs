@@ -1,0 +1,9 @@
+{
+ "titre": "Comment fonctionne un agent IA (observe, réfléchit, agit)",
+ "description": "Un agent IA, c'est un modèle qui utilise des outils en boucle : il observe (un message d'erreur), réfléchit à la prochaine action, agit (il modifie un fichier), puis relance pour voir le résultat. C'est la méthode décrite par le papier ReAct (2022), et Anthropic résume un agent comme « un modèle qui utilise des outils en boucle ». Limite : plus la boucle est longue, plus ça coûte cher et plus les erreurs s'accumulent, d'où une condition d'arrêt, un bac à sable et des garde-fous. Sources : Anthropic « Building effective agents », papier ReAct. Commente CYCLE et je t'envoie la ressource en DM.",
+ "hashtags": ["#IA", "#AgentIA", "#LLM", "#Tech", "#Apprendre", "#Shorts"],
+ "mot_cta": "CYCLE",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=CYCLE",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": ["https://www.anthropic.com/engineering/building-effective-agents", "https://arxiv.org/abs/2210.03629"]
+}

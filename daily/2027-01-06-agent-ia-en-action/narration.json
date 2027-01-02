@@ -1,0 +1,91 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 57.17,
+ "lines": [
+  {
+   "text": "Tu demandes à un agent IA de réparer un test qui plante. Regarde ce qui se passe vraiment.",
+   "say": "Tu demandes à un agent I A de réparer un test qui plante. Regarde ce qui se passe vraiment.",
+   "start": 0.0,
+   "end": 4.1
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 4.1,
+   "end": 6.95
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 6.95,
+   "end": 11.15
+  },
+  {
+   "text": "Il tourne en boucle sur trois étapes : il observe, il réfléchit, puis il agit.",
+   "say": "Il tourne en boucle sur trois étapes : il observe, il réfléchit, puis il agit.",
+   "start": 11.15,
+   "end": 15.31
+  },
+  {
+   "text": "Premier tour, il observe : il lance les tests, et il lit le message d'erreur.",
+   "say": "Premier tour, il observe : il lance les tests, et il lit le message d'erreur.",
+   "start": 15.31,
+   "end": 18.83
+  },
+  {
+   "text": "Il réfléchit : l'erreur vient sûrement de la fonction qui calcule le total.",
+   "say": "Il réfléchit : l'erreur vient sûrement de la fonction qui calcule le total.",
+   "start": 18.83,
+   "end": 22.45
+  },
+  {
+   "text": "Puis il agit : il modifie le fichier avec un outil d'édition.",
+   "say": "Puis il agit : il modifie le fichier avec un outil d'édition.",
+   "start": 22.45,
+   "end": 25.67
+  },
+  {
+   "text": "Deuxième tour : il relance les tests pour voir le résultat. Cette fois, tout passe.",
+   "say": "Deuxième tour : il relance les tests pour voir le résultat. Cette fois, tout passe.",
+   "start": 25.67,
+   "end": 29.95
+  },
+  {
+   "text": "Des chercheurs ont décrit cette méthode en 2022, dans un papier appelé ReAct : alterner une réflexion et une action.",
+   "say": "Des chercheurs ont décrit cette méthode en deux mille vingt-deux, dans un papier appelé ReAct : alterner une réflexion et une action.",
+   "start": 29.95,
+   "end": 35.76
+  },
+  {
+   "text": "Selon Anthropic, un agent, c'est souvent juste un modèle qui utilise des outils en boucle, guidé par ce que son environnement lui renvoie.",
+   "say": "Selon Anthropic, un agent, c'est souvent juste un modèle qui utilise des outils en boucle, guidé par ce que son environnement lui renvoie.",
+   "start": 35.76,
+   "end": 41.25
+  },
+  {
+   "text": "Pour qu'il ne tourne pas à l'infini, on fixe une condition d'arrêt, par exemple un nombre maximum de tours.",
+   "say": "Pour qu'il ne tourne pas à l'infini, on fixe une condition d'arrêt, par exemple un nombre maximum de tours.",
+   "start": 41.25,
+   "end": 45.75
+  },
+  {
+   "text": "La limite : plus la boucle est longue, plus ça coûte cher, et plus une petite erreur peut s'accumuler.",
+   "say": "La limite : plus la boucle est longue, plus ça coûte cher, et plus une petite erreur peut s'accumuler.",
+   "start": 45.75,
+   "end": 50.14
+  },
+  {
+   "text": "C'est pour ça qu'Anthropic conseille de tester les agents dans un bac à sable, avec des garde-fous.",
+   "say": "C'est pour ça qu'Anthropic conseille de tester les agents dans un bac à sable, avec des garde-fous.",
+   "start": 50.14,
+   "end": 54.3
+  },
+  {
+   "text": "Commente « CYCLE », et je t'envoie la ressource en message privé.",
+   "say": "Commente cycle, et je t'envoie la ressource en message privé.",
+   "start": 54.3,
+   "end": 57.17
+  }
+ ]
+}

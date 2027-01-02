@@ -1,0 +1,17 @@
+{"slug":"agent-ia-en-action","mot":"CYCLE","title":"Comment fonctionne un agent IA : observe, réfléchit, agit","kicker":"IA · Les bases",
+ "hook":1,"wipes":[8,11,13],
+ "thumb":{"title":"Un agent IA,|il *observe*,|réfléchit, agit","logos":["anthropic","python"]},
+ "logos":["anthropic","google","python"],
+ "lines":[
+ {"say":"Tu demandes à un agent I A de réparer un test qui plante. Regarde ce qui se passe vraiment.","text":"Tu demandes à un agent IA de réparer un test qui plante. Regarde ce qui se passe vraiment.","col":"red"},
+ {"say":"Il tourne en boucle sur trois étapes : il observe, il réfléchit, puis il agit.","col":"blue"},
+ {"say":"Premier tour, il observe : il lance les tests, et il lit le message d'erreur.","col":"blue"},
+ {"say":"Il réfléchit : l'erreur vient sûrement de la fonction qui calcule le total.","col":"amber"},
+ {"say":"Puis il agit : il modifie le fichier avec un outil d'édition.","col":"green"},
+ {"say":"Deuxième tour : il relance les tests pour voir le résultat. Cette fois, tout passe.","col":"green"},
+ {"say":"Des chercheurs ont décrit cette méthode en deux mille vingt-deux, dans un papier appelé ReAct : alterner une réflexion et une action.","text":"Des chercheurs ont décrit cette méthode en 2022, dans un papier appelé ReAct : alterner une réflexion et une action.","col":"blue"},
+ {"say":"Selon Anthropic, un agent, c'est souvent juste un modèle qui utilise des outils en boucle, guidé par ce que son environnement lui renvoie.","col":"blue"},
+ {"say":"Pour qu'il ne tourne pas à l'infini, on fixe une condition d'arrêt, par exemple un nombre maximum de tours.","col":"amber"},
+ {"say":"La limite : plus la boucle est longue, plus ça coûte cher, et plus une petite erreur peut s'accumuler.","col":"red"},
+ {"say":"C'est pour ça qu'Anthropic conseille de tester les agents dans un bac à sable, avec des garde-fous.","col":"green"}
+]}

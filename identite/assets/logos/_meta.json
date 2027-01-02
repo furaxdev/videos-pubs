@@ -370,5 +370,13 @@
   "title": "mistral",
   "hex": "",
   "colored": true
+ },
+ "owasp": {
+  "title": "OWASP",
+  "hex": "000000"
+ },
+ "gmail": {
+  "title": "Gmail",
+  "hex": "EA4335"
  }
 }

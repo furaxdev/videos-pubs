@@ -1,0 +1,22 @@
+{
+  "slug": "agent-ia-en-action",
+  "mot": "CYCLE",
+  "titre": "Comment fonctionne un agent IA : observer, réfléchir, agir, en boucle",
+  "resume": "Un agent IA, c'est un modèle qui utilise des outils en boucle : il observe le résultat, choisit l'action suivante, l'exécute, puis recommence jusqu'à la fin de la tâche ou une condition d'arrêt.",
+  "points": [
+    "Selon Anthropic (« Building effective agents »), un agent est souvent « juste un modèle qui utilise des outils en boucle », guidé par ce que son environnement lui renvoie (résultats d'outils, exécution de code).",
+    "À chaque tour, l'agent observe (par exemple un message d'erreur), réfléchit à la prochaine action, puis agit avec un outil (terminal, édition de fichier, recherche) ; le résultat revient dans la boucle.",
+    "Le papier ReAct (Yao et al., Princeton et Google, 2022) a décrit cette méthode : alterner des étapes de raisonnement et des actions, pour aller chercher de l'information et corriger le plan en cours de route.",
+    "On ajoute une condition d'arrêt, par exemple un nombre maximum de tours, pour garder le contrôle (recommandation d'Anthropic).",
+    "Limite : l'autonomie coûte plus cher et les erreurs peuvent s'accumuler ; Anthropic conseille de tester les agents dans des environnements isolés (bac à sable), avec des garde-fous."
+  ],
+  "sources": [
+    {"titre": "Anthropic — Building effective agents", "url": "https://www.anthropic.com/engineering/building-effective-agents"},
+    {"titre": "Yao et al. — ReAct: Synergizing Reasoning and Acting in Language Models (arXiv 2210.03629)", "url": "https://arxiv.org/abs/2210.03629"}
+  ],
+  "tags": ["agent IA", "LLM", "ReAct", "outils", "les bases"],
+  "date": "2027-01-06",
+  "video": "agent-ia-en-action.mp4",
+  "note": "Vidéo intemporelle (explication, pas une actu). Exemple du test qui plante : illustration.",
+  "thumb_at": 14.0
+}
