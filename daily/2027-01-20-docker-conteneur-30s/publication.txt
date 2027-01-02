@@ -1,0 +1,14 @@
+YOUTUBE (Short)
+Titre : Docker en 30 secondes : c'est quoi, un conteneur ?
+Docker en 30 secondes : un conteneur, c'est un programme normal de ton ordinateur qui tourne isolé, démarré à partir d'une image qui contient tout ce qu'il lui faut. Exemple : docker run -p 8080:80 nginx télécharge l'image si besoin et relie le port 8080 de ta machine au port 80 du conteneur. Limite : supprime le conteneur et ses fichiers disparaissent ; pour garder tes données, il faut un volume. Source : documentation officielle de Docker. Commente DOCKER et je t'envoie la ressource en DM.
+#Docker #DevOps #Conteneur #Dev #Tech #Shorts
+
+TIKTOK
+Docker en 30 secondes : c'est quoi, un conteneur ? Commente DOCKER pour la ressource ! #Docker #DevOps #Tech #Dev
+
+INSTAGRAM (Reel)
+Docker en 30 secondes : un conteneur, c'est un programme normal de ton ordinateur qui tourne isolé, démarré à partir d'une image qui contient tout ce qu'il lui faut. Exemple : docker run -p 8080:80 nginx télécharge l'image si besoin et relie le port 8080 de ta machine au port 80 du conteneur. Limite : supprime le conteneur et ses fichiers disparaissent ; pour garder tes données, il faut un volume. Source : documentation officielle de Docker. Commente DOCKER et je t'envoie la ressource en DM.
+
+#Docker #DevOps #Conteneur #Dev #Tech #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=DOCKER

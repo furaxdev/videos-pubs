@@ -1,0 +1,23 @@
+{
+ "titre": "Docker en 30 s : un conteneur expliqué",
+ "description": "Docker en 30 secondes : un conteneur, c'est un programme normal de ton ordinateur qui tourne isolé, démarré à partir d'une image qui contient tout ce qu'il lui faut. Exemple : docker run -p 8080:80 nginx télécharge l'image si besoin et relie le port 8080 de ta machine au port 80 du conteneur. Limite : supprime le conteneur et ses fichiers disparaissent ; pour garder tes données, il faut un volume. Source : documentation officielle de Docker. Commente DOCKER et je t'envoie la ressource en DM.",
+ "hashtags": [
+  "#Docker",
+  "#DevOps",
+  "#Conteneur",
+  "#Dev",
+  "#Tech",
+  "#Shorts"
+ ],
+ "mot_cta": "DOCKER",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=DOCKER",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": [
+  "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
+  "https://docs.docker.com/reference/cli/docker/container/run/",
+  "https://docs.docker.com/engine/network/port-publishing/",
+  "https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/",
+  "https://docs.docker.com/reference/cli/docker/container/ls/",
+  "https://hub.docker.com/_/nginx"
+ ]
+}

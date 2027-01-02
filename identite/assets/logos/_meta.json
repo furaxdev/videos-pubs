@@ -370,5 +370,9 @@
   "title": "mistral",
   "hex": "",
   "colored": true
+ },
+ "nginx": {
+  "title": "NGINX",
+  "hex": "009639"
  }
 }

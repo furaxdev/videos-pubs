@@ -1,0 +1,71 @@
+{
+  "slug": "docker-conteneur-30s",
+  "mot": "DOCKER",
+  "titre": "Docker en 30 s : un conteneur expliqué",
+  "resume": "Un conteneur, c'est un programme ordinaire qui tourne isolé, démarré à partir d'une image. Exemple avec docker run -p 8080:80 nginx, et la limite à connaître : sans volume, les fichiers partent avec le conteneur.",
+  "points": [
+    "Selon la documentation de Docker, un conteneur est un processus ordinaire de ton ordinateur qui tourne isolé : il ne voit pas tes fichiers, et tes autres projets ne voient pas les siens.",
+    "Il démarre à partir d'une image : un paquet qui contient les fichiers du système, l'environnement du langage, les dépendances, le code et la commande à lancer. Une image ne change plus une fois construite.",
+    "docker run crée et lance un conteneur à partir d'une image ; si l'image n'est pas déjà sur ta machine, Docker la télécharge d'abord.",
+    "-p 8080:80 relie le port 8080 de ta machine au port 80 du conteneur : avec nginx, la page d'accueil s'ouvre sur http://localhost:8080. docker ps liste les conteneurs qui tournent, docker stop en arrête un.",
+    "Limites : quand tu supprimes un conteneur, ses fichiers disparaissent avec lui (un volume, lui, survit aux conteneurs) ; et les conteneurs partagent le noyau de la machine, donc leur isolation est moins forte que celle d'une machine virtuelle."
+  ],
+  "commandes": [
+    {
+      "titre": "Lancer nginx et l'ouvrir sur http://localhost:8080",
+      "code": "docker run -d -p 8080:80 nginx"
+    },
+    {
+      "titre": "Voir les conteneurs qui tournent",
+      "code": "docker ps"
+    },
+    {
+      "titre": "Arrêter un conteneur (ID ou nom donné par docker ps)",
+      "code": "docker stop <id-ou-nom>"
+    },
+    {
+      "titre": "Garder des données dans un volume nommé",
+      "code": [
+        "docker volume create mes-donnees",
+        "docker run -d -v mes-donnees:/data nginx"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "titre": "Docker Docs — What is a container?",
+      "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+    },
+    {
+      "titre": "Docker Docs — docker container run",
+      "url": "https://docs.docker.com/reference/cli/docker/container/run/"
+    },
+    {
+      "titre": "Docker Docs — Port publishing",
+      "url": "https://docs.docker.com/engine/network/port-publishing/"
+    },
+    {
+      "titre": "Docker Docs — Persisting container data",
+      "url": "https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/"
+    },
+    {
+      "titre": "Docker Docs — docker container ls / stop",
+      "url": "https://docs.docker.com/reference/cli/docker/container/ls/"
+    },
+    {
+      "titre": "Docker Hub — image officielle nginx",
+      "url": "https://hub.docker.com/_/nginx"
+    }
+  ],
+  "tags": [
+    "Docker",
+    "conteneur",
+    "DevOps",
+    "nginx",
+    "bases"
+  ],
+  "date": "2027-01-20",
+  "video": "docker-conteneur-30s.mp4",
+  "note": "Vidéo intemporelle ; faits tirés de la documentation officielle de Docker lue le 02/01/2027. La vidéo montre la commande sans -d ; la ressource ajoute -d (arrière-plan) pour garder la main sur le terminal.",
+  "thumb_at": 2.4
+}
