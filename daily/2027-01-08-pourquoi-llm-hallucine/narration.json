@@ -1,0 +1,85 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 59.17,
+ "lines": [
+  {
+   "text": "Pourquoi une IA invente des réponses avec autant d'assurance ? OpenAI a publié une explication.",
+   "say": "Pourquoi une I A invente des réponses avec autant d'assurance ? OpenAI a publié une explication.",
+   "start": 0.0,
+   "end": 4.59
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 4.59,
+   "end": 7.44
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 7.44,
+   "end": 11.7
+  },
+  {
+   "text": "Imagine un examen à choix multiples : si tu ne sais pas, deviner peut te rapporter des points, alors que ne rien répondre n'en rapporte jamais.",
+   "say": "Imagine un examen à choix multiples : si tu ne sais pas, deviner peut te rapporter des points, alors que ne rien répondre n'en rapporte jamais.",
+   "start": 11.7,
+   "end": 17.85
+  },
+  {
+   "text": "Selon OpenAI, la plupart des tests notent les modèles comme ça, seulement sur les bonnes réponses.",
+   "say": "Selon OpenAI, la plupart des tests notent les modèles comme ça, seulement sur les bonnes réponses.",
+   "start": 17.85,
+   "end": 22.34
+  },
+  {
+   "text": "Du coup, un modèle qui devine a l'air meilleur au classement qu'un modèle qui avoue qu'il ne sait pas.",
+   "say": "Du coup, un modèle qui devine a l'air meilleur au classement qu'un modèle qui avoue qu'il ne sait pas.",
+   "start": 22.34,
+   "end": 26.42
+  },
+  {
+   "text": "Exemple : une date d'anniversaire. En devinant au hasard, le modèle a une chance sur 365 d'avoir juste.",
+   "say": "Exemple : une date d'anniversaire. En devinant au hasard, le modèle a une chance sur trois cent soixante-cinq d'avoir juste.",
+   "start": 26.42,
+   "end": 31.99
+  },
+  {
+   "text": "Dans un test cité par OpenAI, l'ancien modèle o4-mini se trompait dans 75 % des cas, et ne s'abstenait presque jamais.",
+   "say": "Dans un test cité par OpenAI, l'ancien modèle o quatre mini se trompait dans soixante-quinze pour cent des cas, et ne s'abstenait presque jamais.",
+   "start": 31.99,
+   "end": 38.62
+  },
+  {
+   "text": "Un modèle plus récent s'abstenait dans 52 % des cas, et ne se trompait plus que dans 26 %.",
+   "say": "Un modèle plus récent s'abstenait dans cinquante-deux pour cent des cas, et ne se trompait plus que dans vingt-six pour cent.",
+   "start": 38.62,
+   "end": 43.43
+  },
+  {
+   "text": "La solution proposée : noter les tests autrement, en pénalisant une erreur plus qu'un « je ne sais pas ».",
+   "say": "La solution proposée : noter les tests autrement, en pénalisant une erreur plus qu'un « je ne sais pas ».",
+   "start": 43.43,
+   "end": 48.05
+  },
+  {
+   "text": "Limite : le modèle prudent donnait aussi un peu moins de bonnes réponses.",
+   "say": "Limite : le modèle prudent donnait aussi un peu moins de bonnes réponses.",
+   "start": 48.05,
+   "end": 51.5
+  },
+  {
+   "text": "Et selon OpenAI, les hallucinations restent un défi de fond pour tous les grands modèles de langage.",
+   "say": "Et selon OpenAI, les hallucinations restent un défi de fond pour tous les grands modèles de langage.",
+   "start": 51.5,
+   "end": 56.04
+  },
+  {
+   "text": "Commente « MIRAGE », et je t'envoie la ressource en message privé.",
+   "say": "Commente mirage, et je t'envoie la ressource en message privé.",
+   "start": 56.04,
+   "end": 59.17
+  }
+ ]
+}

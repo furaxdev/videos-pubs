@@ -1,0 +1,70 @@
+{
+ "slug": "pourquoi-llm-hallucine",
+ "mot": "MIRAGE",
+ "title": "Pourquoi un LLM hallucine",
+ "kicker": "IA · Les bases",
+ "hook": 1,
+ "wipes": [
+  6,
+  7,
+  10
+ ],
+ "thumb": {
+  "title": "Pourquoi une IA|*invente*|des réponses",
+  "logos": [
+   "openai"
+  ]
+ },
+ "logos": [
+  "openai",
+  "anthropic",
+  "googlegemini",
+  "meta"
+ ],
+ "lines": [
+  {
+   "say": "Pourquoi une I A invente des réponses avec autant d'assurance ? OpenAI a publié une explication.",
+   "text": "Pourquoi une IA invente des réponses avec autant d'assurance ? OpenAI a publié une explication.",
+   "col": "red"
+  },
+  {
+   "say": "Imagine un examen à choix multiples : si tu ne sais pas, deviner peut te rapporter des points, alors que ne rien répondre n'en rapporte jamais.",
+   "col": "blue"
+  },
+  {
+   "say": "Selon OpenAI, la plupart des tests notent les modèles comme ça, seulement sur les bonnes réponses.",
+   "col": "amber"
+  },
+  {
+   "say": "Du coup, un modèle qui devine a l'air meilleur au classement qu'un modèle qui avoue qu'il ne sait pas.",
+   "col": "red"
+  },
+  {
+   "say": "Exemple : une date d'anniversaire. En devinant au hasard, le modèle a une chance sur trois cent soixante-cinq d'avoir juste.",
+   "text": "Exemple : une date d'anniversaire. En devinant au hasard, le modèle a une chance sur 365 d'avoir juste.",
+   "col": "amber"
+  },
+  {
+   "say": "Dans un test cité par OpenAI, l'ancien modèle o quatre mini se trompait dans soixante-quinze pour cent des cas, et ne s'abstenait presque jamais.",
+   "text": "Dans un test cité par OpenAI, l'ancien modèle o4-mini se trompait dans 75 % des cas, et ne s'abstenait presque jamais.",
+   "col": "red"
+  },
+  {
+   "say": "Un modèle plus récent s'abstenait dans cinquante-deux pour cent des cas, et ne se trompait plus que dans vingt-six pour cent.",
+   "text": "Un modèle plus récent s'abstenait dans 52 % des cas, et ne se trompait plus que dans 26 %.",
+   "col": "green"
+  },
+  {
+   "say": "La solution proposée : noter les tests autrement, en pénalisant une erreur plus qu'un « je ne sais pas ».",
+   "col": "green"
+  },
+  {
+   "say": "Limite : le modèle prudent donnait aussi un peu moins de bonnes réponses.",
+   "col": "amber"
+  },
+  {
+   "say": "Et selon OpenAI, les hallucinations restent un défi de fond pour tous les grands modèles de langage.",
+   "col": "amber"
+  }
+ ]
+}

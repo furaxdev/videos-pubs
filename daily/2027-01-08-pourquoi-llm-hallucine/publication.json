@@ -1,0 +1,9 @@
+{
+ "titre": "Pourquoi une IA invente des réponses (l'explication d'OpenAI)",
+ "description": "Pourquoi une IA répond faux avec aplomb ? Selon OpenAI, c'est en partie parce que les tests notent les modèles seulement sur les bonnes réponses : comme à un QCM, deviner rapporte, « je ne sais pas » jamais. Sur le test SimpleQA, l'ancien o4-mini se trompait 75 % du temps et ne s'abstenait presque jamais ; un modèle plus récent s'abstenait 52 % du temps et ne se trompait plus que 26 %. Solution proposée : pénaliser les erreurs plus que l'incertitude. Limite : le modèle prudent donnait un peu moins de bonnes réponses, et les hallucinations restent un défi de fond. Source : OpenAI, « Why language models hallucinate ». Commente MIRAGE et je t'envoie la ressource en DM.",
+ "hashtags": ["#IA", "#Hallucination", "#LLM", "#OpenAI", "#Tech", "#Shorts"],
+ "mot_cta": "MIRAGE",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=MIRAGE",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": ["https://openai.com/index/why-language-models-hallucinate/", "https://arxiv.org/abs/2509.04664"]
+}

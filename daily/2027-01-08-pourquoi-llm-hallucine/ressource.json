@@ -1,0 +1,22 @@
+{
+  "slug": "pourquoi-llm-hallucine",
+  "mot": "MIRAGE",
+  "titre": "Pourquoi un LLM hallucine : il a appris que deviner rapporte",
+  "resume": "Selon OpenAI (sept. 2025), les modèles hallucinent en partie parce que les tests les notent seulement sur les bonnes réponses : deviner rapporte plus que dire « je ne sais pas ». Les faits rares, comme un anniversaire, ne se devinent pas à partir de motifs.",
+  "points": [
+    "Selon OpenAI (« Why language models hallucinate », Kalai et al., 2025), l'entraînement et l'évaluation standard récompensent le fait de deviner plutôt que de reconnaître une incertitude.",
+    "Comme à un QCM : deviner peut rapporter un point, ne rien répondre n'en rapporte jamais. Notés seulement sur la précision, les modèles qui devinent ont l'air meilleurs au classement.",
+    "Exemple d'OpenAI : pour une date d'anniversaire inconnue, deviner donne 1 chance sur 365. À l'entraînement, l'orthographe suit des règles (les erreurs disparaissent avec la taille), mais des faits rares et arbitraires ne se prédisent pas à partir de motifs.",
+    "Sur le test SimpleQA (fiche système de GPT-5) : o4-mini se trompe dans 75 % des cas et s'abstient 1 % du temps (24 % de bonnes réponses) ; gpt-5-thinking-mini s'abstient 52 % du temps, se trompe 26 % (22 % de bonnes réponses).",
+    "Solution proposée : pénaliser les erreurs sûres d'elles plus que l'incertitude, et donner du crédit partiel au « je ne sais pas ». Limite : le modèle prudent donne un peu moins de bonnes réponses, et selon OpenAI les hallucinations restent un défi de fond pour tous les grands modèles."
+  ],
+  "sources": [
+    {"titre": "OpenAI — Why language models hallucinate (sept. 2025)", "url": "https://openai.com/index/why-language-models-hallucinate/"},
+    {"titre": "Kalai, Nachum, Vempala, Zhang — Why Language Models Hallucinate (arXiv 2509.04664)", "url": "https://arxiv.org/abs/2509.04664"}
+  ],
+  "tags": ["hallucination", "LLM", "OpenAI", "évaluation", "les bases"],
+  "date": "2027-01-08",
+  "video": "pourquoi-llm-hallucine.mp4",
+  "note": "Vidéo intemporelle (explication). Le barème +1 / 0 / −1 montré est un exemple ; le chat « 10 septembre » est une illustration (l'exemple du « 10 septembre » vient du billet d'OpenAI).",
+  "thumb_at": 42.3
+}

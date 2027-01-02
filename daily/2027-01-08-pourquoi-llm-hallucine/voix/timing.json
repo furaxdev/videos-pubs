@@ -1,0 +1,145 @@
+[
+ {
+  "i": 0,
+  "text": "Pourquoi une IA invente des réponses avec autant d'assurance ? OpenAI a publié une explication.",
+  "start": 0.1,
+  "end": 4.194,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   4.59
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 4.69,
+  "end": 7.031,
+  "speed": 1.22,
+  "window": [
+   4.59,
+   7.44
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 7.54,
+  "end": 11.304,
+  "speed": 1.22,
+  "window": [
+   7.44,
+   11.7
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Imagine un examen à choix multiples : si tu ne sais pas, deviner peut te rapporter des points, alors que ne rien répondre n'en rapporte jamais.",
+  "start": 11.8,
+  "end": 17.451,
+  "speed": 1.22,
+  "window": [
+   11.7,
+   17.85
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Selon OpenAI, la plupart des tests notent les modèles comme ça, seulement sur les bonnes réponses.",
+  "start": 17.95,
+  "end": 21.945,
+  "speed": 1.22,
+  "window": [
+   17.85,
+   22.34
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Du coup, un modèle qui devine a l'air meilleur au classement qu'un modèle qui avoue qu'il ne sait pas.",
+  "start": 22.44,
+  "end": 26.017,
+  "speed": 1.22,
+  "window": [
+   22.34,
+   26.42
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Exemple : une date d'anniversaire. En devinant au hasard, le modèle a une chance sur 365 d'avoir juste.",
+  "start": 26.52,
+  "end": 31.584,
+  "speed": 1.22,
+  "window": [
+   26.42,
+   31.99
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Dans un test cité par OpenAI, l'ancien modèle o4-mini se trompait dans 75 % des cas, et ne s'abstenait presque jamais.",
+  "start": 32.09,
+  "end": 38.228,
+  "speed": 1.22,
+  "window": [
+   31.99,
+   38.62
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Un modèle plus récent s'abstenait dans 52 % des cas, et ne se trompait plus que dans 26 %.",
+  "start": 38.72,
+  "end": 43.022,
+  "speed": 1.22,
+  "window": [
+   38.62,
+   43.43
+  ]
+ },
+ {
+  "i": 9,
+  "text": "La solution proposée : noter les tests autrement, en pénalisant une erreur plus qu'un « je ne sais pas ».",
+  "start": 43.53,
+  "end": 47.649,
+  "speed": 1.22,
+  "window": [
+   43.43,
+   48.05
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Limite : le modèle prudent donnait aussi un peu moins de bonnes réponses.",
+  "start": 48.15,
+  "end": 51.106,
+  "speed": 1.22,
+  "window": [
+   48.05,
+   51.5
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Et selon OpenAI, les hallucinations restent un défi de fond pour tous les grands modèles de langage.",
+  "start": 51.6,
+  "end": 55.641,
+  "speed": 1.22,
+  "window": [
+   51.5,
+   56.04
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Commente « MIRAGE », et je t'envoie la ressource en message privé.",
+  "start": 56.14,
+  "end": 58.67,
+  "speed": 1.22,
+  "window": [
+   56.04,
+   59.17
+  ]
+ }
+]
