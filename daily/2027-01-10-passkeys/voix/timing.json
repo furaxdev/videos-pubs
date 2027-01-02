@@ -1,0 +1,178 @@
+[
+ {
+  "i": 0,
+  "text": "Et si tu n'avais plus jamais de mot de passe à taper ?",
+  "start": 0.1,
+  "end": 1.936,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   2.34
+  ]
+ },
+ {
+  "i": 1,
+  "text": "C'est l'idée des passkeys, qu'on appelle aussi clés d'accès.",
+  "start": 2.44,
+  "end": 4.481,
+  "speed": 1.22,
+  "window": [
+   2.34,
+   4.88
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 4.98,
+  "end": 7.566,
+  "speed": 1.22,
+  "window": [
+   4.88,
+   7.97
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 8.07,
+  "end": 11.981,
+  "speed": 1.22,
+  "window": [
+   7.97,
+   12.38
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Quand tu crées une passkey, ton appareil fabrique deux clés qui vont ensemble.",
+  "start": 12.48,
+  "end": 15.452,
+  "speed": 1.22,
+  "window": [
+   12.38,
+   15.85
+  ]
+ },
+ {
+  "i": 5,
+  "text": "La clé privée reste chez toi, et le site ne garde que la clé publique.",
+  "start": 15.95,
+  "end": 18.968,
+  "speed": 1.22,
+  "window": [
+   15.85,
+   19.37
+  ]
+ },
+ {
+  "i": 6,
+  "text": "Pour te connecter, tu déverrouilles simplement ton téléphone : ton doigt, ton visage ou ton code.",
+  "start": 19.47,
+  "end": 23.305,
+  "speed": 1.22,
+  "window": [
+   19.37,
+   23.71
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Et selon la FIDO Alliance, ton empreinte ne quitte jamais ton appareil.",
+  "start": 23.81,
+  "end": 26.571,
+  "speed": 1.22,
+  "window": [
+   23.71,
+   26.97
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Du coup, si le site se fait pirater, il n'y a aucun mot de passe à voler : la clé publique n'a rien de secret.",
+  "start": 27.07,
+  "end": 31.211,
+  "speed": 1.22,
+  "window": [
+   26.97,
+   31.61
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Et une passkey ne marche que sur le vrai site : sur une fausse page de phishing, elle ne sert à rien.",
+  "start": 31.71,
+  "end": 35.584,
+  "speed": 1.22,
+  "window": [
+   31.61,
+   35.98
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Tes passkeys peuvent se synchroniser, par exemple avec le trousseau iCloud ou le gestionnaire de Google.",
+  "start": 36.08,
+  "end": 40.01,
+  "speed": 1.22,
+  "window": [
+   35.98,
+   40.41
+  ]
+ },
+ {
+  "i": 11,
+  "text": "Sur un autre ordinateur, tu scannes un QR code avec ton téléphone, Bluetooth activé.",
+  "start": 40.51,
+  "end": 44.386,
+  "speed": 1.22,
+  "window": [
+   40.41,
+   44.79
+  ]
+ },
+ {
+  "i": 12,
+  "text": "Dans un sondage commandé par la FIDO Alliance en 2024, 53 % des gens disaient en avoir activé au moins une.",
+  "start": 44.89,
+  "end": 50.386,
+  "speed": 1.22,
+  "window": [
+   44.79,
+   50.79
+  ]
+ },
+ {
+  "i": 13,
+  "text": "Limite : tous les sites ne la proposent pas encore.",
+  "start": 50.89,
+  "end": 52.925,
+  "speed": 1.22,
+  "window": [
+   50.79,
+   53.32
+  ]
+ },
+ {
+  "i": 14,
+  "text": "Et selon Google, toute personne qui peut déverrouiller ton appareil peut ensuite ouvrir le compte : crée-les sur tes appareils à toi.",
+  "start": 53.42,
+  "end": 58.451,
+  "speed": 1.22,
+  "window": [
+   53.32,
+   58.85
+  ]
+ },
+ {
+  "i": 15,
+  "text": "Commente « CLEF », et je t'envoie la ressource en message privé.",
+  "start": 58.95,
+  "end": 61.237,
+  "speed": 1.22,
+  "window": [
+   58.85,
+   61.74
+  ]
+ }
+]

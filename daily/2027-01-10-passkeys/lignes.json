@@ -1,0 +1,18 @@
+[
+ {"text": "Et si tu n'avais plus jamais de mot de passe à taper ?", "col": "blue", "emo": "(serious tone)"},
+ {"text": "C'est l'idée des passkeys, qu'on appelle aussi clés d'accès.", "col": "blue"},
+ {"text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.", "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.", "col": "blue"},
+ {"text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.", "col": "blue"},
+ {"text": "Quand tu crées une passkey, ton appareil fabrique deux clés qui vont ensemble.", "col": "blue"},
+ {"text": "La clé privée reste chez toi, et le site ne garde que la clé publique.", "col": "green"},
+ {"text": "Pour te connecter, tu déverrouilles simplement ton téléphone : ton doigt, ton visage ou ton code.", "col": "blue"},
+ {"text": "Et selon la FIDO Alliance, ton empreinte ne quitte jamais ton appareil.", "col": "green"},
+ {"text": "Du coup, si le site se fait pirater, il n'y a aucun mot de passe à voler : la clé publique n'a rien de secret.", "col": "green"},
+ {"text": "Et une passkey ne marche que sur le vrai site : sur une fausse page de phishing, elle ne sert à rien.", "col": "green"},
+ {"text": "Tes passkeys peuvent se synchroniser, par exemple avec le trousseau iCloud ou le gestionnaire de Google.", "col": "blue"},
+ {"text": "Sur un autre ordinateur, tu scannes un QR code avec ton téléphone, Bluetooth activé.", "say": "Sur un autre ordinateur, tu scannes un Q R code avec ton téléphone, Bluetooth activé.", "col": "blue"},
+ {"text": "Dans un sondage commandé par la FIDO Alliance en 2024, 53 % des gens disaient en avoir activé au moins une.", "say": "Dans un sondage commandé par la FIDO Alliance en deux mille vingt-quatre, cinquante-trois pour cent des gens disaient en avoir activé au moins une.", "col": "amber"},
+ {"text": "Limite : tous les sites ne la proposent pas encore.", "col": "amber"},
+ {"text": "Et selon Google, toute personne qui peut déverrouiller ton appareil peut ensuite ouvrir le compte : crée-les sur tes appareils à toi.", "col": "red"},
+ {"text": "Commente « CLEF », et je t'envoie la ressource en message privé.", "say": "Commente clef, et je t'envoie la ressource en message privé.", "col": "blue"}
+]

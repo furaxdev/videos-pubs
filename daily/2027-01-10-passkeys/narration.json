@@ -1,0 +1,104 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 61.74,
+ "lines": [
+  {
+   "text": "Et si tu n'avais plus jamais de mot de passe à taper ?",
+   "emo": "(serious tone)",
+   "say": "Et si tu n'avais plus jamais de mot de passe à taper ?",
+   "start": 0.0,
+   "end": 2.34
+  },
+  {
+   "text": "C'est l'idée des passkeys, qu'on appelle aussi clés d'accès.",
+   "say": "C'est l'idée des passkeys, qu'on appelle aussi clés d'accès.",
+   "start": 2.34,
+   "end": 4.88
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 4.88,
+   "end": 7.97
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 7.97,
+   "end": 12.38
+  },
+  {
+   "text": "Quand tu crées une passkey, ton appareil fabrique deux clés qui vont ensemble.",
+   "say": "Quand tu crées une passkey, ton appareil fabrique deux clés qui vont ensemble.",
+   "start": 12.38,
+   "end": 15.85
+  },
+  {
+   "text": "La clé privée reste chez toi, et le site ne garde que la clé publique.",
+   "say": "La clé privée reste chez toi, et le site ne garde que la clé publique.",
+   "start": 15.85,
+   "end": 19.37
+  },
+  {
+   "text": "Pour te connecter, tu déverrouilles simplement ton téléphone : ton doigt, ton visage ou ton code.",
+   "say": "Pour te connecter, tu déverrouilles simplement ton téléphone : ton doigt, ton visage ou ton code.",
+   "start": 19.37,
+   "end": 23.71
+  },
+  {
+   "text": "Et selon la FIDO Alliance, ton empreinte ne quitte jamais ton appareil.",
+   "say": "Et selon la FIDO Alliance, ton empreinte ne quitte jamais ton appareil.",
+   "start": 23.71,
+   "end": 26.97
+  },
+  {
+   "text": "Du coup, si le site se fait pirater, il n'y a aucun mot de passe à voler : la clé publique n'a rien de secret.",
+   "say": "Du coup, si le site se fait pirater, il n'y a aucun mot de passe à voler : la clé publique n'a rien de secret.",
+   "start": 26.97,
+   "end": 31.61
+  },
+  {
+   "text": "Et une passkey ne marche que sur le vrai site : sur une fausse page de phishing, elle ne sert à rien.",
+   "say": "Et une passkey ne marche que sur le vrai site : sur une fausse page de phishing, elle ne sert à rien.",
+   "start": 31.61,
+   "end": 35.98
+  },
+  {
+   "text": "Tes passkeys peuvent se synchroniser, par exemple avec le trousseau iCloud ou le gestionnaire de Google.",
+   "say": "Tes passkeys peuvent se synchroniser, par exemple avec le trousseau iCloud ou le gestionnaire de Google.",
+   "start": 35.98,
+   "end": 40.41
+  },
+  {
+   "text": "Sur un autre ordinateur, tu scannes un QR code avec ton téléphone, Bluetooth activé.",
+   "say": "Sur un autre ordinateur, tu scannes un Q R code avec ton téléphone, Bluetooth activé.",
+   "start": 40.41,
+   "end": 44.79
+  },
+  {
+   "text": "Dans un sondage commandé par la FIDO Alliance en 2024, 53 % des gens disaient en avoir activé au moins une.",
+   "say": "Dans un sondage commandé par la FIDO Alliance en deux mille vingt-quatre, cinquante-trois pour cent des gens disaient en avoir activé au moins une.",
+   "start": 44.79,
+   "end": 50.79
+  },
+  {
+   "text": "Limite : tous les sites ne la proposent pas encore.",
+   "say": "Limite : tous les sites ne la proposent pas encore.",
+   "start": 50.79,
+   "end": 53.32
+  },
+  {
+   "text": "Et selon Google, toute personne qui peut déverrouiller ton appareil peut ensuite ouvrir le compte : crée-les sur tes appareils à toi.",
+   "say": "Et selon Google, toute personne qui peut déverrouiller ton appareil peut ensuite ouvrir le compte : crée-les sur tes appareils à toi.",
+   "start": 53.32,
+   "end": 58.85
+  },
+  {
+   "text": "Commente « CLEF », et je t'envoie la ressource en message privé.",
+   "say": "Commente clef, et je t'envoie la ressource en message privé.",
+   "start": 58.85,
+   "end": 61.74
+  }
+ ]
+}

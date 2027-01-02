@@ -37,3 +37,7 @@
 - logo mistral : https://commons.wikimedia.org/wiki/Special:FilePath/Mistral_AI_logo_(2025–).svg
 - image ladybird : Logo Ladybird Browser Initiative (favicon ladybird.org)
 - image ladybird : Logo Ladybird Browser Initiative (ladybird.org)
+- logo fidoalliance : simple-icons (CC0)
+- logo icloud : simple-icons (CC0)
+- logo wikipedia : simple-icons (CC0)
+- logo wireguard : simple-icons (CC0)

@@ -1,0 +1,24 @@
+{
+  "slug": "passkeys-remplacent-mot-de-passe",
+  "mot": "CLEF",
+  "titre": "Passkeys : pourquoi elles remplacent le mot de passe",
+  "resume": "Une passkey (clé d'accès) remplace le mot de passe par une paire de clés : la privée reste sur ton appareil, le site ne garde que la publique. Résultat : rien à voler sur le site et rien à taper sur une fausse page.",
+  "points": [
+    "Une passkey est un identifiant basé sur les standards FIDO (WebAuthn) et la cryptographie à clé publique : une paire de clés au lieu d'un mot de passe (FIDO Alliance, Apple).",
+    "La clé publique est stockée par le site, la clé privée reste sur tes appareils ; le serveur ne connaît jamais la clé privée, et la clé publique n'est pas un secret (Apple, passkeys.dev).",
+    "Pour te connecter, tu déverrouilles ton appareil (empreinte, visage, code ou schéma) ; selon la FIDO Alliance, les données biométriques restent sur l'appareil et ne sont jamais envoyées à un serveur.",
+    "Les navigateurs et systèmes n'utilisent une passkey que pour le service qui l'a créée : elle résiste au phishing. Elle peut se synchroniser (trousseau iCloud, gestionnaire de mots de passe de Google) ou rester sur une clé de sécurité ; sur un autre ordinateur, on scanne un QR code avec son téléphone, Bluetooth activé (Google).",
+    "Limites : tous les services ne la proposent pas encore, et selon Google toute personne capable de déverrouiller ton appareil peut ensuite accéder au compte : n'en crée que sur tes propres appareils. Chiffre : dans un sondage commandé par la FIDO Alliance en 2024, 53 % des personnes disaient avoir activé une passkey sur au moins un compte."
+  ],
+  "sources": [
+    {"titre": "FIDO Alliance — Passkeys", "url": "https://fidoalliance.org/passkeys/"},
+    {"titre": "passkeys.dev — What are passkeys?", "url": "https://passkeys.dev/docs/intro/what-are-passkeys/"},
+    {"titre": "Apple — About the security of passkeys", "url": "https://support.apple.com/en-us/102195"},
+    {"titre": "Google — Se connecter avec une clé d'accès", "url": "https://support.google.com/accounts/answer/13548313"}
+  ],
+  "tags": ["Cybersécurité", "Comptes", "Passkeys", "Bases"],
+  "date": "2027-01-10",
+  "video": "passkeys.mp4",
+  "note": "Vidéo intemporelle ; faits relus le 02/01/2027 sur les pages officielles citées.",
+  "thumb_at": 35
+}

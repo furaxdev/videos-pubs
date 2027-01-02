@@ -1,0 +1,14 @@
+YOUTUBE (Short)
+Titre : Passkeys : pourquoi elles remplacent le mot de passe
+Une passkey (clé d'accès) remplace ton mot de passe par une paire de clés : la clé privée reste sur ton appareil, le site ne garde que la clé publique. Tu te connectes en déverrouillant ton téléphone (doigt, visage ou code), ton empreinte ne quitte pas l'appareil, il n'y a rien à voler sur le site et la passkey ne marche pas sur une fausse page. Limites : pas encore proposée partout, et quiconque peut déverrouiller ton appareil peut ouvrir le compte. Sources : FIDO Alliance, Apple, Google, passkeys.dev. Commente CLEF et je t'envoie la ressource en DM.
+#Passkeys #Cybersécurité #MotDePasse #Sécurité #Tech #Shorts
+
+TIKTOK
+Plus jamais de mot de passe ? Voilà comment marchent les passkeys. Commente CLEF pour la ressource ! #Passkeys #Cybersécurité #MotDePasse #Tech
+
+INSTAGRAM (Reel)
+Une passkey (clé d'accès) remplace ton mot de passe par une paire de clés : la clé privée reste sur ton appareil, le site ne garde que la clé publique. Tu te connectes en déverrouillant ton téléphone (doigt, visage ou code), ton empreinte ne quitte pas l'appareil, il n'y a rien à voler sur le site et la passkey ne marche pas sur une fausse page. Limites : pas encore proposée partout, et quiconque peut déverrouiller ton appareil peut ouvrir le compte. Sources : FIDO Alliance, Apple, Google, passkeys.dev. Commente CLEF et je t'envoie la ressource en DM.
+
+#Passkeys #Cybersécurité #MotDePasse #Sécurité #Tech #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=CLEF

@@ -1,0 +1,9 @@
+{
+ "titre": "Passkeys : pourquoi elles remplacent le mot de passe",
+ "description": "Une passkey (clé d'accès) remplace ton mot de passe par une paire de clés : la clé privée reste sur ton appareil, le site ne garde que la clé publique. Tu te connectes en déverrouillant ton téléphone (doigt, visage ou code), ton empreinte ne quitte pas l'appareil, il n'y a rien à voler sur le site et la passkey ne marche pas sur une fausse page. Limites : pas encore proposée partout, et quiconque peut déverrouiller ton appareil peut ouvrir le compte. Sources : FIDO Alliance, Apple, Google, passkeys.dev. Commente CLEF et je t'envoie la ressource en DM.",
+ "hashtags": ["#Passkeys", "#Cybersécurité", "#MotDePasse", "#Sécurité", "#Tech", "#Shorts"],
+ "mot_cta": "CLEF",
+ "reponse_dm": "https://furaxdev-ressources.vercel.app/?q=CLEF",
+ "heure_publication": "12:30 Europe/Paris",
+ "sources": ["https://fidoalliance.org/passkeys/", "https://passkeys.dev/docs/intro/what-are-passkeys/", "https://support.apple.com/en-us/102195", "https://support.google.com/accounts/answer/13548313"]
+}

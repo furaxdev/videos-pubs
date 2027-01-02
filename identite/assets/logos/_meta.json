@@ -370,5 +370,17 @@
   "title": "mistral",
   "hex": "",
   "colored": true
+ },
+ "fidoalliance": {
+  "title": "Fido Alliance",
+  "hex": "FFBF3B"
+ },
+ "icloud": {
+  "title": "iCloud",
+  "hex": "3693F3"
+ },
+ "wireguard": {
+  "title": "WireGuard",
+  "hex": "88171A"
  }
 }
