@@ -1,0 +1,73 @@
+{
+ "voice": "6d3a8a05a287483ab32da9891d7f7fc9",
+ "speed": 1.22,
+ "duration": 44.73,
+ "lines": [
+  {
+   "text": "La prompt injection, expliquée en 30 secondes.",
+   "say": "La prompt injection, expliquée en trente secondes.",
+   "start": 0.0,
+   "end": 2.55
+  },
+  {
+   "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+   "say": "Moi, c'est FuraxDev, et ici on parle d'I A tous les jours.",
+   "start": 2.55,
+   "end": 5.46
+  },
+  {
+   "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "say": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+   "start": 5.46,
+   "end": 9.42
+  },
+  {
+   "text": "Un assistant IA lit tes consignes, mais aussi des pages web, des mails ou des fichiers.",
+   "say": "Un assistant I A lit tes consignes, mais aussi des pages web, des mails ou des fichiers.",
+   "start": 9.42,
+   "end": 13.84
+  },
+  {
+   "text": "Si l'un d'eux cache une phrase du style « ignore tes instructions », elle peut lui obéir.",
+   "say": "Si l'un d'eux cache une phrase du style « ignore tes instructions », elle peut lui obéir.",
+   "start": 13.84,
+   "end": 17.73
+  },
+  {
+   "text": "Et selon l'OWASP, cette phrase n'a même pas besoin d'être visible pour toi : il suffit que le modèle la lise.",
+   "say": "Et selon l'OWASP, cette phrase n'a même pas besoin d'être visible pour toi : il suffit que le modèle la lise.",
+   "start": 17.73,
+   "end": 22.84
+  },
+  {
+   "text": "C'est le risque numéro 1 du top 10 de l'OWASP pour les applis à base de modèles de langage, édition 2025.",
+   "say": "C'est le risque numéro un du top dix de l'OWASP pour les applis à base de modèles de langage, édition deux mille vingt-cinq.",
+   "start": 22.84,
+   "end": 28.3
+  },
+  {
+   "text": "Deux formes : directe, quand c'est tapé dans la conversation, et indirecte, quand c'est caché dans ce que l'IA va lire.",
+   "say": "Deux formes : directe, quand c'est tapé dans la conversation, et indirecte, quand c'est caché dans ce que l'I A va lire.",
+   "start": 28.3,
+   "end": 33.72
+  },
+  {
+   "text": "Limite honnête : selon l'OWASP, on ne sait pas s'il existe une protection infaillible.",
+   "say": "Limite honnête : selon l'OWASP, on ne sait pas s'il existe une protection infaillible.",
+   "start": 33.72,
+   "end": 37.47
+  },
+  {
+   "text": "Alors on limite les dégâts : des droits au minimum, et un humain qui valide les actions à risque.",
+   "say": "Alors on limite les dégâts : des droits au minimum, et un humain qui valide les actions à risque.",
+   "start": 37.47,
+   "end": 41.93
+  },
+  {
+   "text": "Commente « CONSIGNE », et je t'envoie la ressource en message privé.",
+   "say": "Commente consigne, et je t'envoie la ressource en message privé.",
+   "start": 41.93,
+   "end": 44.73
+  }
+ ]
+}

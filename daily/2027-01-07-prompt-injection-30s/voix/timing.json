@@ -1,0 +1,123 @@
+[
+ {
+  "i": 0,
+  "text": "La prompt injection, expliquée en 30 secondes.",
+  "start": 0.1,
+  "end": 2.153,
+  "speed": 1.22,
+  "window": [
+   0.0,
+   2.55
+  ]
+ },
+ {
+  "i": 1,
+  "text": "Moi, c'est FuraxDev, et ici on parle d'IA tous les jours.",
+  "start": 2.65,
+  "end": 5.061,
+  "speed": 1.22,
+  "window": [
+   2.55,
+   5.46
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Like et abonne-toi si tu aimes ce type de contenu, sinon ne t'abonne pas, et laisse la place aux autres.",
+  "start": 5.56,
+  "end": 9.012,
+  "speed": 1.22,
+  "window": [
+   5.46,
+   9.42
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Un assistant IA lit tes consignes, mais aussi des pages web, des mails ou des fichiers.",
+  "start": 9.52,
+  "end": 13.44,
+  "speed": 1.22,
+  "window": [
+   9.42,
+   13.84
+  ]
+ },
+ {
+  "i": 4,
+  "text": "Si l'un d'eux cache une phrase du style « ignore tes instructions », elle peut lui obéir.",
+  "start": 13.94,
+  "end": 17.334,
+  "speed": 1.22,
+  "window": [
+   13.84,
+   17.73
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Et selon l'OWASP, cette phrase n'a même pas besoin d'être visible pour toi : il suffit que le modèle la lise.",
+  "start": 17.83,
+  "end": 22.439,
+  "speed": 1.22,
+  "window": [
+   17.73,
+   22.84
+  ]
+ },
+ {
+  "i": 6,
+  "text": "C'est le risque numéro 1 du top 10 de l'OWASP pour les applis à base de modèles de langage, édition 2025.",
+  "start": 22.94,
+  "end": 27.903,
+  "speed": 1.22,
+  "window": [
+   22.84,
+   28.3
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Deux formes : directe, quand c'est tapé dans la conversation, et indirecte, quand c'est caché dans ce que l'IA va lire.",
+  "start": 28.4,
+  "end": 33.321,
+  "speed": 1.22,
+  "window": [
+   28.3,
+   33.72
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Limite honnête : selon l'OWASP, on ne sait pas s'il existe une protection infaillible.",
+  "start": 33.82,
+  "end": 37.064,
+  "speed": 1.22,
+  "window": [
+   33.72,
+   37.47
+  ]
+ },
+ {
+  "i": 9,
+  "text": "Alors on limite les dégâts : des droits au minimum, et un humain qui valide les actions à risque.",
+  "start": 37.57,
+  "end": 41.535,
+  "speed": 1.22,
+  "window": [
+   37.47,
+   41.93
+  ]
+ },
+ {
+  "i": 10,
+  "text": "Commente « CONSIGNE », et je t'envoie la ressource en message privé.",
+  "start": 42.03,
+  "end": 44.224,
+  "speed": 1.22,
+  "window": [
+   41.93,
+   44.73
+  ]
+ }
+]

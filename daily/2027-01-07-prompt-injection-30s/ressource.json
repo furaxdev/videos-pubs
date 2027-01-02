@@ -1,0 +1,23 @@
+{
+  "slug": "prompt-injection-30s",
+  "mot": "CONSIGNE",
+  "titre": "La prompt injection en 30 secondes",
+  "resume": "Une IA lit aussi des pages web, des mails et des fichiers : une consigne cachée dedans (même invisible pour toi) peut la détourner. C'est le risque n°1 du top 10 OWASP 2025 des applis à base de LLM.",
+  "points": [
+    "Selon l'OWASP, une prompt injection, c'est une entrée qui modifie le comportement du modèle de façon imprévue ; elle n'a pas besoin d'être visible ou lisible par un humain, il suffit que le modèle la lise.",
+    "Injection directe : la consigne est tapée dans la conversation. Injection indirecte : elle est cachée dans une source extérieure que l'IA lit (site web, fichier, mail).",
+    "C'est le risque LLM01 du « Top 10 for LLM Applications 2025 » de l'OWASP, devant la fuite de données sensibles (LLM02) et la chaîne d'approvisionnement (LLM03).",
+    "Limite honnête : selon l'OWASP, vu le fonctionnement probabiliste des modèles, on ne sait pas s'il existe une méthode de prévention infaillible.",
+    "Ce qui réduit l'impact (OWASP) : donner au modèle le minimum de droits, exiger une validation humaine pour les actions à risque, séparer et signaler le contenu extérieur."
+  ],
+  "sources": [
+    {"titre": "OWASP GenAI — LLM01:2025 Prompt Injection", "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"},
+    {"titre": "OWASP — Top 10 for LLM Applications 2025", "url": "https://genai.owasp.org/llm-top-10/"},
+    {"titre": "Greshake et al. — Not what you've signed up for: indirect prompt injection (arXiv 2302.12173)", "url": "https://arxiv.org/abs/2302.12173"}
+  ],
+  "tags": ["prompt injection", "cybersécurité", "OWASP", "agent IA", "les bases"],
+  "date": "2027-01-07",
+  "video": "prompt-injection-30s.mp4",
+  "note": "Vidéo intemporelle (explication). Mail, page de crêpes et consignes montrés : illustrations fictives.",
+  "thumb_at": 16.8
+}

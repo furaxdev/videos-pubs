@@ -1,0 +1,14 @@
+YOUTUBE (Short)
+Titre : La prompt injection expliquée en 30 secondes
+Une IA lit tes consignes, mais aussi des pages web, des mails et des fichiers. Si l'un d'eux cache « ignore tes instructions », elle peut obéir, et selon l'OWASP la phrase n'a même pas besoin d'être visible pour toi. C'est le risque n°1 du top 10 OWASP 2025 des applis à base de LLM. Deux formes : directe (tapée dans la conversation) et indirecte (cachée dans ce que l'IA lit). Limite : on ne connaît pas de protection infaillible, donc droits minimum et validation humaine des actions à risque. Source : OWASP LLM01:2025. Commente CONSIGNE et je t'envoie la ressource en DM.
+#IA #PromptInjection #Cybersécurité #OWASP #Tech #Shorts
+
+TIKTOK
+La prompt injection en 30 secondes : une phrase cachée peut détourner une IA. Commente CONSIGNE pour la ressource ! #IA #PromptInjection #Cybersécurité #Tech
+
+INSTAGRAM (Reel)
+Une IA lit tes consignes, mais aussi des pages web, des mails et des fichiers. Si l'un d'eux cache « ignore tes instructions », elle peut obéir, et selon l'OWASP la phrase n'a même pas besoin d'être visible pour toi. C'est le risque n°1 du top 10 OWASP 2025 des applis à base de LLM. Deux formes : directe (tapée dans la conversation) et indirecte (cachée dans ce que l'IA lit). Limite : on ne connaît pas de protection infaillible, donc droits minimum et validation humaine des actions à risque. Source : OWASP LLM01:2025. Commente CONSIGNE et je t'envoie la ressource en DM.
+
+#IA #PromptInjection #Cybersécurité #OWASP #Tech #Shorts
+
+DM : https://furaxdev-ressources.vercel.app/?q=CONSIGNE

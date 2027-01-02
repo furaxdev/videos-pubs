@@ -1,0 +1,61 @@
+{
+ "slug": "prompt-injection-30s",
+ "mot": "CONSIGNE",
+ "title": "La prompt injection en 30 secondes",
+ "kicker": "Cybersécurité · IA",
+ "hook": 1,
+ "wipes": [
+  6,
+  8,
+  10
+ ],
+ "thumb": {
+  "title": "Prompt injection|en *30 secondes*",
+  "logos": [
+   "owasp"
+  ]
+ },
+ "logos": [
+  "owasp",
+  "gmail",
+  "googlechrome"
+ ],
+ "lines": [
+  {
+   "say": "La prompt injection, expliquée en trente secondes.",
+   "text": "La prompt injection, expliquée en 30 secondes.",
+   "col": "red"
+  },
+  {
+   "say": "Un assistant I A lit tes consignes, mais aussi des pages web, des mails ou des fichiers.",
+   "text": "Un assistant IA lit tes consignes, mais aussi des pages web, des mails ou des fichiers.",
+   "col": "blue"
+  },
+  {
+   "say": "Si l'un d'eux cache une phrase du style « ignore tes instructions », elle peut lui obéir.",
+   "col": "red"
+  },
+  {
+   "say": "Et selon l'OWASP, cette phrase n'a même pas besoin d'être visible pour toi : il suffit que le modèle la lise.",
+   "col": "red"
+  },
+  {
+   "say": "C'est le risque numéro un du top dix de l'OWASP pour les applis à base de modèles de langage, édition deux mille vingt-cinq.",
+   "text": "C'est le risque numéro 1 du top 10 de l'OWASP pour les applis à base de modèles de langage, édition 2025.",
+   "col": "amber"
+  },
+  {
+   "say": "Deux formes : directe, quand c'est tapé dans la conversation, et indirecte, quand c'est caché dans ce que l'I A va lire.",
+   "text": "Deux formes : directe, quand c'est tapé dans la conversation, et indirecte, quand c'est caché dans ce que l'IA va lire.",
+   "col": "blue"
+  },
+  {
+   "say": "Limite honnête : selon l'OWASP, on ne sait pas s'il existe une protection infaillible.",
+   "col": "amber"
+  },
+  {
+   "say": "Alors on limite les dégâts : des droits au minimum, et un humain qui valide les actions à risque.",
+   "col": "green"
+  }
+ ]
+}
